@@ -26,6 +26,8 @@ if (window.BACKGROUNDS.tsath_arena) Object.assign(window.BACKGROUNDS.tsath_arena
 // 特写 CG 只挂在对应动作的页面上，动作结束即撤下。
 const vol3Illustrations = {
   '3.3': [[1802, 2038, 'tsathVista']],
+  // 盖艾幽嘶掀飞铁头盔（6435 页内动作）至露出少年面容的揭示段；6749 起切回立绘与回忆对照。
+  '3.7': [[6435, 6749, 'jeanUnmask']],
   '3.11': [[2917, 3423, 'langTergos']],
   '3.13': [[7545, 7822, 'nyarlathotep']],
 };

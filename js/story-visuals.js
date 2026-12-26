@@ -32,6 +32,7 @@ const storyIllustrations = {
   forestTest: {src:'assets/cg/forest-test.webp', label:'林地考核 · 寻龙法'},
   barCall: {src:'assets/cg/bar-call.webp', label:'酒吧外 · 查理的来电'},
   townPhone: {src:'assets/cg/town-phone.webp', label:'鹌鹑乡 · 公用电话'},
+  jeanUnmask: {src:'assets/cg/jean-unmask.webp', label:'撒托斗兽场 · 铁头盔下的让'},
   'archive-surge': { src:'assets/cg/archive-surge.webp', label:'旧印抵住黑潮' },
   'orrery': { src:'assets/cg/orrery.webp', label:'星轨下的同伴' },
   'hound-angle': { src:'assets/cg/hound-angle.webp', label:'折角里涌出的白雾' },

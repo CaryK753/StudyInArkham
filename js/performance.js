@@ -68,6 +68,11 @@ function storyForm(id, {chapterId:key,offset:n}) {
     if (id === 'lin_xian' && key === '3.9' && n >= 6353) return 'home';
     if (id === 'li_hua' && key === '3.13' && n >= 7440) return 'worn';
     if (id === 'jean' && key === '3.6' && n >= 5061) return 'resonance';
+    // 让·雅布伊莫比合改造形态：3.7 于 6749 起露脸立绘，6792 是改造前明亮眼神的回忆插叙（保留 default），6809 回到现实。
+    if (id === 'jean' && key === '3.7' && ((n >= 6749 && n < 6792) || n >= 6809)) return 'imobihuo';
+    // 3.8 救治前为带伤改造体；5409 起安已为他绑好绷带，7194 起邵杨离开昆扬、让留在安处救治。
+    if (id === 'jean' && key === '3.8' && n >= 5409 && n < 7194) return 'bandaged';
+    if (id === 'jean' && key === '3.8' && n < 5371) return 'imobihuo';
     if (id === 'yan_liang' && (key === '3.11' || key === '3.12' || key === '3.13')) return 'cultist';
     return 'default';
   }
@@ -107,6 +112,35 @@ function finishBlocking(pages) {
     const {chapterId:key,offset:n} = p;
     if (key.startsWith('3.')) {
       if (p.remote || p.stageOnly) p.actors = [];
+      else if (!p.cutaway && !p.prop && !p.cinema) {
+        const jeanImobihuoActor = { id: 'jean', form: 'imobihuo', x: 0, active: true, emotion: 'neutral' };
+        // 3.7 摘盔 CG 后：现实中空茫的让 → 记忆中明亮的让（6792）→ 现实中伊莫比合的让
+        if (key === '3.7' && (n === 6749 || n === 6809)) {
+          p.actors = [jeanImobihuoActor];
+          p.shot = null;
+        }
+        // 3.8 斗兽场近距观察 / 扶起让的关键旁白页让站上舞台；邵杨独白页与让同框（让不抢说话高光）
+        if (key === '3.8' && p.bg === 'tsath_arena') {
+          if ([397, 603, 644, 720, 829, 2930].includes(n) && !p.speaker) {
+            p.actors = [jeanImobihuoActor];
+            p.shot = null;
+          } else if ([875, 2892].includes(n) && p.speaker === 'shao_yang') {
+            p.actors = [
+              { id: 'shao_yang', form: storyForm('shao_yang', p), x: -0.5, active: true, emotion: p.emotion || 'neutral' },
+              { id: 'jean', form: 'imobihuo', x: 0.5, active: false, emotion: 'neutral' },
+            ];
+            p.shot = null;
+          }
+        }
+        // 3.8 邵杨住处救治段落：包扎前 4984–5408 用 imobihuo，包扎后（5627 起）用 bandaged；不占用议会厅与归途页面
+        if (key === '3.8' && p.bg === 'tsath_palace' && n >= 4984 && n < 7194 && !p.speaker) {
+          const carePages = [4984, 5109, 5207, 5338, 5627, 5720, 5834, 6312];
+          if (carePages.includes(n)) {
+            p.actors = [{ id: 'jean', form: n >= 5409 ? 'bandaged' : 'imobihuo', x: 0, active: true, emotion: 'neutral' }];
+            p.shot = null;
+          }
+        }
+      }
       continue;
     }
     if (window.localCast[p.speaker] && p.dialogue && !p.remote && !p.stageOnly && !p.prop && !p.cinema && !p.cutaway) {
