@@ -1,0 +1,310 @@
+/**
+ * AudioManager — 授权与原创配乐淡入淡出、公开录音音效和背景氛围回退
+ */
+window.BGM_TRACKS = {
+  mystery_campus: {
+    label: 'Comfortable Mystery · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/mystery_campus.mp3',
+    fallbackMood: 'mystery',
+  },
+  dark_archive: {
+    label: 'Dark Hallway · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/dark_archive.mp3',
+    fallbackMood: 'archive',
+  },
+  cosmic_dread: {
+    label: 'Deep Noise · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/cosmic_dread.mp3',
+    fallbackMood: 'dread',
+  },
+  tense_horror: {
+    label: 'An Upsetting Theme · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/tense_horror.mp3',
+    fallbackMood: 'tense',
+  },
+  warm_dorm: {
+    label: 'Fresh Air · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/warm_dorm.mp3',
+    fallbackMood: 'warm',
+  },
+  reading_room: {
+    label: '阅览室 · 原创室内乐',
+    src: 'assets/bgm/reading_room.mp3',
+    fallbackMood: 'mystery',
+  },
+  field_notes: {
+    label: '林间笔记 · 原创室内乐',
+    src: 'assets/bgm/field_notes.mp3',
+    fallbackMood: 'warm',
+  },
+  threshold: {
+    label: '阈限 · 原创室内乐',
+    src: 'assets/bgm/threshold.mp3',
+    fallbackMood: 'dread',
+  },
+  shanghai_afternoon: {
+    label: 'Evening Fall (Piano) · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/shanghai_afternoon.mp3',
+    fallbackMood: 'warm',
+  },
+  ny_transit: {
+    label: 'Night on the Docks (Sax) · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/ny_transit.mp3',
+    fallbackMood: 'mystery',
+  },
+  hospital_quiet: {
+    label: 'Touching Moments Two · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/hospital_quiet.mp3',
+    fallbackMood: 'warm',
+  },
+  alchemy_class: {
+    label: 'Mysterioso March · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/alchemy_class.mp3',
+    fallbackMood: 'archive',
+  },
+  night_prowl: {
+    label: 'Private Reflection · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/night_prowl.mp3',
+    fallbackMood: 'dread',
+  },
+  cafe_autumn: {
+    label: 'Smooth Lovin · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/cafe_autumn.mp3',
+    fallbackMood: 'warm',
+  },
+  jazz_speakeasy: {
+    label: 'Dances and Dames · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/jazz_speakeasy.mp3',
+    fallbackMood: 'warm',
+  },
+  noir_investigation: {
+    label: 'Covert Affair · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/noir_investigation.mp3',
+    fallbackMood: 'mystery',
+  },
+  winter_river: {
+    label: 'Winter Reflections · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/winter_river.mp3',
+    fallbackMood: 'warm',
+  },
+  carter_dread: {
+    label: 'Oppressive Gloom · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/carter_dread.mp3',
+    fallbackMood: 'dread',
+  },
+};
+
+const recordedCues = {
+  plane: { src: 'assets/sfx/plane.wav', volume: 0.29 },
+  horn: { src: 'assets/sfx/horn.wav', volume: 0.18 },
+  bells: { src: 'assets/sfx/bells.wav', volume: 0.23 },
+  clock: { src: 'assets/sfx/clock.wav', volume: 0.24 },
+  storm: { src: 'assets/sfx/storm.wav', volume: 0.30 },
+  wave: { src: 'assets/sfx/wave.wav', volume: 0.22 },
+  birds: { src: 'assets/sfx/birds.wav', volume: 0.26 },
+  night: { src: 'assets/sfx/night.wav', volume: 0.23 },
+  crow: { src: 'assets/sfx/crow.wav', volume: 0.18 },
+  hinge: { src: 'assets/sfx/hinge.wav', volume: 0.23 },
+  sip: { src: 'assets/sfx/sip.wav', volume: 0.21 },
+  knock: { src: 'assets/sfx/knock.wav', volume: 0.22 },
+  page: { src: 'assets/sfx/page.wav', volume: 0.21 },
+  door: { src: 'assets/sfx/door.wav', volume: 0.21 },
+  steps: { src: 'assets/sfx/steps.wav', volume: 0.22 },
+  school: { src: 'assets/sfx/school.wav', volume: 0.20 },
+  chimes: { src: 'assets/sfx/chimes.wav', volume: 0.16 },
+  wind: { src: 'assets/sfx/wind.wav', volume: 0.17 },
+  ink: { src: 'assets/sfx/ink.wav', volume: 0.18 },
+  rain: { src: 'assets/sfx/rain.wav', volume: 0.24 },
+  glass: { src: 'assets/sfx/glass.wav', volume: 0.20 },
+  pour: { src: 'assets/sfx/pour.wav', volume: 0.22 },
+  fire: { src: 'assets/sfx/fire.wav', volume: 0.18 },
+  dog: { src: 'assets/sfx/dog.wav', volume: 0.20 },
+};
+
+class AudioManager {
+  constructor() {
+    this.volume = 0.42;
+    this.muted = false;
+    this.effectsMuted = false;
+    this.activeCue = null;
+    this.currentKey = null;
+    this.currentAudio = null;
+    this.fadeTimer = null;
+    this.fading = new Set();
+    this.ctx = null;
+    this.ambientNodes = [];
+    this.userUnlocked = false;
+  }
+
+  unlock() {
+    if (this.userUnlocked) return;
+    this.userUnlocked = true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !this.ctx) this.ctx = new AC();
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    } catch {
+      // ignore
+    }
+    if (this.currentKey && !this.muted && this.currentAudio) {
+      const a = this.currentAudio;
+      a.play().then(() => {
+        if (this.currentAudio === a && a.volume < this.volume * 0.9) {
+          this.fadeTo(a, this.volume, 900);
+        }
+      }).catch(() => {});
+    }
+  }
+
+  setVolume(val) {
+    this.volume = Math.max(0, Math.min(1, Number(val)));
+    if (this.currentAudio && !this.muted) {
+      this.currentAudio.volume = this.volume;
+    }
+  }
+
+  toggleMute() {
+    this.muted = !this.muted;
+    if (this.currentAudio) this.currentAudio.muted = this.muted;
+    for (const audio of this.fading) audio.muted = this.muted;
+    if (this.muted) this.stopAmbientFallback();
+    return this.muted;
+  }
+
+  playBGM(key) {
+    if (!key) {
+      this.fadeOutCurrent();
+      this.currentKey = null;
+      return;
+    }
+    if (this.currentKey === key) return;
+    const track = window.BGM_TRACKS[key];
+    if (!track) return;
+
+    this.currentKey = key;
+    this.fadeOutCurrent();
+    this.stopAmbientFallback();
+
+    const audio = new Audio(track.src);
+    audio.loop = true;
+    audio.muted = this.muted;
+    audio.volume = 0;
+    this.currentAudio = audio;
+
+    audio.onerror = () => {
+      if (this.currentAudio === audio) {
+        this.startAmbientFallback(track.fallbackMood);
+      }
+    };
+
+    const startPlay = () => {
+      audio
+        .play()
+        .then(() => {
+          if (this.currentAudio === audio) this.fadeTo(audio, this.volume, 1400);
+        })
+        .catch(() => {
+          // 等待首次点击解锁
+        });
+    };
+    startPlay();
+  }
+
+  fadeOutCurrent() {
+    if (this.fadeTimer) clearInterval(this.fadeTimer);
+    if (!this.currentAudio) return;
+    const old = this.currentAudio;
+    if (this.fading.has(old)) return;
+    this.fading.add(old);
+    const startVol = old.volume;
+    let step = 0;
+    const steps = 16;
+    const timer = setInterval(() => {
+      step++;
+      old.volume = Math.max(0, startVol * (1 - step / steps));
+      if (step >= steps) {
+        clearInterval(timer);
+        old.pause();
+        old.removeAttribute('src');
+        this.fading.delete(old);
+      }
+    }, 45);
+  }
+
+  fadeTo(audio, target, duration) {
+    if (this.fadeTimer) clearInterval(this.fadeTimer);
+    const start = audio.volume;
+    const steps = Math.max(1, Math.floor(duration / 50));
+    let i = 0;
+    this.fadeTimer = setInterval(() => {
+      if (this.currentAudio !== audio) {
+        clearInterval(this.fadeTimer);
+        return;
+      }
+      i++;
+      audio.volume = Math.max(0, Math.min(1, start + (target - start) * (i / steps)));
+      if (i >= steps) clearInterval(this.fadeTimer);
+    }, 50);
+  }
+
+  startAmbientFallback(mood) {
+    if (this.muted || !this.ctx) return;
+    try {
+      const baseFreqs =
+        mood === 'dread' ? [55, 61.74] : mood === 'tense' ? [73.42, 87.31] : mood === 'warm' ? [196, 246.94] : [110, 130.81];
+      const master = this.ctx.createGain();
+      master.gain.value = 0.03 * this.volume;
+      master.connect(this.ctx.destination);
+      const oscs = baseFreqs.map((f) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = mood === 'warm' ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = mood === 'warm' ? 600 : 280;
+        osc.connect(filter);
+        filter.connect(master);
+        osc.start();
+        return osc;
+      });
+      this.ambientNodes = [{ master, oscs }];
+    } catch {
+      // ignore
+    }
+  }
+
+  stopAmbientFallback() {
+    this.ambientNodes.forEach(({ master, oscs }) => {
+      try {
+        oscs.forEach((o) => o.stop());
+        master.disconnect();
+      } catch {
+        // ignore
+      }
+    });
+    this.ambientNodes = [];
+  }
+
+  toggleEffects() {
+    this.effectsMuted = !this.effectsMuted;
+    if (this.effectsMuted) this.stopSFX();
+    return this.effectsMuted;
+  }
+
+  stopSFX() {
+    this.activeCue?.pause();
+    this.activeCue = null;
+  }
+
+  playSFX(type) {
+    const cue = recordedCues[type];
+    if (!cue || this.effectsMuted || !this.userUnlocked) return;
+    this.stopSFX();
+    const audio = new Audio(cue.src);
+    audio.volume = cue.volume;
+    this.activeCue = audio;
+    audio.play().catch(() => {});
+  }
+}
+
+window.AudioManager = AudioManager;

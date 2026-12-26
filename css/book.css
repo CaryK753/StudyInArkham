@@ -1,0 +1,168 @@
+#title-screen {
+  display:flex;
+  flex-direction:column-reverse;
+  justify-content:safe center;
+  overflow:auto;
+  color:#efdcb8;
+  background:linear-gradient(110deg,#081819ed,#182525b5),url('../assets/bg/bg_library.webp') center/cover;
+}
+#title-screen .title-sheet {
+  display:grid;
+  flex:none;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:10px;
+  padding:0 6vw 3vh;
+  background:none;
+  color:inherit;
+}
+#title-screen .title-main {
+  font-size:clamp(23px,3vw,46px);
+  color:inherit;
+  margin:0;
+}
+.title-main span {display:inline}
+.title-series,.title-sub {display:none}
+#title-screen .title-actions {
+  display:flex;
+  flex-wrap:wrap;
+  margin:0;
+  gap:8px;
+}
+#title-screen .title-actions button {
+  background:#233833;
+  border:1px solid #b7975c;
+  color:#f5e1b5;
+  padding:10px 18px;
+}
+#title-screen .title-actions button:hover,#title-screen #btn-start {background:#934631}
+#title-screen .title-credit {position:static;grid-column:1/-1;margin:4px 0 0;color:#e1cda8}
+.title-credit a {color:inherit}
+.shelf-wrap {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  background:linear-gradient(#0005,transparent 27%,#090806aa),repeating-linear-gradient(90deg,#32241a77 0 2px,#4c382477 2px 102px);
+  border-block:10px ridge #76573b;
+  box-shadow:inset 0 6px 26px #000b,0 15px 25px #0008;
+}
+.shelf {
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(22px, 3vw, 44px);
+  padding:4vh 6vw 0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  flex:1;
+  scrollbar-width:thin;
+  scrollbar-color:#b7975c44 transparent;
+}
+.shelf::-webkit-scrollbar { height: 6px; }
+.shelf::-webkit-scrollbar-track { background: transparent; }
+.shelf::-webkit-scrollbar-thumb { background: rgba(196, 158, 92, 0.35); border-radius: 3px; }
+.shelf::-webkit-scrollbar-thumb:hover { background: rgba(226, 190, 125, 0.65); }
+.shelf-nav {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:10;
+  width:42px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(212, 176, 114, 0.45);
+  background:rgba(16, 20, 20, 0.72);
+  color:#f0dec0;
+  cursor:pointer;
+  backdrop-filter:blur(4px);
+  transition:opacity .2s ease, background .2s ease, border-color .2s ease;
+}
+.shelf-nav:hover:not(:disabled) { background:rgba(147, 70, 49, 0.88); border-color:#f0d49c; }
+.shelf-nav:disabled { opacity:0.22; cursor:default; }
+.shelf-nav.prev { left:12px; }
+.shelf-nav.next { right:12px; }
+.book-card {
+  flex:none;
+  padding:0;
+  border:none;
+  color:#efd9a8;
+  background:none;
+  cursor:pointer;
+  font:700 clamp(13px,1.15vw,18px) Georgia,"Songti SC",serif;
+}
+.book-card img {
+  display:block;
+  height:min(48dvh,30vw,460px);
+  margin:auto;
+  border-radius:4px;
+  box-shadow:3px 1px #e8d8ae,6px 2px #907b53,9px 3px #241c14,14px 8px 18px #0009;
+  transition:box-shadow .2s ease, opacity .2s ease;
+}
+.book-card:hover img {
+  box-shadow:0 0 0 2px #e5c687, 3px 1px #e8d8ae,6px 2px #907b53,9px 3px #241c14,14px 8px 18px #0009;
+}
+.book-card.coming-soon img {
+  opacity:0.86;
+}
+.book-card.coming-soon:hover img {
+  opacity:1;
+}
+.book-card strong {display:block;padding:13px 0 16px;letter-spacing:.08em}
+#shelf-toast {
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%);
+  z-index:60;
+  padding:9px 18px;
+  background:rgba(18, 24, 24, 0.94);
+  border:1px solid #c9aa71;
+  color:#f4e6c8;
+  font:500 13px var(--font-serif);
+  letter-spacing:.08em;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);
+}
+#sections {
+  flex:1;
+  min-width:280px;
+  max-width:650px;
+  margin-bottom:30px;
+  max-height:56dvh;
+  overflow:auto;
+  padding:20px;
+  color:#302b20;
+  background:#e9dfc7;
+  outline:1px solid #896942;
+  outline-offset:-6px;
+}
+#sections h2 {margin:0 0 16px;font:700 21px Georgia,serif}
+#entries {display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:7px}
+#entries button {background:none;border:1px solid #938264;color:inherit;padding:12px;cursor:pointer}
+#entries button:is(:hover,[aria-pressed=true]) {background:#283e35;color:white}
+@media(max-width:760px){
+  #title-screen {justify-content:safe center}
+  #title-screen .title-sheet {display:flex;align-items:flex-start;padding:18px}
+  #title-screen .title-actions button {padding:8px}
+  .book-card img {height:min(40dvh,56vw)}
+  .shelf {padding-inline:6vw;scroll-snap-type:x proximity}
+  .book-card {scroll-snap-align:center}
+  #sections {min-width:76vw;max-height:46dvh}
+}
+#dialogue-box,#dialogue-text {min-height:0}
+#dialogue-line {align-items:center}
+#dialogue-avatar {width:clamp(48px,5vw,64px)}
+
+
+
+
+#dialogue-box {padding-block:10px 8px}
+#dialogue-text {white-space:pre-line}
+#dialogue-footer {margin-top:5px;padding-top:5px}
+@media (max-width:760px) {
+  #title-screen .title-actions {width:100%}
+  #title-screen .title-actions button {flex:auto}
+  #title-screen .title-sheet {gap:6px}
+  .shelf:has(#sections:not([hidden])) {scroll-snap-type:none}
+}

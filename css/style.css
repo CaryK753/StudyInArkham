@@ -1,0 +1,117 @@
+/* 舞台与基础色板 */
+:root {
+  --bg-obsidian: #0d0c0a;
+  --paper: #ede3ce;
+  --paper-light: #f5ecd9;
+  --paper-ink: #252e32;
+  --oxide: #8d4035;
+  --slate: #26373c;
+  --panel-border: #ada086;
+  --brass: #c4a978;
+  --brass-bright: #e5cea1;
+  --eldritch: #6ca699;
+  --crimson: #a85249;
+  --text-main: #252e32;
+  --text-muted: #5b5c53;
+  --shadow-deep: 0 24px 70px rgba(0, 0, 0, 0.72);
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Didot", "Georgia", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== 舞台容器 ==================== */
+#vn-root {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #161b26 0%, #07080c 100%);
+}
+
+#bg-layer, #bg-layer-next {
+  position: absolute;
+  inset: -12px;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.9s ease, transform 1.2s ease, filter 0.6s ease;
+  will-change: opacity, transform;
+}
+
+#bg-layer-next {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 固定背景与人物插画比例，避免切换或聚焦时人物突然缩放。 */
+#bg-layer, #story-cg, #story-prop {
+  scale: var(--lens-scale, 1);
+  transition: opacity .27s ease, filter .3s ease, scale 1.85s ease-in-out, background-position 1.8s ease;
+}
+
+@starting-style {
+  #story-prop { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bg-layer, #story-cg, #story-prop { transition: none; }
+}
+
+#vignette-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 36%, rgba(11, 10, 8, 0.62) 100%),
+    linear-gradient(to top, rgba(20, 25, 27, 0.55) 0%, transparent 40%);
+  pointer-events: none;
+  transition: box-shadow 0.5s ease, background 0.5s ease;
+}
+
+/* 复古胶片颗粒与美术馆纸纹叠层（《重返未来：1999》标志性质感） */
+#vignette-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#live2d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+
+@media (max-width: 960px) {
+  .title-actions { flex-wrap:wrap; max-height:30dvh; overflow:auto; }
+}

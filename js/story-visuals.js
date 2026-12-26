@@ -1,0 +1,142 @@
+const storyProps = {
+  'flat-key': { src:'assets/props/flat-key.webp', label:'辛普森公寓 · 房间钥匙' },
+  'wall-safe': { src:'assets/props/wall-safe.webp', label:'墙内的成排药瓶' },
+  'silver-band': { src:'assets/props/silver-band.webp', label:'停滞块 · 银灰色胶带' },
+  'alley-photo': { src:'assets/props/alley-photo.webp', label:'手机角落里的身影' },
+
+  brochure: { src: 'assets/props/brochure.webp', label: '密大的招生宣传册' },
+  letter: { src: 'assets/props/letter.webp', label: '推荐信' },
+  elderSign: { src: 'assets/props/elder-sign.webp', label: '旧印' },
+  primordialWater: { src: 'assets/props/primordial-water.webp', label: '原初之水' },
+  bestiary: { src: 'assets/props/bestiary.webp', label: '《怪物之锤》' },
+  testSlate: { src: 'assets/props/slate.webp', label: '神力测试石板' },
+  fortune: { src: 'assets/props/fortune.webp', label: '神力测试签文' },
+  pickmanBook: { src: 'assets/props/pickman-book.webp', label: '《理查德.厄普顿.皮克曼艺术作品赏析》' },
+  testMinerals: { src: 'assets/props/minerals.webp', label: '法术原理课的考核矿物' },
+  dowsingPen: { src: 'assets/props/dowsing-pen.webp', label: '邵杨用作物神的笔' },
+  quartz: { src: 'assets/props/quartz.webp', label: '约书亚找到的水晶' },
+  notice: { src: 'assets/props/notice.webp', label: '收到密大通知的手机' },
+  stunGun: { src: 'assets/props/stun-gun.webp', label: '伊斯人伪装成手机的电击炮' },
+  honeyMead: { src: 'assets/props/honey-mead.webp', label: '北区地下酒吧的黄金蜂蜜酒' },
+};
+
+const storyIllustrations = {
+  'archive-surge': { src:'assets/cg/archive-surge.webp', label:'旧印抵住黑潮' },
+  'orrery': { src:'assets/cg/orrery.webp', label:'星轨下的同伴' },
+  'hound-angle': { src:'assets/cg/hound-angle.webp', label:'折角里涌出的白雾' },
+  'ward-bend': { src:'assets/cg/ward-bend.webp', label:'医院拐角的病人' },
+  'sky-window': { src:'assets/cg/sky-window.webp', label:'舷窗 · 云层之上' },
+  'study-table': { src:'assets/cg/study-table.webp', label:'矿物标本与书桌' },
+  'geometry-note': { src:'assets/cg/geometry-note.webp', label:'粉笔与纸片' },
+  'time-break': { src:'assets/cg/time-break.webp', label:'停滞块崩裂' },
+
+  alleyFlash: { src: 'assets/cg/alley-flash.webp', label: '格蕾借手机释放电浆，照亮暗巷' },
+  chandelier: { src: 'assets/cg/chandelier.webp', label: '卡特公馆的吊灯与砖石一同坠落' },
+  winterPromise: { src: 'assets/cg/winter-promise.webp', label: '邵杨和丹在河畔交谈' },
+  emptyDeck: { src: 'assets/cg/empty-deck.webp', label: '河面上的倒影与无声细雪' },
+  dexterEncounter: { src: 'assets/cg/dexter-encounter.webp', label: '空旷拉长的大厅尽头，德克斯特递来烫金的密大宣传册' },
+  oceanTentacle: { src: 'assets/cg/ocean-tentacle.webp', label: '万米高空的舷窗之外，巨大的黑色触手刺破雷云' },
+  arrival: { src: 'assets/cg/arrival.webp', label: '阳光照进已落地的机舱' },
+  shoggothWave: { src: 'assets/cg/shoggoth-wave.webp', label: '档案馆内翻涌出长满苍白眼眸的漆黑修格斯浪潮' },
+  ward: { src: 'assets/cg/ward.webp', label: '邵杨举起旧印，金光挡住档案馆里的黑浪' },
+  dormNight: { src: 'assets/cg/dorm-night.webp', label: '夜深后的密大宿舍，月光从窗户照进来' },
+  nightLibrary: { src: 'assets/cg/night-library.webp', label: '午夜雾气中的奥恩图书馆前，红眼巡逻犬静静凝视石阶' },
+  slateTest: { src: 'assets/cg/slate-test.webp', label: '邵杨将手放在神力测试的石板上' },
+  charlieConfession: { src: 'assets/cg/charlie-confession-profile.webp', label: '查理在宿舍向邵杨说起自己的过去' },
+  pickman: { src: 'assets/cg/pickman.webp', label: '邵杨在阅览室翻看皮克曼的画作' },
+  graceTruth: { src: 'assets/cg/grace-truth-profile.webp', label: '格蕾在校园小路上向邵杨坦白身份' },
+  mineralTest: { src: 'assets/cg/mineral-test.webp', label: '天文楼讲台上排列着考核矿物' },
+  forestPractice: { src: 'assets/cg/forest-practice.webp', label: '邵杨握着笔在森林里寻找矿物' },
+  joshuaWarning: { src: 'assets/cg/joshua-warning-profile.webp', label: '约书亚在林缘停步提醒邵杨' },
+  speakeasyIntel: { src: 'assets/cg/speakeasy-intel.webp', label: '北区地下酒吧黄铜吧台上泛着微光的黄金蜂蜜酒' },
+  carterGeometry: { src: 'assets/cg/carter-geometry.webp', label: '厚石膏抹平锐角的地下避难所里，发光天圣几何裂开金色星隙' },
+};
+
+class StoryImage {
+  constructor(image) {
+    this.image = image;
+    this.scene = null;
+  }
+
+  show(scene) {
+    if (scene === this.scene) return this.ready;
+    this.scene = scene;
+    this.image.hidden = true;
+    if (!scene) {
+      this.ready = Promise.resolve(false);
+      return this.ready;
+    }
+    this.image.alt = scene.label;
+    this.image.src = scene.src;
+    this.ready = this.image.decode().then(() => {
+      if (this.scene !== scene) return false;
+      this.image.hidden = false;
+      return true;
+    }, () => false);
+    return this.ready;
+  }
+}
+
+class StoryVisuals {
+  constructor() {
+    this.root = document.getElementById('vn-root');
+    this.prop = new StoryImage(document.getElementById('story-prop'));
+    this.cg = new StoryImage(document.getElementById('story-cg'));
+    this.assets = new Map();
+    for (const { src } of [
+      ...Object.values(storyProps), ...Object.values(storyIllustrations), ...Object.values(window.BACKGROUNDS),
+    ]) {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.src = src;
+      this.assets.set(src, image);
+    }
+  }
+
+  async background({src, fallback}) {
+    try {
+      await this.assets.get(src).decode();
+      return src;
+    } catch {
+      return fallback || null;
+    }
+  }
+
+  moveCamera(shot) {
+    const key = shot?.join(':') || '';
+    if (this.shotKey === key) return;
+    this.shotKey = key;
+    if (this.subject) {
+      this.subject.style.removeProperty('--lens-scale');
+      this.subject.style.removeProperty('transform-origin');
+      this.subject.style.removeProperty('background-position');
+      this.subject.style.removeProperty('object-position');
+    }
+    this.subject = null;
+    if (!shot) return;
+    const [target, x, y, scale] = shot;
+    const subject = document.getElementById(target);
+    this.subject = subject;
+    const anchor = x + '% ' + y + '%';
+    subject.style.transformOrigin = anchor;
+    if (target === 'bg-layer') subject.style.backgroundPosition = anchor;
+    if (target === 'story-cg') subject.style.objectPosition = anchor;
+    subject.style.setProperty('--lens-scale', scale);
+  }
+
+  async show({ prop, cutaway, stageOnly, shot } = {}) {
+    this.moveCamera(shot);
+    const item = storyProps[prop] || null;
+    const frame = storyIllustrations[cutaway] || null;
+    this.root.classList.toggle('stage-only', Boolean(stageOnly));
+    if (!item) this.root.classList.remove('prop-focus');
+    const [visible, frameReady] = await Promise.all([this.prop.show(item), this.cg.show(frame)]);
+    if (this.cg.scene === frame) {
+      const matte = document.getElementById('cg-matte');
+      matte.style.backgroundImage = frameReady ? 'url("' + frame.src + '")' : '';
+    }
+    if (this.prop.scene === item) this.root.classList.toggle('prop-focus', visible === true);
+  }
+}
+
+window.StoryVisuals = StoryVisuals;

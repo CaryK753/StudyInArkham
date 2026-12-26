@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+.codex/
+__pycache__/
+node_modules/
+akam的替身

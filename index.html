@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我在阿卡姆读大学 · 视觉小说体验版</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css?v=20261226" />
+  <link rel="stylesheet" href="css/interface.css?v=20261226" />
+  <link rel="stylesheet" href="css/panels.css" />
+  <link rel="stylesheet" href="css/book.css" />
+  <link rel="stylesheet" href="css/atlas.css" />
+  <link rel="stylesheet" href="css/opening.css" />
+</head>
+<body>
+  <div id="vn-root">
+    <!-- 背景与粒子、简易 Live2D 舞台 -->
+    <div id="bg-layer"></div>
+    <div id="vignette-layer"></div>
+    <canvas id="particle-canvas"></canvas>
+    <canvas id="live2d-canvas"></canvas>
+    <div id="cg-matte" aria-hidden="true"></div>
+    <img id="story-cg" class="story-cg" alt="" hidden />
+    <img id="story-prop" class="story-prop" alt="" hidden />
+    <div id="scene-fx" aria-hidden="true"></div>
+    <!-- 闪回回忆滤镜层与转场光爆层 -->
+    <div id="flashback-overlay" hidden aria-hidden="true">
+      <div class="fb-bar fb-bar-top"></div>
+      <div class="fb-bar fb-bar-bottom"></div>
+      <div class="fb-vignette"></div>
+      <div class="fb-grain"></div>
+      <div class="fb-badge" id="flashback-badge">◇ 回忆</div>
+    </div>
+    <div id="flashback-burst" hidden aria-hidden="true"></div>
+    <div id="scene-transition" hidden aria-hidden="true"><span></span></div>
+    <div id="pause-veil" hidden aria-label="已暂停">
+      <div class="pause-card">
+        <div class="pause-title">已暂停</div>
+        <button type="button" class="btn-primary" id="btn-resume-pause">继续演绎</button>
+      </div>
+    </div>
+    <div id="chapter-outro" hidden aria-live="polite">
+      <div class="outro-card">
+        <div class="outro-kicker" id="outro-kicker"></div>
+        <div class="outro-main" id="outro-main">To be continued</div>
+        <div class="outro-sub" id="outro-sub"></div>
+        <div class="outro-actions" id="outro-actions"></div>
+      </div>
+    </div>
+
+    <!-- 顶部 HUD：左上角仅地点变化时短暂提示；右上角 5 个标准 SVG 图标按钮 -->
+    <header id="hud-top">
+      <div id="hud-left" class="location-banner" aria-live="polite">
+        <div class="location-pill" id="location-pill"></div>
+      </div>
+
+      <nav id="hud-right" aria-label="演出控制">
+        <button class="hud-btn" id="btn-pause" aria-pressed="false" title="暂停">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <span>暂停</span>
+        </button>
+        <button class="hud-btn" id="btn-auto" aria-pressed="false" title="自动播放">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+          <span>自动</span>
+        </button>
+        <button class="hud-btn" id="btn-backlog" title="剧情回顾">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          <span>回顾</span>
+        </button>
+        <button class="hud-btn" id="btn-settings" title="设置">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>设置</span>
+        </button>
+        <button class="hud-btn" id="btn-home" title="返回卷地图">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>退出</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 特殊剧场排版动画层（隐藏对话框，文字按剧情风格直接浮现于背景之上） -->
+    <section id="cinema-text-layer" hidden aria-live="polite">
+      <div class="cinema-scrim" aria-hidden="true"></div>
+      <div class="cinema-frame">
+        <div class="cinema-kicker" id="cinema-kicker" hidden></div>
+        <div class="cinema-body" id="cinema-body"></div>
+      </div>
+    </section>
+
+    <!-- 底部对话框 -->
+    <section id="dialogue-shell">
+      <div id="speaker-tag" class="narrator">
+        <span class="speaker-dot" id="speaker-dot"></span>
+        <span id="speaker-name"></span>
+      </div>
+      <div id="dialogue-box">
+        <div id="dialogue-line">
+          <canvas id="dialogue-avatar" width="160" height="160" role="img" hidden></canvas>
+          <div id="dialogue-text"></div>
+        </div>
+      </div>
+    </section>
+    <div id="volume-toast" hidden aria-live="polite"></div>
+
+    <!-- 标题界面 -->
+    <div id="title-screen">
+      <div class="shelf-wrap">
+        <button type="button" class="shelf-nav prev" id="shelf-prev" aria-label="向左滚动书架">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="shelf" id="bookshelf" aria-label="书架">
+        <button class="book-card" id="volume" data-volume="vol1" aria-label="进入第一卷地图">
+          <img src="assets/volume-one.webp" alt="第一卷封面">
+          <strong>第一卷 · 欢迎来到密大</strong>
+        </button>
+        <button class="book-card" type="button" id="volume-2" data-volume="vol2" aria-label="进入第二卷地图">
+          <img src="assets/volume-two.webp" alt="第二卷封面">
+          <strong>第二卷 · 调查员初体验</strong>
+        </button>
+        <button class="book-card coming-soon" type="button" data-upcoming="第三卷 · 寒假生活007" aria-label="第三卷 · 寒假生活007（筹备中）">
+          <img src="assets/volume-three.webp" alt="第三卷封面">
+          <strong>第三卷 · 寒假生活007</strong>
+        </button>
+        <button class="book-card coming-soon" type="button" data-upcoming="第四卷 · 他来自白垩纪" aria-label="第四卷 · 他来自白垩纪（筹备中）">
+          <img src="assets/volume-four.webp" alt="第四卷封面">
+          <strong>第四卷 · 他来自白垩纪</strong>
+        </button>
+        <button class="book-card coming-soon" type="button" data-upcoming="第五卷 · 清凉一夏" aria-label="第五卷 · 清凉一夏（筹备中）">
+          <img src="assets/volume-five.webp" alt="第五卷封面">
+          <strong>第五卷 · 清凉一夏</strong>
+        </button>
+        <button class="book-card coming-soon" type="button" data-upcoming="第六卷 · 猫与死灵之书" aria-label="第六卷 · 猫与死灵之书（筹备中）">
+          <img src="assets/volume-six.webp" alt="第六卷封面">
+          <strong>第六卷 · 猫与死灵之书</strong>
+        </button>
+        </div>
+        <button type="button" class="shelf-nav next" id="shelf-next" aria-label="向右滚动书架">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div id="shelf-toast" hidden aria-live="polite"></div>
+      <div class="title-sheet">
+        <p class="title-series">ARKHAM　 /　 密大藏书</p>
+        <h1 class="title-main"><span>我在阿卡姆</span><span>读大学</span></h1>
+        <p class="title-sub">原著第一、二卷 · 3D 阿卡姆沙盘与全文演出</p>
+        <div class="title-actions">
+          <button class="btn-primary" id="btn-start" disabled>开始演绎</button>
+          <button class="btn-ghost" id="btn-continue-title" style="display:none;">继续进度</button>
+          <button class="btn-ghost" id="archive-load">读取存档</button>
+          <button class="btn-ghost" id="archive-art">CG · 物品鉴赏</button>
+          <button class="btn-ghost" id="btn-title-inspector">角色预览</button>
+          <button class="btn-ghost" id="btn-title-voice">配音设置</button>
+        </div>
+        <p id="story-load-error" hidden>原文加载失败，请刷新页面重试。</p>
+        <div class="title-credit">配乐 Kevin MacLeod · <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener">CC BY 4.0</a> · 音效 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener">CC0 公开录音</a></div>
+      </div>
+    </div>
+
+    <!-- 第一卷 · 3D 沙盘地图与开场动画 -->
+    <section id="atlas-screen" class="hidden" aria-label="第一卷三维地图与章节选择">
+      <div id="atlas-topbar">
+        <div id="atlas-actions">
+          <button type="button" class="atlas-btn" id="btn-atlas-overview">全城鸟瞰</button>
+          <button type="button" class="atlas-btn" id="btn-atlas-ref">考据图纸</button>
+          <button type="button" class="atlas-btn" id="btn-atlas-reset-cam">重置视角</button>
+          <button type="button" class="atlas-btn" id="btn-atlas-back">返回书架</button>
+        </div>
+      </div>
+
+      <div id="atlas-viewport">
+        <canvas id="atlas-canvas" aria-label="低精度三维场景与静态角色棋子"></canvas>
+        <div id="atlas-fx" aria-hidden="true" hidden>
+          <div class="fx-mist fx-mist-1"></div>
+          <div class="fx-mist fx-mist-2"></div>
+          <div class="fx-cloud fx-cloud-1"></div>
+          <div class="fx-cloud fx-cloud-2"></div>
+          <div class="fx-cloud fx-cloud-3"></div>
+          <div class="fx-interior-arch"></div>
+          <svg class="fx-plane" viewBox="0 0 120 60" fill="currentColor">
+            <path d="M6 34 L106 24 L116 28 L104 33 L62 36 L44 54 L36 53 L47 36 L18 39 L10 46 L4 45 L10 37 Z" />
+          </svg>
+          <span class="fx-label" id="atlas-fx-label"></span>
+        </div>
+        <div id="atlas-fallback" hidden>
+          <div class="atlas-fallback-card">
+            <h3 id="atlas-fb-title">1.1 · 特殊名额</h3>
+            <p id="atlas-fb-place">2025.06.27</p>
+            <p style="margin-top:10px;font-size:11px;">当前环境未启用 WebGL，已切换为纸面卡片。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧小节档案抽屉（点击小节弹出，点击空白处关闭） -->
+      <aside id="atlas-drawer" class="hidden" aria-label="章节详情">
+        <div class="drawer-head">
+          <span class="drawer-id" id="atlas-drawer-id">1.1</span>
+          <span class="drawer-date" id="atlas-drawer-date">2025.06.27</span>
+        </div>
+        <h2 class="drawer-title" id="atlas-drawer-title">特殊名额</h2>
+        <div class="drawer-rule" aria-hidden="true"></div>
+        <p class="drawer-summary" id="atlas-drawer-summary"></p>
+        <div id="atlas-stops"></div>
+        <button type="button" class="atlas-btn primary drawer-start" id="btn-atlas-enter">开始演绎 ▸</button>
+      </aside>
+
+      <div id="atlas-dock">
+        <div id="atlas-chapters" role="tablist" aria-label="第一卷各小节"></div>
+      </div>
+    </section>
+
+    <!-- 第一卷专属剧场开场动画（仅从 1.1 开始演绎时触发） -->
+    <section id="volume-opening" hidden aria-label="第一卷开场动画">
+      <canvas id="opening-canvas"></canvas>
+      <div class="opening-letterbox top"></div>
+      <div class="opening-letterbox bottom"></div>
+      <div class="opening-stage">
+        <svg class="opening-svg" viewBox="0 0 860 640" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="opEclipse" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c94632" stop-opacity="0.92"/>
+              <stop offset="48%" stop-color="#9e3224" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#9e3224" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="opGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5dca4"/>
+              <stop offset="50%" stop-color="#c89e56"/>
+              <stop offset="100%" stop-color="#f0cf8c"/>
+            </linearGradient>
+          </defs>
+          <!-- 暗红日蚀 -->
+          <circle class="op-eclipse-glow" cx="430" cy="260" r="145" fill="url(#opEclipse)"/>
+          <circle class="op-eclipse-core" cx="430" cy="260" r="64" fill="#090c0e" stroke="#e8a463" stroke-width="2"/>
+          <!-- 反向旋转黄铜星盘 -->
+          <circle class="op-ring-outer" cx="430" cy="260" r="176" stroke="url(#opGold)" stroke-width="1.4" stroke-opacity="0.72"/>
+          <circle class="op-ring-inner" cx="430" cy="260" r="128" stroke="url(#opGold)" stroke-width="1.2" stroke-dasharray="6 10" stroke-opacity="0.82"/>
+          <g class="op-ring-geo" stroke="url(#opGold)" stroke-width="1">
+            <polygon points="430,84 582,348 278,348"/>
+            <polygon points="430,436 582,172 278,172"/>
+            <line x1="210" y1="260" x2="650" y2="260" stroke-opacity="0.45"/>
+            <line x1="430" y1="50" x2="430" y2="470" stroke-opacity="0.45"/>
+          </g>
+          <!-- 旧印星纹 -->
+          <path class="op-elder" d="M430 176 L450 238 L514 238 L462 276 L482 338 L430 300 L378 338 L398 276 L346 238 L410 238 Z"
+                stroke="#f5dca4" stroke-width="2" fill="#e2be7d" fill-opacity="0.08"/>
+          <!-- 密大哥特尖塔剪影 -->
+          <g class="op-spires" fill="#090f12" stroke="rgba(212,176,114,0.38)" stroke-width="1">
+            <path d="M90 540 L90 455 L138 455 L154 410 L170 455 L220 455 L220 420 L256 365 L292 420 L292 455 L345 455 L345 395 L385 335 L408 395 L418 395 L430 315 L442 395 L452 395 L475 335 L515 395 L515 455 L568 455 L568 420 L604 365 L640 420 L640 455 L690 455 L706 410 L722 455 L770 455 L770 540 Z"/>
+            <path d="M60 540 Q210 495 340 532 T620 526 T800 540 L800 580 L60 580 Z" fill="#05080a" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="op-title-wrap">
+        <div class="op-act-num">ACT I · MISKATONIC</div>
+        <div class="op-act-title">欢迎来到密大</div>
+        <div class="op-act-latin">EX IGNORANTIA AD SAPIENTIAM</div>
+      </div>
+      <div class="opening-skip">CLICK TO SKIP ▸</div>
+    </section>
+
+    <!-- 设置模态框（收拢原右上角所有设置与工具项） -->
+    <div class="modal-backdrop hidden" id="modal-settings">
+      <div class="modal-card modal-settings-card">
+        <div class="modal-header">
+          <div class="modal-title">演出设置</div>
+          <button class="modal-close" aria-label="关闭" data-close>×</button>
+        </div>
+        <div class="settings-section">
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">背景配乐</div>
+              <div class="settings-hint">切换配乐静音并调节音量</div>
+            </div>
+            <button type="button" class="inspector-chip active" id="btn-bgm" aria-pressed="true">配乐：开</button>
+          </div>
+          <div class="settings-slider-row">
+            <label for="bgm-volume" class="settings-hint">配乐音量</label>
+            <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.42" />
+          </div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">环境与剧情音效</div>
+              <div class="settings-hint">翻页、脚步、钟声、雷雨等公开领域录音</div>
+            </div>
+            <button type="button" class="inspector-chip active" id="btn-sfx" aria-pressed="true">音效：开</button>
+          </div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">角色眨眼动画</div>
+              <div class="settings-hint">默认暂时禁用，可在此重新启用</div>
+            </div>
+            <button type="button" class="inspector-chip" id="btn-blink" aria-pressed="false">眨眼：关</button>
+          </div>
+        </div>
+        <div class="settings-actions-grid">
+          <button type="button" class="btn-ghost" id="btn-save">存取进度</button>
+          <button type="button" class="btn-ghost" id="btn-hide-ui">隐去对话框</button>
+          <button type="button" class="btn-ghost" id="btn-atlas">返回卷地图</button>
+          <button type="button" class="btn-ghost" id="btn-inspector">角色立绘预览</button>
+          <button type="button" class="btn-ghost" id="btn-voice">配音 / ElevenLabs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回看模态框 -->
+    <div class="modal-backdrop hidden" id="modal-backlog">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">剧情回看</div>
+          <button class="modal-close" aria-label="关闭" data-close>×</button>
+        </div>
+        <div id="backlog-list"></div>
+      </div>
+    </div>
+
+    <!-- Live2D 角色预览模态框（暗色新艺术展馆风） -->
+    <div class="modal-backdrop hidden" id="modal-inspector">
+      <div class="modal-card inspector-modal">
+        <div class="modal-header inspector-header">
+          <div>
+            <div class="modal-kicker">ARKHAM DOSSIER · LIVE2D ARCHIVE</div>
+            <div class="modal-title">角色档案与全形态预览</div>
+          </div>
+          <button class="modal-close" aria-label="关闭" data-close>×</button>
+        </div>
+        <div class="inspector-roster" id="inspector-tabs"></div>
+        <div class="inspector-layout">
+          <div class="inspector-stage-col">
+            <div class="inspector-stage">
+              <canvas id="inspector-canvas"></canvas>
+              <div class="inspector-stage-tools">
+                <button type="button" class="inspector-tool-btn" id="btn-inspector-closeup" aria-pressed="false">脸部近景</button>
+                <button type="button" class="inspector-tool-btn" id="btn-inspector-talk">模拟说话</button>
+              </div>
+            </div>
+          </div>
+          <div class="inspector-meta-col">
+            <div class="inspector-identity">
+              <div id="inspector-name" class="inspector-char-name"></div>
+              <div id="inspector-tag" class="inspector-char-tag"></div>
+              <div id="inspector-bio" class="inspector-char-bio"></div>
+            </div>
+            <div class="inspector-section-label">情绪演示</div>
+            <div class="inspector-emotions-row" id="inspector-emotions"></div>
+            <div class="inspector-section-label" id="inspector-forms-heading">全部形态立绘</div>
+            <div class="inspector-forms-grid" id="inspector-forms"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 配音 / ElevenLabs 设置模态框 -->
+    <div class="modal-backdrop hidden" id="modal-voice">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">配音与语音合成接口（ElevenLabs / OpenAI 兼容）</div>
+          <button class="modal-close" aria-label="关闭" data-close>×</button>
+        </div>
+        <div class="field-group">
+          <label class="field-label">配音引擎模式</label>
+          <select class="field-select" id="voice-mode">
+            <option value="off">关闭配音</option>
+            <option value="web-speech">浏览器内置语音（免费即时试听）</option>
+            <option value="elevenlabs">ElevenLabs API（推荐 · 高拟真情感配音）</option>
+            <option value="custom">自定义 OpenAI 兼容 TTS 端点</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">ElevenLabs API Key（仅保存于本地浏览器 localStorage）</label>
+          <input class="field-input" type="password" id="eleven-api-key" placeholder="xi-api-key（sk_...）" />
+          <div class="field-hint">模型 ID 默认 <code>eleven_multilingual_v2</code>，支持中文自然配音。留空时可先切至浏览器内置语音试听。</div>
+        </div>
+        <div class="voice-options">
+          <div class="field-group">
+            <label class="field-label">Model ID</label>
+            <input class="field-input" id="eleven-model" value="eleven_multilingual_v2" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Stability (0~1)</label>
+            <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-stability" value="0.48" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Similarity (0~1)</label>
+            <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-similarity" value="0.78" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;">
+          <div class="field-group">
+            <label class="field-label">自定义兼容 TTS Endpoint（可选）</label>
+            <input class="field-input" id="custom-endpoint" placeholder="https://your-tts/v1/audio/speech" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Bearer Key</label>
+            <input class="field-input" type="password" id="custom-key" placeholder="可选" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">模型名</label>
+            <input class="field-input" id="custom-model" value="tts-1" />
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:14px;cursor:pointer;">
+          <input type="checkbox" id="narrator-enabled" /> 启用旁白朗读
+        </label>
+        <div class="field-label">各主要角色 Voice ID 映射</div>
+        <div class="voice-char-grid" id="voice-char-grid"></div>
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn-ghost" data-close>取消</button>
+          <button class="btn-primary" id="btn-save-voice">保存配音配置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 阿卡姆与洛夫克拉夫特乡村 考据图纸弹窗（本地公开存档） -->
+    <div class="modal-backdrop hidden" id="modal-map-ref">
+      <div class="modal-card map-ref-card">
+        <div class="modal-header">
+          <div class="modal-title">阿卡姆与密大 · 公开考据图纸</div>
+          <button class="btn-ghost" data-close>关闭</button>
+        </div>
+        <div class="map-ref-grid">
+          <figure>
+            <img src="assets/maps-ref/arkham-lovecraft-1934.webp" alt="H.P. Lovecraft 1934 手绘阿卡姆地图" />
+            <figcaption>H. P. Lovecraft 1934 手绘《阿卡姆主要街区图》（Public Domain · Brown University Library / Wikimedia Commons）</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/maps-ref/lovecraft-country.webp" alt="Lovecraft Country 区域图" />
+            <figcaption>《Lovecraft Country, Massachusetts》区域水系与城镇分布（Hoodinski 2017 · Wikimedia Commons）</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结尾总结模态框 -->
+    <div class="modal-backdrop hidden" id="modal-ending">
+      <div class="modal-card" style="text-align:center;">
+        <div class="modal-title" id="ending-title" style="font-size:26px;margin-bottom:8px;"></div>
+        <p id="ending-subtitle" style="color:var(--text-muted);font-size:13px;margin-bottom:10px;"></p>
+        <p id="ending-note" style="font-size:13px;line-height:1.7;color:var(--text-main);margin-bottom:20px;"></p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-restart-ending">重新演绎</button>
+          <button class="btn-ghost" data-close>留在舞台</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/characters.js"></script>
+  <script src="js/data/volume-two-art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/live2d-pose.js"></script>
+  <script src="js/live2d.js"></script>
+  <script src="js/dialogue-avatar.js"></script>
+  <script src="js/data/volumes.js"></script>
+  <script src="js/story-cues.js"></script>
+  <script src="js/story-cues-volume1-tail.js"></script>
+  <script src="js/story-cues-volume2.js"></script>
+  <script src="js/volume-speakers.js"></script>
+  <script src="js/volume2-speakers.js"></script>
+  <script src="js/later-volumes.js"></script>
+  <script src="js/story-cues-volume3.js"></script>
+  <script src="js/volume3-speakers.js"></script>
+  <script src="js/story-cues-volume4.js"></script>
+  <script src="js/volume4-speakers.js"></script>
+  <script src="js/story-cues-volume5.js"></script>
+  <script src="js/volume5-speakers.js"></script>
+  <script src="js/story-cues-volume6.js"></script>
+  <script src="js/volume6-speakers.js"></script>
+  <script src="js/register-volumes.js"></script>
+  <script src="js/story-dialogue.js"></script>
+  <script src="js/story-direction.js"></script>
+  <script src="js/data/repertoire.js"></script>
+  <script src="js/performance.js"></script>
+  <script src="js/stage-cues.js"></script>
+  <script src="js/volume-two-scenes.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/scene-transition.js"></script>
+  <script src="js/scene-effects.js"></script>
+  <script src="js/story-visuals.js"></script>
+  <script src="js/volume-opening.js"></script>
+  <script type="module" src="js/atlas/atlas.js"></script>
+  <script src="js/archive.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "Arkham & Miskatonic University Canonical 3D Sandbox Blueprint",
+  "sources": [
+    "assets/maps-ref/arkham-lovecraft-1934.png",
+    "assets/maps-ref/lovecraft-country.svg",
+    "akam@main:04-地点/密斯卡托尼克大学.md",
+    "akam@main:04-地点/阿卡姆.md",
+    "akam@main:04-地点/法术实践森林.md",
+    "akam@main:04-地点/低地南区.md"
+  ],
+  "coordinateSystem": {
+    "width": 96,
+    "depth": 72,
+    "north": "-Z",
+    "south": "+Z",
+    "west": "-X",
+    "east": "+X",
+    "bounds": { "minX": -44, "maxX": 44, "minZ": -32, "maxZ": 32 },
+    "scaleNote": "Approx 1.5 miles east-west across town per Lovecraft 1934 sketch map"
+  },
+  "river": {
+    "name": "Miskatonic River",
+    "centerZ": -25.5,
+    "width": 6.4,
+    "island": { "x": -12.0, "z": -25.6, "w": 8.4, "d": 2.6 },
+    "bridges": [
+      { "name": "Aylesbury Bridge", "x": -35.5, "w": 3.0 },
+      { "name": "West Street Bridge", "x": -22.5, "w": 3.2 },
+      { "name": "Main / Garrison Bridge", "x": -2.0, "w": 3.4 },
+      { "name": "Peabody Bridge", "x": 20.0, "w": 3.0 }
+    ]
+  },
+  "districts": [
+    { "id": "north_bank", "label": "北岸车站区 (Water St. & Ry. Sta.)", "rect": [-46, -36, 46, -29] },
+    { "id": "hangmans_hill", "label": "绞架山 (Hangman's Hill)", "rect": [-46, -21, -33, 10] },
+    { "id": "campus", "label": "密斯卡托尼克大学主校区", "rect": [-24, -13, 14, 9] },
+    { "id": "downtown", "label": "中心商业与北城区 (Main / Church St.)", "rect": [-10, -21, 24, -13] },
+    { "id": "french_hill", "label": "法兰西山 (French Hill)", "rect": [26, -21, 45, 4] },
+    { "id": "southside", "label": "低地南区 (Southside)", "rect": [10, 8, 28, 22] },
+    { "id": "practice_forest", "label": "法术实践森林 (Spell Practice Forest)", "rect": [-18, 17, 45, 34] }
+  ],
+  "roads": {
+    "eastWest": [
+      { "name": "Water St.", "z": -30.5, "x1": -44, "x2": 44, "w": 1.6 },
+      { "name": "River St.", "z": -20.8, "x1": -40, "x2": 40, "w": 1.8 },
+      { "name": "Main St.", "z": -16.8, "x1": -36, "x2": 36, "w": 2.0 },
+      { "name": "Church St.", "z": -12.6, "x1": -34, "x2": 34, "w": 2.1 },
+      { "name": "Crane St.", "z": -6.8, "x1": -28, "x2": -22, "w": 1.5 },
+      { "name": "Campus Quad Axis", "z": -2.4, "x1": -22.5, "x2": 18.0, "w": 1.8 },
+      { "name": "Pickman St.", "z": 5.8, "x1": -34, "x2": 26, "w": 1.8 },
+      { "name": "High St.", "z": 11.4, "x1": -36, "x2": 28, "w": 1.7 },
+      { "name": "Miskatonic Ave.", "z": 16.5, "x1": -36, "x2": 26, "w": 1.9 }
+    ],
+    "northSouth": [
+      { "name": "Boundary St.", "x": -31.5, "z1": -21, "z2": 18, "w": 1.6 },
+      { "name": "West St.", "x": -22.5, "z1": -31, "z2": 17, "w": 1.9 },
+      { "name": "Garrison St.", "x": -2.0, "z1": -31, "z2": 17, "w": 2.0 },
+      { "name": "Parsonage St.", "x": 11.8, "z1": -21, "z2": 17, "w": 1.7 },
+      { "name": "Peabody Ave.", "x": 20.0, "z1": -31, "z2": 20, "w": 1.8 },
+      { "name": "East Ridge Rd.", "x": 30.5, "z1": -20, "z2": 12, "w": 1.5 }
+    ]
+  },
+  "landmarks": {
+    "ryStation":    { "x": -2.0,  "z": -32.2, "label": "阿卡姆火车站" },
+    "gate":         { "x": -22.5, "z": 3.2,   "label": "密大校门" },
+    "clinic":       { "x": -26.8, "z": -8.2,  "label": "圣玛丽医院" },
+    "llAndA":       { "x": -14.2, "z": -8.6,  "label": "LL&A 礼堂与行政楼" },
+    "square":       { "x": -12.4, "z": -2.4,  "label": "哈尔西广场" },
+    "avenue":       { "x": -16.8, "z": 1.8,   "label": "林荫道" },
+    "library":      { "x": -5.6,  "z": -3.2,  "label": "奥恩图书馆" },
+    "science":      { "x": 2.4,   "z": -8.6,  "label": "理学楼" },
+    "dorm":         { "x": 10.2,  "z": -8.2,  "label": "东宿舍楼" },
+    "tunnel":       { "x": 3.2,   "z": 1.6,   "label": "形而上学院楼" },
+    "museum":       { "x": 9.8,   "z": 2.2,   "label": "密大展览馆" },
+    "observatory":  { "x": 16.5,  "z": -3.8,  "label": "天文楼" },
+    "archive":      { "x": -10.2, "z": 8.2,   "label": "南部校区档案馆" },
+    "garden":       { "x": -19.2, "z": 8.4,   "label": "花园咖啡" },
+    "speakeasy":    { "x": -5.2,  "z": -15.6, "label": "北区地下酒吧" },
+    "christChurch": { "x": 8.6,   "z": -16.6, "label": "基督教堂" },
+    "buryingGround":{ "x": 16.2,  "z": -11.4, "label": "古墓地" },
+    "witchHouse":   { "x": 14.4,  "z": -1.4,  "label": "魔女之屋" },
+    "simpson":      { "x": 19.6,  "z": 14.2,  "label": "辛普森公寓 (低地南区)" },
+    "carterMansion":{ "x": -34.0, "z": 12.8,  "label": "旧卡特公馆" },
+    "practice":     { "x": 28.5,  "z": 24.5,  "label": "寻龙法实践空地" },
+    "forest":       { "x": 13.0,  "z": 26.2,  "label": "法术实践森林深处" }
+  }
+}

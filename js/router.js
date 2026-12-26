@@ -1,0 +1,137 @@
+/**
+ * VNRouter — 轻量 Hash SPA 路由器，为所有分卷、沙盘、演绎章、美术鉴赏馆与角色形态预览提供直达 URL 与浏览器前进/后退支持。
+ *
+ * 路由格式：
+ *   #/bookshelf                          书架首页
+ *   #/atlas/<volId>[/<chapterId>]        对应大卷 3D 沙盘地图（可选定位小节）
+ *   #/play/<volId>/<chapterId>           直接进入对应小节演绎舞台
+ *   #/gallery[/cg|/props]                美术资源鉴赏馆（事件 CG / 关键物品）
+ *   #/inspector[/<charId>[/<formKey>]]   角色全形态 Live2D 预览
+ *   #/saves                              读取存档弹窗
+ */
+(function () {
+  const VNRouter = {
+    _silent: false,
+    _ready: false,
+    _lastHash: '',
+
+    parse(rawHash) {
+      const clean = String(rawHash || window.location.hash || '').replace(/^#\/?/, '').trim();
+      if (!clean) return { view: 'bookshelf', parts: [] };
+      const parts = clean.split('/').map((s) => decodeURIComponent(s)).filter(Boolean);
+      return { view: parts[0] || 'bookshelf', parts };
+    },
+
+    sync(path, replace = false) {
+      const normalized = '#/' + String(path || 'bookshelf').replace(/^#?\/?/, '');
+      if (window.location.hash === normalized) return;
+      this._silent = true;
+      this._lastHash = normalized;
+      try {
+        if (replace && window.history?.replaceState) {
+          window.history.replaceState(null, '', normalized);
+        } else {
+          window.location.hash = normalized;
+        }
+      } catch {
+        window.location.hash = normalized;
+      }
+      setTimeout(() => { this._silent = false; }, 0);
+    },
+
+    apply(rawHash) {
+      const engine = window.vnEngine;
+      if (!engine || !engine.script?.length) return;
+      const { view, parts } = this.parse(rawHash);
+      const archiveDlg = document.getElementById('archive');
+      const closeArchive = () => {
+        if (archiveDlg?.open) {
+          archiveDlg._closingByRouter = true;
+          archiveDlg.close();
+          archiveDlg._closingByRouter = false;
+        }
+      };
+
+      if (view === 'bookshelf' || view === 'home') {
+        closeArchive();
+        engine.closeAllModals?.(true);
+        if (engine.atlas?.isOpen) engine.atlas.close();
+        engine.returnToBookshelf?.(true);
+        return;
+      }
+
+      if (view === 'gallery') {
+        const kind = parts[1] === 'props' ? 'props' : 'cg';
+        engine.closeAllModals?.(true);
+        if (engine.atlas?.isOpen) engine.atlas.close();
+        engine.$title?.classList.remove('hidden');
+        window.openArtGallery?.(kind, true);
+        return;
+      }
+
+      if (view === 'saves') {
+        engine.closeAllModals?.(true);
+        if (engine.atlas?.isOpen) engine.atlas.close();
+        engine.$title?.classList.remove('hidden');
+        window.openSaveArchive?.(engine, false, true);
+        return;
+      }
+
+      if (view === 'inspector') {
+        closeArchive();
+        if (engine.atlas?.isOpen) engine.atlas.close();
+        engine.$title?.classList.remove('hidden');
+        engine.openInspectorRoute?.(parts[1] || null, parts[2] || null, true);
+        return;
+      }
+
+      if (view === 'atlas') {
+        closeArchive();
+        engine.closeAllModals?.(true);
+        const volId = parts[1] || 'vol1';
+        const vol = window.NOVEL_VOLUMES?.find((v) => v.id === volId && v.status === 'playable');
+        if (!vol) {
+          engine.returnToBookshelf?.(true);
+          this.sync('bookshelf', true);
+          return;
+        }
+        const chId = parts[2] || vol.firstChapterId || '1.1';
+        engine.openAtlasRoute?.(vol.id, chId, Boolean(parts[2]), true);
+        return;
+      }
+
+      if (view === 'play') {
+        closeArchive();
+        engine.closeAllModals?.(true);
+        if (engine.atlas?.isOpen) engine.atlas.close();
+        const chId = parts[2] || parts[1] || '1.1';
+        const vol = window.getVolumeByChapterId?.(chId);
+        const idx = vol?.status === 'playable' ? engine.indexMap?.get(`${chId}:0`) : undefined;
+        if (typeof idx === 'number') {
+          engine.$title?.classList.add('hidden');
+          engine.startNew?.(idx, true);
+        } else {
+          engine.returnToBookshelf?.(true);
+          this.sync('bookshelf', true);
+        }
+      }
+    },
+
+    init() {
+      if (this._ready) return;
+      this._ready = true;
+      window.addEventListener('hashchange', () => {
+        if (this._silent || window.location.hash === this._lastHash) return;
+        this._lastHash = window.location.hash;
+        this.apply(window.location.hash);
+      });
+      if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#/bookshelf') {
+        this.apply(window.location.hash);
+      } else {
+        this.sync('bookshelf', true);
+      }
+    },
+  };
+
+  window.VNRouter = VNRouter;
+})();

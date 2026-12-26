@@ -1,0 +1,74 @@
+// node tools/export-story.cjs [输出目录]，不指定目录时仅核验。
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const root = path.resolve(__dirname, '..');
+const output = process.argv[2] && path.resolve(process.argv[2]);
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const sandbox = {console, fetch: async file => ({ok:true, text:async () => read(file)})};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+for (const [, file] of read('index.html').matchAll(/<script src="(js\/[^"]+\.js)"/g)) {
+  if (/^js\/(archive|engine|voice|live2d|live2d-pose|scene-transition|scene-effects|volume-opening)\.js$/.test(file)) continue;
+  vm.runInContext(read(file), sandbox, {filename:file});
+}
+
+vm.runInContext(read("js/engine.js").split("\n/**")[0], sandbox);
+async function exportStory() {
+  const script = await sandbox.loadOriginalStory();
+  const ids = new Set();
+  const {recordedCues, storyProps, storyIllustrations} = vm.runInContext(
+    '({recordedCues,storyProps,storyIllustrations})', sandbox);
+  const portraits = Object.values(sandbox.CHARACTERS).flatMap(actor =>
+    [actor.sprite, ...Object.values(actor.forms || {}).map(form => form.sprite)]);
+  for (const file of portraits.filter(Boolean)) assert(fs.existsSync(path.join(root,file)), file);
+  const assets = {recordedCues, bgm:sandbox.BGM_TRACKS, props:storyProps,
+    illustrations:storyIllustrations, backgrounds:sandbox.BACKGROUNDS, portraits:sandbox.DIALOGUE_PORTRAITS};
+  for (const item of Object.values(assets)) {
+    for (const {src} of Object.values(item)) if (src) assert(fs.existsSync(path.join(root,src)), src);
+  }
+  for (const page of script) {
+    assert(!ids.has(page.id),page.id);
+    if (page.actors?.length || page.cutaway) assert(!page.shot, page.id);
+    for (const actor of page.actors || []) {
+      assert(sandbox.CHARACTERS[actor.id],page.id);
+      if (actor.form && actor.form !== 'default') {
+        assert(sandbox.CHARACTERS[actor.id].forms?.[actor.form]?.sprite,page.id);
+      }
+      if (page.speaker && actor.id !== page.speaker) assert.equal(actor.active,false,page.id);
+    }
+    ids.add(page.id);
+    for (const [field, registry] of Object.entries({
+      bg:sandbox.BACKGROUNDS, bgm:sandbox.BGM_TRACKS, sfx:recordedCues, prop:storyProps, cutaway:storyIllustrations,
+    })) {
+      if (page[field]) assert(registry[page[field]], page.id + ' ' + field + '=' + page[field]);
+    }
+    if (page.speaker) assert(sandbox.CHARACTERS[page.speaker] || sandbox.DIALOGUE_PORTRAITS[page.speaker],page.id);
+  }
+  if (output) {
+    fs.mkdirSync(output,{recursive:true});
+    fs.writeFileSync(path.join(output,'assets.json'), JSON.stringify({...assets, characters:sandbox.CHARACTERS},null,2));
+  }
+  for (const vol of sandbox.NOVEL_VOLUMES) {
+    const nodes = script.filter(p => p.volumeId === vol.id);
+    for (const chapter of vol.chaptersSource()) {
+      assert(ids.has(chapter.id + ':0'),chapter.id);
+      const pages = nodes.filter(p => p.chapterId === chapter.id && p.text);
+      const original = read('assets/story/' + chapter.id + '.txt');
+      let offset = 0;
+      for (const page of pages) {
+        assert.equal(page.offset,offset,page.id);
+        offset += page.text.length;
+      }
+      assert.equal(pages.map(p => p.text).join(''),original,chapter.id);
+    }
+    assert(nodes.at(-1)?.volumeEnd,vol.title);
+    if (output) fs.writeFileSync(path.join(output,vol.id+'.json'),JSON.stringify({
+      version:1, offsetUnit:'UTF-16', volume:vol, chapters:vol.chaptersSource(), nodes,
+    },null,2));
+    console.log(vol.id,vol.chaptersSource().length,nodes.length,nodes.filter(p=>p.speaker==='unassigned').length);
+  }
+}
+exportStory().catch(error => { console.error(error.message.slice(0,200)); process.exitCode = 1; });

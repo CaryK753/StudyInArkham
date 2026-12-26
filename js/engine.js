@@ -1,0 +1,1181 @@
+function readingText(text) {
+  return text.replace(/^[ 　\t]*[-—–_─－]{3,}[ 　\t]*$/gm, '')
+    .replace(/(?:\r?\n[ 　\t]*)+/g, '\n').trim();
+}
+
+/**
+ * VividNovel Engine — 《我在阿卡姆读大学[克苏鲁]》视觉小说核心引擎
+ */
+class ParticleLayer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.mode = 'dust';
+    this.particles = [];
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    this.seed(36);
+    this.loop();
+  }
+
+  resize() {
+    this.w = this.canvas.parentElement?.clientWidth || window.innerWidth;
+    this.h = this.canvas.parentElement?.clientHeight || window.innerHeight;
+    this.canvas.width = this.w;
+    this.canvas.height = this.h;
+  }
+
+  setMode(mode) {
+    this.mode = mode || 'dust';
+    this.seed(this.mode === 'leaves' ? 28 : this.mode === 'eldritch' ? 48 : 34);
+  }
+
+  seed(count) {
+    this.particles = Array.from({ length: count }, () => ({
+      x: Math.random() * this.w,
+      y: Math.random() * this.h,
+      r: 1.4 + Math.random() * 3.4,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: 0.15 + Math.random() * 0.45,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.2 + Math.random() * 0.55,
+    }));
+  }
+
+  loop() {
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.w, this.h);
+    const t = performance.now() / 1000;
+
+    for (const p of this.particles) {
+      if (this.mode === 'leaves') {
+        p.x += p.vx + Math.sin(t + p.phase) * 0.65;
+        p.y += p.vy + 0.55;
+      } else if (this.mode === 'eldritch') {
+        p.x += Math.sin(t * 0.7 + p.phase) * 0.35;
+        p.y -= p.vy * 0.55;
+      } else {
+        p.x += p.vx * 0.5;
+        p.y -= p.vy * 0.18;
+      }
+
+      if (p.y > this.h + 10) { p.y = -10; p.x = Math.random() * this.w; }
+      if (p.y < -12) { p.y = this.h + 10; p.x = Math.random() * this.w; }
+      if (p.x > this.w + 10) p.x = -10;
+      if (p.x < -10) p.x = this.w + 10;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(t * 2 + p.phase));
+      if (this.mode === 'leaves') {
+        ctx.fillStyle = p.phase > 3 ? '#d88c43' : '#b8503c';
+        ctx.translate(p.x, p.y);
+        ctx.rotate(t * 1.1 + p.phase);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.8, p.r * 0.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.mode === 'eldritch') {
+        ctx.fillStyle = p.phase > 3.1 ? '#5fd1b5' : '#9ee5d5';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = this.mode === 'warm' ? '#f5d292' : '#d8dfec';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(() => this.loop());
+  }
+}
+
+class VNEngine {
+  constructor(script) {
+    this.SAVE_KEY = 'vividnovel_original_v2';
+    this.LEGACY_SAVE_KEY = 'vividnovel_save_v1';
+    this.script = script;
+    this.indexMap = new Map(script.map((node, i) => [node.id, i]));
+    this.state = { idx: 0, bg: null, backlog: [] };
+
+    this.typing = false;
+    this.typeTimer = null;
+    this.fullText = '';
+    this.autoPlay = false;
+    this.autoTimer = null;
+    this.paused = false;
+    this.lastLocation = '';
+    this.locationTimer = null;
+    this.outroTimer = null;
+    this.currentSpeaker = null;
+    this.currentNode = null;
+
+    this.visuals = new window.StoryVisuals();
+    this.transition = new window.SceneTransition(document.getElementById('scene-transition'));
+    this.audio = new window.AudioManager();
+    this.BOOKSHELF_BGM = 'reading_room';
+    this.MAP_BGM = 'field_notes';
+    this.volumeToastTimer = null;
+    this.voice = new window.VoiceManager();
+    this.live2d = new window.Live2DStage(document.getElementById('live2d-canvas'));
+    this.avatar = new window.DialogueAvatar(document.getElementById('dialogue-avatar'), this.live2d.images);
+    this.fx = new window.SceneEffects(document.getElementById('vn-root'));
+    this.particles = new ParticleLayer(document.getElementById('particle-canvas'));
+    this.opening = window.VolumeOpening ? new window.VolumeOpening() : null;
+    this.atlas = window.VolumeAtlas ? new window.VolumeAtlas({
+      onEnterChapter: async (chapterId, volumeId) => {
+        const idx = this.indexMap.get(`${chapterId}:0`) ?? 0;
+        this.audio.unlock();
+        const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
+        // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1）开始时显示
+        if (vol && chapterId === vol.firstChapterId && this.opening) {
+          this.audio.playBGM('threshold');
+          await this.opening.play(volumeId || vol.openingKey, this.audio);
+        }
+        this.startNew(idx);
+      },
+      onClose: () => {
+        // 地图右上角“返回书架”或按 Esc 关闭地图时，统一回到书架并切换回书架 BGM
+        this.returnToBookshelf();
+      },
+    }) : null;
+
+    this.voice.onSpeakingChange = (speaking, level) => {
+      this.live2d.setSpeaking(this.currentSpeaker, speaking, level);
+    };
+
+    this.bindUI();
+    this.initInspector();
+    this.updateSaveIndicator();
+    // 书架默认独立配乐（待首次点击自动解锁播放）
+    this.audio.playBGM(this.BOOKSHELF_BGM);
+    const unlockOnce = () => { this.audio.unlock(); };
+    document.addEventListener('pointerdown', unlockOnce, { once: true });
+  }
+
+  bindUI() {
+    this.$title = document.getElementById('title-screen');
+    this.$bg = document.getElementById('bg-layer');
+    this.$root = document.getElementById('vn-root');
+    this.$hudLeft = document.getElementById('hud-left');
+    this.$location = document.getElementById('location-pill');
+    this.$dialogueShell = document.getElementById('dialogue-shell');
+    this.$dialogueBox = document.getElementById('dialogue-box');
+    this.$speakerTag = document.getElementById('speaker-tag');
+    this.$speakerName = document.getElementById('speaker-name');
+    this.$speakerDot = document.getElementById('speaker-dot');
+    this.$text = document.getElementById('dialogue-text');
+    this.$cinemaLayer = document.getElementById('cinema-text-layer');
+    this.$cinemaKicker = document.getElementById('cinema-kicker');
+    this.$cinemaBody = document.getElementById('cinema-body');
+    this.$flashbackOverlay = document.getElementById('flashback-overlay');
+    this.$flashbackBadge = document.getElementById('flashback-badge');
+    this.$flashbackBurst = document.getElementById('flashback-burst');
+    this.$pauseVeil = document.getElementById('pause-veil');
+    this.$outro = document.getElementById('chapter-outro');
+
+    const startButton = document.getElementById('btn-start');
+    const chapter = new URLSearchParams(window.location.search).get('chapter');
+    const firstPage = this.indexMap.get(`${chapter}:0`) ?? 0;
+    this.ensureAtlas = () => {
+      if (!this.atlas && window.VolumeAtlas) {
+        this.atlas = new window.VolumeAtlas({
+          onEnterChapter: async (chapterId, volumeId) => {
+            const idx = this.indexMap.get(`${chapterId}:0`) ?? 0;
+            this.audio.unlock();
+            const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
+            if (vol && chapterId === vol.firstChapterId && this.opening) {
+              this.audio.playBGM('threshold');
+              await this.opening.play(volumeId || vol.openingKey, this.audio);
+            }
+            this.startNew(idx);
+          },
+          onClose: () => {
+            this.returnToBookshelf();
+          },
+        });
+      }
+      return this.atlas;
+    };
+    const openMap = (volumeId = null, chapterId = null, showDrawer = false, fromRoute = false) => {
+      this.audio.unlock();
+      // 从书架翻开大章节进入沙盘地图时播放翻书音效
+      if (!fromRoute) this.audio.playSFX('page');
+      const targetVol = volumeId
+        ? window.NOVEL_VOLUMES?.find((v) => v.id === volumeId)
+        : window.getVolumeByChapterId?.(chapterId || this.script[firstPage]?.chapterId);
+      const targetChapter = chapterId || targetVol?.firstChapterId || this.script[firstPage]?.chapterId || '1.1';
+      const atlas = this.ensureAtlas();
+      if (atlas) {
+        this.resetStageState();
+        this.$title.classList.add('hidden');
+        this.audio.playBGM(this.MAP_BGM);
+        atlas.open(targetChapter, targetVol?.id || 'vol1', showDrawer);
+        if (!fromRoute) window.VNRouter?.sync(`atlas/${targetVol?.id || 'vol1'}/${targetChapter}`);
+      } else {
+        const idx = this.indexMap.get(`${targetChapter}:0`) ?? firstPage;
+        this.startNew(idx);
+      }
+    };
+    this.openAtlasRoute = (volumeId, chapterId, showDrawer = false, fromRoute = true) => {
+      openMap(volumeId, chapterId, showDrawer, fromRoute);
+    };
+    const volume = document.getElementById('volume');
+    volume.onclick = () => openMap('vol1');
+    startButton.addEventListener('click', () => openMap(null, chapter));
+
+    // 可游玩分卷封面（vol1、vol2...）直接打开对应卷 3D 沙盘地图
+    document.querySelectorAll('.book-card[data-volume]:not(#volume)').forEach((card) => {
+      card.addEventListener('click', () => openMap(card.dataset.volume));
+    });
+
+    // 书架横向滚动（滚轮垂直→横向 + 左右箭头按钮）
+    const shelf = document.getElementById('bookshelf');
+    const prevBtn = document.getElementById('shelf-prev');
+    const nextBtn = document.getElementById('shelf-next');
+    if (shelf) {
+      const updateShelfArrows = () => {
+        if (prevBtn) prevBtn.disabled = shelf.scrollLeft <= 4;
+        if (nextBtn) nextBtn.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 4;
+      };
+      shelf.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          shelf.scrollLeft += e.deltaY * 1.15;
+        }
+      }, { passive: false });
+      shelf.addEventListener('scroll', updateShelfArrows, { passive: true });
+      window.addEventListener('resize', updateShelfArrows);
+      prevBtn?.addEventListener('click', () => { shelf.scrollBy({ left: -Math.max(320, shelf.clientWidth * 0.65), behavior: 'smooth' }); });
+      nextBtn?.addEventListener('click', () => { shelf.scrollBy({ left: Math.max(320, shelf.clientWidth * 0.65), behavior: 'smooth' }); });
+      requestAnimationFrame(updateShelfArrows);
+    }
+
+    // 后续卷封面点击提示
+    const shelfToast = document.getElementById('shelf-toast');
+    let toastTimer = null;
+    document.querySelectorAll('.book-card.coming-soon').forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!shelfToast) return;
+        shelfToast.textContent = `${card.dataset.upcoming} · 筹备中，敬请期待`;
+        shelfToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { shelfToast.hidden = true; }, 2200);
+      });
+    });
+
+    document.getElementById('btn-continue-title').addEventListener('click', () => {
+      this.audio.unlock();
+      if (this.loadSave()) {
+        this.$title.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('btn-title-inspector').addEventListener('click', () => {
+      this.openModal('modal-inspector');
+    });
+
+    document.getElementById('btn-title-voice').addEventListener('click', () => {
+      this.openVoiceModal();
+    });
+
+    this.$dialogueBox.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      this.audio.unlock();
+      this.advance();
+    });
+
+    // 隐去对话框状态下点击舞台任意处恢复显示
+    this.$root.addEventListener('click', (e) => {
+      if (this.$dialogueShell.classList.contains('hidden')
+        && this.$title.classList.contains('hidden')
+        && !this.atlas?.isOpen
+        && this.$outro.hidden
+        && this.$pauseVeil.hidden
+        && !e.target.closest('#hud-top, .modal-backdrop')) {
+        this.$dialogueShell.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (document.querySelector('.modal-backdrop:not(.hidden)')) {
+        if (e.key === 'Escape') this.closeAllModals();
+        return;
+      }
+      if (!this.$title.classList.contains('hidden')) return;
+      if (this.atlas?.isOpen) return;
+      if (!this.$outro.hidden) return;
+      if (this.paused) {
+        if (e.key === 'Escape' || e.key === ' ') { e.preventDefault(); this.setPaused(false); }
+        return;
+      }
+      if (e.target.closest?.('button, a, input, select, textarea')) return;
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        this.audio.unlock();
+        this.advance();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        this.audio.unlock();
+        this.stepBack();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        this.audio.unlock();
+        this.adjustVolume(0.05);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        this.audio.unlock();
+        this.adjustVolume(-0.05);
+      }
+    });
+
+    // 右上角 5 个图标按钮：暂停 / 自动 / 回顾 / 设置 / 退出
+    document.getElementById('btn-pause').addEventListener('click', () => {
+      this.setPaused(!this.paused);
+    });
+    document.getElementById('btn-resume-pause').addEventListener('click', () => {
+      this.setPaused(false);
+    });
+    this.$pauseVeil.addEventListener('click', (e) => {
+      if (e.target === this.$pauseVeil) this.setPaused(false);
+    });
+
+    document.getElementById('btn-auto').addEventListener('click', (e) => {
+      this.autoPlay = !this.autoPlay;
+      e.currentTarget.classList.toggle('active', this.autoPlay);
+      e.currentTarget.setAttribute('aria-pressed', String(this.autoPlay));
+      if (this.autoPlay && !this.typing && !this.paused) this.scheduleAuto();
+      else clearTimeout(this.autoTimer);
+    });
+
+    document.getElementById('btn-backlog').addEventListener('click', () => this.openBacklog());
+    document.getElementById('btn-settings').addEventListener('click', () => this.openModal('modal-settings'));
+
+    // 设置弹窗内的全部设置与工具项
+    document.getElementById('btn-bgm').addEventListener('click', (e) => {
+      this.audio.unlock();
+      const muted = this.audio.toggleMute();
+      e.currentTarget.textContent = muted ? '配乐：关' : '配乐：开';
+      e.currentTarget.setAttribute('aria-pressed', String(!muted));
+      e.currentTarget.classList.toggle('active', !muted);
+    });
+
+    document.getElementById('bgm-volume').addEventListener('input', (e) => {
+      this.audio.unlock();
+      this.audio.setVolume(e.target.value);
+    });
+
+    document.getElementById('btn-sfx').addEventListener('click', (e) => {
+      this.audio.unlock();
+      const muted = this.audio.toggleEffects();
+      e.currentTarget.textContent = muted ? '音效：关' : '音效：开';
+      e.currentTarget.classList.toggle('active', !muted);
+      e.currentTarget.setAttribute('aria-pressed', String(!muted));
+    });
+
+    document.getElementById('btn-blink')?.addEventListener('click', (e) => {
+      window.LIVE2D_BLINK_ENABLED = !window.LIVE2D_BLINK_ENABLED;
+      const enabled = window.LIVE2D_BLINK_ENABLED;
+      e.currentTarget.textContent = enabled ? '眨眼：开' : '眨眼：关';
+      e.currentTarget.classList.toggle('active', enabled);
+      e.currentTarget.setAttribute('aria-pressed', String(enabled));
+    });
+
+    document.getElementById('btn-atlas').addEventListener('click', () => {
+      if (!this.atlas) return;
+      this.closeAllModals();
+      this.setPaused(false);
+      this.voice.stop();
+      this.audio.stopSFX();
+      clearTimeout(this.autoTimer);
+      this.audio.playBGM(this.MAP_BGM);
+      this.atlas.open(this.currentNode?.chapterId || '1.1', this.currentNode?.volumeId || null);
+    });
+
+    document.getElementById('btn-inspector').addEventListener('click', () => this.openModal('modal-inspector'));
+    document.getElementById('btn-voice').addEventListener('click', () => this.openVoiceModal());
+    document.getElementById('btn-save').addEventListener('click', () => openArchive(this, true));
+    document.getElementById('btn-hide-ui').addEventListener('click', () => {
+      this.closeAllModals();
+      this.$dialogueShell.classList.add('hidden');
+    });
+
+    document.getElementById('btn-home').addEventListener('click', () => {
+      // 演绎页的退出按钮统一回到对应大章节的 3D 沙盘地图
+      this.returnToMap();
+    });
+
+    document.getElementById('btn-restart-ending').addEventListener('click', () => {
+      const vol = window.getVolumeByChapterId?.(this.currentNode?.chapterId);
+      const startIdx = vol ? (this.indexMap.get(`${vol.firstChapterId}:0`) ?? 0) : 0;
+      this.closeAllModals();
+      this.startNew(startIdx);
+    });
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => this.closeAllModals());
+    });
+
+    // 点击模态框半透明背景关闭弹窗
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) this.closeAllModals();
+      });
+    });
+  }
+
+  resetStageState() {
+    this.setPaused(false);
+    this.autoPlay = false;
+    const autoBtn = document.getElementById('btn-auto');
+    if (autoBtn) { autoBtn.classList.remove('active'); autoBtn.setAttribute('aria-pressed', 'false'); }
+    this.hideOutro();
+    this.opening?.stop();
+    this.voice.stop();
+    this.audio.stopSFX();
+    clearTimeout(this.autoTimer);
+    clearInterval(this.typeTimer);
+    clearTimeout(this.cinemaRevealTimer);
+    clearTimeout(this.locationTimer);
+    this.typing = false;
+    this.fullText = '';
+    this.currentSpeaker = null;
+    this.currentNode = null;
+    this.lastLocation = '';
+    this.transition.cancel();
+    this.clearFlashbackUI();
+    if (this.$cinemaLayer) this.$cinemaLayer.hidden = true;
+    if (this.$cinemaBody) {
+      this.$cinemaBody.innerHTML = '';
+      this.$cinemaBody.classList.remove('typing');
+    }
+    this.$dialogueShell?.classList.remove('cinema-mode');
+    this.cinemaActive = false;
+    this.$hudLeft?.classList.remove('visible');
+    if (this.$text) this.$text.textContent = '';
+    this.$speakerTag?.classList.add('narrator');
+    this.avatar?.show(null);
+    this.live2d?.clear(true);
+    this.visuals?.show({});
+    this.fx?.show({});
+    if (this.state) this.state.bg = null;
+    if (this.$bg) this.$bg.style.backgroundImage = '';
+  }
+
+  returnToMap() {
+    const chapterId = this.currentNode?.chapterId || '1.1';
+    const volumeId = this.currentNode?.volumeId || window.getVolumeByChapterId?.(chapterId)?.id || 'vol1';
+    this.closeAllModals(true);
+    this.resetStageState();
+    const atlas = this.ensureAtlas?.() || this.atlas;
+    if (atlas) {
+      this.$title.classList.add('hidden');
+      this.audio.playBGM(this.MAP_BGM);
+      atlas.open(chapterId, volumeId);
+      window.VNRouter?.sync(`atlas/${volumeId}/${chapterId}`);
+    } else {
+      this.returnToBookshelf();
+    }
+  }
+
+  returnToBookshelf(fromRoute = false) {
+    if (!fromRoute) window.VNRouter?.sync('bookshelf');
+    this.closeAllModals(true);
+    this.resetStageState();
+    this.atlas?.close();
+    this.$title.classList.remove('hidden');
+    this.audio.playBGM(this.BOOKSHELF_BGM);
+  }
+
+  adjustVolume(delta) {
+    const slider = document.getElementById('bgm-volume');
+    const next = Math.max(0, Math.min(1, Math.round((this.audio.volume + delta) * 100) / 100));
+    this.audio.setVolume(next);
+    if (slider) slider.value = String(next);
+    const toast = document.getElementById('volume-toast');
+    if (toast) {
+      toast.textContent = `音量 ${Math.round(next * 100)}%`;
+      toast.hidden = false;
+      clearTimeout(this.volumeToastTimer);
+      this.volumeToastTimer = setTimeout(() => { toast.hidden = true; }, 1100);
+    }
+  }
+
+  stepBack() {
+    if (this.paused || this.transition.busy || !this.$outro.hidden) return;
+    if (this.$dialogueShell.classList.contains('hidden')) {
+      this.$dialogueShell.classList.remove('hidden');
+      return;
+    }
+    const prevIdx = this.state.idx - 1;
+    if (prevIdx < 0) return;
+    // 跳过 chapterEnd 等过渡卡片节点
+    let target = prevIdx;
+    while (target >= 0 && (this.script[target]?.chapterEnd || this.script[target]?.volumeEnd)) {
+      target--;
+    }
+    if (target >= 0 && this.script[target]?.volumeId === this.currentNode?.volumeId) {
+      return this.renderNode(target, true);
+    }
+  }
+
+  setPaused(flag) {
+    this.paused = Boolean(flag);
+    const btn = document.getElementById('btn-pause');
+    btn.classList.toggle('active', this.paused);
+    btn.setAttribute('aria-pressed', String(this.paused));
+    this.$pauseVeil.hidden = !this.paused;
+    if (this.paused) {
+      clearTimeout(this.autoTimer);
+      this.voice.stop();
+      this.audio.stopSFX();
+    } else if (this.autoPlay && !this.typing) {
+      this.scheduleAuto();
+    }
+  }
+
+  showLocationOnce(loc) {
+    clearTimeout(this.locationTimer);
+    if (!loc || loc === this.lastLocation) return;
+    this.lastLocation = loc;
+    this.$location.textContent = loc;
+    this.$hudLeft.classList.add('visible');
+    this.locationTimer = setTimeout(() => {
+      this.$hudLeft.classList.remove('visible');
+    }, 2600);
+  }
+
+  hideOutro() {
+    clearTimeout(this.outroTimer);
+    this.$outro.hidden = true;
+  }
+
+  showOutro(node) {
+    this.voice.stop();
+    this.audio.stopSFX();
+    clearTimeout(this.autoTimer);
+    clearInterval(this.typeTimer);
+    const kicker = document.getElementById('outro-kicker');
+    const main = document.getElementById('outro-main');
+    const sub = document.getElementById('outro-sub');
+    const actions = document.getElementById('outro-actions');
+    actions.innerHTML = '';
+
+    if (node.chapterEnd) {
+      kicker.textContent = `${node.chapterId} · ${node.chapterName}`;
+      main.textContent = 'To be continued';
+      sub.textContent = '点击返回地图继续下一节';
+      const returnToMap = () => {
+        this.hideOutro();
+        if (this.atlas) {
+          this.audio.playBGM(this.MAP_BGM);
+          // 小章节结束后回到沙盘页面，自动切换到下一小章节并默认打开右侧抽屉
+          this.atlas.open(node.nextChapterId || '1.1', node.volumeId || null, true);
+        } else this.returnToBookshelf();
+      };
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-primary';
+      btn.textContent = '返回地图 ▸';
+      btn.onclick = (e) => { e.stopPropagation(); returnToMap(); };
+      actions.appendChild(btn);
+      this.$outro.onclick = returnToMap;
+      this.$outro.hidden = false;
+      this.outroTimer = setTimeout(returnToMap, 3400);
+    } else {
+      kicker.textContent = node.ending?.title || '第一卷 · 欢迎来到密大';
+      main.textContent = 'The End';
+      sub.textContent = node.ending?.note || '第一卷全篇演绎完毕。';
+      const btnMap = document.createElement('button');
+      btnMap.type = 'button';
+      btnMap.className = 'btn-primary';
+      btnMap.textContent = '返回卷地图';
+      btnMap.onclick = (e) => {
+        e.stopPropagation();
+        this.hideOutro();
+        if (this.atlas) {
+          this.audio.playBGM(this.MAP_BGM);
+          this.atlas.open(node.chapterId || '1.13', node.volumeId || null);
+        }
+      };
+      const btnShelf = document.createElement('button');
+      btnShelf.type = 'button';
+      btnShelf.className = 'btn-ghost';
+      btnShelf.textContent = '返回书架';
+      btnShelf.onclick = (e) => {
+        e.stopPropagation();
+        this.returnToBookshelf();
+      };
+      actions.append(btnMap, btnShelf);
+      this.$outro.onclick = null;
+      this.$outro.hidden = false;
+    }
+  }
+
+  startNew(firstPage = 0) {
+    this.closeAllModals(true);
+    this.resetStageState();
+    this.state = { idx: 0, bg: null, backlog: [] };
+    this.$title.classList.add('hidden');
+    this.$dialogueShell.classList.remove('hidden');
+    return this.renderNode(firstPage);
+  }
+
+  async renderNode(idx, restoring = false) {
+    const node = this.script[idx];
+    if (!node || this.transition.busy) return;
+    clearTimeout(this.autoTimer);
+    clearInterval(this.typeTimer);
+    if (node.chapterEnd || node.volumeEnd || node.ending) {
+      this.state.idx = idx;
+      this.currentNode = node;
+      this.showOutro(node);
+      return;
+    }
+    const previous = this.currentNode;
+    const chapterChanged = previous?.chapterId !== node.chapterId;
+    if (chapterChanged && node.chapterId) {
+      const volId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
+      window.VNRouter?.sync(`play/${volId}/${node.chapterId}`, true);
+    }
+    const flashbackChanged = Boolean(previous?.flashback) !== Boolean(node.flashback);
+    const cameraChanged = previous?.bg !== node.bg || previous?.cutaway !== node.cutaway ||
+      previous?.stageOnly !== node.stageOnly || flashbackChanged;
+    if (!restoring && (chapterChanged || cameraChanged || node.transition)) {
+      this.voice.stop();
+      this.audio.stopSFX();
+      const displayId = node.chapterId?.endsWith('.interlude') ? '幕间' : node.chapterId;
+      const tone = flashbackChanged ? 'flashback' : node.effect ? 'arcane' : node.cutaway ? 'illustration' : '';
+      if (flashbackChanged) this.playFlashbackBurst(Boolean(node.flashback));
+      const completed = await this.transition.fade(
+        chapterChanged ? { id: displayId, name: node.chapterName } : '',
+        () => this.presentNode(idx, false),
+        tone,
+      );
+      if (!completed) return;
+    } else {
+      await this.presentNode(idx, restoring);
+    }
+    this.startTypewriter(dialogueText(node));
+    if (!restoring && node.sfx) this.audio.playSFX(node.sfx);
+    this.voiceDone = this.voice.speak(dialogueText(node), node.speaker);
+  }
+
+  presentNode(idx, restoring) {
+    const node = this.script[idx];
+    this.state.idx = idx;
+    this.currentNode = node;
+    const picture = this.visuals.show(node);
+    this.fx.show(node);
+
+    const loc = node.location || (node.stageOnly ? '' : window.BACKGROUNDS[node.bg]?.label || '');
+    if (loc) this.showLocationOnce(loc);
+    const background = node.bg === this.state.bg ? null : this.setBackground(node.bg);
+    if (node.bgm !== undefined) this.audio.playBGM(node.bgm);
+
+    this.currentSpeaker = node.speaker || null;
+    this.applyFlashbackUI(node.flashback);
+    const cinemaCfg = node.cinema
+      ? (typeof node.cinema === 'string' ? { style: node.cinema, kicker: '' } : node.cinema)
+      : null;
+    this.cinemaActive = Boolean(cinemaCfg);
+    this.cinemaStyle = cinemaCfg?.style || '';
+    this.$dialogueShell.classList.toggle('cinema-mode', this.cinemaActive);
+    if (this.$cinemaLayer) {
+      this.$cinemaLayer.hidden = !this.cinemaActive;
+      if (this.cinemaActive) {
+        this.$cinemaLayer.dataset.style = this.cinemaStyle || 'dream';
+        if (this.$cinemaKicker) {
+          this.$cinemaKicker.textContent = cinemaCfg.kicker || '';
+          this.$cinemaKicker.hidden = !cinemaCfg.kicker;
+        }
+      }
+    }
+
+    const hiddenStage = !node.actors.length || this.cinemaActive;
+    this.live2d.setSceneActors(this.cinemaActive ? [] : node.actors, node.speaker);
+    const speaker = window.CHARACTERS[node.speaker] || window.DIALOGUE_PORTRAITS[node.speaker];
+    const label = node.speakerLabel || speaker?.name;
+    this.$speakerTag.classList.toggle('narrator', !speaker);
+    this.$dialogueShell.dataset.line = node.thought ? 'thought' : node.dialogue ? 'speech' : 'narration';
+    const offscreen = hiddenStage || !node.actors.some(actor => actor.id === node.speaker);
+    const portrait = this.avatar.show(node.dialogue && speaker && offscreen ? node.speaker : null, node.emotion, label, node.speakerForm);
+    if (speaker) {
+      this.$speakerName.textContent = label;
+      this.$speakerDot.style.background = speaker.color;
+    }
+
+    if (!restoring) this.state.backlog.push({ speaker: label || (node.dialogue ? '对白' : '旁白'), text: dialogueText(node) });
+    return Promise.all([background, picture, portrait]);
+  }
+
+  async setBackground(key) {
+    if (!key) {
+      this.state.bg = null;
+      this.$bg.style.backgroundImage = '';
+      return;
+    }
+    const bg = window.BACKGROUNDS[key];
+    if (!bg) return;
+    this.state.bg = key;
+    const src = await this.visuals.background(bg);
+    if (this.state.bg !== key) return;
+    this.$bg.style.backgroundImage = src ? `url('${src}')` : '';
+
+    this.particles.setMode(bg.particle || 'dust');
+  }
+
+  applyFlashbackUI(flashback) {
+    const active = Boolean(flashback);
+    this.$root?.classList.toggle('is-flashback', active);
+    if (this.$flashbackOverlay) this.$flashbackOverlay.hidden = !active;
+    if (active && this.$flashbackBadge) {
+      const label = typeof flashback === 'object' ? flashback.label : '';
+      this.$flashbackBadge.textContent = label ? `◇ ${label}` : '◇ 回忆片段';
+    }
+  }
+
+  clearFlashbackUI() {
+    clearTimeout(this.flashbackBurstTimer);
+    this.$root?.classList.remove('is-flashback');
+    if (this.$flashbackOverlay) this.$flashbackOverlay.hidden = true;
+    if (this.$flashbackBurst) {
+      this.$flashbackBurst.hidden = true;
+      this.$flashbackBurst.classList.remove('entering', 'exiting');
+    }
+  }
+
+  playFlashbackBurst(entering) {
+    if (!this.$flashbackBurst) return;
+    clearTimeout(this.flashbackBurstTimer);
+    const el = this.$flashbackBurst;
+    el.classList.remove('entering', 'exiting');
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add(entering ? 'entering' : 'exiting');
+    this.flashbackBurstTimer = setTimeout(() => {
+      el.hidden = true;
+      el.classList.remove('entering', 'exiting');
+    }, 900);
+  }
+
+  startTypewriter(text) {
+    clearInterval(this.typeTimer);
+    clearTimeout(this.cinemaRevealTimer);
+    this.fullText = text;
+    this.typing = true;
+    if (this.cinemaActive && this.$cinemaBody) {
+      this.$text.textContent = '';
+      this.$cinemaBody.innerHTML = '';
+      if (this.cinemaStyle === 'dossier') {
+        this.$cinemaBody.classList.add('typing');
+        let i = 0;
+        this.typeTimer = setInterval(() => {
+          i++;
+          this.$cinemaBody.textContent = text.slice(0, i);
+          if (i >= text.length) this.finishTypewriter();
+        }, 28);
+      } else {
+        this.$cinemaBody.classList.remove('typing');
+        // 按句/分句切分为独立动效片段，依次在背景图上浮现
+        const parts = text.match(/[^。！？…\n]+[。！？…\n]*/g) || [text];
+        let delay = 0;
+        const step = this.cinemaStyle === 'impact' ? 240 : 380;
+        parts.forEach((part) => {
+          const span = document.createElement('span');
+          span.className = 'cinema-chunk';
+          span.style.animationDelay = `${delay}ms`;
+          span.textContent = part;
+          this.$cinemaBody.appendChild(span);
+          delay += step;
+        });
+        this.cinemaRevealTimer = setTimeout(() => {
+          this.typing = false;
+          if (this.autoPlay) this.scheduleAuto();
+        }, delay + 520);
+      }
+      return;
+    }
+
+    this.$text.textContent = '';
+    this.$text.scrollTop = 0;
+    let i = 0;
+    const speed = 20;
+    this.typeTimer = setInterval(() => {
+      i++;
+      this.$text.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        this.finishTypewriter();
+      }
+    }, speed);
+  }
+
+  finishTypewriter() {
+    clearInterval(this.typeTimer);
+    clearTimeout(this.cinemaRevealTimer);
+    if (this.cinemaActive && this.$cinemaBody) {
+      this.$cinemaBody.classList.remove('typing');
+      this.$cinemaBody.textContent = this.fullText;
+    } else {
+      this.$text.textContent = this.fullText;
+    }
+    this.typing = false;
+    if (this.autoPlay) this.scheduleAuto();
+  }
+
+  scheduleAuto() {
+    clearTimeout(this.autoTimer);
+    const delay = Math.max(650, Math.min(2400, 380 + this.fullText.trim().length * 24));
+    const node = this.currentNode;
+    const voice = this.voiceDone;
+    this.autoTimer = setTimeout(async () => {
+      await voice;
+      if (this.autoPlay && node === this.currentNode && voice === this.voiceDone && !archive.open) this.advance();
+    }, delay);
+  }
+
+  advance() {
+    if (archive.open || this.paused || this.transition.busy || !this.$outro.hidden || this.currentNode?.ending) return;
+    if (this.$dialogueShell.classList.contains('hidden')) {
+      this.$dialogueShell.classList.remove('hidden');
+      return;
+    }
+    if (this.typing) {
+      this.finishTypewriter();
+      return;
+    }
+    return this.renderNode(this.state.idx + 1);
+  }
+
+  saveProgress(slot = 0) {
+    if (!this.currentNode || this.transition.busy) return;
+    try {
+      localStorage.setItem(slot ? this.SAVE_KEY + "." + slot : this.SAVE_KEY, JSON.stringify({
+        id: this.currentNode.id,
+        completedThrough: this.currentNode.ending ? this.script[this.state.idx - 1]?.chapterId : undefined,
+        backlog: this.state.backlog,
+      }));
+      const btn = document.getElementById('btn-save');
+      btn.textContent = '已保存进度';
+      clearTimeout(this.saveTimer);
+      this.saveTimer = setTimeout(() => { btn.textContent = "存取进度"; }, 1200);
+      this.updateSaveIndicator();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  findSavedPage(id) {
+    if (this.indexMap.has(id)) return this.indexMap.get(id);
+    const match = /^([1-6]\.[a-z0-9.]+):(\d+)$/.exec(id);
+    if (!match) return undefined;
+    const offset = Number(match[2]);
+    const index = this.script.findIndex(page => page.chapterId === match[1] &&
+      typeof page.offset === 'number' && page.offset <= offset && offset < page.offset + page.text.length);
+    return index >= 0 ? index : undefined;
+  }
+
+  loadSave(slot = 0) {
+    try {
+      const current = localStorage.getItem(slot ? this.SAVE_KEY + "." + slot : this.SAVE_KEY);
+      const legacy = slot ? null : localStorage.getItem(this.LEGACY_SAVE_KEY);
+      if (!current && !legacy) return false;
+      const saved = JSON.parse(current || legacy);
+      const oldChapters = { 一: '1.1', 二: '1.2', 三: '1.3', 四: '1.4', 五: '1.6', 六: '1.7' };
+      const chapterId = oldChapters[saved.chapter?.match(/第([一二三四五六])幕/)?.[1]] || '1.1';
+      // 原七章版的卷末卡片要从新增正文继续，其他原文页仍用原位置恢复。
+      const completedThrough = saved.completedThrough || '1.7';
+      const nextChapter = saved.id === 'end-card'
+        ? this.script.findIndex((node, i) => node.chapterId && node.chapterId !== completedThrough &&
+          this.script[i - 1]?.chapterId === completedThrough)
+        : -1;
+      const restoringPage = Boolean(current) && nextChapter < 0;
+      const idx = current
+        ? (restoringPage ? this.findSavedPage(saved.id) : nextChapter)
+        : this.indexMap.get(`${chapterId}:0`);
+      if (idx === undefined) return false;
+      this.transition.cancel();
+      this.state = { idx, bg: null, backlog: current && Array.isArray(saved.backlog) ? saved.backlog : [] };
+      this.$dialogueShell.classList.remove('hidden');
+      this.renderNode(idx, restoringPage);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  updateSaveIndicator() {
+    const current = localStorage.getItem(this.SAVE_KEY);
+    const legacy = localStorage.getItem(this.LEGACY_SAVE_KEY);
+    const button = document.getElementById('btn-continue-title');
+    button.style.display = current || legacy ? 'inline-flex' : 'none';
+    button.textContent = current ? '继续进度' : '从旧档对应章开头继续';
+  }
+
+  openBacklog() {
+    const list = document.getElementById('backlog-list');
+    list.innerHTML = '';
+    if (!this.state.backlog.length) {
+      list.innerHTML = '<div style="color:var(--text-muted);padding:16px 0;">暂无对话记录</div>';
+    } else {
+      this.state.backlog.forEach((item) => {
+        const entry = document.createElement('div');
+        entry.className = 'backlog-item';
+        const title = document.createElement('div');
+        title.className = 'backlog-speaker';
+        title.textContent = item.speaker;
+        const text = document.createElement('div');
+        text.className = 'backlog-text';
+        text.textContent = readingText(item.text);
+        entry.append(title, text);
+        list.append(entry);
+      });
+    }
+    this.openModal('modal-backlog');
+  }
+
+  openVoiceModal() {
+    const cfg = this.voice.config;
+    document.getElementById('voice-mode').value = cfg.mode;
+    document.getElementById('eleven-api-key').value = cfg.elevenApiKey || '';
+    document.getElementById('eleven-model').value = cfg.elevenModelId || 'eleven_multilingual_v2';
+    document.getElementById('eleven-stability').value = cfg.elevenStability ?? 0.48;
+    document.getElementById('eleven-similarity').value = cfg.elevenSimilarity ?? 0.78;
+    document.getElementById('custom-endpoint').value = cfg.customEndpoint || '';
+    document.getElementById('custom-key').value = cfg.customApiKey || '';
+    document.getElementById('custom-model').value = cfg.customModel || 'tts-1';
+    document.getElementById('narrator-enabled').checked = !!cfg.narratorEnabled;
+
+    const grid = document.getElementById('voice-char-grid');
+    grid.innerHTML = '';
+    Object.values(window.CHARACTERS).forEach((ch) => {
+      const card = document.createElement('div');
+      card.className = 'voice-char-card';
+      card.innerHTML = `
+        <div style="font-weight:650;color:var(--oxide);margin-bottom:4px;">${ch.name}</div>
+        <input class="field-input" data-voice-char="${ch.id}" placeholder="ElevenLabs / TTS Voice ID" value="${cfg.voiceMap[ch.id] || ''}">
+        <div class="field-hint">${ch.voice.hint}</div>
+        <button class="inspector-chip" style="margin-top:6px;" data-test-char="${ch.id}">▶ 试听台词</button>
+      `;
+      card.querySelector('[data-test-char]').addEventListener('click', () => {
+        this.saveVoiceFromForm();
+        this.voice.speak(`你好，我是${ch.name}。欢迎来到密斯卡托尼克大学。`, ch.id);
+      });
+      grid.appendChild(card);
+    });
+
+    document.getElementById('btn-save-voice').onclick = () => {
+      this.saveVoiceFromForm();
+      this.closeAllModals();
+    };
+    this.openModal('modal-voice');
+  }
+
+  saveVoiceFromForm() {
+    const voiceMap = {};
+    document.querySelectorAll('[data-voice-char]').forEach((input) => {
+      voiceMap[input.dataset.voiceChar] = input.value.trim();
+    });
+    this.voice.saveConfig({
+      mode: document.getElementById('voice-mode').value,
+      elevenApiKey: document.getElementById('eleven-api-key').value.trim(),
+      elevenModelId: document.getElementById('eleven-model').value.trim() || 'eleven_multilingual_v2',
+      elevenStability: Number(document.getElementById('eleven-stability').value),
+      elevenSimilarity: Number(document.getElementById('eleven-similarity').value),
+      customEndpoint: document.getElementById('custom-endpoint').value.trim(),
+      customApiKey: document.getElementById('custom-key').value.trim(),
+      customModel: document.getElementById('custom-model').value.trim() || 'tts-1',
+      narratorEnabled: document.getElementById('narrator-enabled').checked,
+      voiceMap,
+    });
+  }
+
+  initInspector() {
+    const tabs = document.getElementById('inspector-tabs');
+    const emotions = document.getElementById('inspector-emotions');
+    const formsEl = document.getElementById('inspector-forms');
+    const formsHeading = document.getElementById('inspector-forms-heading');
+    const infoName = document.getElementById('inspector-name');
+    const infoBio = document.getElementById('inspector-bio');
+    const infoTag = document.getElementById('inspector-tag');
+    const canvas = document.getElementById('inspector-canvas');
+    this.inspectorStage = new window.Live2DStage(canvas);
+    this.inspectorChar = 'shao_yang';
+    this.inspectorEmotion = 'neutral';
+    this.inspectorForm = 'default';
+
+    const syncInspectorRoute = () => {
+      const modal = document.getElementById('modal-inspector');
+      if (modal && !modal.classList.contains('hidden')) {
+        const formPart = this.inspectorForm && this.inspectorForm !== 'default' ? `/${this.inspectorForm}` : '';
+        window.VNRouter?.sync(`inspector/${this.inspectorChar}${formPart}`, true);
+      }
+    };
+
+    const renderForms = () => {
+      if (!formsEl) return;
+      const ch = window.CHARACTERS[this.inspectorChar];
+      const rawEntries = Object.entries(ch?.forms || {});
+      const entries = rawEntries.length
+        ? rawEntries
+        : [['default', { label: '常驻形态', sprite: ch?.sprite }]];
+      if (formsHeading) {
+        formsHeading.textContent = `全部形态立绘 · ${entries.length} 种`;
+      }
+      formsEl.innerHTML = '';
+      formsEl.hidden = false;
+      entries.forEach(([formKey, formMeta]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `inspector-form-card ${formKey === this.inspectorForm ? 'active' : ''}`;
+        const thumbSrc = formMeta.sprite || ch.sprite;
+        const img = document.createElement('img');
+        img.src = thumbSrc;
+        img.alt = formMeta.label || '日常形态';
+        img.className = 'inspector-form-thumb';
+        const span = document.createElement('span');
+        span.textContent = formMeta.label || '日常形态';
+        b.append(img, span);
+        b.addEventListener('click', () => {
+          this.inspectorForm = formKey;
+          formsEl.querySelectorAll('.inspector-form-card').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          refresh();
+          syncInspectorRoute();
+        });
+        formsEl.appendChild(b);
+      });
+    };
+
+    const refresh = () => {
+      const ch = window.CHARACTERS[this.inspectorChar];
+      const formMeta = ch?.forms?.[this.inspectorForm];
+      this.inspectorStage.handleResize();
+      this.inspectorStage.setSceneActors([{
+        id: this.inspectorChar,
+        x: 0,
+        active: true,
+        emotion: this.inspectorEmotion,
+        form: this.inspectorForm,
+      }], this.inspectorChar);
+      if (infoName) infoName.textContent = ch.name;
+      infoTag.textContent = formMeta?.tag || ch.tag;
+      infoBio.textContent = formMeta?.bio || ch.bio;
+    };
+
+    Object.values(window.CHARACTERS).forEach((ch) => {
+      const b = document.createElement('button');
+      b.className = `inspector-chip ${ch.id === this.inspectorChar ? 'active' : ''}`;
+      b.dataset.char = ch.id;
+      b.textContent = ch.name;
+      b.addEventListener('click', () => {
+        this.inspectorChar = ch.id;
+        this.inspectorForm = 'default';
+        tabs.querySelectorAll('.inspector-chip').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        renderForms();
+        refresh();
+        syncInspectorRoute();
+      });
+      tabs.appendChild(b);
+    });
+    renderForms();
+
+    this.openInspectorRoute = (charId, formKey, fromRoute = true) => {
+      if (charId && window.CHARACTERS[charId]) {
+        this.inspectorChar = charId;
+        const forms = window.CHARACTERS[charId].forms || {};
+        this.inspectorForm = (formKey && forms[formKey]) ? formKey : 'default';
+        tabs.querySelectorAll('.inspector-chip').forEach((x) => {
+          x.classList.toggle('active', x.dataset.char === this.inspectorChar);
+        });
+        renderForms();
+      }
+      this.openModal('modal-inspector', fromRoute);
+    };
+
+    [
+      ['neutral', '平静'],
+      ['happy', '微笑'],
+      ['mysterious', '神秘'],
+      ['uneasy', '不安'],
+      ['shock', '震惊'],
+      ['angry', '警觉'],
+    ].forEach(([emo, label]) => {
+      const b = document.createElement('button');
+      b.className = `inspector-chip ${emo === 'neutral' ? 'active' : ''}`;
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        this.inspectorEmotion = emo;
+        emotions.querySelectorAll('.inspector-chip').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        refresh();
+      });
+      emotions.appendChild(b);
+    });
+
+    document.getElementById('btn-inspector-closeup').onclick = (event) => {
+      const zoomed = this.inspectorStage.targetZoom === 1;
+      this.inspectorStage.targetZoom = zoomed ? 1.85 : 1;
+      event.currentTarget.classList.toggle('active', zoomed);
+      event.currentTarget.setAttribute('aria-pressed', String(zoomed));
+    };
+    document.getElementById('btn-inspector-talk').onclick = () => {
+      clearInterval(this.inspectorTalkTimer);
+      const id = this.inspectorChar;
+      let tick = 0;
+      this.inspectorTalkTimer = setInterval(() => {
+        if (tick >= 20 || id !== this.inspectorChar || canvas.clientWidth === 0) {
+          this.inspectorStage.setSpeaking(id, false, 0);
+          clearInterval(this.inspectorTalkTimer);
+          return;
+        }
+        const level = Math.abs(Math.sin(tick++ * 1.24)) * 0.87;
+        this.inspectorStage.setSpeaking(id, true, level);
+      }, 70);
+    };
+
+    this._refreshInspector = refresh;
+  }
+
+  showEnding(ending) {
+    this.voice.stop();
+    document.getElementById('ending-title').textContent = ending.title;
+    document.getElementById('ending-subtitle').textContent = ending.subtitle;
+    document.getElementById('ending-note').textContent = ending.note;
+    this.openModal('modal-ending');
+  }
+
+  openModal(id, fromRoute = false) {
+    this.closeAllModals(true);
+    document.getElementById(id).classList.remove('hidden');
+    if (id === 'modal-inspector' && this._refreshInspector) {
+      if (!fromRoute) {
+        const formPart = this.inspectorForm && this.inspectorForm !== 'default' ? `/${this.inspectorForm}` : '';
+        window.VNRouter?.sync(`inspector/${this.inspectorChar}${formPart}`);
+      }
+      setTimeout(() => this._refreshInspector(), 40);
+    }
+  }
+
+  closeAllModals(silent = false) {
+    const wasInspector = !document.getElementById('modal-inspector')?.classList.contains('hidden');
+    document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+    if (!silent && wasInspector && !this.$title?.classList.contains('hidden')) {
+      window.VNRouter?.sync('bookshelf');
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const story = await window.loadOriginalStory();
+    window.vnEngine = new VNEngine(story);
+    document.getElementById('btn-start').disabled = false;
+    window.VNRouter?.init();
+  } catch (error) {
+    document.getElementById('story-load-error').hidden = false;
+    console.error(error);
+  }
+});

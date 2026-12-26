@@ -1,0 +1,22 @@
+window.STORY_CHAPTERS_VOL6 = [
+  {"id":"6.1","name":"冬日校园","title":"6.1 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":91},
+  {"id":"6.2","name":"冬日校园","title":"6.2 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":92},
+  {"id":"6.3","name":"冬日校园","title":"6.3 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":93},
+  {"id":"6.4","name":"冬日校园","title":"6.4 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":94},
+  {"id":"6.5","name":"洞窟","title":"6.5 · 洞窟","stage":{"bg":"tunnel","bgm":"dark_archive","location":"洞窟"},"cues":[],"key":"depths","serial":95},
+  {"id":"6.6","name":"洞窟","title":"6.6 · 洞窟","stage":{"bg":"tunnel","bgm":"dark_archive","location":"洞窟"},"cues":[],"key":"depths","serial":96},
+  {"id":"6.7","name":"沉船","title":"6.7 · 沉船","stage":{"bg":"dream","bgm":"cosmic_dread","location":"沉船"},"cues":[],"key":"wreck","serial":97},
+  {"id":"6.8","name":"沉船","title":"6.8 · 沉船","stage":{"bg":"dream","bgm":"cosmic_dread","location":"沉船"},"cues":[],"key":"wreck","serial":98},
+  {"id":"6.9","name":"沉船","title":"6.9 · 沉船","stage":{"bg":"dream","bgm":"cosmic_dread","location":"沉船"},"cues":[],"key":"wreck","serial":99},
+  {"id":"6.10","name":"沉船","title":"6.10 · 沉船","stage":{"bg":"dream","bgm":"cosmic_dread","location":"沉船"},"cues":[],"key":"wreck","serial":100},
+  {"id":"6.11","name":"冬日校园","title":"6.11 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":101},
+  {"id":"6.12","name":"江海","title":"6.12 · 江海","stage":{"bg":"home","bgm":"shanghai_afternoon","location":"江海"},"cues":[],"key":"home","serial":102},
+  {"id":"6.13","name":"阿卡姆","title":"6.13 · 阿卡姆","stage":{"bg":"campus","bgm":"mystery_campus","location":"阿卡姆"},"cues":[],"key":"avenue","serial":103},
+  {"id":"6.interlude104","name":"幕间","title":"6.interlude104 · 幕间","stage":{"bg":"home","bgm":"shanghai_afternoon","location":"江海"},"cues":[],"key":"home","serial":104},
+  {"id":"6.14","name":"冬日校园","title":"6.14 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":105},
+  {"id":"6.15","name":"江海","title":"6.15 · 江海","stage":{"bg":"home","bgm":"shanghai_afternoon","location":"江海"},"cues":[],"key":"home","serial":106},
+  {"id":"6.extra","name":"EXTRA 0.0","title":"6.extra · EXTRA 0.0","stage":{"bg":"dream","bgm":"cosmic_dread","location":"梦境"},"cues":[],"key":"midnight","serial":107},
+  {"id":"6.ne1","name":"NE1","title":"6.ne1 · NE1","stage":{"bg":"dream","bgm":"cosmic_dread","location":"梦境"},"cues":[],"key":"midnight","serial":108},
+  {"id":"6.15.alt","name":"梦境","title":"6.15.alt · 梦境","stage":{"bg":"dream","bgm":"cosmic_dread","location":"梦境"},"cues":[],"key":"midnight","serial":109},
+  {"id":"6.16.alt","name":"冬日校园","title":"6.16.alt · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":110}
+];
