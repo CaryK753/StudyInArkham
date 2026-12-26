@@ -226,18 +226,22 @@ const deciduousMats = SEASON_PALETTES.autumn.deciduous.map(
 const evergreenMats = SEASON_PALETTES.autumn.evergreen.map(
   (c) => new T.MeshStandardMaterial({ color: c, roughness: 0.86, metalness: 0.04 }),
 );
+// 冬季专属树顶积雪盖层材质（非冬季自动隐藏，冬季覆盖在每棵树冠顶部）
+const snowCapMat = new T.MeshStandardMaterial({ color: 0xf0f6fa, roughness: 0.92, metalness: 0.02 });
+snowCapMat.visible = false;
 
 export function setFoliageSeason(season = 'autumn') {
   const pal = SEASON_PALETTES[season] || SEASON_PALETTES.autumn;
   pal.deciduous.forEach((hex, i) => deciduousMats[i].color.setHex(hex));
   pal.evergreen.forEach((hex, i) => evergreenMats[i].color.setHex(hex));
+  snowCapMat.visible = season === 'winter';
 }
 
 export function tree(root, x, z, scale = 1, fall = false) {
   const g = cluster(root, x, z, 0, scale);
   drum(g, 0, 0.55, 0, 0.13, 0.07, 1.1, beam, 6);
+  const sph = shape('sphere', () => new T.DodecahedronGeometry(1, 0));
   if (fall) {
-    const sph = shape('sphere', () => new T.DodecahedronGeometry(1, 0));
     [
       [0, 1.43, 0, 0.85, deciduousMats[0]],
       [0.24, 1.85, 0.07, 0.61, deciduousMats[1]],
@@ -249,6 +253,15 @@ export function tree(root, x, z, scale = 1, fall = false) {
       m.castShadow = m.receiveShadow = true;
       g.add(m);
     });
+    // 冬季阔叶树顶盖雪帽
+    const cap1 = new T.Mesh(sph, snowCapMat);
+    cap1.position.set(0.14, 2.22, 0.06);
+    cap1.scale.set(0.68, 0.26, 0.64);
+    g.add(cap1);
+    const cap2 = new T.Mesh(sph, snowCapMat);
+    cap2.position.set(-0.28, 1.86, 0.22);
+    cap2.scale.set(0.46, 0.20, 0.44);
+    g.add(cap2);
   } else {
     [
       [0, 1.1, 0, 0.76, 1.68, evergreenMats[0]],
@@ -261,6 +274,11 @@ export function tree(root, x, z, scale = 1, fall = false) {
       m.castShadow = m.receiveShadow = true;
       g.add(m);
     });
+    // 冬季针叶松顶厚雪帽
+    const pineCapGeo = shape('pine/snowcap', () => new T.CylinderGeometry(0, 0.44, 0.92, 7));
+    const pineCap = new T.Mesh(pineCapGeo, snowCapMat);
+    pineCap.position.set(0, 2.46, 0);
+    g.add(pineCap);
   }
 }
 

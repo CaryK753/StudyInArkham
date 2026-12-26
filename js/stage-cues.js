@@ -18,9 +18,7 @@ const chapterShots = {
   '1.5': [[440,548,'study-table']],
   '2.2': [[4761,4830,'flat-key',true],[6935,6987,'wall-safe',true]],
   '2.7': [[6192,6232,'silver-band',true]],
-  '2.10': [[6663,6779,'time-break']],
-  '2.11': [[466,579,'hound-angle'],[4445,4484,'hound-angle']],
-  '2.12': [[3415,3506,'geometry-note'],[7456,7578,'geometry-note']],
+  '2.11': [[466,579,'hound-angle'],[874,935,'time-break'],[4445,4484,'hound-angle']],
   '2.13': [[10939,11038,'alley-photo',true]],
   '2.14': [[7896,7998,'ward-bend']],
 };
@@ -28,29 +26,29 @@ const chapterShots = {
 // 切换场地时一并重置过场遗留的滤镜、演员记忆、环境音及道具。
 const venues = {
   '2.1': [[440,'geology'],[5311,'auditorium','mystery_campus']],
-  '2.2': [[0,'library'],[2588,'car'],[3374,'southAlley'],[3700,'simpson']],
+  '2.2': [[0,'library'],[2588,'car'],[3374,'southAlley'],[3568,'simpson']],
   '2.3': [[0,'simpson'],[1383,'cramped'],[4697,'simpson'],[6033,'car']],
   '2.4': [[0,'southAlley'],[2569,'hospital']],
   '2.5': [[3317,'lateCar','ny_transit'],[4204,'speakeasy','jazz_speakeasy'],[5577,'privateBar','jazz_speakeasy'],[9180,'lateCar','night_prowl']],
   '2.6': [[0,'wardHall'],[299,'hospital'],[2972,'wardHall'],[4046,'geology','noir_investigation']],
-  '2.7': [[0,'press','field_notes'],[456,'quail'],[768,'geology'],[1900,'hospital','hospital_quiet'],[6748,'quail','field_notes']],
+  '2.7': [[0,'press','field_notes'],[456,'quail'],[768,'geology'],[1976,'hospital','hospital_quiet'],[6748,'quail','field_notes']],
   '2.8': [[0,'familyParlor'],[2016,'hospital'],[2829,'car'],[2894,'speakeasy'],[3233,'redHill'],[4386,'corridor'],[5029,'quail'],[5202,'familyParlor'],[5567,'quail']],
-  '2.9': [[0,'redHill'],[260,'quail'],[1606,'car'],[3440,'redHill'],[3588,'corridor'],[6476,'hospital'],[7002,'campus'],[7859,'library'],[7965,'foyer']],
-  '2.10': [[0,'foyer'],[3493,'corridor'],[4723,'foyer']],
-  '2.11': [[0,'corridor'],[874,'foyer'],[5043,'corridor']],
+  '2.9': [[0,'redHill'],[260,'quail'],[1606,'car'],[3437,'redHill'],[3655,'corridor'],[6476,'hospital'],[7002,'campus'],[7859,'library'],[7965,'mansionLit']],
+  '2.10': [[0,'mansionLit'],[3491,'manor'],[3628,'mansionLit'],[7580,'brokenLobby']],
+  '2.11': [[0,'corridor'],[874,'brokenLobby'],[5043,'corridor']],
   '2.12': [[0,'corridor','tense_horror'],[560,'corridor','cosmic_dread'],[1864,'dream','threshold'],
-    [1957,'corridor','carter_dread'],[3256,'shelter','dark_archive'],[6172,'shelter','cosmic_dread']],
-  '2.13': [[384,'hospital','hospital_quiet'],[3600,'hospital','reading_room']],
+    [1957,'corridor','carter_dread'],[3256,'chalkRoom','dark_archive'],[6172,'shelter','cosmic_dread']],
+  '2.13': [[0,'yog_cosmos','threshold'],[384,'hospital','hospital_quiet'],[3600,'hospital','reading_room']],
   '2.14': [[0,'hospital'],[901,'consulting','hospital_quiet'],[6781,'wardHall','dark_archive']],
-  '2.15': [[0,'hospital'],[1052,'campus','warm_dorm'],[2044,'library','reading_room'],[4198,'rowing','winter_river'],[8396,'winterQuay']],
+  '2.15': [[0,'hospital'],[1052,'miskatonic_winter','warm_dorm'],[2044,'library','reading_room'],[4198,'rowing','winter_river'],[8396,'winterQuay']],
   '2.16': [[0,'winterQuay','winter_river'],[258,'winterQuay','noir_investigation'],
-    [3026,'winterQuay','winter_river'],[9556,'familyParlor','field_notes'],[10899,'campus','field_notes'],[11217,'winterQuay','winter_river']],
+    [3026,'winterQuay','winter_river'],[9556,'familyParlor','field_notes'],[10899,'miskatonic_winter','field_notes'],[11217,'winterQuay','winter_river']],
 };
 const scenesByFrame = {
   '2.1': [[6707,6906]],
   '2.4': [[1810,2569]],
   '2.11': [[0,454],[5043,5321]],
-  '2.12': [[1864,1957],[7456,8500]],
+  '2.12': [[1864,1957]],
   '2.13': [[0,384]],
 };
 const soundsByEvent = {
@@ -77,11 +75,8 @@ function stagePerformance(p) {
   if (second) {
     correctVoice(p);
     if (p.speaker === 'voice' && id === '2.12') p.speaker = 'hunger';
-    if (id === '2.12' && n >= 1957) p.cinema = null;
+    if (id === '2.12' && n >= 1957 && n < 7456) p.cinema = null;
     if (id === '2.12' && n >= 1957 || id === '2.10' || id === '2.4' && n >= 457) p.prop = null;
-    if (id === '2.12' && n >= 1957) p.cutaway = null;
-    if (id === '2.10' && n >= 7580 && n < 7627) p.cutaway = null;
-    if (id === '2.10' && n >= 7503 && n < 7580) p.cutaway = 'chandelier';
     const entry = venues[id]?.findLast(([start]) => start <= n);
     if (entry && !p.stageOnly) {
       const [start,bg,bgm] = entry;
@@ -101,7 +96,7 @@ function stagePerformance(p) {
     if (['rain','shock','chant'].includes(p.effect)) p.effect = null;
     if (id === '2.11' && n >= 5043 || id === '2.8' && n >= 5567) p.flashback = null;
     if (id === '2.7' && n >= 768 && n < 6748) p.flashback = {label:'回忆 · 出发前'};
-    if (id === '2.9' && (n >= 260 && n < 3440 || n >= 7002 && n < 7859)) p.flashback = {label:'此前'};
+    if (id === '2.9' && (n >= 260 && n < 3437 || n >= 7002 && n < 7859)) p.flashback = {label:'此前'};
     const beat = soundsByEvent[id]?.find(([at])=>n <= at && at < n+p.text.length);
     if (beat) p.sfx = beat[1];
     if (['2.8','2.9','2.10','2.11','2.12'].includes(id)) {
@@ -113,9 +108,6 @@ function stagePerformance(p) {
     if (id === '2.4' && n >= 451) p.prop = null;
     if (id === '2.10' && n >= 3493 && n < 4723 || id === '2.11' && n < 874 || id === '2.12' && n < 442) p.effect = null;
     if (id === '2.11' && n === 874) p.sfx = 'glass';
-    if (id === '2.10' && n >= 7503 && n < 7580) p.cutaway = 'chandelier';
-    if (id === '2.10' && n === 7580) p.sfx = null;
-    if (id === '2.10' && n === 7503) p.effect = 'shock';
     if (id === '2.11' && n === 1679 || id === '2.12' && n === 2596) p.sfx = null;
     if (id === '2.15' && n < 1052) p.sfx = null;
     if (id === '2.10' && n >= 4780 && n < 5053) p.feature = 'charlie';
@@ -128,7 +120,7 @@ function stagePerformance(p) {
     if (id === '2.12' && n >= 1864 && n < 1957) p.remote = true;
     if (id === '2.11' && n < 874) p.cinema = null;
     if (id === '2.11' && n >= 5043) p.flashback = null;
-    if (id === '2.9' && n >= 260 && n < 3440) p.remote = true;
+    if (id === '2.9' && n >= 260 && n < 3437) p.remote = true;
     if (id === '2.7' && n >= 6748) p.flashback = null;
     if (id === '2.15' && n >= 8396) p.location = '密斯卡托尼克河岸 · 赛船餐厅外';
     if (id === '2.16' && p.bg === 'winterQuay') p.location = '密斯卡托尼克河岸';
@@ -146,7 +138,7 @@ function stagePerformance(p) {
     if (id === '2.11' && p.speaker === 'hunger') p.remote = true;
     if (id === '2.11' && n >= 5043) p.location = '旧卡特公馆 · 走廊';
     if (id === '2.12' && n >= 1864 && n < 1957) p.location = '';
-    if (id === '2.13' && n === 371) p.speakerLabel = '呼唤声';
+    if (id === '2.13' && n === 371) p.speakerLabel = '犹格·索托斯';
     if (id === '2.14' && n >= 8717) p.remote = true;
     if (p.thought && p.speaker === 'hunger') p.remote = true;
   }
@@ -159,7 +151,7 @@ function stagePerformance(p) {
   if (id === '1.4' && n >= 2633 && n < 3212) p.cutaway = null;
   if (id === '1.4' && n === 2633) p.feature = 'stewart';
   if (id === '2.10' && [2943,3049,3131].includes(n)) p.feature = 'charlie';
-  if (id === '2.10' && n === 2784 || id === '2.11' && [579,874,4484].includes(n)) p.feature = 'dan';
+  if (id === '2.10' && n === 2784 || id === '2.11' && [579,4484].includes(n)) p.feature = 'dan';
   if (id === '2.12' && n === 918) p.feature = 'shao_yang';
   if (id === '2.12' && n === 2541) p.feature = 'dan';
   if (p.feature) {

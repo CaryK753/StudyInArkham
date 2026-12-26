@@ -2,7 +2,7 @@
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261226f';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261226g';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -56,10 +56,10 @@ export const STOP_ANCHORS = {
   jianghaiHospital: { region: 'jianghai', cx: -22, cz: 19.2,  dist: 26.5, lighting: 'starry_night',      weather: 'none',   interior: false },
   galleryHall:      { region: 'jianghai', cx: 12,  cz: 15,   dist: 13.5, lighting: 'indoor_dim',        weather: 'none',   interior: true  },
 
-  winterCampus:     ark('gate',         { lighting: 'winter_dusk',  dist: 19.0 }),
-  winterGarden:     ark('garden',       { lighting: 'winter_day',   dist: 18.0 }),
-  winterDorm:       ark('dorm',         { lighting: 'winter_night', dist: 18.0 }),
-  pickmanManor:     ark('pickmanManor', { lighting: 'winter_day',   dist: 21.5 }),
+  winterCampus:     ark('gate',         { lighting: 'winter_dusk',  weather: 'snow', dist: 19.0 }),
+  winterGarden:     ark('garden',       { lighting: 'winter_day',   weather: 'none', dist: 18.0 }),
+  winterDorm:       ark('dorm',         { lighting: 'winter_night', weather: 'none', dist: 18.0 }),
+  pickmanManor:     ark('pickmanManor', { lighting: 'winter_day',   weather: 'snow', dist: 21.5 }),
   pickmanParlor:    ark('pickmanManor', { lighting: 'indoor_warm',  interior: true }),
 
   // —— 第四至第六卷独立外部 3D 沙盘区域 ——
@@ -72,8 +72,8 @@ export const STOP_ANCHORS = {
   fair: { region: 'shanghai', cx: -7.8, cz: 0.5, dist: 16.5, lighting: 'day', season: 'summer', weather: 'none', interior: false },
   home: { region: 'shanghai', cx:  8.2, cz: 0.4, dist: 13.5, lighting: 'indoor_warm', interior: true },
 
-  // —— 太平洋夜间高空（云雾风暴） ——
-  flight: { region: 'pacific', cx: 0, cz: 0, dist: 16.2, lighting: 'night', weather: 'fog', interior: false },
+  // —— 太平洋夜间高空 ——
+  flight: { region: 'pacific', cx: 0, cz: 0, dist: 16.2, lighting: 'night', weather: 'none', interior: false },
 
   // —— 美国东海岸连续大地图 ——
   newYork:    { region: 'eastcoast', cx: -8.2, cz: 0.3, dist: 17.5, lighting: 'day',  interior: false },

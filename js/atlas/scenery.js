@@ -10,8 +10,8 @@ import {
   block, cluster, drum, orb, house, colonialHouse, townStorefront, tenementBlock, gothicChurch,
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
-} from './models.js?v=20261226f';
-import { ARKHAM_WORLD } from './world-blueprint.js?v=20261226f';
+} from './models.js?v=20261226g';
+import { ARKHAM_WORLD } from './world-blueprint.js?v=20261226g';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
 

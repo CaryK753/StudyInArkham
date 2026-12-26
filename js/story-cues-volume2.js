@@ -82,7 +82,7 @@ window.STORY_CHAPTERS_VOL2 = [
     stage: { bg: 'home', location: '鹌鹑乡 · 道格拉斯老宅', bgm: 'cafe_autumn', sfx: 'sip', cast: ['shao_yang', 'douglas'] },
     cues: [
       ['“不知道邵杨调查得怎么样了。”', { bg: 'hospital', location: '阿卡姆 · 圣玛丽医院', bgm: 'hospital_quiet', effect: null, cast: ['charlie'] }],
-      ['旧卡特公馆孤零零地伫立在镇子西南处', { bg: 'library_night', location: '阿卡姆西南山坡 · 旧卡特公馆', bgm: 'carter_dread', effect: 'omen', sfx: 'dog', cast: ['charlie'] }],
+      ['旧卡特公馆孤零零地伫立在镇子西南处', { bg: 'redHill', location: '旧卡特公馆 · 暮色山坡', bgm: 'carter_dread', effect: 'omen', sfx: 'dog', cast: ['charlie'] }],
       ['那时，道格拉斯探长的情绪十分激动', { effect: 'echo', sfx: 'wind', flashback: { label: '回忆 · 鹌鹑乡旧案' } }],
     ],
   },
@@ -91,8 +91,8 @@ window.STORY_CHAPTERS_VOL2 = [
     stage: { bg: 'forest', location: '前往旧卡特公馆', bgm: 'night_prowl', effect: 'rain', cast: ['shao_yang'] },
     cues: [
       ['原初之水，按1：3的比例稀释', { prop: 'primordialWater', sfx: 'sip' }],
-      ['[绕到公馆的侧面，有入口。]', { bg: 'tunnel', location: '旧卡特公馆 · 暗门', prop: null, bgm: 'carter_dread', effect: 'omen', sfx: 'hinge' }],
-      ['“学弟，你醒了。”', { bg: 'archive_horror', location: '旧卡特公馆大厅', bgm: 'carter_dread', effect: 'shock', sfx: 'door', cast: ['shao_yang', 'dan'] }],
+      ['[绕到公馆的侧面，有入口。]', { bg: 'redHill', location: '旧卡特公馆 · 暮色山坡', prop: null, bgm: 'carter_dread', effect: null, sfx: 'hinge' }],
+      ['“学弟，你醒了。”', { bg: 'mansionLit', location: '旧卡特公馆 · 门厅', bgm: 'carter_dread', effect: 'shock', sfx: 'door', cast: ['shao_yang', 'dan'] }],
     ],
   },
   {
@@ -100,31 +100,33 @@ window.STORY_CHAPTERS_VOL2 = [
     stage: { bg: 'archive_horror', location: '旧卡特公馆 · 激战', bgm: 'carter_dread', effect: 'shock', cast: ['shao_yang', 'grace', 'dan'] },
     cues: [
       ['“电击炮，你是伊斯人。”', { prop: 'stunGun', sfx: 'glass', effect: 'shock' }],
-      ['从外部看，卡特公馆是一栋二层带阁楼的洋房', { bg: 'library_night', prop: null, location: '公馆外庭', bgm: 'carter_dread', effect: 'rain', sfx: 'rain', cast: ['dan'] }],
-      ['“已经没有力气了吗，食尸鬼？”', { bg: 'archive_horror', location: '公馆大厅 · 猎犬现形', bgm: 'tense_horror', effect: 'chant', sfx: 'crow', cast: ['charlie', 'dan'] }],
+      ['从外部看，卡特公馆是一栋二层带阁楼的洋房', { bg: 'manor', prop: null, location: '旧卡特公馆 · 夜色', bgm: 'carter_dread', effect: 'omen', sfx: 'rain', cast: ['dan'] }],
+      ['“已经没有力气了吗，食尸鬼？”', { bg: 'mansionLit', location: '旧卡特公馆 · 门厅', bgm: 'tense_horror', effect: 'chant', sfx: 'crow', cast: ['charlie', 'dan'] }],
     ],
   },
   {
     id: '2.11', name: '倒数十秒', title: '2.11 · 倒数十秒',
-    stage: { bg: 'library_night', location: '旧卡特公馆 · 追逐', bgm: 'tense_horror', effect: 'chant', sfx: 'clock', cast: ['shao_yang'], cinema: { style: 'impact', kicker: 'COUNTDOWN · TEN SECONDS' } },
+    stage: { bg: 'corridor', location: '旧卡特公馆 · 内廊', bgm: 'tense_horror', effect: 'chant', sfx: 'clock', cast: ['shao_yang'], cinema: { style: 'impact', kicker: 'COUNTDOWN · TEN SECONDS' } },
     cues: [
-      ['时间拨回大约十分钟前。', { bg: 'tunnel', bgm: 'cosmic_dread', effect: 'echo', sfx: 'wind', flashback: { label: '回忆 · 十分钟前' }, cinema: { style: 'dream', kicker: 'TEN MINUTES EARLIER' } }],
-      ['（查理和格蕾…怎么样了', { bg: 'library_night', bgm: 'threshold', effect: 'omen', sfx: 'steps', flashback: null, cinema: null }],
+      ['时间拨回大约十分钟前。', { bg: 'brokenLobby', location: '旧卡特公馆 · 坍塌门厅', bgm: 'cosmic_dread', effect: 'echo', sfx: 'wind', flashback: { label: '回忆 · 十分钟前' }, cinema: { style: 'dream', kicker: 'TEN MINUTES EARLIER' } }],
+      ['（查理和格蕾…怎么样了', { bg: 'corridor', location: '旧卡特公馆 · 内廊', bgm: 'threshold', effect: 'omen', sfx: 'steps', flashback: null, cinema: null }],
     ],
   },
   {
     id: '2.12', name: '天圣几何', title: '2.12 · 天圣几何',
-    stage: { bg: 'tunnel', location: '地下避难所', bgm: 'alchemy_class', effect: 'omen', sfx: 'ink', cast: ['shao_yang'] },
+    stage: { bg: 'corridor', location: '旧卡特公馆 · 内廊', bgm: 'alchemy_class', effect: 'omen', sfx: 'ink', cast: ['shao_yang'] },
     cues: [
-      ['束缚猎犬，是件尤为困难的事', { bg: 'dream', location: '非欧几何裂隙', cutaway: 'carterGeometry', bgm: 'threshold', effect: 'arcane', sfx: 'fire', cinema: { style: 'arcane', kicker: 'SACRED GEOMETRY · RIFT' } }],
+      ['束缚猎犬，是件尤为困难的事', { bg: 'corridor', location: '旧卡特公馆 · 内廊', bgm: 'cosmic_dread', effect: 'omen', sfx: null, cutaway: null, cinema: null }],
       ['邵杨做了个在温暖的海洋球池里不断下落的梦', { bg: 'dream', cutaway: null, bgm: 'cosmic_dread', effect: 'echo', sfx: 'chimes', cinema: { style: 'dream', kicker: 'THE FALLING DREAM' } }],
-      ['自己会不会又莽撞了一些？', { bg: 'arkham_gate', location: '风压后的废墟', bgm: 'field_notes', effect: null, sfx: 'wind', cinema: null }],
+      ['自己会不会又莽撞了一些？', { bg: 'shelter', location: '储藏室 · 石膏封角', bgm: 'cosmic_dread', effect: null, sfx: null, cinema: null }],
+      ['脚下粉笔的尘屑开始发出微弱的', { cutaway: 'carterGeometry', bgm: 'cosmic_dread', sfx: 'chimes', cinema: { style: 'arcane', kicker: 'SACRED GEOMETRY · RIFT' } }],
     ],
   },
   {
     id: '2.13', name: '守秘人', title: '2.13 · 守秘人',
-    stage: { bg: 'dream', location: '无尽黑暗', bgm: 'threshold', effect: 'echo', cast: [], cinema: { style: 'dream', kicker: 'VOID · AWAKENING' } },
+    stage: { bg: 'yog_cosmos', location: '无尽虚空 · 万物归一', bgm: 'threshold', effect: 'echo', cast: [], cinema: { style: 'dream', kicker: 'VOID · AWAKENING' } },
     cues: [
+      ['“邵杨。”', { cinema: null }],
       ['邵杨睁开了眼睛，日光灯的白色光芒', { bg: 'hospital', location: '圣玛丽医院 · 苏醒', bgm: 'hospital_quiet', effect: null, sfx: 'bells', cast: ['shao_yang', 'charlie'], cinema: null }],
       ['“中期考核是密大克系的一项特殊制度', { bgm: 'reading_room', sfx: 'page' }],
     ],

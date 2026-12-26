@@ -2,6 +2,7 @@ const silhouette = 'assets/portraits/extra.svg';
 window.DIALOGUE_PORTRAITS = {
   cthulhu: { name: '克苏鲁', src: 'assets/portraits/cthulhu.webp', color: '#58988c' },
   hunger: { name: '饥饿的意识', src: 'assets/portraits/night-hunger.webp', color: '#778691' },
+  yog_sothoth: { name: '犹格·索托斯', src: 'assets/portraits/yog-sothoth.webp', color: '#b7a6d8' },
   mother: { name: '邵杨的母亲', src: 'assets/portraits/mother.webp', color: '#947257' },
   allen: { name: '艾伦', src: 'assets/portraits/allen.webp', color: '#947257' },
   annie: { name: '安妮', src: 'assets/portraits/annie.webp', color: '#947257' },

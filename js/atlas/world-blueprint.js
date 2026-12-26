@@ -15,7 +15,7 @@ export const LIGHTING_MOODS = {
     hemiSky: 0xd9a77e, hemiGround: 0x2f2928, hemiInt: 0.85,
     keyColor: 0xffb878, keyInt: 2.1, keyPos: [-42, 26, 28],
     rimColor: 0x668ca4, rimInt: 0.72,
-    season: 'autumn', weather: 'leaves',
+    season: 'autumn', weather: 'none',
   },
   night: {
     bg: 0x0d1722, fog: 0x111d2a,
@@ -36,21 +36,21 @@ export const LIGHTING_MOODS = {
     hemiSky: 0xeef4f8, hemiGround: 0x686e74, hemiInt: 1.12,
     keyColor: 0xfff7e8, keyInt: 2.05, keyPos: [36, 44, 28],
     rimColor: 0x9db8cc, rimInt: 0.72,
-    season: 'winter', weather: 'snow',
+    season: 'winter', weather: 'none',
   },
   winter_dusk: {
     bg: 0x263242, fog: 0x2f3d50,
     hemiSky: 0x8ca2bc, hemiGround: 0x28303b, hemiInt: 0.88,
     keyColor: 0xffc68a, keyInt: 1.85, keyPos: [-34, 26, 26],
     rimColor: 0x769ec4, rimInt: 0.82,
-    season: 'winter', weather: 'snow',
+    season: 'winter', weather: 'none',
   },
   winter_night: {
     bg: 0x0b1524, fog: 0x101d30,
     hemiSky: 0x5c7ca0, hemiGround: 0x16202e, hemiInt: 0.72,
     keyColor: 0xc2daf4, keyInt: 1.58, keyPos: [-24, 42, -22],
     rimColor: 0x4e7aa0, rimInt: 0.84,
-    season: 'winter', weather: 'snow',
+    season: 'winter', weather: 'none',
   },
   rainy_night: {
     bg: 0x0a1018, fog: 0x0f1722,

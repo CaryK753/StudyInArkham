@@ -18,6 +18,9 @@ const storyProps = {
   notice: { src: 'assets/props/notice.webp', label: '收到密大通知的手机' },
   stunGun: { src: 'assets/props/stun-gun.webp', label: '伊斯人伪装成手机的电击炮' },
   honeyMead: { src: 'assets/props/honey-mead.webp', label: '北区地下酒吧的黄金蜂蜜酒' },
+  knyanCoin: { src: 'assets/props/prop-knyan-coin.webp', label: '昆扬青铜古币 · 章鱼头铸币' },
+  nyarlathotepKnife: { src: 'assets/props/prop-nyarlathotep-knife.webp', label: '奈亚的小刀 · 银灰色折刀' },
+  talisman: { src: 'assets/props/prop-talisman.webp', label: '玄君符箓 · 黄纸朱砂' },
 };
 
 const storyIllustrations = {
@@ -51,6 +54,8 @@ const storyIllustrations = {
   speakeasyIntel: { src: 'assets/cg/speakeasy-intel.webp', label: '北区地下酒吧黄铜吧台上泛着微光的黄金蜂蜜酒' },
   carterGeometry: { src: 'assets/cg/carter-geometry.webp', label: '厚石膏抹平锐角的地下避难所里，发光天圣几何裂开金色星隙' },
   galleryAnomaly: { src: 'assets/cg/cg-3-gallery-anomaly.webp', label: '深夜艺术馆座钟敲响，符箓封门、蜡像展柜爆出银黑液态金属裂隙' },
+  tsathVista: { src: 'assets/cg/cg-3-tsath-vista.webp', label: '深入地底初见撒托：高塔如山、金光如雨，蓝色穹顶下机车越过山巅' },
+  nkaiRift: { src: 'assets/cg/cg-3-nkai-rift.webp', label: '恩凯祭坛 · 柱神之力自心口迸发，虹色球光撕裂黑暗' },
 };
 
 class StoryImage {

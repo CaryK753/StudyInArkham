@@ -50,7 +50,7 @@
   }
   DIALOGUE_PORTRAITS.remote = {name:'电话里的声音', src:'assets/sprites/traveller.webp',color:'#b8a989'};
   DIALOGUE_PORTRAITS.duet.src = 'assets/portraits/team.webp';
-  DIALOGUE_PORTRAITS.observer = {name:'呼唤声', src:DIALOGUE_PORTRAITS.hunger.src,color:'#9fa9ba'};
+  DIALOGUE_PORTRAITS.observer = {name:'犹格·索托斯', src:'assets/portraits/yog-sothoth.webp', color:'#b7a6d8'};
 
   if (typeof Image === "undefined") return;
   for (const [id, meta] of Object.entries(CHARACTERS)) {

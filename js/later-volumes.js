@@ -12,20 +12,17 @@ window.registerSpeakers = function registerSpeakers(chapters) {
 }
 
 const LATER_PORTRAITS = {
-  unassigned:     { name: '未署名',       color: '#b29468' },
-  leader_li:      { name: '李华（李组）', color: '#6e8f85' },
-  li_hua:         { name: '李华',         color: '#6e8f85' },
-  lin_xian:       { name: '林娴',         color: '#8f7aa8' },
-  jean:           { name: '让·雅布',      color: '#a88ec2' },
-  gien_agen:      { name: '吉因阿耿',     color: '#7c5f78' },
-  nelson_pickman: { name: '纳尔逊·皮克曼', color: '#967e62' },
-  pickman_butler: { name: '皮克曼家管家', color: '#7c858c' },
-  benniu:         { name: '奔牛',         color: '#b07b5c' },
-  serpent_man:    { name: '蛇人',         color: '#5f8a6e' },
-  gu_xuanhan:     { name: '顾玄寒',       color: '#7b8fa8' },
-  system:         { name: '天选者系统',   color: '#7c8798' },
+  unassigned:     { name: '未署名',       color: '#b29468', src: 'assets/portraits/extra.svg' },
+  leader_li:      { name: '李华（李组）', color: '#6e8f85', src: 'assets/portraits/v3-li-hua.svg' },
+  gien_agen:      { name: '吉因阿耿',     color: '#7c5f78', src: 'assets/portraits/v3-gien-agen.svg' },
+  nelson_pickman: { name: '纳尔逊·皮克曼', color: '#967e62', src: 'assets/portraits/v3-nelson-pickman.svg' },
+  pickman_butler: { name: '皮克曼家管家', color: '#7c858c', src: 'assets/portraits/v3-nelson-pickman.svg' },
+  benniu:         { name: '奔牛',         color: '#b07b5c', src: 'assets/portraits/extra.svg' },
+  serpent_man:    { name: '蛇人',         color: '#5f8a6e', src: 'assets/portraits/extra.svg' },
+  gu_xuanhan:     { name: '顾玄寒',       color: '#7b8fa8', src: 'assets/portraits/extra.svg' },
+  system:         { name: '天选者系统',   color: '#6ee2f0', src: 'assets/portraits/v3-system.svg' },
 };
 for (const [id, meta] of Object.entries(LATER_PORTRAITS)) {
-  window.DIALOGUE_PORTRAITS[id] = { name: meta.name, src: 'assets/portraits/extra.svg', color: meta.color };
+  window.DIALOGUE_PORTRAITS[id] = { name: meta.name, src: meta.src, color: meta.color };
 }
 

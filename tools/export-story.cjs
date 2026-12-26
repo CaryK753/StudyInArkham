@@ -7,10 +7,10 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const output = process.argv[2] && path.resolve(process.argv[2]);
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const sandbox = {console, fetch: async file => ({ok:true, text:async () => read(file)})};
+const sandbox = {console, fetch: async file => ({ok:true, text:async () => read(file.split('?')[0])})};
 sandbox.window = sandbox;
 vm.createContext(sandbox);
-for (const [, file] of read('index.html').matchAll(/<script src="(js\/[^"]+\.js)"/g)) {
+for (const [, file] of read('index.html').matchAll(/<script src="(js\/[^"?]+\.js)/g)) {
   if (/^js\/(archive|engine|voice|live2d|live2d-pose|scene-transition|scene-effects|volume-opening)\.js$/.test(file)) continue;
   vm.runInContext(read(file), sandbox, {filename:file});
 }
@@ -52,6 +52,8 @@ async function exportStory() {
     fs.writeFileSync(path.join(output,'assets.json'), JSON.stringify({...assets, characters:sandbox.CHARACTERS},null,2));
   }
   for (const vol of sandbox.NOVEL_VOLUMES) {
+    // 仅校验已开放且已登记章节源的卷；后续卷解锁后会自动纳入。
+    if (vol.status !== 'playable' || !vol.chaptersSource) continue;
     const nodes = script.filter(p => p.volumeId === vol.id);
     for (const chapter of vol.chaptersSource()) {
       assert(ids.has(chapter.id + ':0'),chapter.id);

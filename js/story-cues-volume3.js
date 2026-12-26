@@ -6,7 +6,7 @@ window.STORY_CHAPTERS_VOL3 = [
     cues: [
       ['投入精力做事时，时间总是过得很快', { bg: 'cafeteria', bgm: 'shanghai_afternoon', location: '密大 · 花园咖啡' }],
       ['周末，邵杨和查理一起乘车前往皮克曼庄园', { bg: 'car', bgm: 'threshold', location: '前往皮克曼老宅' }],
-      ['“欸？人呢？”', { bg: 'archive', bgm: 'noir_investigation', location: '皮克曼老宅 · 会客室（留声机）' }],
+      ['“欸？人呢？”', { bg: 'pickman_manor', bgm: 'noir_investigation', location: '皮克曼庄园 · 会客室（留声机）', sfx: 'hinge' }],
       ['邵杨一脸凝重地从会客室里出来的时候', { bg: 'miskatonic_winter', bgm: 'mystery_campus', location: '皮克曼老宅外庭' }],
       ['前往皮克曼家的拜访只不过是个插曲', { bg: 'library', bgm: 'threshold', location: '密大 · 奥恩图书馆' }],
     ],
@@ -26,9 +26,9 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.3', name: '黄金城撒托', title: '3.3 · 黄金城撒托',
     stage: { bg: 'knyan_tsath', bgm: 'dark_archive', location: '深地 · 戈扬山脉与尼斯平原' },
     cues: [
-      ['邵杨不知道该怎么形容撒托这座城市', { bg: 'knyan_tsath', bgm: 'threshold', location: '深地 · 黄金城撒托' }],
-      ['包厢内有一扇窗户可以看到外面的景色', { bg: 'car', bgm: 'mystery_campus', location: '昆扬 · 地下蒸汽列车包厢' }],
-      ['（啧，该说一点都不意外吗？）', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '深地 · 幽嘶红光荒原（列车坠落）' }],
+      ['邵杨不知道该怎么形容撒托这座城市', { bg: 'knyan_tsath', cutaway: 'tsathVista', bgm: 'threshold', location: '深地 · 黄金城撒托' }],
+      ['包厢内有一扇窗户可以看到外面的景色', { bg: 'car', cutaway: null, bgm: 'mystery_campus', location: '昆扬 · 地下蒸汽列车包厢' }],
+      ['（啧，该说一点都不意外吗？）', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '深地 · 幽嘶红光荒原（列车坠落）', sfx: 'storm' }],
     ],
     key: 'tsathCity', serial: 33,
   },
@@ -38,7 +38,7 @@ window.STORY_CHAPTERS_VOL3 = [
     cues: [
       ['蛇人本是遵守自己的职责', { bg: 'knyan_tsath', bgm: 'dark_archive', location: '幽嘶与恩凯交界' }],
       ['废了一些工夫，邵杨欣慰地叹了口气', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '脱轨车厢 · 与蛇人对峙' }],
-      ['“哗啦啦——”', { bg: 'dream', bgm: 'eldritch_horizon', location: '灵感现象 · 伊格诅咒降临' }],
+      ['“哗啦啦——”', { bg: 'dream', bgm: 'eldritch_horizon', location: '灵感现象 · 伊格诅咒降临', sfx: 'storm' }],
       ['时间倒回几分钟前，邵杨无言地睁开眼', { bg: 'tunnel', bgm: 'dark_archive', location: '脱轨车厢 · 无形之子逼近' }],
     ],
     key: 'yothWasteland', serial: 34,
@@ -57,7 +57,7 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'knyan_tsath', bgm: 'dark_archive', location: '恩凯通道 · 黑玄武岩神庙' },
     cues: [
       ['盖艾幽嘶挡到了让的身前', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '恩凯神庙 · 撒托古亚祭坛' }],
-      ['犹格.索托斯的力量，在此释放！', { bg: 'dream', cinema: { style: 'arcane', kicker: '时空裂隙' } }],
+      ['犹格.索托斯的力量，在此释放！', { bg: 'dream', cutaway: 'nkaiRift', sfx: 'bells', cinema: { style: 'arcane', kicker: '时空裂隙' } }],
     ],
     key: 'nkaiTemple', serial: 36,
   },
@@ -65,7 +65,7 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.7', name: '撒托斗兽', title: '3.7 · 撒托斗兽',
     stage: { bg: 'dorm', bgm: 'threshold', location: '撒托王城 · 客房苏醒与最高议会' },
     cues: [
-      ['炎国，江海市。', { bg: 'miskatonic_winter', bgm: 'shanghai_afternoon', location: '炎国 · 冬雪江海火车站' }],
+      ['炎国，江海市。', { bg: 'jianghai_station', bgm: 'shanghai_afternoon', location: '炎国 · 冬雪江海火车站' }],
       ['撒托，一座让人欲望放大的城市。', { bg: 'knyan_tsath', bgm: 'eldritch_horizon', location: '深地 · 撒托斗兽场' }],
     ],
     key: 'tsathArena', serial: 37,
@@ -77,13 +77,13 @@ window.STORY_CHAPTERS_VOL3 = [
       ['“让身上带有恩凯的气息', { bg: 'archive', bgm: 'noir_investigation', location: '撒托 · 最高议会谈判' }],
       ['回去的路上，两人都没有说话', { bg: 'dorm', bgm: 'threshold', location: '撒托住处 · 托付安与让' }],
       ['邵杨没有在昆扬多做停留', { bg: 'car', bgm: 'mystery_campus', location: '归国列车 · 重返地面' }],
-      ['江海车站的盥洗室内', { bg: 'miskatonic_winter', bgm: 'shanghai_afternoon', location: '炎国 · 江海火车站' }],
+      ['江海车站的盥洗室内', { bg: 'jianghai_station', bgm: 'shanghai_afternoon', location: '炎国 · 江海火车站' }],
     ],
     key: 'tsathCity', serial: 38,
   },
   {
     id: '3.9', name: '江海暗流', title: '3.9 · 江海暗流',
-    stage: { bg: 'home', bgm: 'shanghai_afternoon', location: '江海冬夜 · 老街烧烤摊' },
+    stage: { bg: 'jianghai_winter', bgm: 'shanghai_afternoon', location: '江海冬夜 · 老街烧烤摊' },
     cues: [
       ['“我叫李华，七年前毕业于密斯卡托尼克大学', { bg: 'cafeteria', bgm: 'noir_investigation', location: '回忆 · 车站旁茶餐厅', flashback: { label: '回忆 · 两日前' } }],
       ['签了一份临时工的合同后', { bg: 'home', bgm: 'shanghai_afternoon', location: '炎国 · 邵杨家中', flashback: null }],
@@ -113,7 +113,8 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.11', name: '时间展厅的敲门声', title: '3.11 · 时间展厅的敲门声',
     stage: { bg: 'art_gallery', bgm: 'eldritch_horizon', location: '江海艺术馆 · 零点正厅' },
     cues: [
-      ['“哨子，快开门！你带进去的不是我！是蜡像啊！”', { cinema: { style: 'impact', kicker: '零点敲门声' } }],
+      ['钟声响起之后', { sfx: 'clock' }],
+      ['“哨子，快开门！你带进去的不是我！是蜡像啊！”', { sfx: 'knock', cinema: { style: 'impact', kicker: '零点敲门声' } }],
     ],
     key: 'galleryHall', serial: 42,
   },
@@ -131,8 +132,8 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.13', name: '拨动破晓', title: '3.13 · 拨动破晓',
     stage: { bg: 'art_gallery', bgm: 'eldritch_horizon', location: '江海艺术馆 · 时间展厅' },
     cues: [
-      ['（我也是大意了，哪有调查员进门后不侦查的？', { bg: 'art_gallery', bgm: 'noir_investigation', location: '时间展厅 · 逆转座钟发条' }],
-      ['是犹如液态金属一般的，银黑色的物质！', { cutaway: 'galleryAnomaly', bgm: 'eldritch_horizon' }],
+      ['（我也是大意了，哪有调查员进门后不侦查的？', { bg: 'art_gallery', bgm: 'noir_investigation', location: '时间展厅 · 逆转座钟发条', sfx: 'clock' }],
+      ['是犹如液态金属一般的，银黑色的物质！', { cutaway: 'galleryAnomaly', bgm: 'eldritch_horizon', sfx: 'storm' }],
     ],
     key: 'galleryHall', serial: 44,
   },

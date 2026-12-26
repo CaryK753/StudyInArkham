@@ -2,9 +2,9 @@
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261226f';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261226f';
-import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261226f';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261226g';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261226g';
+import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261226g';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
@@ -151,37 +151,37 @@ class VolumeAtlas {
   }
 
   setWeather(type = 'none') {
-    if (!this.weatherPoints) return;
     this.weatherType = type || 'none';
-    if (this.weatherType === 'none') {
+    const fogVeil = document.getElementById('atlas-fog-veil');
+    const hasFog = this.weatherType === 'fog' || this.weatherType === 'snow_fog';
+    if (fogVeil) fogVeil.classList.toggle('active', hasFog);
+
+    if (!this.weatherPoints) return;
+    // 纯雾天气仅使用灰白雾蒙蒙滤镜与远景雾效，不显示粒子点
+    if (this.weatherType === 'none' || this.weatherType === 'fog') {
       this.weatherPoints.visible = false;
       return;
     }
     const mat = this.weatherPoints.material;
     if (this.weatherType === 'snow' || this.weatherType === 'snow_fog') {
       mat.color.setHex(0xf2f7ff);
-      mat.size = 0.36;
-      mat.opacity = 0.84;
-    } else if (this.weatherType === 'fog') {
-      mat.color.setHex(0xd8e4ea);
-      mat.size = 2.4;
-      mat.opacity = 0.22;
+      mat.size = 0.34;
+      mat.opacity = 0.82;
     } else if (this.weatherType === 'rain' || this.weatherType === 'drizzle') {
       mat.color.setHex(0x9ec8e8);
       mat.size = this.weatherType === 'drizzle' ? 0.20 : 0.25;
       mat.opacity = this.weatherType === 'drizzle' ? 0.55 : 0.74;
-    } else if (this.weatherType === 'leaves') {
-      mat.color.setHex(0xd4843a);
-      mat.size = 0.40;
-      mat.opacity = 0.80;
     } else if (this.weatherType === 'spores') {
       mat.color.setHex(0x66f5e8);
-      mat.size = 0.32;
-      mat.opacity = 0.78;
+      mat.size = 0.30;
+      mat.opacity = 0.72;
     } else if (this.weatherType === 'ash') {
       mat.color.setHex(0xff7452);
-      mat.size = 0.30;
-      mat.opacity = 0.74;
+      mat.size = 0.28;
+      mat.opacity = 0.70;
+    } else {
+      this.weatherPoints.visible = false;
+      return;
     }
     this.weatherPoints.visible = true;
   }

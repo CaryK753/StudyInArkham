@@ -85,6 +85,25 @@
   align-items: center;
 }
 
+/* 灰白雾蒙蒙大气滤镜层（替代粒子式雾效） */
+#atlas-fog-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(212, 222, 226, 0.24) 0%, rgba(190, 202, 208, 0.44) 62%, rgba(164, 178, 185, 0.56) 100%),
+    linear-gradient(180deg, rgba(206, 216, 220, 0.34) 0%, rgba(196, 208, 212, 0.14) 52%, rgba(176, 188, 194, 0.32) 100%);
+  backdrop-filter: blur(0.6px) saturate(0.82);
+  -webkit-backdrop-filter: blur(0.6px) saturate(0.82);
+  transition: opacity 0.65s ease;
+}
+
+#atlas-fog-veil.active {
+  opacity: 1;
+}
+
 .atlas-btn {
   min-height: 32px;
   padding: 6px 12px;
