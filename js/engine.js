@@ -547,10 +547,17 @@ class VNEngine {
 
   hideOutro() {
     clearTimeout(this.outroTimer);
+    clearInterval(this.outroInterval);
+    if (this._cleanupOutroKey) {
+      this._cleanupOutroKey();
+      this._cleanupOutroKey = null;
+    }
+    this.$outro.onclick = null;
     this.$outro.hidden = true;
   }
 
   showOutro(node) {
+    this.hideOutro();
     this.voice.stop();
     this.audio.stopSFX();
     clearTimeout(this.autoTimer);
@@ -564,24 +571,51 @@ class VNEngine {
     if (node.chapterEnd) {
       kicker.textContent = `${node.chapterId} · ${node.chapterName}`;
       main.textContent = 'To be continued';
-      sub.textContent = '点击返回地图继续下一节';
-      const returnToMap = () => {
-        this.hideOutro();
-        if (this.atlas) {
-          this.audio.playBGM(this.MAP_BGM);
-          // 小章节结束后回到沙盘页面，自动切换到下一小章节并默认打开右侧抽屉
-          this.atlas.open(node.nextChapterId || '1.1', node.volumeId || null, true);
-        } else this.returnToBookshelf();
+      let remaining = 3;
+      const updateSub = () => {
+        sub.textContent = `${remaining} 秒后自动返回沙盘地图（点击空白处或按 Enter 立即返回）`;
       };
+      updateSub();
+
+      const returnToMap = () => {
+        const volId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
+        const nextCh = node.nextChapterId || '1.1';
+        this.hideOutro();
+        this.resetStageState();
+        const atlas = this.ensureAtlas?.() || this.atlas;
+        if (atlas) {
+          this.audio.playBGM(this.MAP_BGM);
+          // 小章节结束后回到所属大章节沙盘页面，自动切换到下一小章节并默认打开右侧抽屉
+          atlas.open(nextCh, volId, true);
+          window.VNRouter?.sync(`atlas/${volId}/${nextCh}`);
+        } else {
+          this.returnToBookshelf();
+        }
+      };
+
+      const onKey = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          returnToMap();
+        }
+      };
+      window.addEventListener('keydown', onKey);
+      this._cleanupOutroKey = () => window.removeEventListener('keydown', onKey);
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-primary';
-      btn.textContent = '返回地图 ▸';
+      btn.textContent = '立即返回地图 ▸';
       btn.onclick = (e) => { e.stopPropagation(); returnToMap(); };
       actions.appendChild(btn);
       this.$outro.onclick = returnToMap;
       this.$outro.hidden = false;
-      this.outroTimer = setTimeout(returnToMap, 3400);
+
+      this.outroInterval = setInterval(() => {
+        remaining--;
+        if (remaining > 0) updateSub();
+      }, 1000);
+      this.outroTimer = setTimeout(returnToMap, 3000);
     } else {
       kicker.textContent = node.ending?.title || '第一卷 · 欢迎来到密大';
       main.textContent = 'The End';
