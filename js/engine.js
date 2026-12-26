@@ -761,14 +761,14 @@ class VNEngine {
       this.outroTimer = setTimeout(returnToMap, 5000);
     } else {
       this.$outro.dataset.mode = 'end';
-      this.$outro.classList.add('is-visible');
+      kicker.textContent = '';
+      sub.textContent = '';
+      main.textContent = '';
       main.classList.remove('typing');
-      kicker.textContent = node.ending?.title || '第一卷 · 欢迎来到密大';
-      main.textContent = 'The End';
-      sub.textContent = node.ending?.note || '第一卷全篇演绎完毕。';
+
       const btnMap = document.createElement('button');
       btnMap.type = 'button';
-      btnMap.className = 'btn-primary';
+      btnMap.className = 'outro-end-link';
       btnMap.textContent = '返回卷地图';
       btnMap.onclick = (e) => {
         e.stopPropagation();
@@ -781,15 +781,41 @@ class VNEngine {
       };
       const btnShelf = document.createElement('button');
       btnShelf.type = 'button';
-      btnShelf.className = 'btn-ghost';
+      btnShelf.className = 'outro-end-link';
       btnShelf.textContent = '返回书架';
       btnShelf.onclick = (e) => {
         e.stopPropagation();
         this.returnToBookshelf();
       };
       actions.append(btnMap, btnShelf);
+      actions.classList.remove('revealed');
+
       this.$outro.onclick = null;
       this.$outro.hidden = false;
+      this.$outro.classList.remove('is-visible');
+      void this.$outro.offsetWidth;
+      this.$outro.classList.add('is-visible');
+
+      const phrase = 'The End.';
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        main.textContent = phrase;
+        actions.classList.add('revealed');
+      } else {
+        this.outroStartTimer = setTimeout(() => {
+          let i = 0;
+          main.classList.add('typing');
+          this.outroTypeTimer = setInterval(() => {
+            i++;
+            main.textContent = phrase.slice(0, i);
+            if (i >= phrase.length) {
+              clearInterval(this.outroTypeTimer);
+              main.classList.remove('typing');
+              actions.classList.add('revealed');
+            }
+          }, 110);
+        }, 320);
+      }
     }
   }
 
