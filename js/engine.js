@@ -96,6 +96,24 @@ class VNEngine {
     this.LEGACY_SAVE_KEY = 'vividnovel_save_v1';
     this.script = script;
     this.indexMap = new Map(script.map((node, i) => [node.id, i]));
+    // 统计每个小章节占比最多的场景背景图，用于章节开篇幕布的半透明场景底图
+    this.chapterDominantBg = new Map();
+    const bgCounts = new Map();
+    for (const node of script) {
+      if (!node.chapterId || node.chapterEnd || node.volumeEnd || !node.bg) continue;
+      let m = bgCounts.get(node.chapterId);
+      if (!m) { m = new Map(); bgCounts.set(node.chapterId, m); }
+      m.set(node.bg, (m.get(node.bg) || 0) + 1);
+    }
+    for (const [chId, counts] of bgCounts.entries()) {
+      let bestKey = null, bestCnt = -1;
+      for (const [bgKey, cnt] of counts.entries()) {
+        if (cnt > bestCnt && window.BACKGROUNDS?.[bgKey]?.src) {
+          bestKey = bgKey; bestCnt = cnt;
+        }
+      }
+      if (bestKey) this.chapterDominantBg.set(chId, window.BACKGROUNDS[bestKey].src);
+    }
     this.state = { idx: 0, bg: null, backlog: [] };
 
     this.typing = false;
@@ -682,7 +700,7 @@ class VNEngine {
       const tone = flashbackChanged ? 'flashback' : node.effect ? 'arcane' : node.cutaway ? 'illustration' : '';
       if (flashbackChanged) this.playFlashbackBurst(Boolean(node.flashback));
       const completed = await this.transition.fade(
-        chapterChanged ? { id: displayId, name: node.chapterName } : '',
+        chapterChanged ? { id: displayId, name: node.chapterName, bgSrc: this.chapterDominantBg?.get(node.chapterId) || '' } : '',
         () => this.presentNode(idx, false),
         tone,
       );

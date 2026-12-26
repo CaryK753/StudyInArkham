@@ -18,22 +18,22 @@ const VOL1_SVG = `
       <stop offset="100%" stop-color="#e5b86e" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <g class="op-ring-outer" transform-origin="600 300">
-    <circle cx="600" cy="300" r="224" fill="none" stroke="#d5b68c" stroke-width="1" stroke-dasharray="6 8" opacity="0.5"/>
-    <circle cx="600" cy="300" r="196" fill="none" stroke="#d5b68c" stroke-width="0.8" opacity="0.32"/>
-    <polygon points="600,80 612,102 588,102" fill="#d5b68c" opacity="0.65"/>
-    <polygon points="600,520 612,498 588,498" fill="#d5b68c" opacity="0.65"/>
-    <polygon points="380,300 402,288 402,312" fill="#d5b68c" opacity="0.65"/>
-    <polygon points="820,300 798,288 798,312" fill="#d5b68c" opacity="0.65"/>
+  <g class="op-ring-outer" transform-origin="600 280">
+    <circle cx="600" cy="280" r="210" fill="none" stroke="#d5b68c" stroke-width="1" stroke-dasharray="6 8" opacity="0.5"/>
+    <circle cx="600" cy="280" r="184" fill="none" stroke="#d5b68c" stroke-width="0.8" opacity="0.32"/>
+    <polygon points="600,72 612,94 588,94" fill="#d5b68c" opacity="0.65"/>
+    <polygon points="600,488 612,466 588,466" fill="#d5b68c" opacity="0.65"/>
+    <polygon points="392,280 414,268 414,292" fill="#d5b68c" opacity="0.65"/>
+    <polygon points="808,280 786,268 786,292" fill="#d5b68c" opacity="0.65"/>
   </g>
-  <g class="op-ring-inner" transform-origin="600 300">
-    <circle cx="600" cy="300" r="142" fill="none" stroke="#e5c27d" stroke-width="1.2" stroke-dasharray="18 6 2 6" opacity="0.65"/>
-    <circle cx="600" cy="300" r="112" fill="none" stroke="#9b4331" stroke-width="1" opacity="0.55"/>
+  <g class="op-ring-inner" transform-origin="600 280">
+    <circle cx="600" cy="280" r="136" fill="none" stroke="#e5c27d" stroke-width="1.2" stroke-dasharray="18 6 2 6" opacity="0.65"/>
+    <circle cx="600" cy="280" r="106" fill="none" stroke="#9b4331" stroke-width="1" opacity="0.55"/>
   </g>
-  <circle class="op-eclipse-orb" cx="600" cy="300" r="76" fill="url(#op-eclipse)"/>
+  <circle class="op-eclipse-orb" cx="600" cy="280" r="74" fill="url(#op-eclipse)"/>
   <g class="op-elder-sign" stroke="#f0d394" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="600,256 613,294 652,294 620,316 632,354 600,331 568,354 580,316 548,294 587,294"/>
-    <path d="M600 282 L600 326 M588 302 Q600 294 612 302"/>
+    <polygon points="600,236 613,274 652,274 620,296 632,334 600,311 568,334 580,296 548,274 587,274"/>
+    <path d="M600 262 L600 306 M588 282 Q600 274 612 282"/>
   </g>
   <g class="op-spires" fill="#0b1215" stroke="#d5b68c" stroke-opacity="0.28" stroke-width="1">
     <path d="M240 640 L240 500 L264 468 L288 500 L288 640 Z"/>
@@ -59,43 +59,43 @@ const VOL2_SVG = `
       <stop offset="100%" stop-color="#b64838"/>
     </linearGradient>
   </defs>
-  <!-- 暗红调查线索网 -->
+  <!-- 暗红调查线索网（以 600,280 严格左右对称） -->
   <g stroke="#a84132" stroke-width="1" opacity="0.48" stroke-dasharray="5 5">
-    <line x1="160" y1="130" x2="600" y2="300"/>
-    <line x1="1040" y1="150" x2="600" y2="300"/>
-    <line x1="220" y1="530" x2="600" y2="300"/>
-    <line x1="980" y1="510" x2="600" y2="300"/>
-    <circle cx="160" cy="130" r="4" fill="#c95642"/>
-    <circle cx="1040" cy="150" r="4" fill="#c95642"/>
-    <circle cx="220" cy="530" r="4" fill="#c95642"/>
-    <circle cx="980" cy="510" r="4" fill="#c95642"/>
+    <line x1="180" y1="120" x2="600" y2="280"/>
+    <line x1="1020" y1="120" x2="600" y2="280"/>
+    <line x1="210" y1="470" x2="600" y2="280"/>
+    <line x1="990" y1="470" x2="600" y2="280"/>
+    <circle cx="180" cy="120" r="4" fill="#c95642"/>
+    <circle cx="1020" cy="120" r="4" fill="#c95642"/>
+    <circle cx="210" cy="470" r="4" fill="#c95642"/>
+    <circle cx="990" cy="470" r="4" fill="#c95642"/>
   </g>
-  <!-- 廷达罗斯非欧几何锐角折光核心 -->
-  <circle cx="600" cy="300" r="170" fill="url(#op-tindalos-core)"/>
-  <g class="op-ring-outer" transform-origin="600 300" fill="none" stroke="url(#op-shard-edge)">
-    <polygon points="600,98 776,300 600,502 424,300" stroke-width="1.4" opacity="0.72"/>
-    <polygon points="600,136 742,218 742,382 600,464 458,382 458,218" stroke-width="1" stroke-dasharray="10 6" opacity="0.52"/>
+  <!-- 廷达罗斯非欧几何锐角折光核心（严格居中于 600,280） -->
+  <circle cx="600" cy="280" r="168" fill="url(#op-tindalos-core)"/>
+  <g class="op-ring-outer" transform-origin="600 280" fill="none" stroke="url(#op-shard-edge)">
+    <polygon points="600,88 766,280 600,472 434,280" stroke-width="1.4" opacity="0.72"/>
+    <polygon points="600,124 736,202 736,358 600,436 464,358 464,202" stroke-width="1" stroke-dasharray="10 6" opacity="0.52"/>
   </g>
-  <g class="op-ring-inner" transform-origin="600 300" fill="none" stroke="#85e9d6">
-    <polygon points="600,174 708,358 492,358" stroke-width="1.5" opacity="0.78"/>
-    <polygon points="600,426 708,242 492,242" stroke-width="1.1" opacity="0.48"/>
+  <g class="op-ring-inner" transform-origin="600 280" fill="none" stroke="#85e9d6">
+    <polygon points="600,158 706,340 494,340" stroke-width="1.5" opacity="0.78"/>
+    <polygon points="600,402 706,220 494,220" stroke-width="1.1" opacity="0.48"/>
   </g>
   <!-- 1920s 侦探放大镜刻度与天圣几何内印 -->
   <g class="op-elder-sign" fill="none" stroke="#f0d9a8" stroke-width="1.6" stroke-linecap="round">
-    <circle cx="600" cy="300" r="64" opacity="0.85"/>
-    <circle cx="600" cy="300" r="42" stroke="#6ee7d2" stroke-dasharray="4 6" opacity="0.78"/>
-    <line x1="600" y1="222" x2="600" y2="254"/>
-    <line x1="600" y1="346" x2="600" y2="378"/>
-    <line x1="522" y1="300" x2="554" y2="300"/>
-    <line x1="646" y1="300" x2="678" y2="300"/>
-    <path d="M645 345 L696 396" stroke="#d5b68c" stroke-width="3.2" opacity="0.82"/>
+    <circle cx="600" cy="280" r="62" opacity="0.88"/>
+    <circle cx="600" cy="280" r="40" stroke="#6ee7d2" stroke-dasharray="4 6" opacity="0.8"/>
+    <line x1="600" y1="204" x2="600" y2="236"/>
+    <line x1="600" y1="324" x2="600" y2="356"/>
+    <line x1="524" y1="280" x2="556" y2="280"/>
+    <line x1="644" y1="280" x2="676" y2="280"/>
+    <path d="M644 324 L692 372" stroke="#d5b68c" stroke-width="3.2" opacity="0.84"/>
   </g>
-  <!-- 阿卡姆低地街巷剪影（平顶街铺与路灯） -->
+  <!-- 阿卡姆低地街巷剪影（以 600 居中对称分布） -->
   <g class="op-spires" fill="#080e14" stroke="#8ab7cc" stroke-opacity="0.22" stroke-width="1">
     <path d="M120 640 L120 510 L210 510 L210 470 L320 470 L320 520 L420 520 L420 490 L500 490 L500 640 Z"/>
-    <path d="M700 640 L700 498 L790 498 L790 460 L880 460 L880 512 L980 512 L980 482 L1080 482 L1080 640 Z"/>
+    <path d="M700 640 L700 490 L780 490 L780 520 L880 520 L880 470 L990 470 L990 510 L1080 510 L1080 640 Z"/>
     <circle cx="368" cy="492" r="5" fill="#f3c677" opacity="0.85"/>
-    <circle cx="835" cy="442" r="5" fill="#f3c677" opacity="0.85"/>
+    <circle cx="832" cy="492" r="5" fill="#f3c677" opacity="0.85"/>
   </g>
 `;
 

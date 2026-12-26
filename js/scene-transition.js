@@ -11,6 +11,8 @@ class SceneTransition {
     this.runId++;
     this.animation?.cancel();
     this.veil.hidden = true;
+    this.veil.classList.remove('has-chapter-bg');
+    this.veil.style.removeProperty('--trans-bg');
     this.busy = false;
   }
 
@@ -20,6 +22,11 @@ class SceneTransition {
     this.busy = true;
     this.label.innerHTML = '';
     if (chapter && typeof chapter === 'object') {
+      if (chapter.bgSrc) {
+        const resolved = new URL(chapter.bgSrc, window.location.href).href;
+        this.veil.style.setProperty('--trans-bg', `url("${resolved}")`);
+        this.veil.classList.add('has-chapter-bg');
+      }
       const num = document.createElement('span');
       num.className = 'trans-num';
       num.textContent = chapter.id || '';

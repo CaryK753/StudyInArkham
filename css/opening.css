@@ -50,21 +50,23 @@
 }
 
 .opening-svg {
-  width: min(860px, 94vw);
-  height: min(640px, 82vh);
+  width: min(1160px, 96vw);
+  height: min(620px, 82vh);
+  display: block;
+  margin: auto;
   overflow: visible;
 }
 
 /* 1. 暗红日蚀光环 */
 .op-eclipse-glow {
   opacity: 0;
-  transform-origin: 430px 260px;
+  transform-origin: 600px 280px;
   animation: opEclipseGlow 5.4s ease-out forwards;
 }
 
 .op-eclipse-core {
   opacity: 0;
-  transform-origin: 430px 260px;
+  transform-origin: 600px 280px;
   animation: opEclipseCore 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -83,21 +85,21 @@
 
 /* 2. 反向旋转的黄铜星盘 */
 .op-ring-outer {
-  transform-origin: 430px 260px;
+  transform-origin: 600px 280px;
   stroke-dasharray: 1120;
   stroke-dashoffset: 1120;
   animation: opDrawRing 1.9s 0.25s cubic-bezier(0.25, 0.8, 0.25, 1) forwards, opSpinCW 32s 0.25s linear infinite;
 }
 
 .op-ring-inner {
-  transform-origin: 430px 260px;
+  transform-origin: 600px 280px;
   stroke-dasharray: 820;
   stroke-dashoffset: 820;
   animation: opDrawRing 1.7s 0.55s cubic-bezier(0.25, 0.8, 0.25, 1) forwards, opSpinCCW 22s 0.55s linear infinite;
 }
 
 .op-ring-geo {
-  transform-origin: 430px 260px;
+  transform-origin: 600px 280px;
   opacity: 0;
   animation: opFadeIn 1.4s 0.95s ease forwards, opSpinCW 48s 1s linear infinite;
 }
@@ -128,7 +130,7 @@
 
 /* 4. 旧印星芒与几何闪辉 */
 .op-elder {
-  transform-origin: 430px 260px;
+  transform-origin: 600px 280px;
   stroke-dasharray: 460;
   stroke-dashoffset: 460;
   opacity: 0;
