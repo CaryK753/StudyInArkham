@@ -119,6 +119,7 @@ function assembleChapter(chapter, source) {
     if (chapter.id === '1.7' && page.offset === 5576) page.cinema = {style:'arcane', kicker:'午夜'};
     if (chapter.id.startsWith('2.')) volumeTwoDirection(page);
     if (/^[12]\./.test(chapter.id)) window.stagePerformance(page);
+    if (chapter.id.startsWith('3.')) window.volumeThreeDirection?.(page);
     page.speakerForm = storyForm(page.speaker, page);
     for (const actor of page.actors) actor.form = storyForm(actor.id, page);
   }
