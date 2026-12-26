@@ -303,6 +303,14 @@ window.CHARACTERS = {
     tag: '学姐 · 昆扬人',
     forms: {
       default: { label: '密大常服' },
+      winter: {
+        label: '冬日大衣',
+        sprite: 'assets/sprites/ann-winter.webp',
+        face: { eyes: 0.168, mouth: 0.232 },
+        avatar: { x: 0.49, span: 0.25 },
+        tag: '寒假 · 冬装大衣',
+        bio: '寒假冬雪里的长款墨青呢大衣、靛蓝围巾与皮手套，领口仍别着娅布家的章鱼头铸币扣。',
+      },
       knyan: {
         label: '昆扬礼服',
         sprite: 'assets/sprites/ann-knyan.webp',
@@ -463,6 +471,17 @@ window.CHARACTERS = {
     },
     bio: '七年前毕业于密大心理学系兼克苏鲁学系，炎国某调查员小组组长，辖区江海及附近数市。表面吊儿郎当、实则心思缜密，擅长依玄君典籍制作的符箓。',
     tag: '第三卷 · 调查员组长',
+    forms: {
+      default: { label: '调查员正装' },
+      worn: {
+        label: '火场战损',
+        sprite: 'assets/sprites/li-hua-worn.webp',
+        face: { eyes: 0.160, mouth: 0.222 },
+        avatar: { x: 0.46, span: 0.25 },
+        tag: '第三卷 · 艺术馆火场后',
+        bio: '江海艺术馆火场一役后：西装肩头撕裂、领带不知去向、衬衫袖口卷起，貂灰大衣被火燎出焦痕，颊边沾着灰烬。',
+      },
+    },
   },
   lin_xian: {
     id: 'lin_xian',
@@ -485,6 +504,17 @@ window.CHARACTERS = {
     },
     bio: '李华小组的组员，负责护卫。常穿宽大帽衫，身后有一条蜥蜴般的尾巴——原本是人类，误食一枚拜亚基的蛋之后成了现在这样。沉默、尽职、细心务实。',
     tag: '第三卷 · 调查员护卫',
+    forms: {
+      default: { label: '帽衫常服' },
+      home: {
+        label: '居家便装',
+        sprite: 'assets/sprites/lin-xian-home.webp',
+        face: { eyes: 0.170, mouth: 0.225 },
+        avatar: { x: 0.49, span: 0.25 },
+        tag: '江海 · 居家便装',
+        bio: '在邵杨家中时的放松装束：米白粗针毛衣、散下的黑发与家居长裤，那条蜥蜴尾巴依旧藏不住。',
+      },
+    },
   },
   jean: {
     id: 'jean',
@@ -507,6 +537,17 @@ window.CHARACTERS = {
     },
     bio: '与安·雅布同出娅布家母本的昆扬「新生代」，有一半地面人血统，因不会虚化而自卑又自尊心极强。被吉因阿耿降为伊莫比合投入斗兽场，后被邵杨强行要回。',
     tag: '第三卷 · 昆扬少年',
+    forms: {
+      default: { label: '昆扬少年常服' },
+      resonance: {
+        label: '柱神余晖',
+        sprite: 'assets/sprites/jean-resonance.webp',
+        face: { eyes: 0.176, mouth: 0.228 },
+        avatar: { x: 0.48, span: 0.25 },
+        tag: '恩凯祭坛 · 柱神余晖',
+        bio: '恩凯神庙中柱神之力自邵杨心口迸发的一刻：让整个人被那道纯白金光映得半透明，发丝与衣袍被光之风托起，双眼泛起淡金。',
+      },
+    },
   },
 };
 

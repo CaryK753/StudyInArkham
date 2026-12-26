@@ -19,7 +19,7 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.2', name: '宾格镇与土丘', title: '3.2 · 宾格镇与土丘',
     stage: { bg: 'dorm', bgm: 'threshold', location: '冬夜 · 密大男生宿舍' },
     cues: [
-      ['俄克拉荷马州，宾格镇', { bg: 'forest', bgm: 'mystery_campus', location: '俄克拉荷马州 · 宾格镇' }],
+      ['俄克拉荷马州，宾格镇', { bg: 'binger_town', bgm: 'mystery_campus', location: '俄克拉荷马州 · 宾格镇' }],
       ['“安慰好了吗？”', { bg: 'tunnel', bgm: 'dark_archive', location: '宾格镇西侧土丘 · 地下入口' }],
       ['天空如同极光一般曼妙飘逸', { bg: 'knyan_tsath', bgm: 'threshold', location: '深地 · 昆扬撒托城' }],
     ],
@@ -30,7 +30,7 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'knyan_tsath', bgm: 'threshold', location: '深地 · 戈扬山脉' },
     cues: [
       ['邵杨不知道该怎么形容撒托这座城市', { bgm: 'threshold', location: '深地 · 黄金城撒托' }],
-      ['包厢内有一扇窗户可以看到外面的景色', { bg: 'car', bgm: 'mystery_campus', location: '昆扬 · 地下蒸汽列车包厢' }],
+      ['包厢内有一扇窗户可以看到外面的景色', { bg: 'knyan_train', bgm: 'mystery_campus', location: '昆扬 · 地下蒸汽列车包厢' }],
       ['（啧，该说一点都不意外吗？）', { bg: 'yoth_wasteland', bgm: 'tense_horror', location: '幽嘶红光荒原 · 坠毁列车', sfx: 'storm' }],
     ],
     key: 'tsathCity', serial: 33,

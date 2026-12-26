@@ -21,6 +21,11 @@ const storyProps = {
   knyanCoin: { src: 'assets/props/prop-knyan-coin.webp', label: '昆扬青铜古币 · 章鱼头铸币' },
   nyarlathotepKnife: { src: 'assets/props/prop-nyarlathotep-knife.webp', label: '奈亚的小刀 · 银灰色折刀' },
   talisman: { src: 'assets/props/prop-talisman.webp', label: '玄君符箓 · 黄纸朱砂' },
+  knyanPass: { src: 'assets/props/prop-knyan-pass.webp', label: '昆扬青铜通行证 · 章鱼头纹' },
+  yithTablet: { src: 'assets/props/prop-yith-tablet.webp', label: '伊斯金属时间刻板' },
+  necronomicon: { src: 'assets/props/prop-necronomicon.webp', label: '铁扣皮面《死灵之书》' },
+  abyssCompass: { src: 'assets/props/prop-abyss-compass.webp', label: '沉船锈蚀黄铜罗盘' },
+  cangshanTalisman: { src: 'assets/props/prop-cangshan-talisman.webp', label: '苍山旧木符 · 朱砂雷纹' },
 };
 
 const storyIllustrations = {
@@ -56,6 +61,11 @@ const storyIllustrations = {
   galleryAnomaly: { src: 'assets/cg/cg-3-gallery-anomaly.webp', label: '深夜艺术馆座钟敲响，符箓封门、蜡像展柜爆出银黑液态金属裂隙' },
   tsathVista: { src: 'assets/cg/cg-3-tsath-vista.webp', label: '深入地底初见撒托：高塔如山、金光如雨，蓝色穹顶下机车越过山巅' },
   nkaiRift: { src: 'assets/cg/cg-3-nkai-rift.webp', label: '恩凯祭坛 · 柱神之力自心口迸发，虹色球光撕裂黑暗' },
+  langTergos: { src: 'assets/cg/cg-3-lang-tergos.webp', label: '象牙王座上的兰·提戈斯，午夜艺术馆的旧日支配者' },
+  nyarlathotep: { src: 'assets/cg/cg-3-nyarlathotep.webp', label: '火场中银黑覆体的黑袍人，掳走闫良没入黑暗' },
+  yithConclave: { src: 'assets/cg/cg-4-yith-conclave.webp', label: '纳克特环形议事厅，伊斯伟大种族的金色时间环' },
+  cangshanMist: { src: 'assets/cg/cg-5-cangshan-mist.webp', label: '苍山云雾瀑布与古观，陵墓前的伊斯浮雕' },
+  necronomiconWreck: { src: 'assets/cg/cg-6-necronomicon-wreck.webp', label: '幽蓝沉船船长室，铁扣皮面《死灵之书》泄出紫光' },
 };
 
 class StoryImage {

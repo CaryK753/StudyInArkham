@@ -12,11 +12,13 @@ Object.assign(window.BACKGROUNDS, {
 // 特写 CG 只挂在对应动作的页面上，动作结束即撤下。
 const vol3Illustrations = {
   '3.3': [[1802, 2038, 'tsathVista']],
+  '3.11': [[2917, 3423, 'langTergos']],
+  '3.13': [[7545, 7822, 'nyarlathotep']],
 };
 
 // 道具焦点：只展示翻到该页时手中确实拿着/正在发生的物件。
 const vol3Props = {
-  '3.2': [[441, 'nyarlathotepKnife']],
+  '3.2': [[441, 'nyarlathotepKnife'], [6254, 'knyanPass']],
   '3.7': [[5359, 'knyanCoin']],
   '3.11': [[4841, 'talisman']],
   '3.12': [[0, 'talisman']],

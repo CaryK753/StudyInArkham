@@ -61,9 +61,13 @@ function storyForm(id, {chapterId:key,offset:n}) {
     }
     if (key === '3.1' && (id === 'charlie' || id === 'grace')) return 'winter';
     if (id === 'ann') {
-      if (key === '3.2') return n < 3744 ? 'explorer' : 'knyan';
+      if (key === '3.1') return 'winter';
+      if (key === '3.2') return n < 3719 ? 'winter' : 'explorer';
       if (key === '3.3' || key === '3.7' || key === '3.8') return 'knyan';
     }
+    if (id === 'lin_xian' && key === '3.9' && n >= 6353) return 'home';
+    if (id === 'li_hua' && key === '3.13' && n >= 7440) return 'worn';
+    if (id === 'jean' && key === '3.6' && n >= 5061) return 'resonance';
     if (id === 'yan_liang' && (key === '3.11' || key === '3.12' || key === '3.13')) return 'cultist';
     return 'default';
   }

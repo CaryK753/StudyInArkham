@@ -11,6 +11,11 @@ Object.assign(window.BACKGROUNDS, {
   redHill: {label:'旧卡特公馆 · 暮色山坡',src:'assets/bg/red-hill.webp',particle:'dust'},
   privateBar: {label:'地下酒吧 · 雅间',src:'assets/bg/private-bar.webp',particle:'dust'},
   lateCar: {label:'夜车 · 加里森街',src:'assets/bg/car-night.webp',particle:'dust'},
+  binger_town: {label:'俄克拉荷马州 · 宾格镇',src:'assets/bg/bg-binger-town.webp',particle:'dust'},
+  knyan_train: {label:'昆扬 · 地下蒸汽列车包厢',src:'assets/bg/bg-knyan-train.webp',particle:'dust'},
+  yith_chamber: {label:'纳克特 · 伊斯精神交换仪室',src:'assets/bg/bg-yith-chamber.webp',particle:'eldritch'},
+  salem_1692: {label:'1692 · 塞勒姆古镇夜',src:'assets/bg/bg-salem-1692.webp',particle:'mist'},
+  dreamlands_moon: {label:'幻梦境 · 残月石阶',src:'assets/bg/bg-dreamlands-moon.webp',particle:'eldritch'},
 });
 const chapterShots = {
   '1.2': [[682,1005,'sky-window']],

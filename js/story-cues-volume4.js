@@ -23,7 +23,7 @@ window.STORY_CHAPTERS_VOL4 = [
   {"id":"4.20","name":"阿卡姆","title":"4.20 · 阿卡姆","stage":{"bg":"campus","bgm":"mystery_campus","location":"阿卡姆"},"cues":[],"key":"avenue","serial":67},
   {"id":"4.21","name":"阿卡姆","title":"4.21 · 阿卡姆","stage":{"bg":"campus","bgm":"mystery_campus","location":"阿卡姆"},"cues":[],"key":"avenue","serial":68},
   {"id":"4.22","name":"冬日校园","title":"4.22 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":69},
-  {"id":"4.23","name":"塞勒姆","title":"4.23 · 塞勒姆","stage":{"bg":"library_night","bgm":"night_prowl","location":"塞勒姆"},"cues":[["—1692，塞勒姆—",{"bg":"library_night","bgm":"night_prowl","location":"塞勒姆","transition":true}]],"key":"witchHouse","serial":70},
+  {"id":"4.23","name":"塞勒姆","title":"4.23 · 塞勒姆","stage":{"bg":"salem_1692","bgm":"night_prowl","location":"塞勒姆"},"cues":[["—1692，塞勒姆—",{"bg":"salem_1692","bgm":"night_prowl","location":"塞勒姆","transition":true}]],"key":"witchHouse","serial":70},
   {"id":"4.24","name":"艺术馆","title":"4.24 · 艺术馆","stage":{"bg":"archive","bgm":"threshold","location":"艺术馆"},"cues":[],"key":"archive","serial":71},
   {"id":"4.25","name":"阿卡姆","title":"4.25 · 阿卡姆","stage":{"bg":"campus","bgm":"mystery_campus","location":"阿卡姆"},"cues":[],"key":"avenue","serial":72},
   {"id":"4.26","name":"纳克特","title":"4.26 · 纳克特","stage":{"bg":"forest","bgm":"cosmic_dread","location":"纳克特"},"cues":[["—白垩纪，纳克特—",{"bg":"forest","bgm":"cosmic_dread","location":"纳克特","transition":true}]],"key":"cretaceous","serial":73},
