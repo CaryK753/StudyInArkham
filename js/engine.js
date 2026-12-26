@@ -147,7 +147,6 @@ class VNEngine {
         const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
         // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1）开始时显示
         if (vol && chapterId === vol.firstChapterId && this.opening) {
-          this.audio.playBGM('threshold');
           await this.opening.play(volumeId || vol.openingKey, this.audio);
         }
         this.startNew(idx);
@@ -203,7 +202,6 @@ class VNEngine {
             this.audio.unlock();
             const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
             if (vol && chapterId === vol.firstChapterId && this.opening) {
-              this.audio.playBGM('threshold');
               await this.opening.play(volumeId || vol.openingKey, this.audio);
             }
             this.startNew(idx);

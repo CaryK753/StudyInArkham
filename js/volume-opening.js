@@ -155,6 +155,7 @@ const OPENING_THEMES = {
     latin: 'EX IGNORANTIA AD SAPIENTIAM',
     glow: ['#192a2e', '#0b1316', '#050809'],
     spark: 'rgba(116, 182, 174,',
+    bgm: 'threshold',
     sfx: 'chimes',
     svg: VOL1_SVG,
   },
@@ -165,6 +166,7 @@ const OPENING_THEMES = {
     latin: 'ANGULI TEMPORIS · IN TENEBRIS VERITAS',
     glow: ['#162432', '#0b131c', '#04070b'],
     spark: 'rgba(92, 224, 202,',
+    bgm: 'noir_investigation',
     sfx: 'rain',
     svg: VOL2_SVG,
   },
@@ -175,6 +177,7 @@ const OPENING_THEMES = {
     latin: 'SUB TERRA',
     glow: ['#23403d', '#0e201f', '#060907'],
     spark: 'rgba(137, 214, 178,',
+    bgm: 'winter_river',
     sfx: 'wind',
     svg: VOL3_SVG,
   },
@@ -185,6 +188,7 @@ const OPENING_THEMES = {
     latin: 'TEMPUS FUGIT',
     glow: ['#51411c', '#241b10', '#090603'],
     spark: 'rgba(246, 192, 103,',
+    bgm: 'cosmic_dread',
     sfx: 'clock',
     svg: VOL4_SVG,
   },
@@ -195,6 +199,7 @@ const OPENING_THEMES = {
     latin: 'AESTAS',
     glow: ['#165265', '#112934', '#060b11'],
     spark: 'rgba(149, 207, 237,',
+    bgm: 'ny_transit',
     sfx: 'wave',
     svg: VOL5_SVG,
   },
@@ -205,6 +210,7 @@ const OPENING_THEMES = {
     latin: 'IN SOMNIS',
     glow: ['#452553', '#201129', '#070409'],
     spark: 'rgba(222, 157, 235,',
+    bgm: 'dark_archive',
     sfx: 'chimes',
     svg: VOL6_SVG,
   },
@@ -389,8 +395,9 @@ class VolumeOpening {
     const titleWrap = this.$root.querySelector('.op-title-wrap');
     if (titleWrap) { const clone = titleWrap.cloneNode(true); titleWrap.replaceWith(clone); }
 
-    if (audio && this.theme.sfx) {
-      audio.playSFX(this.theme.sfx);
+    if (audio) {
+      if (this.theme.bgm) audio.playBGM(this.theme.bgm);
+      if (this.theme.sfx) audio.playSFX(this.theme.sfx);
     }
 
     this.rafId = requestAnimationFrame((ts) => this.drawFrame(ts));
