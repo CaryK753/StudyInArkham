@@ -11,6 +11,7 @@ Object.assign(window.BACKGROUNDS, {
   brokenLobby: { label: '旧卡特公馆 · 坍塌门厅', src: 'assets/bg/broken-lobby.webp', particle: 'dust' },
   chalkRoom: { label: '储藏室 · 石膏封角', src: 'assets/bg/chalk-room.webp', particle: 'dust' },
   winterQuay: { label: '密斯卡托尼克河岸 · 赛船餐厅', src: 'assets/bg/winter-river.webp', particle: 'snow' },
+  snowRiverBank: { label: '密斯卡托尼克河岸 · 雪夜灯径', src: 'assets/bg/river-lamp.webp', particle: 'snow' },
 });
 
 // 限定在对应动作内，不能把特写带到下一段。

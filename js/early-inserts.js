@@ -25,7 +25,7 @@ for (const [id,label] of Object.entries(insertLabels)) {
 }
 for (const [id,label] of Object.entries({
   'iris-light':'手机光下的虹膜','copper-pass':'图鲁金属通行证',
-  'chalk-light':'乳白的微光','river-lamp':'雪夜河岸'
+  'chalk-light':'乳白的微光'
 })) storyIllustrations[id] = {src:'assets/cg/'+id+'.webp',label};
 
 const evidence = {
@@ -41,7 +41,7 @@ const evidence = {
 };
 const closeups = {
   '2.8:4801':'iris-light', '2.12:7456':'chalk-light',
-  '2.15:8130':'copper-pass', '2.16:12807':'river-lamp'
+  '2.15:8130':'copper-pass'
 };
 function earlyInsert(p) {
   if (p.chapterId === '2.15' && p.offset >= 4198 && p.offset < 8396) {
@@ -49,6 +49,12 @@ function earlyInsert(p) {
     if (p.offset === 4198) p.sfx = null;
   }
   if (p.chapterId === '2.16' && p.offset >= 10133 && p.offset < 11217) p.bgm = 'dark_archive';
+  if (p.chapterId === '2.16' && p.offset >= 12643 && p.offset < 13333) {
+    // 雪夜河岸灯径作为三人聊天的纯背景，而非 CG 遮挡立绘
+    p.bg = 'snowRiverBank';
+    p.location = '密斯卡托尼克河岸 · 雪夜灯径';
+  }
+  if (p.chapterId === '2.16' && p.offset === 12807) p.sfx = 'wind';
   if (p.chapterId === '2.12' && p.offset === 4713) p.sfx = 'page';
   if (p.chapterId === '2.13' && p.offset === 3600) p.sfx = null;
   const prop = evidence[p.chapterId]?.[p.offset];

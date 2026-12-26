@@ -45,14 +45,14 @@ class SceneEffects {
     this.accent = null;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const frame = node.cutaway;
-    if (['chalk-light','iris-light','copper-pass','river-lamp'].includes(frame) && !reduced) {
+    if (['chalk-light','iris-light','copper-pass'].includes(frame) && !reduced) {
       const cg = document.getElementById('story-cg');
       const glow = frame === 'chalk-light' ? 1.65 : 1.18;
       this.accent = cg?.animate([
         {filter:'brightness(.85)'},
         {filter:'brightness('+glow+')',offset:.55},
         {filter:'brightness(1)'}
-      ],{duration:frame === 'river-lamp' ? 4200 : 1850,easing:'ease-in-out'});
+      ],{duration:1850,easing:'ease-in-out'});
     }
 
     // 1) 持续区间全屏动画（effectSpan）：在 x..y 对话期间保持同一动画实例连续运行，绝不刷新或重建
