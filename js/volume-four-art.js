@@ -1,7 +1,6 @@
 // 单页插图在原文动作位置出现，后页由原有场景队列接续。
 Object.assign(storyIllustrations,{
   pnakotusSunset:{src:'assets/cg/cg-4-pnakotus-sunset.webp',label:'纳克特 · 白垩纪落日'},
-  polypLair:{src:'assets/bg/bg-polyp-ruins.webp',label:'地下通道 · 飞天水螅'},
   prophecyPainting:{src:'assets/cg/cg-4-prophecy-painting.webp',label:'预言画 · 溪谷祭祀'},
   danToxicDust:{src:'assets/cg/cg-4-dan-toxic-dust.webp',label:'展览馆 · 蓝绿结晶'},
   australianRuins:{src:'assets/cg/cg-4-1935-ruins.webp',label:'澳大利亚 · 1935'},
@@ -31,14 +30,18 @@ function volumeFourArt(page) {
     page.prop=page.cutaway=page.cinema=null;
     page[insert[0]]=insert[1];
   }
-  if(page.chapterId==='4.27' && page.offset===133) page.cutaway='polypLair';
-  if(page.chapterId==='4.28' && page.offset>=1708 && page.offset<4975) {
-    page.bg='ancient_yan_shao';
-    page.location='古代炎国 · 苍州邵家';
-  }
   if(page.chapterId==='4.27' && page.offset<2654) {
     page.bg='pnakotus_citadel';
     page.location='白垩纪 · 纳克特';
+  }
+  if(page.chapterId==='4.27' && page.offset===133) {
+    // assets/bg/bg-polyp-ruins.webp 属纯场景背景而非 CG，直接切背景避免重复登记
+    page.bg='polyp_ruins';
+    page.location='白垩纪 · 地下玄武岩裂隙';
+  }
+  // 4.1 与 4.3 简森均通过隔空心念交流（方括号），仅显示头像而非当场现身
+  if((page.chapterId==='4.1' || page.chapterId==='4.3') && page.speaker==='jensen') {
+    page.remote=true;
   }
   // 防止道具特写与单次 CG 长时间霸占舞台、遮挡角色立绘（仅保留动作节点前后短窗口）
   if(page.chapterId==='4.4' && page.cutaway==='yithConclave' && page.offset>620) page.cutaway=null;

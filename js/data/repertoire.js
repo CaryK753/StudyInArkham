@@ -15,10 +15,12 @@
     costume(id,key,label,file,eyes,x,scale,{creature:true, offsetY:-.14});
   }
   beast('dan','tindalos','猎犬 · 四足全貌','hound',.35,.67,1.05);
+  beast('dan','pursuer','猎犬 · 异形扑袭','pursuer',.32,.46,1.02);
   beast('charlie','ghoul','食尸鬼 · 完全兽化','ghoul',.39,.24,.87);
   beast('stewart','shoggoth','修格斯 · 原生质潮','mass',.38,.49,1.13);
   beast('joe','shoggoth','修格斯 · 分裂体','colony',.34,.53,.88);
   beast('grace','yith','伊斯 · 非人本体示意','cone',.18,.5,1.0);
+  beast('grace','yith_cone','伊斯 · 学者圆锥态','yith-cone',.42,.50,0.98);
   costume('dan','smirk','冷笑','dan-grin',.14,.47,1.04);
   costume('dan','crystal','面部结晶','dan-crystal',.128,.48,1.04);
   costume('dan','tindalos_human','廷达罗斯 · 人形异化','dan-tindalos',.16,.48,1.03);
