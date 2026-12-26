@@ -567,6 +567,31 @@ window.CHARACTERS = {
       },
     },
   },
+  annie: {
+    id: 'annie',
+    name: '安妮',
+    title: '密大同学 · 约书亚搭档',
+    color: '#947257',
+    sprite: 'assets/sprites/annie-profile.webp',
+    face: { eyes: 0.198, mouth: 0.252 },
+    avatar: { x: 0.515, span: 0.25 },
+    scale: 0.96,
+    build: 0.94,
+    offsetY: 0.03,
+    live2d: { breathSpeed: 1.26, breathAmp: 0.0017, trackStrength: 10 },
+    voice: {
+      providerVoiceId: '',
+      hint: '温和明朗、略带害羞感的少女女声',
+      webSpeechLang: 'zh-CN',
+      webSpeechRate: 1.0,
+      webSpeechPitch: 1.08,
+    },
+    bio: '金发微卷、发侧系深炭色丝带的密大女生，常穿象牙白立领衬衫、酒红领结与深炭色无袖马甲，怀抱皮面笔记，目光澄澈温和。',
+    tag: '密大同学',
+    forms: {
+      default: { label: '日常常服' },
+    },
+  },
 };
 
 window.BACKGROUNDS = {

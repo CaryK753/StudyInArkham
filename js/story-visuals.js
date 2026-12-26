@@ -50,7 +50,7 @@ const storyIllustrations = {
   chandelier: { src: 'assets/cg/chandelier.webp', label: '卡特公馆的吊灯与砖石一同坠落' },
   winterPromise: { src: 'assets/cg/winter-promise.webp', label: '邵杨和丹在河畔交谈' },
   emptyDeck: { src: 'assets/cg/empty-deck.webp', label: '河面上的倒影与无声细雪' },
-  dexterEncounter: { src: 'assets/cg/dexter-encounter.webp?v=20261229u', label: '报考咨询会 · 无人靠近的小桌与烫金宣传册' },
+  dexterEncounter: { src: 'assets/cg/dexter-encounter.webp?v=20261230m', label: '报考咨询会 · 无人靠近的小桌与烫金宣传册' },
   oceanTentacle: { src: 'assets/cg/ocean-tentacle.webp', label: '万米高空的舷窗之外，巨大的黑色触手刺破雷云' },
   arrival: { src: 'assets/cg/arrival.webp', label: '阳光照进已落地的机舱' },
   shoggothWave: { src: 'assets/cg/shoggoth-wave.webp', label: '档案馆内翻涌出长满苍白眼眸的漆黑修格斯浪潮' },
