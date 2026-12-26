@@ -59,9 +59,12 @@ function assembleChapter(chapter, source) {
   }
   const offsets = [...boundaries.keys(), source.length].sort((a, b) => a - b);
   let stage = initialStage;
+  const ONE_SHOT_CUE_EFFECTS = new Set(['quake', 'shock', 'flash', 'rift', 'chant', 'arcane', 'omen', 'echo', 'fire']);
   const pages = offsets.slice(0, -1).flatMap((start, index) => {
-    const { transition, sfx, ...style } = boundaries.get(start);
-    stage = { ...stage, ...style };
+    const { transition, sfx, effect: cueEffect, ...style } = boundaries.get(start);
+    const keepEffect = cueEffect && !ONE_SHOT_CUE_EFFECTS.has(cueEffect) ? { effect: cueEffect } : {};
+    const clearEffect = cueEffect === null ? { effect: null } : {};
+    stage = { ...stage, ...style, ...keepEffect, ...clearEffect };
     const line = dialogue.find(span => span.start <= start && start < span.end);
     const speaker = line?.speaker;
     const emotion = line?.emotion || stage.emotion || 'neutral';
@@ -82,7 +85,7 @@ function assembleChapter(chapter, source) {
         page.offset < source.indexOf('我的名字是安布罗斯') ? '陌生男子' : undefined,
       dialogue: Boolean(line),
       thought: Boolean(line?.thought),
-      effect: line?.effect || stage.effect || null,
+      effect: line?.effect || (pageIndex === 0 && cueEffect) || stage.effect || null,
       emotion,
       actors: effectiveCast.map((id, i) => ({
         id, x: (i + 0.5) * 2 / effectiveCast.length - 1,

@@ -83,7 +83,7 @@ window.STORY_CHAPTERS_VOL4 = [
     stage: { bg: 'gondwana_lake', bgm: 'unseen_horrors', location: '白垩纪 · 湖畔突围' },
     cues: [
       ['这白光来自一座伊斯“炮台”', { prop: 'stunGun', sfx: 'lightning_gun', effect: 'flash' }],
-      ['从炮口中再次放出了雪青色的光柱', { prop: null, sfx: 'thunder', effect: 'flash' }],
+      ['从炮口中再次放出了雪青色的光柱', { prop: null, sfx: 'thunder' }],
       ['风在膜翼下方流过', { prop: null, bgm: 'threshold', sfx: 'wind', location: '白垩纪 · 翼龙夜航', transition: true }],
       ['全体伊斯公民请注意，纳克特遭遇不明袭击', { bg: 'pnakotus_citadel', bgm: 'anguish', sfx: 'alarm', effect: 'omen', location: '白垩纪 · 纳克特城防' }],
     ],
@@ -170,7 +170,7 @@ window.STORY_CHAPTERS_VOL4 = [
     id: '4.16', name: '束缚与审讯', title: '4.16 · 束缚与审讯',
     stage: { bg: 'salem_dungeon', bgm: 'rites', sfx: 'rope_bind', location: '1692 · 塞勒姆监狱' },
     cues: [
-      ['“恐怖猎手？为什么会在白天！”', { bg: 'car', bgm: 'anguish', effect: 'quake', sfx: 'wind', location: '回忆 · 公路遇袭', transition: true }],
+      ['“恐怖猎手？为什么会在白天！”', { bg: 'car', bgm: 'anguish', effect: 'shock', sfx: 'wind', location: '回忆 · 公路遇袭', transition: true }],
       ['“然后，来到了塞勒姆审判案的现场？”', { bg: 'salem_dungeon', bgm: 'noir_investigation', location: '1692 · 塞勒姆监狱', transition: true }],
       ['轰！！', { sfx: 'burst', effect: 'quake' }],
       ['“马瑟大人！？”', { bg: 'salem_1692', bgm: 'tense_horror', sfx: 'burst', location: '1692 · 塞勒姆林间' }],
@@ -225,7 +225,7 @@ window.STORY_CHAPTERS_VOL4 = [
     id: '4.21', name: '恐怖猎手', title: '4.21 · 恐怖猎手',
     stage: { bg: 'meadow_hill', bgm: 'anguish', location: '草甸山 · 撤离防线' },
     cues: [
-      ['“呼！”', { sfx: 'drone_rotor', effect: 'quake' }],
+      ['“呼！”', { sfx: 'drone_rotor' }],
       ['“特兹查波特尔之铃，”', { sfx: 'chimes', effect: 'arcane' }],
       ['“叮铃！”', { sfx: 'chimes', effect: 'flash', location: '草甸山 · 林间死斗' }],
     ],
@@ -300,7 +300,7 @@ window.STORY_CHAPTERS_VOL4 = [
       ['说到苍州邵家', { bg: 'ancient_yan_shao', bgm: 'shenyang', location: '古代炎国 · 苍州邵家', transition: true }],
       ['“我会回来的，这是约定。”', { bg: 'cangshan_temple', bgm: 'gymnopedie_no1', location: '古代炎国 · 苍山夜星' }],
       ['“我接受处罚，只是我有个请求', { bg: 'yith_chamber', bgm: 'echoes_of_time', sfx: 'yith_swap', location: '白垩纪 · 纳克特', transition: true }],
-      ['“我回来了。”', { bg: 'campus', bgm: 'prelude_in_c', effect: 'flash', location: '阿卡姆 · 归来', transition: true }],
+      ['“我回来了。”', { bg: 'campus', bgm: 'prelude_in_c', location: '阿卡姆 · 归来', transition: true }],
     ],
     key: 'avenue', serial: 75,
   },
