@@ -5,6 +5,7 @@ class SceneTransition {
     this.label = veil.firstElementChild;
     this.runId = 0;
     this.busy = false;
+    this.showingChapter = false;
   }
 
   cancel() {
@@ -14,15 +15,21 @@ class SceneTransition {
     this.veil.classList.remove('has-chapter-bg');
     this.veil.style.removeProperty('--trans-bg');
     this.busy = false;
+    this.showingChapter = false;
   }
 
   async fade(chapter, changeScene, tone, options = {}) {
     this.cancel();
     const id = this.runId;
     this.busy = true;
-    const { skipFadeIn = false } = options;
+    const isChapter = Boolean(chapter && typeof chapter === 'object');
+    this.showingChapter = isChapter;
+    const { skipFadeIn = false, preloadTask = null, maxPreloadMs = 15000 } = options;
     this.label.innerHTML = '';
-    if (chapter && typeof chapter === 'object') {
+    let statusEl = null;
+    let barFill = null;
+    let loaderWrap = null;
+    if (isChapter) {
       if (chapter.bgSrc) {
         const resolved = new URL(chapter.bgSrc, window.location.href).href;
         this.veil.style.setProperty('--trans-bg', `url("${resolved}")`);
@@ -35,6 +42,20 @@ class SceneTransition {
       name.className = 'trans-name';
       name.textContent = chapter.name || '';
       this.label.append(num, name);
+      if (typeof preloadTask === 'function') {
+        loaderWrap = document.createElement('div');
+        loaderWrap.className = 'trans-loader';
+        const bar = document.createElement('div');
+        bar.className = 'trans-bar';
+        barFill = document.createElement('i');
+        barFill.className = 'trans-bar-fill';
+        bar.append(barFill);
+        statusEl = document.createElement('span');
+        statusEl.className = 'trans-status';
+        statusEl.textContent = '正在预载本章美术与音频…';
+        loaderWrap.append(bar, statusEl);
+        this.label.append(loaderWrap);
+      }
     } else {
       this.label.textContent = chapter || '';
     }
@@ -44,6 +65,23 @@ class SceneTransition {
     const duration = tone === 'flashback' ? 380 : tone === 'arcane' ? 350 : tone === 'illustration' ? 270 : 170;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     try {
+      const updateProgress = ({ loaded = 0, total = 0 } = {}) => {
+        if (id !== this.runId || !loaderWrap) return;
+        const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 100;
+        if (barFill) barFill.style.width = `${pct}%`;
+        if (statusEl) {
+          statusEl.textContent = total > 0 && loaded < total
+            ? `正在载入本章资源 · ${loaded} / ${total}`
+            : '资源已就绪';
+        }
+      };
+      const preloadPromise = typeof preloadTask === 'function'
+        ? Promise.race([
+            Promise.resolve(preloadTask(updateProgress)).catch(() => null),
+            new Promise(resolve => setTimeout(resolve, maxPreloadMs)),
+          ])
+        : Promise.resolve(null);
+
       if (!reduced && !skipFadeIn) {
         const fadeIn = this.veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration, fill: 'both' });
         this.animation = fadeIn;
@@ -51,10 +89,10 @@ class SceneTransition {
         fadeIn.cancel();
       }
       if (id !== this.runId) return false;
-      await changeScene();
+      const minHold = isChapter && !reduced ? new Promise(resolve => setTimeout(resolve, 1050)) : Promise.resolve();
+      await Promise.all([changeScene(), preloadPromise, minHold]);
       if (id !== this.runId) return false;
-      if (chapter && !reduced) await new Promise(resolve => setTimeout(resolve, 1050));
-      if (id !== this.runId) return false;
+      if (loaderWrap) loaderWrap.classList.add('is-ready');
       if (!reduced) {
         this.animation = this.veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration + 150, fill: 'both' });
         await this.animation.finished;

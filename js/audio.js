@@ -274,6 +274,30 @@ class AudioManager {
     this.ctx = null;
     this.ambientNodes = [];
     this.userUnlocked = false;
+    this.preloadedAudio = new Set();
+    this.inflightAudio = new Map();
+  }
+
+  preloadAsset(src, timeoutMs = 12000) {
+    if (!src) return Promise.resolve(true);
+    if (this.preloadedAudio.has(src)) return Promise.resolve(true);
+    if (this.inflightAudio.has(src)) return this.inflightAudio.get(src);
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    const task = fetch(src, { signal: controller?.signal })
+      .then(async (res) => {
+        if (!res.ok) return false;
+        await res.arrayBuffer();
+        this.preloadedAudio.add(src);
+        return true;
+      })
+      .catch(() => false)
+      .finally(() => {
+        if (timer) clearTimeout(timer);
+        this.inflightAudio.delete(src);
+      });
+    this.inflightAudio.set(src, task);
+    return task;
   }
 
   unlock() {
@@ -447,4 +471,5 @@ class AudioManager {
   }
 }
 
+window.recordedCues = recordedCues;
 window.AudioManager = AudioManager;

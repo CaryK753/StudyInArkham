@@ -205,6 +205,42 @@
   color: #f6ecd7;
 }
 
+#scene-transition .trans-loader {
+  margin: 22px auto 0;
+  width: min(260px, 68vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.25s ease;
+}
+
+#scene-transition .trans-loader.is-ready {
+  opacity: 0.72;
+}
+
+#scene-transition .trans-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(216, 185, 124, 0.22);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+#scene-transition .trans-bar-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(216, 185, 124, 0.75), #f1d89c);
+  transition: width 0.18s ease-out;
+}
+
+#scene-transition .trans-status {
+  font: 500 12px/1.2 var(--font-serif);
+  letter-spacing: 0.14em;
+  color: rgba(235, 222, 194, 0.72);
+}
+
 #vn-root[data-effect="echo"] #scene-fx {
   background: radial-gradient(ellipse at 50% 45%, rgba(210, 194, 158, 0.14) 0%, rgba(16, 22, 26, 0.58) 100%);
 }

@@ -152,6 +152,8 @@ class VNEngine {
     this.indexMap = new Map(script.map((node, i) => [node.id, i]));
     // 统计每个小章节占比最多的场景背景图，用于章节开篇幕布的半透明场景底图
     this.chapterDominantBg = new Map();
+    this.preloadedImages = new Map();
+    this.preloadedChapters = new Map();
     const bgCounts = new Map();
     for (const node of script) {
       if (!node.chapterId || node.chapterEnd || node.volumeEnd || !node.bg) continue;
@@ -666,11 +668,136 @@ class VNEngine {
     clearTimeout(this.locationTimer);
     if (!loc || loc === this.lastLocation) return;
     this.lastLocation = loc;
+    if (this.transition?.showingChapter) {
+      this.$hudLeft?.classList.remove('visible');
+      return;
+    }
     this.$location.textContent = loc;
     this.$hudLeft.classList.add('visible');
     this.locationTimer = setTimeout(() => {
       this.$hudLeft.classList.remove('visible');
     }, 2600);
+  }
+
+  collectChapterAssets(chapterId) {
+    const images = new Set();
+    const audio = new Set();
+    if (!chapterId) return { images: [], audio: [] };
+    for (const node of this.script) {
+      if (node.chapterId !== chapterId) continue;
+      if (node.bg) {
+        const bg = window.BACKGROUNDS?.[node.bg];
+        if (bg?.src) images.add(bg.src);
+      }
+      if (node.cutaway) {
+        const cg = window.storyIllustrations?.[node.cutaway];
+        if (cg?.src) images.add(cg.src);
+      }
+      if (node.prop) {
+        const prop = window.storyProps?.[node.prop];
+        if (prop?.src) images.add(prop.src);
+      }
+      if (node.phoneCall) {
+        const phoneKey = typeof node.phoneCall === 'string' ? node.phoneCall : 'phoneCall';
+        const phone = window.storyProps?.[phoneKey];
+        if (phone?.src) images.add(phone.src);
+      }
+      if (Array.isArray(node.actors)) {
+        for (const actor of node.actors) {
+          const ch = window.CHARACTERS?.[actor.id];
+          const src = ch?.forms?.[actor.form]?.sprite || ch?.sprite;
+          if (src) images.add(src);
+        }
+      }
+      if (node.speaker) {
+        const ch = window.CHARACTERS?.[node.speaker];
+        const src = ch?.forms?.[node.speakerForm]?.sprite
+          || ch?.sprite
+          || window.DIALOGUE_PORTRAITS?.[node.speaker]?.src;
+        if (src) images.add(src);
+      }
+      if (node.bgm) {
+        const track = window.BGM_TRACKS?.[node.bgm];
+        if (track?.src) audio.add(track.src);
+      }
+      if (node.sfx) {
+        const cue = window.recordedCues?.[node.sfx];
+        if (cue?.src) audio.add(cue.src);
+      }
+    }
+    return { images: [...images], audio: [...audio] };
+  }
+
+  preloadImageAsset(src, timeoutMs = 10000) {
+    if (!src) return Promise.resolve(true);
+    if (this.preloadedImages.has(src)) return this.preloadedImages.get(src);
+    const task = new Promise((resolve) => {
+      const img = new Image();
+      let settled = false;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (ok) this.preloadedImages.set(src, Promise.resolve(true));
+        else this.preloadedImages.delete(src);
+        resolve(ok);
+      };
+      const timer = setTimeout(() => done(false), timeoutMs);
+      img.onload = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().then(() => done(true)).catch(() => done(true));
+        } else {
+          done(true);
+        }
+      };
+      img.onerror = () => done(false);
+      img.src = src;
+    });
+    this.preloadedImages.set(src, task);
+    return task;
+  }
+
+  async preloadChapterAssets(chapterId, onProgress) {
+    const { images, audio } = this.collectChapterAssets(chapterId);
+    const tasks = [
+      ...images.map((src) => ({ type: 'img', src })),
+      ...audio.map((src) => ({ type: 'audio', src })),
+    ];
+    const total = tasks.length;
+    if (!total) {
+      onProgress?.({ loaded: 0, total: 0, failed: 0 });
+      return { total: 0, loaded: 0, failed: 0 };
+    }
+    const cached = this.preloadedChapters.get(chapterId);
+    if (cached && cached.failed === 0 && cached.total === total) {
+      onProgress?.({ loaded: total, total, failed: 0 });
+      return cached;
+    }
+    let loaded = 0;
+    let failed = 0;
+    const failedUrls = [];
+    onProgress?.({ loaded: 0, total, failed: 0 });
+    let cursor = 0;
+    const workerCount = Math.min(6, total);
+    const workers = Array.from({ length: workerCount }, async () => {
+      while (cursor < total) {
+        const item = tasks[cursor++];
+        const ok = item.type === 'img'
+          ? await this.preloadImageAsset(item.src)
+          : await this.audio.preloadAsset(item.src);
+        loaded++;
+        if (!ok) {
+          failed++;
+          failedUrls.push(item.src);
+        }
+        onProgress?.({ loaded, total, failed });
+      }
+    });
+    await Promise.all(workers);
+    const summary = { total, loaded, failed, failedUrls };
+    if (failed === 0) this.preloadedChapters.set(chapterId, summary);
+    else console.warn(`[Preload] ${chapterId}: ${failed}/${total} asset(s) failed`, failedUrls);
+    return summary;
   }
 
   transitionOutroToMap(volId, targetCh, openDrawer = false) {
@@ -868,26 +995,33 @@ class VNEngine {
       const displayId = node.chapterId?.endsWith('.interlude') ? '幕间' : node.chapterId;
       const tone = flashbackChanged ? 'flashback' : node.effect ? 'arcane' : node.cutaway ? 'illustration' : '';
       if (flashbackChanged) this.playFlashbackBurst(Boolean(node.flashback));
+      if (chapterChanged) {
+        clearTimeout(this.locationTimer);
+        this.$hudLeft?.classList.remove('visible');
+      }
       const completed = await this.transition.fade(
         chapterChanged ? { id: displayId, name: node.chapterName, bgSrc: this.chapterDominantBg?.get(node.chapterId) || '' } : '',
         () => {
           this.$dialogueShell.classList.remove('hidden');
-          return this.presentNode(idx, false);
+          return this.presentNode(idx, false, { suppressLocation: chapterChanged });
         },
         tone,
-        { skipFadeIn },
+        {
+          skipFadeIn,
+          preloadTask: chapterChanged ? (onProgress) => this.preloadChapterAssets(node.chapterId, onProgress) : null,
+        },
       );
       if (!completed) return;
     } else {
       this.$dialogueShell.classList.remove('hidden');
-      await this.presentNode(idx, restoring);
+      await this.presentNode(idx, restoring, { suppressLocation: chapterChanged });
     }
     this.startTypewriter(dialogueText(node));
     if (!restoring && node.sfx) this.audio.playSFX(node.sfx);
     this.voiceDone = this.voice.speak(dialogueText(node), node.speaker);
   }
 
-  presentNode(idx, restoring) {
+  presentNode(idx, restoring, options = {}) {
     const node = this.script[idx];
     this.state.idx = idx;
     this.currentNode = node;
@@ -907,7 +1041,13 @@ class VNEngine {
     }
 
     const loc = node.location || (node.stageOnly ? '' : window.BACKGROUNDS[node.bg]?.label || '');
-    if (loc) this.showLocationOnce(loc);
+    if (options.suppressLocation) {
+      clearTimeout(this.locationTimer);
+      this.$hudLeft?.classList.remove('visible');
+      this.lastLocation = loc;
+    } else if (loc) {
+      this.showLocationOnce(loc);
+    }
     const background = node.bg === this.state.bg ? null : this.setBackground(node.bg);
     if (node.bgm !== undefined) this.audio.playBGM(node.bgm);
 
