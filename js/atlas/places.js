@@ -3,7 +3,7 @@ import { connectRooms } from './district-rooms.js?v=20261227o';
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261228i';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261230n';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -44,10 +44,10 @@ export const STOP_ANCHORS = {
   hillslope: ark('carterMansion', {lighting:'dusk', dist:22.0}),
 
   // —— 第三卷 · 昆扬地下大陆（96×64 连续多区域）与江海市冬日全景（84×58） ——
-  depths:          { region: 'depths',   cx: -4,  cz: -4,   dist: 28.0, lighting: 'subterranean_blue', weather: 'spores', interior: false },
-  knyanEntry:      { region: 'depths',   cx: -31, cz: 2.0,  dist: 22.0, lighting: 'subterranean_blue', weather: 'spores', interior: false },
-  tsathCity:       { region: 'depths',   cx: -4,  cz: -5.5, dist: 27.0, lighting: 'subterranean_blue', weather: 'spores', interior: false },
-  tsathArena:      { region: 'depths',   cx: -4,  cz: 16.5, dist: 23.0, lighting: 'subterranean_blue', weather: 'spores', interior: false },
+  depths:          { region: 'depths',   cx: -4,  cz: -4,   dist: 28.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  knyanEntry:      { region: 'depths',   cx: -31, cz: 2.0,  dist: 22.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  tsathCity:       { region: 'depths',   cx: -4,  cz: -5.5, dist: 27.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  tsathArena:      { region: 'depths',   cx: -4,  cz: 16.5, dist: 23.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
   yothWasteland:   { region: 'depths',   cx: 26,  cz: 5.5,  dist: 24.0, lighting: 'yoth_crimson',      weather: 'ash',    interior: false },
   nkaiTemple:      { region: 'depths',   cx: 33,  cz: -10,  dist: 23.0, lighting: 'yoth_crimson',      weather: 'ash',    interior: false },
 

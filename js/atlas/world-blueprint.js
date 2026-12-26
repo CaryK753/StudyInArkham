@@ -90,7 +90,7 @@ export const LIGHTING_MOODS = {
     hemiSky: 0x58d2e0, hemiGround: 0x101c26, hemiInt: 0.92,
     keyColor: 0x88f4e8, keyInt: 1.78, keyPos: [22, 36, 18],
     rimColor: 0x3b9ab6, rimInt: 0.95,
-    weather: 'spores',
+    weather: 'none',
   },
   yoth_crimson: {
     bg: 0x1c0b0e, fog: 0x260f14,
