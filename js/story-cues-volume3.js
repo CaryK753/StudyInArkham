@@ -153,7 +153,7 @@ window.STORY_CHAPTERS_VOL3 = [
   },
   {
     id: '3.14', name: '深夜群星', title: '3.14 · 深夜群星',
-    stage: { bg: 'hospital', bgm: 'gymnopedie_no1', location: '江海医院 · 病房休养' },
+    stage: { bg: 'jianghai_ward', bgm: 'gymnopedie_no1', location: '江海医院 · 病房休养' },
     cues: [
       ['此时的病房里弥漫着莫名紧张的气氛', { bgm: 'threshold', location: '江海医院 · 精神分析' }],
       ['深夜，住院部的天台上', { bg: 'jianghai_roof', bgm: 'dreamy_flashback', location: '江海医院 · 住院部天台' }],
