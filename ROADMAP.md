@@ -1,12 +1,13 @@
 ## 接手复核记录
 
 - 六卷共 110 篇，前两卷保留已有对白表。后四卷已接入书架、卷首、地图与正文，仍在校对。卷三至六的地图地点和出场队伍是初排，章节锚点和专属美术仍需精修。
-- 第二卷卡特公馆线（2.9–2.12）的背景与 CG 时机已精修；2.13 开头接入犹格·索托斯头像（`assets/portraits/yog-sothoth.webp`）与专属宇宙背景（`assets/bg/bg-yog-cosmos.webp`）。第三卷仍保持 `upcoming` 锁定，路线图所列第三卷立绘/换装、背景、CG 与道具已补齐并登记。
-- 第三卷演出预排完成一轮精修：15 篇逐句重排场景/配乐/音效/闪回/剧场排版（清除不存在的 `eldritch_horizon` 配乐引用），新增 7 张专属背景并接入冬装、昆扬礼服、信徒异化形态与 3 张 CG、3 件道具；第三卷仍保持 `upcoming` 锁定。
+- 第二卷卡特公馆线（2.9–2.12）的背景与 CG 时机已精修；2.13 开头接入犹格·索托斯头像（`assets/portraits/yog-sothoth.webp`）与专属宇宙背景（`assets/bg/bg-yog-cosmos.webp`）。路线图所列第三卷立绘/换装、背景、CG 与道具已补齐并登记，第三卷现已开放游玩。
+- 第三卷演出预排完成一轮精修：15 篇逐句重排场景/配乐/音效/闪回/剧场排版（清除不存在的 `eldritch_horizon` 配乐引用），新增 7 张专属背景并接入冬装、昆扬礼服、信徒异化形态与 3 张 CG、3 件道具；第三卷现已开放游玩。
 - 美术第二轮补充：第三卷 7 名角色头像由 SVG 占位换为正式绘制（吉因阿耿、纳尔逊·皮克曼、管家、奔牛、蛇人、顾玄寒、天选者系统），新增 4 套角色状态服设、2 张背景（宾格镇/昆扬列车）、2 张 CG（兰·提戈斯/奈亚黑袍人）与 1 件道具；并为第四至六卷补入 3 张背景、3 张 CG、4 件道具的已完成素材。
 - 第三轮精修：补充 13 首公共领域配乐与 12 个 CC0 音效；新增 `arcane` / `omen` / `echo` / `fire` / `rift` / `quake` / `system` / `flash` 全屏特效与 `snow` / `embers` / `mist` / `bubbles` 粒子；校准第三卷发言归属（3.2 奈亚来信改旁白、3.9 李华独白、3.8/3.10/3.11/3.13 银黑意识、间章档案批注）并统一 3.10–3.13 邵杨深夜状态。
-- 第四轮精修（第三卷）：补齐 15 篇音效节拍与道具焦点（折刀/通行证/护身符按动作页出现）；3.3 初见撒托城、3.4 时间倒回、间章警局案卷分别接入 `epilogue` / `dream` / `dossier` 剧场排版；3.13 破晓改 `gymnopedie_no1`、起火转 `anguish` 并加晨光 `flash`；新增专属背景 `bg-gallery-clock.webp` 江海艺术馆时间展厅，替换 3.11 后半与 3.12–3.13 对正厅背景的复用。- 第四轮精修（第三卷）：补齐 15 篇音效节拍与道具焦点（折刀/通行证/护身符按动作页出现）；3.3 初见撒托城、3.4 时间倒回、间章警局案卷分别接入 `epilogue` / `dream` / `dossier` 剧场排版；3.13 破晓改 `gymnopedie_no1`、起火转 `anguish` 并加晨光 `flash`；新增专属背景 `bg-gallery-clock.webp` 江海艺术馆时间展厅，替换 3.11 后半与 3.12–3.13 对正厅背景的复用。
+- 第四轮精修（第三卷）：补齐 15 篇音效节拍与道具焦点（折刀/通行证/护身符按动作页出现）；3.3 初见撒托城、3.4 时间倒回、间章警局案卷分别接入 `epilogue` / `dream` / `dossier` 剧场排版；3.13 破晓改 `gymnopedie_no1`、起火转 `anguish` 并加晨光 `flash`；新增专属背景 `bg-gallery-clock.webp` 江海艺术馆时间展厅，替换 3.11 后半与 3.12–3.13 对正厅背景的复用。
 - 第五轮精修（第三卷）：新增 `bg-train-wreck.webp` 脱轨列车昏暗车厢、`bg-train-washroom.webp` 盥洗室（3.4 全章与 3.5 让醒来的车厢段不再复用荒原外景）、`bg-jianghai-teahouse.webp` 车站旁茶餐厅（3.9 两日前回忆，街头段另用 `jianghai_winter`）、`bg-jianghai-ward.webp` 江海医院单人病房（3.14 全章不再借用第二卷圣玛丽医院背景）。
+- 第六轮精修与解锁（第三卷）：新增 `bg-gallery-dark.webp` 断电深夜正厅（3.10 全章）、`bg-security-room.webp` 午夜监控室（间章监控记录）、`bg-surface-night.webp` 星夜荒原（3.8 离开昆扬重返地面）；3.1 结尾回寝室改用 `dorm`。`volumes.js` 将第三卷置为 `playable`、`register-volumes.js` 仅锁定第四至第六卷，书架第三卷卡片改为可进入沙盘。
 - 后四卷保留未署名引语和待核实归属，含书名、反讽用语及嵌套引文。运行 `node tools/export-story.cjs` 校验文本回拼、演员、镜头和资源，最后一列为待核页数。指定独立输出目录可生成六卷 JSON 和素材表。
 - 已接入四名角色、五种异态、八张背景和四张 CG。角色姓名、素材路径以原作 main 和实际注册表为准。
 - 31 首配乐已转为 96 kbps（新增 13 首 Kevin MacLeod CC BY 4.0 曲目）。36 个 WAV 音效可解码（新增 12 个 ESC-50 CC0 音效），授权分别见 CC0 与公共领域署名记录。
@@ -16,7 +17,7 @@
 
 > 最后更新：2026-12-26  
 > 适用对象：后续接手的开发者 / AI Agent  
-> 核心红线：**严格仅改编原著 `main` 分支（`/Users/cary/Desktop/文章/akam`，项目内替身 `akam的替身`），严禁读取 `fanfic/*` 二创分支。第三至第六卷在完成逐句精修前保持 `upcoming` 锁定状态。**
+> 核心红线：**严格仅改编原著 `main` 分支（`/Users/cary/Desktop/文章/akam`，项目内替身 `akam的替身`），严禁读取 `fanfic/*` 二创分支。第四至第六卷在完成逐句精修前保持 `upcoming` 锁定状态（第一卷至第三卷已开放游玩）。**
 
 ---
 
@@ -24,7 +25,7 @@
 
 | 模块 | 当前状态 | 关键指标 / 说明 |
 | :--- | :--- | :--- |
-| **可玩剧情范围** | 第一卷（`1.1`–`1.13`）+ 第二卷（`2.1`–`2.16` + `2.interlude`）共 **30 篇** | 全量 **6,155 个演出节点**；原文导航尾注已彻底清理 |
+| **可玩剧情范围** | 第一卷（`1.1`–`1.13`）+ 第二卷（`2.1`–`2.16` + `2.interlude`）+ 第三卷（`3.1`–`3.14` + `3.interlude40`）共 **45 篇** | 全量 **8,400 个演出节点**；原文导航尾注已彻底清理 |
 | **精确对白归属** | 两卷均采用**逐句原文通读精确 UTF-16 偏移表** | 第一卷 `js/volume-speakers.js` + 第二卷 `js/volume2-speakers.js`（2,164 句对白 / 22 位说话人 / 0 启发式猜词 / 0 偏移错位） |
 | **舞台动态出场** | 第二卷接入 `refineVol2Cast()` 分场景动态裁剪 | 自动按 `————` 与场景切换刷新出场人物；0 提前站场、0 长期僵立 |
 | **多形态角色架构** | 已在 `characters.js` / `live2d.js` / `engine.js` 实装 `forms` | 支持查理（食尸鬼血脉）、丹（廷达罗斯异化）、史都华（修格斯异变）、格蕾（伊斯共鸣）；含独立立绘热插拔与实时绘画级气场渲染 |
@@ -89,7 +90,7 @@
   - 评估在第一卷 `1.2` 高空深渊梦境、`1.4` 档案馆旧印爆发、`1.7` 午夜饥饿独白中引入 `dream` / `impact` / `arcane`。
 - [x] **公共领域配乐、音效与演出特效扩展**：新增 13 首 Kevin MacLeod（CC BY 4.0）配乐、12 个 ESC-50（CC0）音效，扩展 `SceneEffects`（`arcane` / `omen` / `echo` / `fire` / `rift` / `quake` / `system` / `flash`）与粒子模式（`snow` / `embers` / `mist` / `bubbles`），并接入第三卷场景。
 - [ ] **第二卷精细情绪与特效标注**：在 `js/story-dialogue.js` 的 `utterances` 中为第二卷高潮对白（`2.5` 酒吧对峙、`2.10` 卡特公馆混战、`2.13` 守秘人揭秘）补充逐句情绪（`shock` / `angry` / `uneasy` / `happy`）与音效微调。
-- [ ] **第三卷《寒假生活》精修**与 **第四至第六卷筹备**（第四至第六卷保持 `upcoming` 锁定）：
+- [x] **第三卷《寒假生活》精修完成并开放游玩**；- [ ] **第四至第六卷筹备**（第四至第六卷保持 `upcoming` 锁定）：
   - [x] 无中文纯艺术书架封面 `III`–`VI` 与 6 卷专属开场动画（SVG + Canvas + 主题 BGM）已就绪；
   - [x] **7 座后续卷核心 3D 沙盘区域与室内剖面**已建成：
     - `depths`（`48×36`，`subterranean_blue`）：第三/六卷深地昆扬撒托城三层黑玄武岩神殿、荧光地下冥河、石桥、晶簇与石笋；
@@ -109,7 +110,7 @@
 
 | 卷次 / 篇幅 | 新增角色立绘与形态 (`assets/sprites/`) | 新增场景背景 (`assets/bg/`) | 规划关键事件 CG (`assets/cg/`) | 关键物品道具 (`assets/props/`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **第三卷《寒假生活》**<br>（`3.1`–`3.14` + `3.interlude40`，共 15 篇，暂保持 `upcoming` 锁定） | • ✅ `yan-liang-profile.webp` **闫良**（已接入）<br>• ✅ 邵杨第三卷已接入剧情态换装（`heart` 银黑同化、`tired`、`ward` 病号服）<br>• ✅ `li-hua-profile.webp` **李华**、`jean-profile.webp` **让·雅布**、`lin-xian-profile.webp` **林娴**（均已登记进 `CHARACTERS`）<br>• ✅ 角色头像 7 张：`gien-agen.webp` 吉因阿耿、`nelson-pickman.webp` 纳尔逊·皮克曼、`pickman-butler.webp` 管家、`benniu.webp` 奔牛、`serpent-man.webp` 蛇人、`gu-xuanhan.webp` 顾玄寒、`system.webp` 天选者系统（替换原 SVG 占位）<br>• ✅ 特殊服设：`shao-winter.webp` / `charlie-winter.webp` / `grace-winter.webp`（冬装大衣态）、`ann-knyan.webp`（昆扬礼服）/ `ann-explorer.webp`（探险装）、`yan-liang-cultist.webp`（兰·提戈斯信徒异化态）、`ann-winter.webp`（安·冬装）、`lin-xian-home.webp`（林娴·居家便装）、`li-hua-worn.webp`（李华·火场战损）、`jean-resonance.webp`（让·柱神余晖），作为 `forms` 登记，并已接入第三卷演出（冬装用于 3.1/3.9，安在 3.2 用探险装、3.3/3.7/3.8 用昆扬礼服，闫良信徒异化态用于 3.11–3.13） | • ✅ `bg-knyan-tsath.webp` 昆扬撒托城地下荧光大街与神殿<br>• ✅ `bg-miskatonic-winter.webp` 冬雪夜密大钟楼庭院<br>• ✅ `bg-art-gallery.webp` 深夜江海艺术馆展厅<br>• ✅ `bg-pickman-manor.webp` 皮克曼庄园会客室（留声机与肖像画）、`bg-jianghai-station.webp` 冬雪江海火车站、`bg-jianghai-winter.webp` 冬夜江海老街烧烤摊<br>• ✅ `bg-pickman-hall.webp` 皮克曼庄园正厅、`bg-yoth-wasteland.webp` 幽嘶红光荒原（坠毁列车）、`bg-nkai-temple.webp` 恩凯黑玄武岩神庙、`bg-tsath-arena.webp` 撒托斗兽场、`bg-tsath-palace.webp` 撒托王城客房、`bg-tsath-council.webp` 最高议会厅、`bg-jianghai-roof.webp` 江海医院星空天台、`bg-binger-town.webp` 宾格镇红土小街、`bg-knyan-train.webp` 昆扬地下蒸汽列车包厢、`bg-gallery-clock.webp` 江海艺术馆时间展厅（3.11–3.13）、`bg-train-wreck.webp` 脱轨列车车厢、`bg-train-washroom.webp` 列车盥洗室、`bg-jianghai-teahouse.webp` 江海茶餐厅、`bg-jianghai-ward.webp` 江海医院病房（3.4/3.5/3.9/3.14） | • ✅ `cg-3-gallery-anomaly.webp` 深夜艺术馆座钟与液态金属异变（已用于 3.13 结尾）、`cg-3-lang-tergos.webp` 象牙王座上的兰·提戈斯（3.11）、`cg-3-nyarlathotep.webp` 火场黑袍人（3.13）<br>• ✅ `cg-3-tsath-vista.webp` 深入地底初见撒托城全景、`cg-3-nkai-rift.webp` 恩凯祭坛时空裂隙（均已登记进 `storyIllustrations`） | • ✅ `prop-knyan-coin.webp` 昆扬青铜古币（章鱼头铸币）<br>• ✅ `prop-nyarlathotep-knife.webp` 奈亚拉托提普折刀<br>• ✅ `prop-talisman.webp` 玄君护身符箓、`prop-knyan-pass.webp` 昆扬青铜通行证（均已登记进 `storyProps`） |
+| **第三卷《寒假生活》**<br>（`3.1`–`3.14` + `3.interlude40`，共 15 篇，已开放游玩） | • ✅ `yan-liang-profile.webp` **闫良**（已接入）<br>• ✅ 邵杨第三卷已接入剧情态换装（`heart` 银黑同化、`tired`、`ward` 病号服）<br>• ✅ `li-hua-profile.webp` **李华**、`jean-profile.webp` **让·雅布**、`lin-xian-profile.webp` **林娴**（均已登记进 `CHARACTERS`）<br>• ✅ 角色头像 7 张：`gien-agen.webp` 吉因阿耿、`nelson-pickman.webp` 纳尔逊·皮克曼、`pickman-butler.webp` 管家、`benniu.webp` 奔牛、`serpent-man.webp` 蛇人、`gu-xuanhan.webp` 顾玄寒、`system.webp` 天选者系统（替换原 SVG 占位）<br>• ✅ 特殊服设：`shao-winter.webp` / `charlie-winter.webp` / `grace-winter.webp`（冬装大衣态）、`ann-knyan.webp`（昆扬礼服）/ `ann-explorer.webp`（探险装）、`yan-liang-cultist.webp`（兰·提戈斯信徒异化态）、`ann-winter.webp`（安·冬装）、`lin-xian-home.webp`（林娴·居家便装）、`li-hua-worn.webp`（李华·火场战损）、`jean-resonance.webp`（让·柱神余晖），作为 `forms` 登记，并已接入第三卷演出（冬装用于 3.1/3.9，安在 3.2 用探险装、3.3/3.7/3.8 用昆扬礼服，闫良信徒异化态用于 3.11–3.13） | • ✅ `bg-knyan-tsath.webp` 昆扬撒托城地下荧光大街与神殿<br>• ✅ `bg-miskatonic-winter.webp` 冬雪夜密大钟楼庭院<br>• ✅ `bg-art-gallery.webp` 深夜江海艺术馆展厅<br>• ✅ `bg-pickman-manor.webp` 皮克曼庄园会客室（留声机与肖像画）、`bg-jianghai-station.webp` 冬雪江海火车站、`bg-jianghai-winter.webp` 冬夜江海老街烧烤摊<br>• ✅ `bg-pickman-hall.webp` 皮克曼庄园正厅、`bg-yoth-wasteland.webp` 幽嘶红光荒原（坠毁列车）、`bg-nkai-temple.webp` 恩凯黑玄武岩神庙、`bg-tsath-arena.webp` 撒托斗兽场、`bg-tsath-palace.webp` 撒托王城客房、`bg-tsath-council.webp` 最高议会厅、`bg-jianghai-roof.webp` 江海医院星空天台、`bg-binger-town.webp` 宾格镇红土小街、`bg-knyan-train.webp` 昆扬地下蒸汽列车包厢、`bg-gallery-clock.webp` 江海艺术馆时间展厅（3.11–3.13）、`bg-train-wreck.webp` 脱轨列车车厢、`bg-train-washroom.webp` 列车盥洗室、`bg-jianghai-teahouse.webp` 江海茶餐厅、`bg-jianghai-ward.webp` 江海医院病房（3.4/3.5/3.9/3.14）、`bg-gallery-dark.webp` 断电正厅（3.10）、`bg-security-room.webp` 午夜监控室（间章）、`bg-surface-night.webp` 归途星夜荒原（3.8） | • ✅ `cg-3-gallery-anomaly.webp` 深夜艺术馆座钟与液态金属异变（已用于 3.13 结尾）、`cg-3-lang-tergos.webp` 象牙王座上的兰·提戈斯（3.11）、`cg-3-nyarlathotep.webp` 火场黑袍人（3.13）<br>• ✅ `cg-3-tsath-vista.webp` 深入地底初见撒托城全景、`cg-3-nkai-rift.webp` 恩凯祭坛时空裂隙（均已登记进 `storyIllustrations`） | • ✅ `prop-knyan-coin.webp` 昆扬青铜古币（章鱼头铸币）<br>• ✅ `prop-nyarlathotep-knife.webp` 奈亚拉托提普折刀<br>• ✅ `prop-talisman.webp` 玄君护身符箓、`prop-knyan-pass.webp` 昆扬青铜通行证（均已登记进 `storyProps`） |
 | **第四卷《他来自白垩纪》**<br>（`4.1`–`4.28` + 3 篇番外/间章，共 31 篇） | 复用格蕾（含已就绪的 `grace-yith.webp` 伊斯共鸣态）、查理、戴尔、约书亚、史都华；按需评估补齐 **白垩纪学者/伊斯实验袍形态** | • ✅ `bg-pnakotus-library.webp` 白垩纪纳克特大图书馆宏景<br>• `bg-pnakotus-citadel.webp` 白垩纪纳克特砂岩巨城<br>• ✅ `bg-yith-chamber.webp` 伊斯精神交换仪室<br>• ✅ `bg-salem-1692.webp` 1692 年塞勒姆木屋夜雨古镇（已接入 4.23） | • `cg-4-pnakotus-sunset.webp` 白垩纪巨蕨荒原与纳克特大图书馆落日<br>• ✅ `cg-4-yith-conclave.webp` 伊斯伟大种族圆锥体群像与时间光环<br>• `cg-4-salem-trial.webp` 1692 塞勒姆火把夜影回溯 | • ✅ `prop-yith-tablet.webp` 伊斯金属时间刻板<br>• `prop-pnakotic-manuscript.webp` 《纳克特抄本》残页 |
 | **第五卷《清凉一夏》**<br>（`5.1`–`5.12` + `5.interlude86` + `5.break`，共 14 篇） | **炎国篇全新立绘（替换 `extra.svg` 占位）**：<br>• ✅ `shao-tang-profile.webp` **邵堂**<br>• ✅ `shen-shan-profile.webp` **沈山**<br>• `yan-liang-profile.webp` **闫良**<br>• `leader-li-profile.webp` **李组（李华）** | • ✅ `bg-cangshan-temple.webp` 苍山云雾山门、古观与瀑布<br>• `bg-jianghai-summer.webp` 炎国夏日江海街景与梧桐蝉鸣<br>• `bg-jianghai-uni.webp` 江海大学夏日林荫道/实验室 | • ✅ `cg-5-cangshan-mist.webp` 苍山云雾瀑布与古观遇险<br>• `cg-5-jianghai-incident.webp` 江海大学暑夜异变现场 | • ✅ `prop-cangshan-talisman.webp` 苍山旧木符/调查徽记<br>• `prop-summer-dossier.webp` 炎国特别调查档案袋 |
 | **第六卷《猫与死灵之书》**<br>（`6.1`–`6.16.alt` + 3 篇番外/NE1，共 20 篇） | 复用核心主角团（邵杨、查理、戴尔、格蕾、约书亚）；规划 **终章梦境态/黑猫同行特写立绘** | • ✅ `bg-abyss-wreck-deck.webp` 幽蓝海底沉船残骸与船长室<br>• `bg-abyss-captain-cabin.webp` 沉船船长室与幽紫法阵<br>• `bg-sea-cavern.webp` 深海荧光洞窟<br>• ✅ `bg-dreamlands-moon.webp` 幻梦境残月石阶与猫群荒原 | • ✅ `cg-6-necronomicon-wreck.webp` 海底船长室初见《死灵之书》幽紫裂隙<br>• `cg-6-dreamlands-cats.webp` 幻梦境残月下的猫群与归途<br>• `cg-6-finale-choice.webp` 终章双结局（正篇 / NE1）关键定格 | • ✅ `prop-necronomicon.webp` 铁扣皮面《死灵之书》<br>• ✅ `prop-abyss-compass.webp` 深海锈蚀黄铜罗盘 |

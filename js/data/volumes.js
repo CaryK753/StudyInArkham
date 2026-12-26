@@ -49,7 +49,7 @@ window.NOVEL_VOLUMES = [
     title: '寒假生活',
     displayTitle: '第三卷 · 寒假生活',
     cover: 'assets/volume-three.webp',
-    status: 'upcoming',
+    status: 'playable',
     openingKey: 'vol3',
     firstChapterId: '3.1',
     subtitle: '原著第三卷 · 3.1–3.14 与幕间全文演出',

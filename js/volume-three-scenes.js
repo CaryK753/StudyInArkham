@@ -12,6 +12,9 @@ Object.assign(window.BACKGROUNDS, {
   train_washroom: { label: '脱轨列车 · 盥洗室', src: 'assets/bg/bg-train-washroom.webp', particle: 'mist' },
   jianghai_teahouse: { label: '江海 · 车站旁茶餐厅', src: 'assets/bg/bg-jianghai-teahouse.webp', particle: 'dust' },
   jianghai_ward: { label: '江海医院 · 病房', src: 'assets/bg/bg-jianghai-ward.webp', particle: 'dust' },
+  gallery_dark: { label: '江海艺术馆 · 断电正厅', src: 'assets/bg/bg-gallery-dark.webp', particle: 'dust' },
+  security_room: { label: '江海艺术馆 · 午夜监控室', src: 'assets/bg/bg-security-room.webp', particle: 'dust' },
+  surface_night: { label: '归途 · 星夜荒原', src: 'assets/bg/bg-surface-night.webp', particle: 'mist' },
 });
 
 // 复用既有场景的粒子氛围：车站落雪、老街烤串飞灰、梦境星海气泡。

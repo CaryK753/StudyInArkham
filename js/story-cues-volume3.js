@@ -1,5 +1,5 @@
 // 第三卷《寒假生活》全 15 篇多场景精细演出队列（bg / bgm / location / cutaway / flashback / cinema）
-// 第三卷仍保持 upcoming 锁定；本文件先完成解锁前的逐句演出预排。
+// 第三卷已开放游玩，逐句演出队列与场景/配乐/音效/道具焦点按原文分页落点。
 window.STORY_CHAPTERS_VOL3 = [
   {
     id: '3.1', name: '皮克曼的邀约', title: '3.1 · 皮克曼的邀约',
@@ -12,6 +12,7 @@ window.STORY_CHAPTERS_VOL3 = [
       ['“欸？人呢？”', { sfx: 'hinge' }],
       ['邵杨一脸凝重地从会客室里出来的时候', { bg: 'pickman_hall', bgm: 'noir_investigation', location: '皮克曼庄园 · 会客室外' }],
       ['前往皮克曼家的拜访只不过是个插曲', { bg: 'library', bgm: 'eastern_thought', location: '密大 · 奥恩图书馆' }],
+      ['这天，邵杨正在寝室里收拾行李', { bg: 'dorm', bgm: 'mystery_campus', location: '密大 · 男生宿舍' }],
     ],
     key: 'winterCampus', serial: 31,
   },
@@ -84,7 +85,7 @@ window.STORY_CHAPTERS_VOL3 = [
     cues: [
       ['“让身上带有恩凯的气息', { bg: 'tsath_council', bgm: 'moonlight_hall', location: '撒托 · 最高议会厅' }],
       ['回去的路上，两人都没有说话', { bg: 'tsath_palace', bgm: 'dreamy_flashback', location: '撒托 · 邵杨住处' }],
-      ['邵杨没有在昆扬多做停留', { bg: 'car', bgm: 'mystery_campus', location: '归国途中 · 重返地面' }],
+      ['邵杨没有在昆扬多做停留', { bg: 'surface_night', bgm: 'mystery_campus', location: '归途 · 星夜荒原' }],
       ['江海车站的盥洗室内', { bg: 'jianghai_station', bgm: 'eastern_thought', location: '炎国 · 江海火车站' }],
     ],
     key: 'tsathCity', serial: 38,
@@ -105,16 +106,16 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'archive', bgm: 'noir_investigation', location: '回收记录 · 闫良邮箱' },
     cues: [
       ['（回收自江海市警局记录）', { bg: 'archive', bgm: 'noir_investigation', location: '江海市警局 · 1230 失踪案卷', cinema: { style: 'dossier', kicker: '江海市警局 · 1230 失踪案卷' } }],
-      ['（回收自江海艺术馆监控记录）', { bg: 'art_gallery', bgm: 'night_prowl', location: '江海艺术馆 · 午夜监控室', cinema: null }],
+      ['（回收自江海艺术馆监控记录）', { bg: 'security_room', bgm: 'night_prowl', location: '江海艺术馆 · 午夜监控室', cinema: null }],
       ['（来源未知）', { bg: 'dream', bgm: 'anguish', location: '来源未知 · 天选者系统日志' }],
     ],
     key: 'jianghaiGallery', serial: 40,
   },
   {
     id: '3.10', name: '蜡像馆之夜', title: '3.10 · 蜡像馆之夜',
-    stage: { bg: 'art_gallery', bgm: 'ossuary_rest', location: '江海艺术馆 · 深夜正厅' },
+    stage: { bg: 'gallery_dark', bgm: 'ossuary_rest', location: '江海艺术馆 · 深夜正厅' },
     cues: [
-      ['邵杨有些发愁地看着眼前被他捆起来的老闫', { bg: 'art_gallery', bgm: 'sneaky_snitch', location: '江海艺术馆 · 正厅' }],
+      ['邵杨有些发愁地看着眼前被他捆起来的老闫', { bg: 'gallery_dark', bgm: 'sneaky_snitch', location: '江海艺术馆 · 断电正厅' }],
       ['“哨子，你已经发现了吧？”', { bgm: 'anguish', location: '江海艺术馆 · 正厅' }],
     ],
     key: 'jianghaiGallery', serial: 41,
