@@ -1,4 +1,4 @@
-import {block,cluster, drum, orb, brass, jade, chalk, beam, ink, oxblood} from './models.js?v=20261226g';
+import {block,cluster, drum, orb, brass, jade, chalk, beam, ink, oxblood} from './models.js?v=20261228h';
 import {deck,furnish} from './furnishings.js';
 
 // 同一栋楼的地图锚点和室内陈设读取同一份平面图。门厅的完好和坍塌状态共用地板。

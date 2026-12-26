@@ -57,30 +57,31 @@
 
 ## 三、待办事项清单（ROADMAP）
 
-### P0 · 图像生成配额恢复后优先补齐的美术资源
+### P0 · 美术资源补齐
 
 > 说明：生成新立绘或事件 CG 前**务必先核对原著 `main:02-人物/` 设定，并将既有角色立绘作为视觉参考图传入**，统一采用《重返未来：1999》伪厚涂写实画风；立绘采用纯白/纯中灰棚拍背景抠图后转 RGBA WebP（`quality=90+`）并在 `js/characters.js` 校准 `face` / `avatar` 坐标。
 
-#### 0. 待配额恢复后重绘：让·雅布兽形伊莫比合改造系列（2026-12-26 配额耗尽暂缓）
-- [ ] **让·雅布 · 兽形伊莫比合常态立绘** → `assets/sprites/jean-imobihuo.webp`
+#### 0. 让·雅布兽形伊莫比合改造系列（已重绘并接入）
+- [x] **让·雅布 · 兽形伊莫比合常态立绘** → `assets/sprites/jean-imobihuo.webp`
   - **必须参考既有立绘** `assets/sprites/jean-profile.webp`：保留原立绘的橄榄灰/青铜调昆扬肤色、短黑碎发、锐利眉形与琥珀金瞳（改为失神空洞态），杜绝偏欧化棕发白皮。
   - **改造造型**：接近兽形的夸张佝偻体态，背部与双肩铆接青铜带刺机械骨架，双臂整体替换为粗大畸长的斑驳青铜/黑铁兽爪机械前肢与活塞连杆，残破蓝金昆扬衣襟下露出瘦削伤痕躯干。
-- [ ] **让·雅布 · 兽形伊莫比合绷带态立绘** → `assets/sprites/jean-imobihuo-bandaged.webp`
+- [x] **让·雅布 · 兽形伊莫比合绷带态立绘** → `assets/sprites/jean-imobihuo-bandaged.webp`
   - 与上条保持完全一致的面容（参考 `jean-profile.webp`）与兽形机械改造轮廓，在躯干、颈部、机械接口与额头缠绕渗血粗麻绷带。
-- [ ] **撒托斗兽场掀盔 CG（让 vs 另一具伊莫比合）** → `assets/cg/jean-unmask.webp`
+- [x] **撒托斗兽场掀盔 CG（让 vs 另一具伊莫比合）** → `assets/cg/jean-unmask.webp`
   - 让的面容、短黑碎发与橄榄灰肤色严格对齐 `assets/sprites/jean-profile.webp`，身体为夸张兽形伊莫比合；
   - **关键修正**：斗兽场中拎起让并掀飞其古典铁头盔的对手改为**另一具更庞大的重装机械改造伊莫比合**（而非有角猿猴兽形怪物）。
-- [ ] **第四卷《他来自白垩纪》美术、配乐与音效需求总表（待配额恢复后按批次制作）**
+- [ ] **第四卷《他来自白垩纪》美术、配乐与音效需求总表（主要人物与场景已接入，服装状态继续细化）**
   - **画风约束**：所有立绘、形态变体、背景、道具**及事件 CG** 须严格遵守 [README.md](README.md) 与 [STYLE_GUIDE_R1999.md](STYLE_GUIDE_R1999.md)（《重返未来：1999》伪厚涂写实画风，强制传入既有立绘/背景作为视觉参考图，严禁脱离既有设计）。
-  - **新增角色立绘与头像（`assets/sprites/` / `assets/portraits/`）**：
-    - `yith_1219`（伊斯 · 1219，大图书馆学者）、`yith_1925`（伊斯 · 1925，科考同行伙伴，圆锥体躯干与多触须机械工具特征）
-    - `yith_shao`（注册名：**邵杨 · 1219**）：必须基于既有 `assets/sprites/shao-academy.webp` 重绘独立新立绘（严禁用滤镜敷衍），外貌/发型/校服与邵杨常态高度一致，但神态更克制冷静、少活泼开朗感。
-    - `cotton_mather`（小柯顿·马瑟，1692 塞勒姆青年牧师）、`keziah`（凯夏·梅森，1692 女巫）、`oberon`（奥伯伦·詹金，教团祭司）、`brown_jenkin`（布朗·詹金，人面鼠妖）
-    - `jensen`（简森·德雷克，密大高年级学生）、`xiaowei`（维莱娜/小维）、`taxi_driver`（马瑟先生 · 出租车司机）、`freeborn`（弗利伯恩教授）
-    - `elder_thing`（古老者，桶形星首海星辐射对称体）、`flying_polyp`（飞天水螅，半隐形肉质风啸生物）
+  - **新增角色立绘与头像（`assets/sprites/` / `assets/portraits/`，当前用 `extra.svg` 或既有立绘暂代，待配额恢复后独立绘制）**：
+    - `yith_1219`（“伊斯1219”，圆锥体暂共用 `yith-cone.webp`）、`yith_1925`（伊斯1925，圆锥体暂共用 `yith-cone.webp`）、`yith_1096`（伊斯1096）、`yith_admin`（纳克特管理者）、`yith_soldier`（伊斯士兵）、`yith_broadcast`（纳克特广播）
+    - `yith_shao`（注册名：**“伊斯1219”**，自 `4.19 @3602` 格蕾揭穿后即刻切为 `伊斯1925`）：必须基于既有 `assets/sprites/shao-academy.webp` 重绘独立新立绘（严禁用滤镜敷衍），外貌/发型/校服与邵杨常态高度一致，但神态更克制冷静、少活泼开朗感。
+    - `cotton_mather`（小柯顿·马瑟，1692 塞勒姆青年牧师）、`salem_mather`（马瑟大人，1692）、`salem_guard`（塞勒姆警卫）、`keziah`（凯夏·梅森，1692 女巫）、`black_man`（黑皮肤的男人，奈亚化身）、`oberon`（奥伯伦·詹金，教团祭司）、`brown_jenkin`（布朗·詹金，人面鼠妖）、`simon_doyle`（西蒙·道尔，银黑蛇龙低语）
+    - `jensen`（简森·德雷克，密大高年级学生）、`xiaowei`（维莱娜/小维）、`mazurewicz`（马祖尔维奇）、`ellie`（艾莉·德斯罗切斯）、`wilmarth`（威尔玛斯教授）、`miskatonic_boy`（后桌男生）、`dark_voice`（黑暗中的声音）、`outsider`（1935 澳洲神秘男子）、`ancient_girl`（苍山女孩）、`taxi_driver`（马瑟先生 · 出租车司机）、`freeborn`（弗利伯恩教授）
+    - `elder_thing`（古老者，桶形星首海星辐射对称体）、`shoggoth`（修格斯/修叽）、`flying_polyp`（飞天水螅，半隐形肉质风啸生物）
+    - *(已复用既有正式立绘/头像：`younger` 小皮洛森教授、`stewart`、`dan`、`charlie`、`grace`、`joshua`、`annie`、`hills`、`dexter`、`dyer`、`li_hua`、`lin_xian`、`ann`)*
   - **新增场景背景（`assets/bg/`，16:9 WebP）**：
-    - 白垩纪线：`bg-pnakotus-citadel.webp`（纳克特砂岩巨城与黑玄武岩高塔全景）、`bg-gondwana-coast.webp`（一亿年前冈瓦纳/澳洲与南极海岸丛林）、`bg-polyp-ruins.webp`（飞天水螅封锁的地下玄武岩裂隙）
-    - 现代与 1692 线：`bg-meadow-hill.webp`（阿卡姆北郊草甸山、溪谷白石与五朔节石阵）、`bg-exhibition-hall.webp`（五朔节展览馆毒尘战厅）、`bg-witch-house-1692.webp`（1692 魔女之屋内部）
+    - 白垩纪线：`bg-pnakotus-citadel.webp`（纳克特砂岩巨城与黑玄武岩高塔全景）、`bg-gondwana-coast.webp`（一亿年前冈瓦纳/澳洲与南极海岸丛林）、`bg-polyp-ruins.webp`（飞天水螅封锁的地下玄武岩裂隙）、`bg-elder-city.webp`（古老者星形极地高塔与白雾边界）
+    - 现代与历史线：`bg-meadow-hill.webp`（阿卡姆北郊草甸山、溪谷白石与五朔节石阵）、`bg-exhibition-hall.webp`（五朔节展览馆毒尘战厅）、`bg-salem-prison.webp`（1692 塞勒姆石牢内部）、`bg-australia-1935.webp`（1935 澳洲赤红荒漠废墟）、`bg-ancient-yan-shao.webp`（古代炎国苍州邵家与苍山夜星）
   - **新增事件 CG（`assets/cg/`，16:9 WebP，强制参考既有立绘）**：
     - `cg-4-pnakotus-sunset.webp`（白垩纪落日下初醒纳克特巨城）
     - `cg-4-polyp-ambush.webp`（电击炮撕裂地下裂隙中的飞天水螅）
@@ -88,17 +89,35 @@
     - `cg-4-salem-trial.webp`（1692 塞勒姆火把夜林逃亡与查理退回人形）
     - `cg-4-dan-toxic-dust.webp`（五朔节展览馆中廷达罗斯形态的丹硬抗蓝绿毒尘）
     - `cg-4-1935-ruins.webp`（1935 年澳大利亚遗迹重见天日与时间落幕）
+    - `cg-4-cangshan-promise.webp`（古代炎国苍山夜星下 1925 与小女孩立约）
   - **新增关键道具（`assets/props/`，透明 RGBA WebP）**：
-    - `prop-pnakotic-manuscript.webp`（《纳克特抄本》残页）、`prop-prophecy-sketch.webp`（《邵杨在纳克特》预言素描）、`prop-recording-tape.webp`（简森/1925 跨时空录音磁带）
-  - **新增配乐需求（`assets/bgm/`，优先寻找无版权 / CC BY 4.0 曲目）**：
-    - 白垩纪史前奇观/恢宏氛围曲（替代通用 `cosmic_dread`，用于 `4.4`–`4.6` / `4.9`）
-    - 飞天水螅地底压迫战曲（低频风啸 + 金属颤音，用于 `4.7`–`4.8` / `4.26`）
-    - 1692 塞勒姆阴郁巴洛克/宗教弦乐（用于 `4.16` / `4.23` / `4.25`）
-    - 五朔节草甸山祭祀鼓点与展览馆毒尘战曲（用于 `4.22` / `4.24`）
-  - **新增音效需求（`assets/sfx/`，优先 CC0 公开录音）**：
-    - `yith_swap.wav`（精神交换高频时空谐振）、`lightning_gun.wav`（电击炮充能与电浆爆鸣）
-    - `polyp_whistle.wav`（飞天水螅尖锐怪异风啸）、`toxic_hiss.wav`（毒尘腐蚀滋啦声）
-    - `ritual_drum.wav`（五朔节祭祀低鼓）、`rope_bind.wav`（麻绳捆绑/挣脱声）、`tape_click.wav`（简森/1925 录音机按键起停声）
+    - `prop-pnakotic-manuscript.webp`（《纳克特抄本》残页）、`prop-prophecy-sketch.webp`（《邵杨在纳克特》预言素描）、`prop-recording-tape.webp`（简森/1925 跨时空录音磁带）、`prop-tzetza-bell.webp`（特兹查波特尔银铃）
+  - **配乐与音效（✅ 已完成落地）**：
+    - ✅ 新增 4 首 Kevin MacLeod CC BY 4.0 配乐（`echoes_of_time.mp3`、`unseen_horrors.mp3`、`rites.mp3`、`ancient_rite.mp3`），已转 96 kbps 并登记进 `js/audio.js`、`assets/bgm/ATTRIBUTION.md` 与 `js/story-cues-volume4.js`。
+    - ✅ 新增 7 个原创 CC0 合成音效（`yith_swap.wav`、`lightning_gun.wav`、`polyp_whistle.wav`、`toxic_hiss.wav`、`ritual_drum.wav`、`rope_bind.wav`、`tape_click.wav`），已登记进 `js/audio.js`、`assets/sfx/ATTRIBUTION.md` 与 `js/story-cues-volume4.js`。
+
+#### 第三、四卷本轮接手核验
+
+- [x] 浏览器遍历 4,463 次角色、形态或场景组合切换，未发现页面异常或资源请求失败。
+- [x] 第三卷 25 个、第四卷 51 个停靠点校正默认视角站位，头部和身体射线检查、棋子包围盒重叠检查通过。
+- [x] 让的两种兽形机械改造态及斗兽场掀盔 CG 已重绘并接入原有动作页。
+- [x] 伊斯1219、1096、1925、管理者独立本体图，伊斯邵独立立绘，更新三眼球形头部的沙盘棋子。
+- [x] 新增简森、马瑟、凯夏/卡莎、詹金、古老者、人面鼠等独立头像。4.16 使用卡莎名牌与囚禁中的年轻形象。
+- [x] 修复伊斯邵对白与邵杨身体高亮、口型和身份名牌绑定，保留 4.19 的揭露时点。
+- [x] 新增并登记冈瓦纳湖畔、纳克特巨城、塞勒姆地牢、1935澳洲遗迹、地下裂隙、古老者城、草甸山、毒尘展览厅与古代苍州背景；按原文地点接入。
+- [x] 银铃、跨时空录音道具与电击炮突围、塞勒姆脱险、苍山约定 CG 已接入。
+- [x] 预言画按 4.2 的白色椭球石、十三人、摊开书本与红点重绘，接入 4.2:4577。
+- [x] 新增古代苍州空背景、丹毒尘战、1935遗迹、纳克特落日及新版伊斯群像插图。
+- [x] 伊斯士兵独立装备图已接入；原著未明确描述的次要角色五官和配饰按时代与项目既有画风补绘。
+- [x] 裁除 `assets/props/prop-pnakotic-manuscript.webp` 右侧孤立细白边。
+- [x] 补全第四卷 3 个剩余 `extra.svg` 占位头像（`4.4` `voice` → `night-hunger.webp`、`4.5` `junior_voice` → `v4-miskatonic_boy.webp`、`4.24` `dark_voice` → `v2-shade.webp`）。
+- [x] 实装第四卷幕间专属演出层 `#transmission-layer`：`4.interlude51`（跨时空 `T:`/`R:` 通讯终端 + `ERROR` 故障闪动 + 手记 + 残卷 + 1925 独白）与 `4.interlude58`（简森·德雷克磁带双盘旋转播放机 + `DATA 01`–`DATA 17` 轨号与损坏态）。
+- [x] 本地解封第五卷《清凉一夏》路由与书架入口（`5.4`–`5.6`/`5.interlude86` 接入 `cangshan_temple`，`5.11`–`5.12` 指向 `jianghaiUni` 3D 沙盘）。
+- [ ] **待图像配额恢复后执行（2026-12-26 触发 HTTP 429 `RESOURCE_EXHAUSTED`）**：
+  - 局部修复 `assets/cg/dexter-encounter.webp` 德克斯特左手腕穿入木桌面的穿模问题（其余构图与人物完全保持不变）。
+  - 参考 `assets/portraits/annie.webp` 为**安妮（`annie`）**生成 2:3 透明背景全身/七分身立绘 `assets/sprites/annie-profile.webp`，并注册进 `js/characters.js` 接入 `1.13` / `4.1` / `4.18` / `4.21`。
+- [ ] 配角服装、表情、受伤状态的进一步扩充继续按原文出场推进。
+- [ ] **全局硬规则（长期约束）**：所有已拥有立绘的角色（尤其与主角团关系较深者）在剧情实际出场时必须使用舞台立绘，不得仅展示方形头像；后续需继续排查各卷仅用头像且戏份较重的人物（如安妮、简森、小维、艾莉、卡莎等）并按优先级补绘独立立绘注册进 `window.CHARACTERS`。
 
 #### 1. 第二卷缺失重要人物立绘
 - [x] **哈维·沃尔特斯（`walters`）** → `assets/sprites/walters-profile.webp`
@@ -130,7 +149,7 @@
   - 评估在第一卷 `1.2` 高空深渊梦境、`1.4` 档案馆旧印爆发、`1.7` 午夜饥饿独白中引入 `dream` / `impact` / `arcane`。
 - [x] **公共领域配乐、音效与演出特效扩展**：新增 13 首 Kevin MacLeod（CC BY 4.0）配乐、12 个 ESC-50（CC0）音效，扩展 `SceneEffects`（`arcane` / `omen` / `echo` / `fire` / `rift` / `quake` / `system` / `flash`）与粒子模式（`snow` / `embers` / `mist` / `bubbles`），并接入第三卷场景。
 - [ ] **第二卷精细情绪与特效标注**：在 `js/story-dialogue.js` 的 `utterances` 中为第二卷高潮对白（`2.5` 酒吧对峙、`2.10` 卡特公馆混战、`2.13` 守秘人揭秘）补充逐句情绪（`shock` / `angry` / `uneasy` / `happy`）与音效微调。
-- [x] **第三卷《寒假生活》精修完成并开放游玩**；- [ ] **第四至第六卷筹备**（第四至第六卷保持 `upcoming` 锁定）：
+- [x] **第三卷《寒假生活》精修完成并开放游玩**；- [ ] **第四至第六卷筹备**（第四卷已开放，第五至第六卷保持 `upcoming` 锁定）：
   - [x] 无中文纯艺术书架封面 `III`–`VI` 与 6 卷专属开场动画（SVG + Canvas + 主题 BGM）已就绪；
   - [x] **7 座后续卷核心 3D 沙盘区域与室内剖面**已建成：
     - `depths`（`48×36`，`subterranean_blue`）：第三/六卷深地昆扬撒托城三层黑玄武岩神殿、荧光地下冥河、石桥、晶簇与石笋；

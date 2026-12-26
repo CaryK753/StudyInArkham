@@ -79,8 +79,8 @@ function stagePerformance(p) {
   const {chapterId:id, offset:n} = p;
   const within = ([a,b]) => n >= a && n < b;
   const second = id.startsWith('2.');
+  correctVoice(p);
   if (second) {
-    correctVoice(p);
     if (p.speaker === 'voice' && id === '2.12') p.speaker = 'hunger';
     if (id === '2.12' && n >= 1957) p.cinema = null;
     if (id === '2.13' && n >= 384) p.cinema = null;

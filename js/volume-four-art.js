@@ -1,0 +1,157 @@
+// 单页插图在原文动作位置出现，后页由原有场景队列接续。
+Object.assign(storyIllustrations,{
+  pnakotusSunset:{src:'assets/cg/cg-4-pnakotus-sunset.webp',label:'纳克特 · 白垩纪落日'},
+  polypLair:{src:'assets/bg/bg-polyp-ruins.webp',label:'地下通道 · 飞天水螅'},
+  prophecyPainting:{src:'assets/cg/cg-4-prophecy-painting.webp',label:'预言画 · 溪谷祭祀'},
+  danToxicDust:{src:'assets/cg/cg-4-dan-toxic-dust.webp',label:'展览馆 · 蓝绿结晶'},
+  australianRuins:{src:'assets/cg/cg-4-1935-ruins.webp',label:'澳大利亚 · 1935'},
+  polypAmbush:{src:'assets/cg/cg-4-polyp-ambush.webp',label:'冈瓦纳湖畔 · 电击炮'},
+  salemEscape:{src:'assets/cg/cg-4-salem-trial.webp',label:'塞勒姆 · 林间脱险'},
+  cangshanPromise:{src:'assets/cg/cg-4-cangshan-promise.webp',label:'苍山 · 约定'},
+});
+function volumeFourArt(page) {
+  if(page.chapterId==='4.16' && page.speaker==='keziah') {
+    page.speaker='kasha';
+    page.speakerLabel='卡莎';
+  }
+  const key=page.chapterId+':'+page.offset;
+  const inserts={
+    '4.2:4577':['cutaway','prophecyPainting'],
+    '4.4:2264':['cutaway','pnakotusSunset'],
+    '4.8:321':['cutaway','polypAmbush'],
+    '4.21:3529':['prop','silverBell'],
+    '4.21:6022':['prop','silverBell'],
+    '4.23:6820':['cutaway','danToxicDust'],
+    '4.27:2654':['cutaway','australianRuins'],
+    '4.23:496':['cutaway','salemEscape'],
+    '4.28:5619':['cutaway','cangshanPromise'],
+  };
+  const insert=inserts[key];
+  if(insert){
+    page.prop=page.cutaway=page.cinema=null;
+    page[insert[0]]=insert[1];
+  }
+  if(page.chapterId==='4.27' && page.offset===133) page.cutaway='polypLair';
+  if(page.chapterId==='4.28' && page.offset>=1708 && page.offset<4975) {
+    page.bg='ancient_yan_shao';
+    page.location='古代炎国 · 苍州邵家';
+  }
+  if(page.chapterId==='4.27' && page.offset<2654) {
+    page.bg='pnakotus_citadel';
+    page.location='白垩纪 · 纳克特';
+  }
+  if(page.chapterId==='4.interlude51') {
+    const off=page.offset;
+    const raw=(page.text||'').trim();
+    if(off<2920){
+      const sender=/^T[：:]/.test(raw)?'T':/^R[：:]/.test(raw)?'R':null;
+      let status='ok';
+      let channel=off<320?'通信中 · 1219 与邵杨':'重连完成 · 同步记录';
+      if((off>=260 && off<270) || raw.includes('ERROR！')){status='error';channel='禁制截断 · 信号中断';}
+      else if((off>=270 && off<320) || raw.includes('重新连接中')){status='reconnecting';channel='回波重寻中';}
+      page.transmission={mode:'yith',status,channel,sender,kicker:'纳克特 · 跨时铜版纪事',meta:off<320?'三月十三日 · 抄录':'同步誊录'};
+    }else if(off<5066){
+      page.transmission={mode:'diary',status:'ok',channel:'邵杨 · 纳克特手记',sender:null,kicker:'私人手札 · 阅后销毁',meta:'白垩纪 · 第三个月'};
+    }else if(off<6351){
+      page.transmission={mode:'paper',status:'ok',channel:'《试论伊斯视角下的精神观念》',sender:null,kicker:'纳克特馆藏 · 残卷',meta:'作者编号：（已划去）9（已划去）'};
+    }else{
+      page.transmission={mode:'monologue',status:'ok',channel:'禁闭室 · 编号 1925',sender:null,kicker:'幽禁独白 · 旧档',meta:'伊斯罪人录'};
+    }
+  }
+  if(page.chapterId==='4.interlude58') {
+    const off=page.offset;
+    const raw=(page.text||'').trim();
+    const romanMap={'01':'一','02':'二','03':'三','04':'四','05':'五','06':'六','07':'七','17':'十七'};
+    let num='01';
+    if(off>=4639) num='17';
+    else if(off>=3710) num='07';
+    else if(off>=3677) num='06';
+    else if(off>=3283) num='05';
+    else if(off>=3260) num='04';
+    else if(off>=1898) num='03';
+    else if(off>=1569) num='02';
+    const track=`第${romanMap[num]}卷`;
+    const corrupted=(off>=4629 && off<4639) || off>=4758 || raw.includes('文件损坏') || raw.includes('录音损坏');
+    page.transmission={
+      mode:'tape',
+      status:corrupted?'corrupted':'playing',
+      channel:corrupted?'档案残缺 · 音轨受损':`正在誊录 · ${track}`,
+      track,
+      kicker:'密大馆藏 · 简森·德雷克口述档案',
+      meta:corrupted?'缺损印记':'旧式磁带誊抄本',
+    };
+  }
+}
+
+// 其他大卷间章的复古纸本/卷宗/剪报演出样式（与各自时代与剧情调性契合，保留顶部常驻 HUD）。
+function volumeInterludeStyle(page) {
+  if (page.chapterId === '2.interlude') {
+    page.transmission = {
+      mode: 'letter',
+      status: 'ok',
+      channel: '私人信札 · 整理归档',
+      kicker: '丹·道格拉斯 · 往来日记',
+      meta: '安·雅布提供',
+    };
+    return;
+  }
+  if (page.chapterId === '3.interlude40') {
+    const off = page.offset;
+    if (off < 1010) {
+      page.transmission = {
+        mode: 'letter',
+        status: 'ok',
+        channel: '往来函件摘录',
+        kicker: '闫良 · 回收信件',
+        meta: '江海存档',
+      };
+    } else {
+      page.transmission = {
+        mode: 'dossier',
+        status: 'ok',
+        channel: '专案卷宗 · 1230',
+        kicker: '江海市警局 · 归档笔录',
+        meta: '寒假案卷',
+      };
+    }
+    return;
+  }
+  if (page.chapterId === '5.interlude86') {
+    const off = page.offset;
+    if (off < 154) {
+      page.transmission = {
+        mode: 'newsprint',
+        status: 'ok',
+        channel: '地方简讯',
+        kicker: '苍洲日报 · 剪报',
+        meta: '七月五日',
+      };
+    } else if (off < 831) {
+      page.transmission = {
+        mode: 'newsprint',
+        status: 'ok',
+        channel: '午间快报',
+        kicker: '江海新闻 · 剪报',
+        meta: '七月十二日',
+      };
+    } else if (off < 1886) {
+      page.transmission = {
+        mode: 'newsprint',
+        status: 'ok',
+        channel: '人物专访',
+        kicker: '江海商刊 · 剪报',
+        meta: '物种集团',
+      };
+    } else {
+      page.transmission = {
+        mode: 'diary',
+        status: 'ok',
+        channel: '李华 · 私人日志',
+        kicker: '调查手札 · 内部留存',
+        meta: '盛夏记录',
+      };
+    }
+  }
+}
+window.volumeFourArt=volumeFourArt;
+window.volumeInterludeStyle=volumeInterludeStyle;

@@ -157,6 +157,56 @@ window.BGM_TRACKS = {
     src: 'assets/bgm/clash_defiant.mp3',
     fallbackMood: 'tense',
   },
+  echoes_of_time: {
+    label: 'Echoes of Time · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/echoes_of_time.mp3',
+    fallbackMood: 'dread',
+  },
+  unseen_horrors: {
+    label: 'Unseen Horrors · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/unseen_horrors.mp3',
+    fallbackMood: 'tense',
+  },
+  rites: {
+    label: 'Rites · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/rites.mp3',
+    fallbackMood: 'archive',
+  },
+  ancient_rite: {
+    label: 'Ancient Rite · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/ancient_rite.mp3',
+    fallbackMood: 'tense',
+  },
+  prelude_in_c: {
+    label: 'Prelude in C (BWV 846, Bach) · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/prelude_in_c.mp3',
+    fallbackMood: 'warm',
+  },
+  danse_macabre: {
+    label: 'Danse Macabre (Saint-Saëns) · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/danse_macabre.mp3',
+    fallbackMood: 'tense',
+  },
+  shenyang: {
+    label: 'Shenyang · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/shenyang.mp3',
+    fallbackMood: 'warm',
+  },
+  frozen_star: {
+    label: 'Frozen Star · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/frozen_star.mp3',
+    fallbackMood: 'dread',
+  },
+  lost_frontier: {
+    label: 'Lost Frontier · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/lost_frontier.mp3',
+    fallbackMood: 'archive',
+  },
+  ghost_processional: {
+    label: 'Ghost Processional · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/ghost_processional.mp3',
+    fallbackMood: 'dread',
+  },
 };
 
 const recordedCues = {
@@ -196,6 +246,19 @@ const recordedCues = {
   burst: { src: 'assets/sfx/burst.wav', volume: 0.24 },
   frogs: { src: 'assets/sfx/frogs.wav', volume: 0.22 },
   crickets: { src: 'assets/sfx/crickets.wav', volume: 0.20 },
+  yith_swap: { src: 'assets/sfx/yith_swap.wav', volume: 0.24 },
+  lightning_gun: { src: 'assets/sfx/lightning_gun.wav', volume: 0.26 },
+  polyp_whistle: { src: 'assets/sfx/polyp_whistle.wav', volume: 0.22 },
+  toxic_hiss: { src: 'assets/sfx/toxic_hiss.wav', volume: 0.22 },
+  ritual_drum: { src: 'assets/sfx/ritual_drum.wav', volume: 0.28 },
+  rope_bind: { src: 'assets/sfx/rope_bind.wav', volume: 0.22 },
+  tape_click: { src: 'assets/sfx/tape_click.wav', volume: 0.24 },
+  hall_steps: { src: 'assets/sfx/hall_steps.wav', volume: 0.22 },
+  cough: { src: 'assets/sfx/cough.wav', volume: 0.20 },
+  engine: { src: 'assets/sfx/engine.wav', volume: 0.20 },
+  drone_rotor: { src: 'assets/sfx/drone_rotor.wav', volume: 0.22 },
+  typing: { src: 'assets/sfx/typing.wav', volume: 0.18 },
+  chuckle: { src: 'assets/sfx/chuckle.wav', volume: 0.20 },
 };
 
 class AudioManager {

@@ -55,3 +55,31 @@
 | `burst.wav` | 符箓、法术爆裂 | [matucha #115545](https://freesound.org/s/115545/) | [1-115545-A-48.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-115545-A-48.wav) |
 | `frogs.wav` | 苍山夏夜蛙鸣 | [reinsamba #15689](https://freesound.org/s/15689/) | [1-15689-A-4.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-15689-A-4.wav) |
 | `crickets.wav` | 夏夜虫鸣 | [J - Luc #57316](https://freesound.org/s/57316/) | [1-57316-A-13.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-57316-A-13.wav) |
+
+## 第四卷程序化合成音效（原创 CC0 1.0）
+
+为补齐第四卷白垩纪科技、飞天水螅与仪式声效，以下 7 个单声道 44.1 kHz / 16-bit WAV 由仓库内脚本纯数学波形合成并献入 CC0 1.0：
+
+| 文件 | 用途 |
+| --- | --- |
+| `yith_swap.wav` | 伊斯精神交换高频时空谐振 |
+| `lightning_gun.wav` | 电击炮充能与电浆爆鸣 |
+| `polyp_whistle.wav` | 飞天水螅尖锐怪异风啸 |
+| `toxic_hiss.wav` | 展览馆蓝绿毒尘腐蚀滋啦声 |
+| `ritual_drum.wav` | 五朔节草甸山祭祀低鼓 |
+| `rope_bind.wav` | 1692 塞勒姆监狱麻绳摩擦与捆绑声 |
+| `tape_click.wav` | 简森 / 1925 录音机按键起停声 |
+
+
+## 第四批补充音效（ESC-50 · 经核实为 CC0 1.0）
+
+同样取自 [ESC-50](https://github.com/karolpiczak/ESC-50) 中逐条标注为 CC0 的 Freesound 录音，裁切并统一为 44.1 kHz 单声道 16-bit WAV：
+
+| 本地文件 | 用途 | 原录音（作者 · CC0） | ESC-50 文件 |
+| --- | --- | --- | --- |
+| `hall_steps.wav` | 档案馆/展厅脚步 | [RutgerMuller #155858](https://freesound.org/s/155858/) | [1-155858-A-25.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-155858-A-25.wav) |
+| `cough.wav` | 毒尘吸入/咳嗽 | [sagetyrtle #63679](https://freesound.org/s/63679/) | [1-63679-A-24.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-63679-A-24.wav) |
+| `engine.wav` | 车辆/载具怠速 | [lmbubec #119455](https://freesound.org/s/119455/) | [3-119455-A-44.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/3-119455-A-44.wav) |
+| `drone_rotor.wav` | 约书亚改装无人机 | [senorstudy #172649](https://freesound.org/s/172649/) | [1-172649-A-40.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-172649-A-40.wav) |
+| `typing.wav` | 跨时空终端/记录输入 | [bsumusictech #62594](https://freesound.org/s/62594/) | [1-62594-A-32.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-62594-A-32.wav) |
+| `chuckle.wav` | 轻笑声效 | [sagetyrtle #33658](https://freesound.org/s/33658/) | [1-33658-A-26.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-33658-A-26.wav) |

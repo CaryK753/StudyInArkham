@@ -257,6 +257,25 @@ class VNEngine {
     this.$cinemaLayer = document.getElementById('cinema-text-layer');
     this.$cinemaKicker = document.getElementById('cinema-kicker');
     this.$cinemaBody = document.getElementById('cinema-body');
+    this.$transmissionLayer = document.getElementById('transmission-layer');
+    this.$txCard = document.getElementById('tx-card');
+    this.$txKicker = document.getElementById('tx-kicker');
+    this.$txStatus = document.getElementById('tx-status');
+    this.$txMeta = document.getElementById('tx-meta');
+    this.$txTapeDeck = document.getElementById('tx-tape-deck');
+    this.$txTrackLabel = document.getElementById('tx-track-label');
+    this.$txSenderRow = document.getElementById('tx-sender-row');
+    this.$txSenderBadge = document.getElementById('tx-sender-badge');
+    this.$txSpeakerSub = document.getElementById('tx-speaker-sub');
+    this.$txBody = document.getElementById('tx-body');
+    if (this.$transmissionLayer) {
+      this.$transmissionLayer.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) return;
+        e.stopPropagation();
+        this.audio.unlock();
+        this.advance();
+      });
+    }
     this.$flashbackOverlay = document.getElementById('flashback-overlay');
     this.$flashbackBadge = document.getElementById('flashback-badge');
     this.$flashbackBurst = document.getElementById('flashback-burst');
@@ -557,15 +576,16 @@ class VNEngine {
       this.$cinemaBody.innerHTML = '';
       this.$cinemaBody.classList.remove('typing');
     }
-    this.$dialogueShell?.classList.remove('cinema-mode');
+    this.$dialogueShell?.classList.remove('cinema-mode', 'tx-mode');
     this.cinemaActive = false;
+    this.clearTransmissionUI();
     this.$hudLeft?.classList.remove('visible');
     if (this.$text) this.$text.textContent = '';
     this.$speakerTag?.classList.add('narrator');
     this.avatar?.show(null);
     this.live2d?.clear(true);
     this.visuals?.show({});
-    this.fx?.show({});
+    this.fx?.reset ? this.fx.reset() : this.fx?.show({});
     if (this.state) this.state.bg = null;
     if (this.$bg) this.$bg.style.backgroundImage = '';
   }
@@ -818,7 +838,16 @@ class VNEngine {
       ? { ...node, prop: typeof node.phoneCall === 'string' ? node.phoneCall : 'phoneCall' }
       : node;
     const picture = this.visuals.show(displayNode);
-    this.fx.show(displayNode);
+    const hasEffect = Boolean(displayNode.effect);
+    const hasTextToType = Boolean(dialogueText(node).trim());
+    if (hasEffect && hasTextToType && !restoring) {
+      // 持续区间动画（effectSpan）立即保持运行、不受打字进度影响；仅一次性爆发特效等待文字显示完整后再触发
+      this.pendingEffectNode = { ...displayNode, idx };
+      this.fx.show({ ...displayNode, effect: '' }, idx);
+    } else {
+      this.pendingEffectNode = null;
+      this.fx.show(displayNode, idx);
+    }
 
     const loc = node.location || (node.stageOnly ? '' : window.BACKGROUNDS[node.bg]?.label || '');
     if (loc) this.showLocationOnce(loc);
@@ -832,7 +861,10 @@ class VNEngine {
       : null;
     this.cinemaActive = Boolean(cinemaCfg);
     this.cinemaStyle = cinemaCfg?.style || '';
+    const txCfg = this.cinemaActive ? null : (node.transmission || null);
+    this.transmissionActive = Boolean(txCfg);
     this.$dialogueShell.classList.toggle('cinema-mode', this.cinemaActive);
+    this.$dialogueShell.classList.toggle('tx-mode', this.transmissionActive);
     if (this.$cinemaLayer) {
       this.$cinemaLayer.hidden = !this.cinemaActive;
       if (this.cinemaActive) {
@@ -845,21 +877,25 @@ class VNEngine {
     }
 
     const isRemoteSpeaker = Boolean(node.remote || node.phoneCall);
+    const stageSpeakerId = node.speaker === 'yith_shao' && node.actors.some(actor => actor.id === 'shao_yang')
+      ? 'shao_yang'
+      : node.speaker;
     const visibleActors = this.cinemaActive
       ? []
-      : (isRemoteSpeaker ? node.actors.filter(actor => actor.id !== node.speaker) : node.actors);
+      : (isRemoteSpeaker ? node.actors.filter(actor => actor.id !== stageSpeakerId) : node.actors);
     const hiddenStage = !visibleActors.length || this.cinemaActive;
-    this.live2d.setSceneActors(visibleActors, isRemoteSpeaker ? null : node.speaker);
+    this.live2d.setSceneActors(visibleActors, isRemoteSpeaker ? null : stageSpeakerId);
     const speaker = window.CHARACTERS[node.speaker] || window.DIALOGUE_PORTRAITS[node.speaker];
     const label = node.speakerLabel || speaker?.name;
     this.$speakerTag.classList.toggle('narrator', !speaker);
     this.$dialogueShell.dataset.line = node.thought ? 'thought' : node.dialogue ? 'speech' : 'narration';
-    const offscreen = hiddenStage || isRemoteSpeaker || !visibleActors.some(actor => actor.id === node.speaker);
-    const portrait = this.avatar.show(node.dialogue && speaker && offscreen ? node.speaker : null, node.emotion, label, node.speakerForm);
+    const offscreen = hiddenStage || isRemoteSpeaker || !visibleActors.some(actor => actor.id === stageSpeakerId);
+    const portrait = this.avatar.show(node.dialogue && speaker && offscreen && !this.transmissionActive ? node.speaker : null, node.emotion, label, node.speakerForm);
     if (speaker) {
       this.$speakerName.textContent = label;
       this.$speakerDot.style.background = speaker.color;
     }
+    this.applyTransmissionUI(txCfg, label, node);
 
     if (!restoring) {
       const last = this.state.backlog[this.state.backlog.length - 1];
@@ -924,11 +960,92 @@ class VNEngine {
     }, 900);
   }
 
+  applyTransmissionUI(txCfg, speakerLabel, node) {
+    if (!this.$transmissionLayer || !this.$txCard) return;
+    if (!txCfg) {
+      this.clearTransmissionUI();
+      return;
+    }
+    this.$transmissionLayer.hidden = false;
+    this.$transmissionLayer.dataset.mode = txCfg.mode || 'yith';
+    this.$transmissionLayer.dataset.status = txCfg.status || 'ok';
+    this.$txCard.dataset.sender = txCfg.sender || '';
+    if (this.$txKicker) this.$txKicker.textContent = txCfg.kicker || '';
+    if (this.$txStatus) this.$txStatus.textContent = txCfg.channel || '';
+    if (this.$txMeta) this.$txMeta.textContent = txCfg.meta || '';
+    if (this.$txTapeDeck) {
+      const isTape = txCfg.mode === 'tape';
+      this.$txTapeDeck.hidden = !isTape;
+      if (isTape && this.$txTrackLabel) this.$txTrackLabel.textContent = txCfg.track || 'DATA 01';
+    }
+    const senderText = txCfg.sender === 'T' ? '纳克特 · 来信'
+      : txCfg.sender === 'R' ? '阿卡姆 · 回执'
+      : '';
+    const rawLabel = (speakerLabel || '').trim();
+    const subLabel = rawLabel && rawLabel !== '未署名' ? rawLabel : '';
+    if (this.$txSenderRow && this.$txSenderBadge && this.$txSpeakerSub) {
+      const showRow = Boolean(senderText || subLabel);
+      this.$txSenderRow.hidden = !showRow;
+      if (senderText) {
+        this.$txSenderBadge.textContent = senderText;
+        this.$txSenderBadge.dataset.kind = txCfg.sender;
+        this.$txSenderBadge.hidden = false;
+        this.$txSpeakerSub.hidden = !subLabel;
+        this.$txSpeakerSub.textContent = subLabel;
+      } else if (subLabel) {
+        this.$txSenderBadge.textContent = subLabel;
+        this.$txSenderBadge.dataset.kind = node?.speaker || 'speaker';
+        this.$txSenderBadge.hidden = false;
+        this.$txSpeakerSub.hidden = true;
+        this.$txSpeakerSub.textContent = '';
+      } else {
+        this.$txSenderBadge.textContent = '';
+        this.$txSenderBadge.hidden = true;
+        this.$txSpeakerSub.textContent = '';
+        this.$txSpeakerSub.hidden = true;
+      }
+    }
+  }
+
+  clearTransmissionUI() {
+    this.transmissionActive = false;
+    if (this.$transmissionLayer) {
+      this.$transmissionLayer.hidden = true;
+      delete this.$transmissionLayer.dataset.mode;
+      delete this.$transmissionLayer.dataset.status;
+    }
+    if (this.$txBody) this.$txBody.textContent = '';
+    if (this.$txTapeDeck) this.$txTapeDeck.hidden = true;
+    this.$dialogueShell?.classList.remove('tx-mode');
+  }
+
   startTypewriter(text) {
     clearInterval(this.typeTimer);
     clearTimeout(this.cinemaRevealTimer);
     this.fullText = text;
     this.typing = true;
+    if (this.transmissionActive && this.$txBody) {
+      const isYithLog = this.$transmissionLayer?.dataset.mode === 'yith';
+      this.fullText = text;
+      this.$text.textContent = '';
+      this.$txBody.scrollTop = 0;
+      if (isYithLog && /(?:^|\n)\s*[TR][：:]/.test(text)) {
+        this.renderYithTranscript(text);
+        this.typing = false;
+        this.flushPendingEffect();
+        if (this.autoPlay) this.scheduleAuto();
+        return;
+      }
+      this.$txBody.textContent = '';
+      let i = 0;
+      const speed = text.length > 180 ? 8 : 14;
+      this.typeTimer = setInterval(() => {
+        i += text.length > 180 ? 3 : 1;
+        this.$txBody.textContent = text.slice(0, i);
+        if (i >= text.length) this.finishTypewriter();
+      }, speed);
+      return;
+    }
     if (this.cinemaActive && this.$cinemaBody) {
       this.$text.textContent = '';
       this.$cinemaBody.innerHTML = '';
@@ -956,6 +1073,7 @@ class VNEngine {
         });
         this.cinemaRevealTimer = setTimeout(() => {
           this.typing = false;
+          this.flushPendingEffect();
           if (this.autoPlay) this.scheduleAuto();
         }, delay + 520);
       }
@@ -975,16 +1093,56 @@ class VNEngine {
     }, speed);
   }
 
+  flushPendingEffect() {
+    if (!this.pendingEffectNode) return;
+    const fxNode = this.pendingEffectNode;
+    this.pendingEffectNode = null;
+    this.fx.show(fxNode, fxNode.idx ?? this.state.idx);
+  }
+
+  renderYithTranscript(text) {
+    if (!this.$txBody) return;
+    this.$txBody.innerHTML = '';
+    const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+    for (const line of lines) {
+      const m = /^([TR])[：:]\s*(.*)$/.exec(line);
+      const row = document.createElement('div');
+      if (m) {
+        row.className = 'tx-log-row';
+        row.dataset.sender = m[1];
+        const tag = document.createElement('span');
+        tag.className = 'tx-log-tag';
+        tag.textContent = m[1];
+        const body = document.createElement('span');
+        body.className = 'tx-log-msg';
+        body.textContent = m[2];
+        row.append(tag, body);
+      } else {
+        row.className = 'tx-log-sys';
+        row.textContent = line;
+      }
+      this.$txBody.appendChild(row);
+    }
+  }
+
   finishTypewriter() {
     clearInterval(this.typeTimer);
     clearTimeout(this.cinemaRevealTimer);
-    if (this.cinemaActive && this.$cinemaBody) {
+    if (this.transmissionActive && this.$txBody) {
+      const isYithLog = this.$transmissionLayer?.dataset.mode === 'yith';
+      if (isYithLog && /(?:^|\n)\s*[TR][：:]/.test(this.fullText)) {
+        this.renderYithTranscript(this.fullText);
+      } else {
+        this.$txBody.textContent = this.fullText;
+      }
+    } else if (this.cinemaActive && this.$cinemaBody) {
       this.$cinemaBody.classList.remove('typing');
       this.$cinemaBody.textContent = this.fullText;
     } else {
       this.$text.textContent = this.fullText;
     }
     this.typing = false;
+    this.flushPendingEffect();
     if (this.autoPlay) this.scheduleAuto();
   }
 
@@ -1258,7 +1416,7 @@ class VNEngine {
         emotion: this.inspectorEmotion,
         form: this.inspectorForm,
       }], this.inspectorChar);
-      if (infoName) infoName.textContent = ch.name;
+      if (infoName) infoName.textContent = formMeta?.name || ch.name;
       infoTag.textContent = formMeta?.tag || ch.tag;
       infoBio.textContent = formMeta?.bio || ch.bio;
     };

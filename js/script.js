@@ -35,7 +35,7 @@ const soundMarks = {
 };
 
 function assembleChapter(chapter, source) {
-  const initialStage = { cast: [], prop: null, cutaway: null, stageOnly: false, cinema: null, flashback: null, ...chapter.stage };
+  const initialStage = { cast: [], prop: null, cutaway: null, stageOnly: false, cinema: null, flashback: null, effectSpan: null, ...chapter.stage };
   const boundaries = new Map([[0, {}]]);
   for (const [anchor, patch] of chapter.cues) {
     const position = source.indexOf(anchor);
@@ -119,7 +119,10 @@ function assembleChapter(chapter, source) {
     if (chapter.id === '1.7' && page.offset === 5576) page.cinema = {style:'arcane', kicker:'午夜'};
     if (chapter.id.startsWith('2.')) volumeTwoDirection(page);
     if (/^[12]\./.test(chapter.id)) window.stagePerformance(page);
+    else window.correctVoice?.(page);
     if (chapter.id.startsWith('3.')) window.volumeThreeDirection?.(page);
+    if (chapter.id.startsWith('4.')) window.volumeFourArt(page);
+    window.volumeInterludeStyle?.(page);
     page.speakerForm = storyForm(page.speaker, page);
     for (const actor of page.actors) actor.form = storyForm(actor.id, page);
   }

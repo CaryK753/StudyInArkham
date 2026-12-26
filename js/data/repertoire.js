@@ -33,8 +33,9 @@
   costume('shao_yang','ward','住院观察','shao-ward',.134,.45,.98);
   costume('shao_yang','tired','疲惫','shao-tired',.145,.5,.98);
   costume('shao_yang','heart','银黑触须','shao-heart',.143,.45,.98);
-  costume('shao_yang','yith_shao','邵杨 · 1219（待重绘）','shao-academy',.146,.51,.98);
-  beast('shao_yang','yith','伊斯 · 白垩纪本体','yith-cone',.44,.5,.96);
+  costume('shao_yang','yith_shao','“伊斯1219”','shao-yith',.145,.53,.98,{name:'“伊斯1219”',avatar:{x:.53,span:.38},bio:'暂居邵杨身体的伊斯来客，以冷静而审慎的目光观察阿卡姆。'});
+  beast('shao_yang','yith','伊斯 · 白垩纪本体','yith-1219',.105,.70,.96);
+  CHARACTERS.shao_yang.forms.yith.avatar = { x: .70, span: .38 };
   costume('joe','station','车站旅客','traveller',.18,.48,.96);
   costume('joe','lady','房东太太','landlady',.17,.515,.72);
   costume('hills','bar','酒保','bartender',.158,.49,1);
@@ -52,6 +53,7 @@
   }
   DIALOGUE_PORTRAITS.remote = {name:'电话里的声音', src:'assets/sprites/traveller.webp',color:'#b8a989'};
   DIALOGUE_PORTRAITS.duet.src = 'assets/portraits/team.webp';
+  DIALOGUE_PORTRAITS.jensen.src = 'assets/portraits/v4-jensen.webp';
   DIALOGUE_PORTRAITS.observer = {name:'犹格·索托斯', src:'assets/portraits/yog-sothoth.webp', color:'#b7a6d8'};
 
   for (const id of ['teacher','parent','clerk','students','classmate']) {

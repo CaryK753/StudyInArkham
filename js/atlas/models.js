@@ -52,6 +52,8 @@ export function cluster(root, x, z, angle = 0, size = 1) {
 // 专属角色棋子外观表：配色、身高、身宽、特征配件
 export const PAWN_DESIGNS = {
   邵杨:   { body: 0xd99b38, accent: 0x263136, hair: 0x1d2226, skin: 0xebd3b3, scale: 1.06, width: 1.0,  trait: 'elder_sign' },
+  '“伊斯1219”': { body: 0xc29348, accent: 0x2a363c, hair: 0x1d2226, skin: 0xebd3b3, scale: 1.06, width: 1.0, trait: 'elder_sign' },
+  '伊斯1925':   { body: 0xc29348, accent: 0x2a363c, hair: 0x1d2226, skin: 0xebd3b3, scale: 1.06, width: 1.0, trait: 'elder_sign' },
   德克斯特: { body: 0x3b2333, accent: 0x9b3632, hair: 0x17181c, skin: 0xc19874, scale: 1.18, width: 0.94, trait: 'nyar_hat' },
   戴尔:   { body: 0x265963, accent: 0x7b5336, hair: 0x6c665c, skin: 0xe3c7a7, scale: 1.12, width: 1.05, trait: 'professor' },
   史都华: { body: 0x252c38, accent: 0xc2ccd4, hair: 0x12151b, skin: 0xe8e0d6, scale: 1.14, width: 0.96, trait: 'shoggoth' },

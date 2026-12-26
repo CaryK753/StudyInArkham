@@ -15,6 +15,7 @@ class Live2DSpriteActor {
     this.img = img;
     this.emotion = 'neutral';
     this.form = 'default';
+    this.actorLabel = '';
     this.formImages = new Map();
     this.tintedCache = new Map();
     this.active = false;
@@ -32,11 +33,12 @@ class Live2DSpriteActor {
     this.rows = this.pose.rows;
   }
 
-  setState({ x, active, emotion, form, visible, snap }) {
+  setState({ x, active, emotion, form, label, visible, snap }) {
     if (snap) this.currentX = x;
     if (typeof x === 'number') this.targetX = x;
     if (typeof active === 'boolean') this.active = active;
     if (emotion) this.emotion = emotion;
+    if (typeof label === 'string') this.actorLabel = label;
     if (form && form !== this.form) {
       this.form = form;
       const face = this.meta.forms?.[form]?.face || this.meta.face;
@@ -178,7 +180,7 @@ class Live2DSpriteActor {
       ctx.fillStyle = '#f1ece2';
       ctx.textAlign = 'center';
       ctx.font = `600 ${17 * dpr}px Georgia, serif`;
-      ctx.fillText(this.meta.name, centerX, y + 252 * dpr);
+      ctx.fillText(this.actorLabel || this.meta.name, centerX, y + 252 * dpr);
       ctx.fillStyle = '#a6a094';
       ctx.font = `${11 * dpr}px sans-serif`;
       ctx.restore();
@@ -374,6 +376,7 @@ class Live2DStage {
         active: speakerId ? item.id === speakerId : item.active !== false,
         emotion: item.emotion || 'neutral',
         form: item.form || 'default',
+        label: item.label || '',
         visible: true,
       });
     });

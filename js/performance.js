@@ -5,9 +5,30 @@ const innerVisitor = {
   '2.11': [1471,1580,3610,3867,5321,5396,5439,5514,6285],
 };
 
+function vol4ShaoLabel(id, at) {
+  if (!id || !id.startsWith('4.')) return null;
+  if ((id === '4.19' && at >= 3658) || ['4.20', '4.21', '4.22', '4.24', '4.25'].includes(id)) {
+    return '伊斯1925';
+  }
+  if (['4.15', '4.17', '4.19'].includes(id)
+    || (id === '4.4' && at >= 2588)
+    || (id === '4.18' && at >= 3900)) {
+    return '“伊斯1219”';
+  }
+  return null;
+}
+
 function correctVoice(page) {
   const {chapterId:id, offset:at} = page;
   const within = (lo,hi) => at >= lo && at < hi;
+  if (id.startsWith('4.') && Array.isArray(page.actors)) {
+    const disguiseLabel = vol4ShaoLabel(id, at);
+    if (disguiseLabel) {
+      for (const actor of page.actors) {
+        if (actor.id === 'shao_yang') actor.label = disguiseLabel;
+      }
+    }
+  }
   if (id === '2.interlude') {
     // 整理说明、日期和缺文标记均属档案注释。
     if (page.thought) {
@@ -20,7 +41,7 @@ function correctVoice(page) {
     page.speaker = undefined;
     page.thought = page.dialogue = false;
   }
-  if (!page.dialogue) return;
+  if (!page.dialogue && !page.thought) return;
   if (id === '2.4' && page.speaker === 'stalker') page.speakerLabel = '跟踪者';
   if (id === '2.7' && at === 388) page.speakerLabel = '小报主编';
   if (id === '2.8' && at === 0) page.speakerLabel = '道格拉斯探长';
@@ -47,10 +68,14 @@ function correctVoice(page) {
   if (id === '2.9' && [1160, 1262, 1314, 1420, 1459, 3588, 3810].includes(at) && page.speaker === 'dan') {
     page.speakerLabel = '丹 · 简讯';
   }
-  // 第四卷身份反转：4.19 @3725 格蕾揭穿伪装前，保持注册名「伊斯1219」；揭穿后切为「伊斯1925」并沿用邵杨人类躯体。
-  if (id.startsWith('4.') && page.speaker === 'yith_shao') {
-    const exposed = (id === '4.19' && at >= 3725) || ['4.20', '4.21', '4.22', '4.24', '4.25'].includes(id);
-    if (exposed) page.speakerLabel = '伊斯1925';
+  // 第四卷身份反转：
+  // 1) 除首尾邵杨本人外，躯体在 4.19 @3602 格蕾揭露前署名为「“伊斯1219”」，@3658 起立刻改为「伊斯1925」（不带引号）。
+  // 2) 心脏深处声音在 4.21 署名为「“饥饿的意识”」，在 4.22 为「“星之种”」（4.25 起正式署名西蒙·道尔）。
+  if (id.startsWith('4.')) {
+    const disguiseLabel = vol4ShaoLabel(id, at);
+    if (page.speaker === 'yith_shao' && disguiseLabel === '伊斯1925') page.speakerLabel = '伊斯1925';
+    if (page.speaker === 'hunger' && id === '4.21') page.speakerLabel = '“饥饿的意识”';
+    if (page.speaker === 'star_seed' && id === '4.22') page.speakerLabel = '“星之种”';
   }
 }
 
@@ -171,6 +196,30 @@ function finishBlocking(pages) {
             p.actors = [{ id: 'jean', form: n >= 5409 ? 'bandaged' : 'imobihuo', x: 0, active: true, emotion: 'neutral' }];
             p.shot = null;
           }
+        }
+      }
+      continue;
+    }
+    if (key.startsWith('4.')) {
+      if (p.speaker === 'yith_shao') {
+        p.speaker = 'shao_yang';
+        p.speakerForm = 'yith_shao';
+        p.speakerLabel = vol4ShaoLabel(key,n) || p.speakerLabel;
+        if (!p.remote && !p.cutaway && !p.prop && !p.cinema && !p.stageOnly
+            && !p.actors.some(actor=>actor.id==='shao_yang')) {
+          p.actors.push({id:'shao_yang',form:'yith_shao',x:0,active:true,emotion:p.emotion || 'neutral'});
+        }
+        p.actors.forEach((actor,i)=>{
+          actor.active = actor.id === p.speaker;
+          if (actor.id === 'shao_yang') actor.form = 'yith_shao';
+          actor.x = (i+.5)*2/p.actors.length-1;
+        });
+        if (p.actors.length) p.shot = null;
+      }
+      const disguiseLabel = vol4ShaoLabel(key, n);
+      if (disguiseLabel && Array.isArray(p.actors)) {
+        for (const actor of p.actors) {
+          if (actor.id === 'shao_yang') actor.label = disguiseLabel;
         }
       }
       continue;

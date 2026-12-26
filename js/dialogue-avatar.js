@@ -9,7 +9,7 @@ window.DIALOGUE_PORTRAITS = {
   gilman: { name: '吉尔曼教授', src: 'assets/portraits/gilman.webp', color: '#947257' },
   younger: { name: '小皮洛森教授', src: 'assets/portraits/younger.webp', color: '#947257' },
   students: { name: '同学们', src: silhouette, color: '#947257' },
-  voice: { name: '低语', src: silhouette, color: '#947257' },
+  voice: { name: '低语', src: 'assets/portraits/night-hunger.webp', color: '#8f9bb4' },
   classmate: { name: '同学', src: silhouette, color: '#947257' },
   clerk: { name: '店员', src: silhouette, color: '#947257' },
   consultation: { name: '戴尔与卡特', src: silhouette, color: '#947257' },
@@ -71,10 +71,15 @@ class DialogueAvatar {
       snapshot.width = snapshot.height = this.canvas.width;
       const ctx = snapshot.getContext('2d');
       if (variant?.creature || !actor) {
-        const side = Math.min(img.naturalWidth, img.naturalHeight) * (meta.crop || variant?.avatar?.span || 1);
-        const x = Math.min(img.naturalWidth-side, Math.max(0,img.naturalWidth*(meta.avatar?.x ?? .5)-side/2));
-        const y = Math.max(0, Math.min(img.naturalHeight-side, (variant?.face?.eyes || 0)*img.naturalHeight-side*.47));
-        ctx.drawImage(img,x,y,side,side,0,0,snapshot.width,snapshot.height);
+        const cropSpan = variant?.avatar?.span ?? meta.avatar?.span ?? meta.crop ?? 1;
+        const side = Math.min(img.naturalWidth, img.naturalHeight) * cropSpan;
+        const ax = variant?.avatar?.x ?? meta.avatar?.x ?? 0.5;
+        const ey = variant?.face?.eyes ?? meta.face?.eyes ?? 0;
+        const x = Math.min(img.naturalWidth - side, Math.max(0, img.naturalWidth * ax - side / 2));
+        const y = ey
+          ? Math.max(0, Math.min(img.naturalHeight - side, ey * img.naturalHeight - side * 0.45))
+          : 0;
+        ctx.drawImage(img, x, y, side, side, 0, 0, snapshot.width, snapshot.height);
       } else {
         this.drawPose(snapshot, ctx, img, meta, emotion);
       }

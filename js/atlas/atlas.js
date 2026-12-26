@@ -5,9 +5,9 @@ import { roomSlot } from './open-rooms.js?v=20261227o';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261227w';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261227v';
-import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261226g';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261228m';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261228m';
+import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261228h';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
@@ -449,11 +449,26 @@ class VolumeAtlas {
       this.targetPitch = 0.80;
       this.targetDist = 62;
     } else if (this.currentRegion === 'cretaceous') {
-      this.targetFocus.set(0, 0.8, -1);
-      this.targetYaw = 0.08;
+      this.targetFocus.set(0, 0.8, 0);
+      this.targetYaw = 0.06;
       this.targetPitch = 0.78;
-      this.targetDist = 52;
-    } else if (['salem', 'mountain', 'jianghaiUni', 'wreck', 'quail'].includes(this.currentRegion)) {
+      this.targetDist = 68;
+    } else if (this.currentRegion === 'elderCity' || this.currentRegion === 'australia1935') {
+      this.targetFocus.set(0, 1.0, -1);
+      this.targetYaw = 0.06;
+      this.targetPitch = 0.72;
+      this.targetDist = 66;
+    } else if (['ancientYan', 'salem'].includes(this.currentRegion)) {
+      this.targetFocus.set(0, 0.8, -1);
+      this.targetYaw = 0.06;
+      this.targetPitch = 0.76;
+      this.targetDist = 58;
+    } else if (['mountain', 'meadowHill'].includes(this.currentRegion)) {
+      this.targetFocus.set(0, 0.8, -1);
+      this.targetYaw = 0.06;
+      this.targetPitch = 0.76;
+      this.targetDist = 62;
+    } else if (['jianghaiUni', 'wreck', 'quail'].includes(this.currentRegion)) {
       this.targetFocus.set(0, 0.8, 0);
       this.targetYaw = 0.06;
       this.targetPitch = 0.78;

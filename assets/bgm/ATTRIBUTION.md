@@ -52,3 +52,28 @@
 | `clash_defiant.mp3` | [Clash Defiant](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clash%20Defiant.mp3) | 3.7–3.8 撒托斗兽场 |
 
 以上曲目同样依据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用，署名保留 Kevin MacLeod（incompetech.com）。
+
+## 第四卷新增配乐（Kevin MacLeod · CC BY 4.0）
+
+下载自官方 `incompetech.com/music/royalty-free/` 并统一转为 96 kbps MP3：
+
+| 本地文件 | 曲名 / 来源 | 使用位置 |
+| --- | --- | --- |
+| `echoes_of_time.mp3` | [Echoes of Time](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300030) | 第四卷 · 白垩纪纳克特巨城与史前奇观（`4.4`–`4.6` / `4.9`） |
+| `unseen_horrors.mp3` | [Unseen Horrors](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400043) | 第四卷 · 飞天水螅地底压迫战（`4.7`–`4.8` / `4.26`） |
+| `rites.mp3` | [Rites](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100508) | 第四卷 · 1692 塞勒姆阴郁巴洛克/宗教氛围（`4.16` / `4.23`） |
+| `ancient_rite.mp3` | [Ancient Rite](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900048) | 第四卷 · 五朔节草甸山祭祀与展览馆激战（`4.20` / `4.22` / `4.24`） |
+
+
+## 补充古典与区域氛围配乐（Kevin MacLeod · CC BY 4.0 / 公共领域乐曲）
+
+下载自官方 `incompetech.com/music/royalty-free/` 并统一转为 96 kbps 立体声 MP3：
+
+| 本地文件 | 曲名 / 来源 | 用途 |
+| --- | --- | --- |
+| `prelude_in_c.mp3` | [Prelude in C - BWV 846](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Prelude%20in%20C%20-%20BWV%20846.mp3)（J. S. Bach 公共领域曲目） | 梦境沉思、归来尾声（`4.17` / `4.28`） |
+| `danse_macabre.mp3` | [Danse Macabre](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Danse%20Macabre.mp3)（C. Saint-Saëns 公共领域曲目） | 五朔节草甸山篝火异变（`4.20`） |
+| `shenyang.mp3` | [Shenyang](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shenyang.mp3) | 古代炎国苍州邵家与苍山（`4.28` / `5.4`–`5.6`） |
+| `frozen_star.mp3` | [Frozen Star](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3) | 南极古老者之城（`4.13`） |
+| `lost_frontier.mp3` | [Lost Frontier](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lost%20Frontier.mp3) | 1935 澳大利亚荒漠废墟（`4.27`） |
+| `ghost_processional.mp3` | [Ghost Processional](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ghost%20Processional.mp3) | 1692 塞勒姆审巫夜（`4.16`） |
