@@ -8,6 +8,9 @@ Object.assign(window.BACKGROUNDS, {
   tsath_council: { label: '撒托 · 最高议会厅', src: 'assets/bg/bg-tsath-council.webp', particle: 'eldritch' },
   jianghai_roof: { label: '江海医院 · 住院部天台', src: 'assets/bg/bg-jianghai-roof.webp', particle: 'snow' },
   gallery_clock: { label: '江海艺术馆 · 时间展厅', src: 'assets/bg/bg-gallery-clock.webp', particle: 'dust' },
+  train_wreck: { label: '脱轨列车 · 昏暗车厢', src: 'assets/bg/bg-train-wreck.webp', particle: 'dust' },
+  train_washroom: { label: '脱轨列车 · 盥洗室', src: 'assets/bg/bg-train-washroom.webp', particle: 'mist' },
+  jianghai_teahouse: { label: '江海 · 车站旁茶餐厅', src: 'assets/bg/bg-jianghai-teahouse.webp', particle: 'dust' },
 });
 
 // 复用既有场景的粒子氛围：车站落雪、老街烤串飞灰、梦境星海气泡。

@@ -39,12 +39,12 @@ window.STORY_CHAPTERS_VOL3 = [
   },
   {
     id: '3.4', name: '幽嘶惊变', title: '3.4 · 幽嘶惊变',
-    stage: { bg: 'yoth_wasteland', bgm: 'ossuary_rest', location: '幽嘶荒原 · 脱轨列车残骸' },
+    stage: { bg: 'train_wreck', bgm: 'ossuary_rest', location: '脱轨列车 · 昏暗车厢' },
     cues: [
       ['蛇人本是遵守自己的职责', { bg: 'yoth_wasteland', bgm: 'ossuary_rest', location: '幽嘶与恩凯交界 · 蛇人巡逻队' }],
-      ['废了一些工夫，邵杨欣慰地叹了口气', { bg: 'yoth_wasteland', bgm: 'threshold', location: '幽嘶荒原 · 脱轨列车残骸' }],
-      ['“哗啦啦——”', { bgm: 'dark_archive', location: '脱轨列车 · 盥洗室' }],
-      ['时间倒回几分钟前', { bg: 'yoth_wasteland', bgm: 'cosmic_dread', location: '脱轨列车 · 数分钟前', flashback: { label: '数分钟前' }, cinema: { style: 'dream', kicker: '数分钟前' } }],
+      ['废了一些工夫，邵杨欣慰地叹了口气', { bg: 'train_wreck', bgm: 'threshold', location: '脱轨列车 · 昏暗车厢' }],
+      ['“哗啦啦——”', { bg: 'train_washroom', bgm: 'dark_archive', location: '脱轨列车 · 盥洗室' }],
+      ['时间倒回几分钟前', { bg: 'train_wreck', bgm: 'cosmic_dread', location: '脱轨列车 · 数分钟前', flashback: { label: '数分钟前' }, cinema: { style: 'dream', kicker: '数分钟前' } }],
       ['意识到自己语气的不友好', { cinema: null }],
     ],
     key: 'yothWasteland', serial: 34,
@@ -53,7 +53,7 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.5', name: '五分之一', title: '3.5 · 五分之一',
     stage: { bg: 'dream', bgm: 'cosmic_dread', location: '幽嘶废墟 · 银黑意识苏醒' },
     cues: [
-      ['让醒了过来', { bg: 'yoth_wasteland', bgm: 'dark_archive', location: '幽嘶废墟 · 列车残骸' }],
+      ['让醒了过来', { bg: 'train_wreck', bgm: 'dark_archive', location: '脱轨列车 · 昏暗车厢' }],
       ['天空中只有极为黯淡的朦胧红光', { bg: 'yoth_wasteland', bgm: 'winter_river', location: '幽嘶荒原 · 蛇人岗哨外' }],
     ],
     key: 'yothWasteland', serial: 35,
@@ -93,7 +93,8 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.9', name: '江海暗流', title: '3.9 · 江海暗流',
     stage: { bg: 'jianghai_winter', bgm: 'eastern_thought', location: '江海冬夜 · 老街烧烤摊' },
     cues: [
-      ['“我叫李华，七年前毕业于密斯卡托尼克大学', { bg: 'cafeteria', bgm: 'noir_investigation', location: '回忆 · 车站旁茶餐厅', flashback: { label: '回忆 · 两日前' } }],
+      ['“我叫李华，七年前毕业于密斯卡托尼克大学', { bg: 'jianghai_winter', bgm: 'noir_investigation', location: '回忆 · 两日前的江海街头', flashback: { label: '回忆 · 两日前' } }],
+      ['三人很快来到了车站附近的一家茶餐厅', { bg: 'jianghai_teahouse', location: '回忆 · 车站旁茶餐厅' }],
       ['签了一份临时工的合同后', { bg: 'home', bgm: 'enchanted_valley', location: '炎国 · 邵杨家中', flashback: null }],
       ['他迈着轻快的步伐', { bg: 'art_gallery', bgm: 'ossuary_rest', location: '江海艺术馆 · 展厅' }],
     ],
