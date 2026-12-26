@@ -765,32 +765,33 @@ class VNEngine {
       sub.textContent = '';
       main.textContent = '';
       main.classList.remove('typing');
-
-      const btnMap = document.createElement('button');
-      btnMap.type = 'button';
-      btnMap.className = 'outro-end-link';
-      btnMap.textContent = '返回卷地图';
-      btnMap.onclick = (e) => {
-        e.stopPropagation();
-        this.hideOutro();
-        if (this.atlas) {
-          const endVolId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
-          this.audio.playBGM(this.getMapBgm(endVolId));
-          this.atlas.open(node.chapterId || '1.13', endVolId);
-        }
-      };
-      const btnShelf = document.createElement('button');
-      btnShelf.type = 'button';
-      btnShelf.className = 'outro-end-link';
-      btnShelf.textContent = '返回书架';
-      btnShelf.onclick = (e) => {
-        e.stopPropagation();
-        this.returnToBookshelf();
-      };
-      actions.append(btnMap, btnShelf);
       actions.classList.remove('revealed');
 
-      this.$outro.onclick = null;
+      const returnToVolumeMap = () => {
+        const endVolId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
+        const targetCh = node.chapterId || window.NOVEL_VOLUMES?.find((v) => v.id === endVolId)?.firstChapterId || '1.1';
+        this.hideOutro();
+        this.resetStageState();
+        const atlas = this.ensureAtlas?.() || this.atlas;
+        if (atlas) {
+          this.audio.playBGM(this.getMapBgm(endVolId));
+          atlas.open(targetCh, endVolId);
+          window.VNRouter?.sync(`atlas/${endVolId}/${targetCh}`);
+        } else {
+          this.returnToBookshelf();
+        }
+      };
+
+      const onKey = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          returnToVolumeMap();
+        }
+      };
+      window.addEventListener('keydown', onKey);
+      this._cleanupOutroKey = () => window.removeEventListener('keydown', onKey);
+
+      this.$outro.onclick = returnToVolumeMap;
       this.$outro.hidden = false;
       this.$outro.classList.remove('is-visible');
       void this.$outro.offsetWidth;
@@ -800,7 +801,6 @@ class VNEngine {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
         main.textContent = phrase;
-        actions.classList.add('revealed');
       } else {
         this.outroStartTimer = setTimeout(() => {
           let i = 0;
@@ -811,11 +811,12 @@ class VNEngine {
             if (i >= phrase.length) {
               clearInterval(this.outroTypeTimer);
               main.classList.remove('typing');
-              actions.classList.add('revealed');
             }
           }, 110);
         }, 320);
       }
+
+      this.outroTimer = setTimeout(returnToVolumeMap, 5000);
     }
   }
 
