@@ -19,7 +19,7 @@ window.STORY_CHAPTERS_VOL2 = [
     id: '2.2', name: '辛普森公寓', title: '2.2 · 辛普森公寓',
     stage: { bg: 'campus', location: '密大 · 准备出发', bgm: 'ny_transit', cast: ['shao_yang', 'grace'] },
     cues: [
-      ['“委托人：辛普森公寓，杜拉吉', { prop: 'notice', sfx: 'page', effect: null, cinema: { style: 'dossier', kicker: 'COMMISSION · ARKHAM INVESTIGATOR' } }],
+      ['“委托人：辛普森公寓，杜拉吉', { prop: 'notice', sfx: 'page', effect: null, cinema: null }],
       ['查理匆匆与二人告别', { prop: null, cinema: null, cast: ['shao_yang', 'grace'], sfx: 'steps' }],
       ['走在路上的感觉比邵杨想象中好一点', { bg: 'arkham_gate', location: '阿卡姆 · 低地南区', bgm: 'noir_investigation', effect: 'rain', sfx: 'rain' }],
     ],
