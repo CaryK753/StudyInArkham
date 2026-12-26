@@ -135,7 +135,7 @@ export const LIGHTING_MOODS = {
 };
 
 export const REGIONS = {
-  shanghai:  { id: 'shanghai',  label: '上海',           size: [34, 18], bounds: { minX: -14, maxX: 14, minZ: -7, maxZ: 7 } },
+  shanghai:  { id: 'shanghai',  label: '炎国 · 江海',     size: [34, 18], bounds: { minX: -14, maxX: 14, minZ: -7, maxZ: 7 } },
   pacific:   { id: 'pacific',   label: '太平洋上空',     size: [24, 16], bounds: { minX: -9,  maxX: 9,  minZ: -6, maxZ: 6 } },
   eastcoast: { id: 'eastcoast', label: '纽约 · 普罗维登斯', size: [36, 18], bounds: { minX: -15, maxX: 15, minZ: -7, maxZ: 7 } },
   arkham:    { id: 'arkham',    label: '阿卡姆 · 密斯卡托尼克大学', size: [124, 92], bounds: { minX: -56, maxX: 56, minZ: -41, maxZ: 41 } },

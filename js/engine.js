@@ -373,16 +373,21 @@ class VNEngine {
       this.advance();
     });
 
-    // 隐去对话框状态下点击舞台任意处恢复显示
+    // 点击舞台空白处：隐去对话框时恢复显示，正常演绎时直接推进剧情
     this.$root.addEventListener('click', (e) => {
-      if (this.$dialogueShell.classList.contains('hidden')
-        && this.$title.classList.contains('hidden')
-        && !this.atlas?.isOpen
-        && this.$outro.hidden
-        && this.$pauseVeil.hidden
-        && !e.target.closest('#hud-top, .modal-backdrop')) {
+      if (!this.$title.classList.contains('hidden')) return;
+      if (this.atlas?.isOpen) return;
+      if (!this.$outro.hidden) return;
+      if (this.paused || !this.$pauseVeil.hidden) return;
+      if (document.querySelector('.modal-backdrop:not(.hidden)')) return;
+      if (document.getElementById('archive')?.open) return;
+      if (e.target.closest('#hud-top, .modal-backdrop, #title-screen, #atlas-screen, #chapter-outro, #pause-veil, #dialogue-box, button, a, input, select, textarea')) return;
+      if (this.$dialogueShell.classList.contains('hidden')) {
         this.$dialogueShell.classList.remove('hidden');
+        return;
       }
+      this.audio.unlock();
+      this.advance();
     });
 
     window.addEventListener('keydown', (e) => {
@@ -789,8 +794,11 @@ class VNEngine {
     const node = this.script[idx];
     this.state.idx = idx;
     this.currentNode = node;
-    const picture = this.visuals.show(node);
-    this.fx.show(node);
+    const displayNode = node.phoneCall && !node.prop && !node.cutaway
+      ? { ...node, prop: typeof node.phoneCall === 'string' ? node.phoneCall : 'phoneCall' }
+      : node;
+    const picture = this.visuals.show(displayNode);
+    this.fx.show(displayNode);
 
     const loc = node.location || (node.stageOnly ? '' : window.BACKGROUNDS[node.bg]?.label || '');
     if (loc) this.showLocationOnce(loc);
@@ -816,20 +824,33 @@ class VNEngine {
       }
     }
 
-    const hiddenStage = !node.actors.length || this.cinemaActive;
-    this.live2d.setSceneActors(this.cinemaActive ? [] : node.actors, node.speaker);
+    const isRemoteSpeaker = Boolean(node.remote || node.phoneCall);
+    const visibleActors = this.cinemaActive
+      ? []
+      : (isRemoteSpeaker ? node.actors.filter(actor => actor.id !== node.speaker) : node.actors);
+    const hiddenStage = !visibleActors.length || this.cinemaActive;
+    this.live2d.setSceneActors(visibleActors, isRemoteSpeaker ? null : node.speaker);
     const speaker = window.CHARACTERS[node.speaker] || window.DIALOGUE_PORTRAITS[node.speaker];
     const label = node.speakerLabel || speaker?.name;
     this.$speakerTag.classList.toggle('narrator', !speaker);
     this.$dialogueShell.dataset.line = node.thought ? 'thought' : node.dialogue ? 'speech' : 'narration';
-    const offscreen = hiddenStage || !node.actors.some(actor => actor.id === node.speaker);
+    const offscreen = hiddenStage || isRemoteSpeaker || !visibleActors.some(actor => actor.id === node.speaker);
     const portrait = this.avatar.show(node.dialogue && speaker && offscreen ? node.speaker : null, node.emotion, label, node.speakerForm);
     if (speaker) {
       this.$speakerName.textContent = label;
       this.$speakerDot.style.background = speaker.color;
     }
 
-    if (!restoring) this.state.backlog.push({ speaker: label || (node.dialogue ? '对白' : '旁白'), text: dialogueText(node) });
+    if (!restoring) {
+      const last = this.state.backlog[this.state.backlog.length - 1];
+      if (!last || last.idx !== idx) {
+        this.state.backlog.push({
+          idx,
+          speaker: label || (node.dialogue ? '对白' : '旁白'),
+          text: dialogueText(node),
+        });
+      }
+    }
     return Promise.all([background, picture, portrait]);
   }
 
@@ -1046,17 +1067,51 @@ class VNEngine {
       this.state.backlog.forEach((item) => {
         const entry = document.createElement('div');
         entry.className = 'backlog-item';
+        const canJump = Number.isInteger(item.idx) && item.idx >= 0 && item.idx < this.script.length;
+        if (canJump) {
+          entry.classList.add('is-jumpable');
+          if (item.idx === this.state.idx) entry.classList.add('is-current');
+          entry.title = '点击跳转到此处继续演绎';
+          entry.addEventListener('click', () => this.jumpToBacklogNode(item.idx));
+        }
+        const head = document.createElement('div');
+        head.className = 'backlog-head';
         const title = document.createElement('div');
         title.className = 'backlog-speaker';
         title.textContent = item.speaker;
+        head.append(title);
+        if (canJump) {
+          const hint = document.createElement('span');
+          hint.className = 'backlog-jump-hint';
+          hint.textContent = item.idx === this.state.idx ? '当前位置' : '点击跳转';
+          head.append(hint);
+        }
         const text = document.createElement('div');
         text.className = 'backlog-text';
         text.textContent = readingText(item.text);
-        entry.append(title, text);
+        entry.append(head, text);
         list.append(entry);
       });
     }
     this.openModal('modal-backlog');
+    list.scrollTop = list.scrollHeight;
+  }
+
+  jumpToBacklogNode(targetIdx) {
+    if (!Number.isInteger(targetIdx) || targetIdx < 0 || targetIdx >= this.script.length) return;
+    this.closeAllModals();
+    this.autoPlay = false;
+    clearTimeout(this.autoTimer);
+    const autoBtn = document.getElementById('btn-auto');
+    if (autoBtn) { autoBtn.classList.remove('active'); autoBtn.setAttribute('aria-pressed', 'false'); }
+    this.setPaused(false);
+    this.voice.stop();
+    this.audio.stopSFX();
+    clearTimeout(this.typeTimer);
+    this.typing = false;
+    this.$dialogueShell.classList.remove('hidden');
+    this.audio.unlock();
+    this.renderNode(targetIdx, true);
   }
 
   openVoiceModal() {

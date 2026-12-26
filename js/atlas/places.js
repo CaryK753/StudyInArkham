@@ -1,9 +1,9 @@
-import { connectRooms } from './district-rooms.js';
+import { connectRooms } from './district-rooms.js?v=20261227o';
 /**
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261226g';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261227o';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -69,7 +69,7 @@ export const STOP_ANCHORS = {
   mountain:    { region: 'mountain',    cx: 0, cz: 0.5, dist: 24.0, lighting: 'alpine_mist',       interior: false },
   jianghaiUni: { region: 'jianghaiUni', cx: 0, cz: 0.5, dist: 23.5, lighting: 'summer_sun',        interior: false },
   wreck:       { region: 'wreck',       cx: 0, cz: 0.5, dist: 23.0, lighting: 'abyss_indigo',      interior: false },
-  // —— 上海连续大地图（六月盛夏） ——
+  // —— 炎国 · 江海连续大地图（六月盛夏） ——
   fair: { region: 'shanghai', cx: -7.8, cz: 0.5, dist: 16.5, lighting: 'day', season: 'summer', weather: 'none', interior: false },
   home: { region: 'shanghai', cx:  8.2, cz: 0.4, dist: 13.5, lighting: 'indoor_warm', interior: true },
 

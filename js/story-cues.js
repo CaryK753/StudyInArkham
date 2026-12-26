@@ -96,7 +96,7 @@ window.STORY_CHAPTERS = [
       ['爱丽丝之后是一位名叫格蕾', { cast: ['grace'] }],
       ['在这之后是三个男生', { cast: ['shao_yang', 'charlie'] }],
       ['邵杨闷闷不乐地和查理回到了寝室', { bg: 'dorm', bgm: 'warm_dorm' }],
-      ['查理强行拖着邵杨去西校区的花园咖啡', { bg: 'cafeteria', bgm: 'cafe_autumn' }],
+      ['查理强行拖着邵杨去西校区的花园咖啡', { bg: 'garden_cafe', bgm: 'cafe_autumn' }],
       ['之后他们又在主校区里陆续逛了逛', { bg: 'campus', bgm: 'mystery_campus' }],
       ['“谢谢你，查理。”回到寝室后', { bg: 'dorm', bgm: 'warm_dorm' }],
       ['饥饿感让他醒了过来', { cutaway: 'dormNight', bgm: 'night_prowl', cast: [] }],

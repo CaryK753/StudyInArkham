@@ -94,7 +94,7 @@ window.STORY_CHAPTERS.push(
       ['法术原理课上，他们学习了深层魔法', { bg: 'astronomy_class' }],
       ['“请确保你们对搭档施展的极乐术和蔽目术', { cast: ['stewart', 'shao_yang'] }],
       ['至于超维几何', { bg: 'science_class', cast: ['shao_yang'] }],
-      ['一方面，他需要去花园咖啡打零工', { bg: 'cafeteria', bgm: 'cafe_autumn' }],
+      ['一方面，他需要去花园咖啡打零工', { bg: 'garden_cafe', bgm: 'cafe_autumn' }],
       ['工作之外的时间，邵杨主要花在了图书馆', { bg: 'library', bgm: 'reading_room', cast: ['shao_yang', 'grace'] }],
       ['这一天，邵杨终于在十月结束之前', { bg: 'astronomy_class', bgm: 'mystery_campus', cast: ['shao_yang'] }],
       ['不过，收到简讯的时候邵杨有些奇怪', { prop: 'notice', bgm: 'dark_archive' }],

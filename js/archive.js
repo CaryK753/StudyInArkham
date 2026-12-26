@@ -85,33 +85,53 @@ function openArchive(engine, writing, fromRoute = false) {
 }
 
 function gallery(kind = 'cg', fromRoute = false) {
-  const isProps = kind === 'props';
-  const list = Object.entries(isProps ? storyProps : storyIllustrations);
+  const mode = kind === 'props' ? 'props' : kind === 'bg' ? 'bg' : 'cg';
+  const isProps = mode === 'props';
+  const isBgs = mode === 'bg';
+
+  // 从 window.BACKGROUNDS 汇总去重后的全部场景背景供鉴赏
+  const bgEntries = [];
+  const seenBgSrc = new Set();
+  for (const [key, item] of Object.entries(window.BACKGROUNDS || {})) {
+    if (!item?.src || seenBgSrc.has(item.src)) continue;
+    seenBgSrc.add(item.src);
+    bgEntries.push([key, { src: item.src, label: item.label || key }]);
+  }
+
+  const list = isProps
+    ? Object.entries(storyProps)
+    : isBgs
+      ? bgEntries
+      : Object.entries(storyIllustrations);
   const cgCount = Object.keys(storyIllustrations).length;
   const propCount = Object.keys(storyProps).length;
+  const bgCount = bgEntries.length;
 
-  if (!fromRoute) window.VNRouter?.sync(`gallery/${isProps ? 'props' : 'cg'}`);
+  if (!fromRoute) window.VNRouter?.sync(`gallery/${mode}`);
   heading('美术资源鉴赏馆', 'ARKHAM CURATED EXHIBITION');
   archive.dataset.view = 'gallery';
 
   const tabs = document.createElement('nav');
   tabs.className = 'gallery-tabs';
   const cgTab = action(`事件 CG · ${cgCount}`, () => gallery('cg'));
+  const bgTab = action(`场景背景 · ${bgCount}`, () => gallery('bg'));
   const propTab = action(`关键物品 · ${propCount}`, () => gallery('props'));
-  cgTab.className = `gallery-tab ${!isProps ? 'active' : ''}`;
-  propTab.className = `gallery-tab ${isProps ? 'active' : ''}`;
-  tabs.append(cgTab, propTab);
+  cgTab.className = `gallery-tab ${mode === 'cg' ? 'active' : ''}`;
+  bgTab.className = `gallery-tab ${mode === 'bg' ? 'active' : ''}`;
+  propTab.className = `gallery-tab ${mode === 'props' ? 'active' : ''}`;
+  tabs.append(cgTab, bgTab, propTab);
   archive.append(tabs);
 
   const openLightbox = (index) => {
     const [, item] = list[index];
-    heading(item.label, `${isProps ? 'ARTIFACT' : 'EVENT CG'} · ${String(index + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`);
+    const kindLabel = isProps ? 'ARTIFACT' : isBgs ? 'BACKGROUND' : 'EVENT CG';
+    heading(item.label, `${kindLabel} · ${String(index + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`);
     archive.dataset.view = 'lightbox';
 
     const bar = document.createElement('div');
     bar.className = 'gallery-lightbox-bar';
     const prevBtn = action('‹ 上一张', () => openLightbox((index - 1 + list.length) % list.length));
-    const backBtn = action('返回画廊', () => gallery(kind));
+    const backBtn = action('返回画廊', () => gallery(mode));
     const nextBtn = action('下一张 ›', () => openLightbox((index + 1) % list.length));
     prevBtn.className = backBtn.className = nextBtn.className = 'gallery-lb-btn';
     bar.append(prevBtn, backBtn, nextBtn);

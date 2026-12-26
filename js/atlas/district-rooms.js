@@ -62,13 +62,19 @@ function construct(root,x,z,kind) {
   for(let i=0;i<12;i++) {
     block(room,0,.19,-1.65+i*.3,4.68,.06,.296,tile);
   }
+  // 背墙（-z）
   block(room,0,1.08,-1.76,4.7,1.72,.12,paint);
   block(room,0,2,-1.76,4.76,.12,.19,rail);
   block(room,0,.52,-1.68,4.7,.6,.07,rail);
   block(room,0,.845,-1.65,4.7,.05,.1,brass);
-  for(const x of [-2.27,2.27]) {
-    block(room,x,1.12,-1.64,.14,1.84,.19,rail);
-    block(room,x,.239,0,.045,.038,3.56,brass);
+  // 左右两侧满高侧墙（仅挖空天花板与朝向读者的 +z 正面墙）
+  for(const side of [-1, 1]) {
+    block(room,side*2.30,1.08,0,.12,1.72,3.6,paint);
+    block(room,side*2.30,2,0,.19,.12,3.66,rail);
+    block(room,side*2.22,.52,.04,.07,.6,3.48,rail);
+    block(room,side*2.195,.845,.04,.1,.05,3.48,brass);
+    block(room,side*2.27,1.12,-1.64,.14,1.84,.19,rail);
+    block(room,side*2.27,1.12,1.70,.14,1.84,.16,rail);
   }
   for(const x of [-1.52,1.52]) {
     block(room,x,.247,1.69,1.59,.05,.13,rail);

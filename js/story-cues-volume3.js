@@ -5,7 +5,7 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.1', name: '皮克曼的邀约', title: '3.1 · 皮克曼的邀约',
     stage: { bg: 'miskatonic_winter', bgm: 'mystery_campus', location: '冬雪密大 · 校园' },
     cues: [
-      ['投入精力做事时，时间总是过得很快', { bg: 'cafeteria', bgm: 'shanghai_afternoon', location: '密大 · 花园咖啡' }],
+      ['投入精力做事时，时间总是过得很快', { bg: 'garden_cafe', bgm: 'shanghai_afternoon', location: '密大西校区 · 花园咖啡' }],
       ['周末，邵杨和查理一起乘车前往皮克曼庄园', { bg: 'car', bgm: 'threshold', location: '前往皮克曼庄园' }],
       ['而在进入宅邸后', { bg: 'pickman_hall', bgm: 'moonlight_hall', location: '皮克曼庄园 · 正厅' }],
       ['很快，邵杨被管家引进会客室', { bg: 'pickman_manor', bgm: 'moonlight_hall', location: '皮克曼庄园 · 会客室' }],

@@ -585,12 +585,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ===== 暗色新艺术展馆风：美术资源鉴赏馆（dialog#archive） ===== */
 dialog#archive {
   position: fixed;
-  inset: 0;
-  margin: auto;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  margin: 0;
   width: min(1140px, 92vw);
-  max-width: 1140px;
-  height: fit-content;
+  max-width: 92vw;
   max-height: 88dvh;
+  overflow: auto;
   box-sizing: border-box;
   overscroll-behavior: contain;
   padding: 24px 28px 30px;
@@ -604,6 +608,10 @@ dialog#archive button {
   -webkit-appearance: none;
   appearance: none;
   border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  box-shadow: none;
 }
 
 dialog#archive::backdrop {
@@ -638,11 +646,13 @@ dialog#archive::backdrop {
   color: #f6efe0;
 }
 
-.archive-close {
+dialog#archive .archive-close {
   width: 34px;
   height: 34px;
+  flex: none;
   display: grid;
   place-items: center;
+  padding: 0;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(212, 182, 126, 0.28);
   color: #dfd3bc;
@@ -652,7 +662,7 @@ dialog#archive::backdrop {
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.archive-close:hover {
+dialog#archive .archive-close:hover {
   background: rgba(158, 68, 52, 0.36);
   border-color: rgba(214, 178, 116, 0.65);
   color: #fff6e6;
@@ -677,10 +687,10 @@ dialog#archive[data-view="save"] section {
   border-bottom: 1px solid rgba(212, 182, 126, 0.16);
 }
 
-.gallery-tab {
+dialog#archive .gallery-tab {
   position: relative;
   padding: 8px 4px 12px;
-  background: none;
+  background: transparent;
   border: 0;
   color: #9e9688;
   font: 600 14px var(--font-serif);
@@ -689,13 +699,13 @@ dialog#archive[data-view="save"] section {
   transition: color 0.2s ease;
 }
 
-.gallery-tab:hover { color: #e8dcc4; }
+dialog#archive .gallery-tab:hover { color: #e8dcc4; }
 
-.gallery-tab.active {
+dialog#archive .gallery-tab.active {
   color: #f3dfba;
 }
 
-.gallery-tab.active::after {
+dialog#archive .gallery-tab.active::after {
   content: '';
   position: absolute;
   left: 0;
@@ -718,19 +728,20 @@ dialog#archive[data-view="save"] section {
   grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
 }
 
-.gallery-card {
+dialog#archive .gallery-card {
   display: flex;
   flex-direction: column;
   padding: 0;
   border: 1px solid rgba(212, 182, 126, 0.2);
   background: #131c22;
+  color: #e6dac4;
   cursor: pointer;
   overflow: hidden;
   text-align: left;
   transition: border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.gallery-card:hover {
+dialog#archive .gallery-card:hover {
   border-color: rgba(224, 188, 122, 0.72);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }

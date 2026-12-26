@@ -581,6 +581,7 @@ window.BACKGROUNDS = {
   library: { label: '奥恩图书馆', src: 'assets/bg/bg_library.webp', fallback: 'assets/bg/bg_archive-wiki.webp', particle: 'dust' },
   library_night: { label: '夜晚 · 奥恩图书馆', src: 'assets/bg/bg_library_night.webp', fallback: 'assets/bg/bg_arkham_gate-wiki.webp', particle: 'mist' },
   cafeteria: { label: '密大 · 餐厅', src: 'assets/bg/bg_cafeteria.webp', fallback: 'assets/bg/bg_dorm-wiki.webp', particle: 'warm' },
+  garden_cafe: { label: '密大西校区 · 花园咖啡', src: 'assets/bg/bg-garden-cafe.webp', particle: 'warm' },
   fair: { label: '高中实验楼 · 报考咨询会', src: 'assets/bg/bg_fair-wiki.webp', fallback: 'assets/bg/bg_campus-wiki.webp', particle: 'dust' },
   plane: { label: '万米高空 · 夜间航线', src: 'assets/bg/bg_plane-wiki.webp', fallback: 'assets/bg/bg_dream_cosmos-wiki.webp', particle: 'mist' },
   dream: { label: '深渊星海 · 旧印微光', src: 'assets/bg/bg_dream_cosmos-wiki.webp', particle: 'eldritch' },

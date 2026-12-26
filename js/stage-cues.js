@@ -94,8 +94,8 @@ function stagePerformance(p) {
       if (bgm) p.bgm = bgm;
       if (n === start && start) p.transition = true;
     }
-    if (id === '2.9' && n < 1047 && p.speaker === 'dan') p.remote = true;
-    if (id === '2.8' && n >= 2324 && n < 2680 && p.speaker === 'hills') p.remote = true;
+    if (id === '2.9' && n < 1047 && p.speaker === 'dan') { p.remote = true; p.phoneCall = 'phoneCall'; }
+    if (id === '2.8' && n >= 2324 && n < 2680 && p.speaker === 'hills') { p.remote = true; p.phoneCall = 'phoneCall'; }
     if (id === '2.12' && p.speaker === 'larry' || id === '2.16' && n >= 10899 && n < 11217) p.remote = true;
     if (id === '2.13' && n < 384 || id === '2.11' && n < 874 || id === '2.4' && n >= 1715 && n < 2569) p.remote = true;
     if (id === '2.interlude') p.remote = true;
@@ -124,7 +124,8 @@ function stagePerformance(p) {
       p.remote = true;
       p.location = '拉里 · 遗留字条';
     }
-    if (id === '2.9' && n === 7938 || id === '2.8' && n === 5918) p.remote = true;
+    if (id === '2.9' && n === 7938) { p.remote = true; p.phoneCall = 'phoneCall'; }
+    if (id === '2.8' && n === 5918) p.remote = true;
     if (id === '2.12' && n >= 1864 && n < 1957) p.remote = true;
     if (id === '2.11' && n < 874 && n >= 454) p.cinema = null;
     if (id === '2.11' && n >= 5043) p.flashback = null;
@@ -175,6 +176,7 @@ function stagePerformance(p) {
   if (id === '2.16' && p.bg === 'winterQuay' && n >= 11217 && n < 13333) p.bg = 'riverWalk';
   if (id === '2.13' && [9874,9882].includes(n)) p.speakerLabel = CHARACTERS[p.speaker]?.name;
   if (id === '1.12' && n >= 5129 && n < 5245) p.cutaway = 'forestTest';
+  if (id === '2.4' && n >= 8519 && n < 8959) p.cutaway = 'gardenCafeAnn';
   if (id === '2.8' && n >= 2296 && n < 2327) p.cutaway = 'barCall';
   if (id === '2.9' && n >= 1240 && n < 1350) p.cutaway = 'townPhone';
   if (id === '2.12' && n >= 3588 && n < 3675) p.cutaway = 'geometry-note';

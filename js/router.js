@@ -5,7 +5,7 @@
  *   #/bookshelf                          书架首页
  *   #/atlas/<volId>[/<chapterId>]        对应大卷 3D 沙盘地图（可选定位小节）
  *   #/play/<volId>/<chapterId>           直接进入对应小节演绎舞台
- *   #/gallery[/cg|/props]                美术资源鉴赏馆（事件 CG / 关键物品）
+ *   #/gallery[/cg|/bg|/props]            美术资源鉴赏馆（事件 CG / 场景背景 / 关键物品）
  *   #/inspector[/<charId>[/<formKey>]]   角色全形态 Live2D 预览
  *   #/saves                              读取存档弹窗
  */
@@ -61,7 +61,7 @@
       }
 
       if (view === 'gallery') {
-        const kind = parts[1] === 'props' ? 'props' : 'cg';
+        const kind = parts[1] === 'props' ? 'props' : parts[1] === 'bg' ? 'bg' : 'cg';
         engine.closeAllModals?.(true);
         if (engine.atlas?.isOpen) engine.atlas.close();
         engine.$title?.classList.remove('hidden');

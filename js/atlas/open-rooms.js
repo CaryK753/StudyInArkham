@@ -9,15 +9,24 @@ const bedZ = -.48;
 function shell(root, x, z, medical) {
   const room = cluster(root,x,z);
   const wood = medical ? 0x386661 : 0x69402c;
+  const wallColor = medical ? 0xe7ddc5 : 0xdfbc88;
   block(room,0,.06,0,4.6,.12,3.6,wood);
   for (let i=0;i<12;i++) {
     block(room,0,.145,-1.65+i*.3,4.54,.03,.292,
       medical ? (i%2 ? 0xc3cbbb : 0xcbd1c0) : (i%2 ? 0xbc895b : 0xc69162));
   }
-  block(room,0,1.04,-1.76,4.6,1.76,.12,medical ? 0xe7ddc5 : 0xdfbc88);
+  // 背墙（-z）
+  block(room,0,1.04,-1.76,4.6,1.76,.12,wallColor);
   block(room,0,.53,-1.68,4.6,.74,.05,wood);
   block(room,0,.91,-1.67,4.6,.045,.07,brass);
   block(room,0,1.94,-1.76,4.66,.08,.17,wood);
+  // 左右两侧满高侧墙（仅挖空天花板与朝向读者的 +z 正面墙）
+  for (const side of [-1, 1]) {
+    block(room,side*2.24,1.04,0,.12,1.76,3.6,wallColor);
+    block(room,side*2.165,.53,.04,.05,.74,3.48,wood);
+    block(room,side*2.155,.91,.04,.07,.045,3.48,brass);
+    block(room,side*2.24,1.94,0,.17,.08,3.66,wood);
+  }
   for (const wx of [-1.48,1.48]) {
     block(room,wx,1.28,-1.67,.92,.89,.06,wood);
     for (const dx of [-.21,.21]) {

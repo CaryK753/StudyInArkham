@@ -11,18 +11,9 @@ const innerCues = {
   '1.13': [[395], [1423]],
 };
 
-// 第三卷中并非邵杨本人的括号独白：银黑意识（饥饿）的低语与李华的私下疑虑。
-const thoughtSpeakers = {
-  '3.8': [[1373, 'hunger'], [1381, 'hunger']],
-  '3.9': [[7179, 'li_hua'], [7245, 'li_hua'], [7363, 'li_hua']],
-  '3.10': [[509, 'hunger']],
-  '3.11': [[2176, 'hunger']],
-  '3.13': [[7047, 'hunger']],
-};
-
 function innerSpeech(source, id, dialogue) {
   const thoughts = [];
-  const overrides = new Map(thoughtSpeakers[id] || []);
+  const manualThoughts = window.volume3Thoughts?.[id];
   function add(start, end, override) {
     const night = id === '1.7' && start > 5570;
     const speaker = override || (night ? 'hunger' : 'shao_yang');
@@ -48,15 +39,29 @@ function innerSpeech(source, id, dialogue) {
     '1.3': [4249], // 推荐信的附注
     '1.5': [4679], // 戴尔的转述
     '1.9': [3741], // 给狗起的外号
-    // 间章「失踪档案」的编者按与监控时间戳，不是邵杨的内心独白。
-    '3.interlude40': [0, 198, 331, 402, 1010, 1626, 1642, 2599, 3583, 3594, 3609],
   };
-  for (const match of source.matchAll(/（[^（）]+）/g)) {
-    const start = match.index;
-    // 插话、鉴赏中的引文、推荐信的附注，以及落在引号内的括号注释（如“32连发（最大火力）”）不属于内心独白。
-    if (match[0].includes('“') || annotations[id]?.includes(start)) continue;
-    if (dialogue.some((d) => d.start <= start && start < d.end)) continue;
-    add(start, start + match[0].length, overrides.get(start));
+  if (manualThoughts) {
+    let matched = 0;
+    for (const match of source.matchAll(/（[^（）]+）/g)) {
+      const start = match.index;
+      const speaker = manualThoughts.get(start);
+      if (!speaker) continue;
+      matched++;
+      if (speaker === 'narrator_note' || speaker === 'quoted_recall') continue;
+      if (dialogue.some((d) => d.start < start + match[0].length && start < d.end)) continue;
+      add(start, start + match[0].length, speaker);
+    }
+    if (matched !== manualThoughts.size) {
+      throw new Error(id + ' 心理描写位置与原文不一致');
+    }
+  } else {
+    for (const match of source.matchAll(/（[^（）]+）/g)) {
+      const start = match.index;
+      // 插话、鉴赏中的引文、推荐信的附注，以及落在引号内的括号注释（如“32连发（最大火力）”）不属于内心独白。
+      if (match[0].includes('“') || annotations[id]?.includes(start)) continue;
+      if (dialogue.some((d) => d.start <= start && start < d.end)) continue;
+      add(start, start + match[0].length);
+    }
   }
   for (const [offset, until] of innerCues[id] || []) {
     const start = offset + 2;

@@ -81,7 +81,11 @@ function storyDialogue(source, id) {
   const personal = utterances[id] || [];
   const spans = [];
   let matched = 0;
-  for (const match of source.matchAll(/[“"][^“”]*(?:”|(?=“)|$)/g)) {
+  // 第三卷包含大量昆扬眼神交流术 [...] 与系统提示 [...]，需一并绑定说话人并保留中括号
+  const pattern = id.startsWith('3.')
+    ? /\[[^\[\]]+\]|[“"][^“”]*(?:”|(?=“)|$)/g
+    : /[“"][^“”]*(?:”|(?=“)|$)/g;
+  for (const match of source.matchAll(pattern)) {
     const start = match.index;
     const end = start + match[0].trimEnd().length;
     const explicit = personal.find(([line]) => match[0].startsWith(line));

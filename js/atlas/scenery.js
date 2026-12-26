@@ -1,5 +1,5 @@
-import { buildDistrictRooms, buildLocalRoom } from './district-rooms.js';
-import { buildCampusRooms } from './open-rooms.js';
+import { buildDistrictRooms, buildLocalRoom } from './district-rooms.js?v=20261227o';
+import { buildCampusRooms } from './open-rooms.js?v=20261227o';
 /**
  * 扩大版连续 3D 区域地图 + 独立 3D 室内剖面场景构建器
  *
@@ -13,7 +13,7 @@ import {
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
 } from './models.js?v=20261226g';
-import { ARKHAM_WORLD } from './world-blueprint.js?v=20261226g';
+import { ARKHAM_WORLD } from './world-blueprint.js?v=20261227o';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
 
@@ -48,7 +48,7 @@ function hillMound(g, x, z, rx, h, rz, color = 0x5e693f) {
   return m;
 }
 
-// ==================== 一、上海 / 太平洋 / 东海岸连续区域 ====================
+// ==================== 一、炎国 · 江海 / 太平洋 / 东海岸连续区域 ====================
 
 function buildShanghai() {
   const g = new T.Group();
@@ -494,10 +494,13 @@ function roomShell(g, w, d, h, floorColor = 0x855a3c, wallColor = 0xc9b898, wain
   for (let x = -w / 2 + 1; x < w / 2; x += 1.2) {
     block(g, x, 0.04, 0, 0.03, 0.02, d - 0.1, 0x4b2f21);
   }
+  // 背墙（-z）与左右满高侧墙（仅挖空天花板与朝向读者的 +z 正面墙）
   block(g, 0, h / 2, -d / 2 + 0.14, w, h, 0.28, wallColor);
   block(g, 0, 0.85, -d / 2 + 0.3, w - 0.1, 1.7, 0.08, wainscot);
-  block(g, -w / 2 + 0.14, h * 0.42, -0.4, 0.28, h * 0.84, d - 0.8, wallColor);
-  block(g,  w / 2 - 0.14, h * 0.42, -0.4, 0.28, h * 0.84, d - 0.8, wallColor);
+  for (const side of [-1, 1]) {
+    block(g, side * (w / 2 - 0.14), h / 2, 0, 0.28, h, d, wallColor);
+    block(g, side * (w / 2 - 0.3), 0.85, 0.08, 0.08, 1.7, d - 0.24, wainscot);
+  }
   for (const wx of [-w * 0.24, w * 0.24]) {
     block(g, wx, h * 0.62, -d / 2 + 0.3, 1.5, 1.85, 0.09, ink);
     block(g, wx, h * 0.62, -d / 2 + 0.34, 1.26, 1.6, 0.04, 0x527585);

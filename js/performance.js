@@ -52,10 +52,15 @@ function storyForm(id, {chapterId:key,offset:n}) {
   if (key === '1.4' && id === 'stewart' && inRange(2633,3634)) return 'shoggoth';
   if (key.startsWith('3.')) {
     if (id === 'shao_yang') {
-      if (key === '3.1' || key === '3.9') return 'winter'; // 寒假：密大冬装 / 江海冬夜
+      if (key === '3.1' || key === '3.9' || key === '3.10' || key === '3.12') return 'winter'; // 寒假：密大冬装 / 江海冬夜与艺术馆常态
       if (key === '3.5' || key === '3.6') return 'heart'; // 幽嘶/恩凯：银黑意识同化态
-      if (key === '3.7' || key === '3.8' || key === '3.10' || key === '3.11' || key === '3.12') return 'tired'; // 失忆苏醒/艺术馆深夜连战（同一夜晚连续状态）
-      if (key === '3.13') return n >= 7822 ? 'heart' : 'tired'; // 拨动破晓：银黑物质覆体前保持深夜状态
+      if (key === '3.8') {
+        if (n >= 2200 && n < 5409) return 'tired'; // 斗兽场激战至安学姐发现其伤口已自愈前
+        if (n >= 8240) return 'winter'; // 回到冬雪江海火车站
+        return 'default';
+      }
+      if (key === '3.11') return n >= 1300 ? 'tired' : 'winter'; // 蜡像苦战体力透支后才切战损态
+      if (key === '3.13') return n >= 7822 ? 'heart' : (n >= 7280 ? 'tired' : 'winter'); // 仅在被黑袍人重创与银黑覆体时切换
       if (key === '3.14') return 'ward'; // 江海医院住院病号服
       return 'default';
     }

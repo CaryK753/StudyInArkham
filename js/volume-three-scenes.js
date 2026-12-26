@@ -25,6 +25,7 @@ if (window.BACKGROUNDS.tsath_arena) Object.assign(window.BACKGROUNDS.tsath_arena
 
 // 特写 CG 只挂在对应动作的页面上，动作结束即撤下。
 const vol3Illustrations = {
+  '3.1': [[2292, 2701, 'gardenCafeTrio']],
   '3.3': [[1802, 2038, 'tsathVista']],
   // 盖艾幽嘶掀飞铁头盔（6435 页内动作）至露出少年面容的揭示段；6749 起切回立绘与回忆对照。
   '3.7': [[6435, 6749, 'jeanUnmask']],
@@ -95,10 +96,12 @@ function volumeThreeDirection(page) {
   const beat = vol3Beats[id]?.find(([at]) => at >= n && at < n + page.text.length);
   if (beat && !page.sfx) page.sfx = beat[1];
 
-  // 3.8 戴尔教授的越洋来电：只出声音，不让本人站上舞台。
-  if (id === '3.8' && n >= 7756 && n < 8238 && speaker === 'dyer') {
+  // 3.8 戴尔教授、查理、格蕾的越洋来电：不展示远方立绘，展示通讯手机道具并在对话框显示远方头像。
+  if (id === '3.8' && n >= 7756 && n < 8060 && (speaker === 'dyer' || speaker === 'charlie' || speaker === 'grace')) {
     page.remote = true;
-    page.speakerLabel = '戴尔教授 · 来电';
+    page.phoneCall = 'phoneCall';
+    page.prop = 'phoneCall';
+    page.speakerLabel = speaker === 'dyer' ? '戴尔教授 · 来电' : speaker === 'charlie' ? '查理 · 来电' : '格蕾 · 来电';
   }
 }
 
