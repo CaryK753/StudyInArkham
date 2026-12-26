@@ -275,6 +275,7 @@ class VNEngine {
         if (e.target.closest('button, a')) return;
         e.stopPropagation();
         this.audio.unlock();
+        this.disableAuto();
         this.advance();
       });
     }
@@ -405,6 +406,7 @@ class VNEngine {
     this.$dialogueBox.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       this.audio.unlock();
+      this.disableAuto();
       this.advance();
     });
 
@@ -422,6 +424,7 @@ class VNEngine {
         return;
       }
       this.audio.unlock();
+      this.disableAuto();
       this.advance();
     });
 
@@ -553,11 +556,19 @@ class VNEngine {
     });
   }
 
+  disableAuto() {
+    this.autoPlay = false;
+    clearTimeout(this.autoTimer);
+    const autoBtn = document.getElementById('btn-auto');
+    if (autoBtn) {
+      autoBtn.classList.remove('active');
+      autoBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
   resetStageState(preserveOutro = false) {
     this.setPaused(false);
-    this.autoPlay = false;
-    const autoBtn = document.getElementById('btn-auto');
-    if (autoBtn) { autoBtn.classList.remove('active'); autoBtn.setAttribute('aria-pressed', 'false'); }
+    this.disableAuto();
     if (!preserveOutro) this.hideOutro();
     this.opening?.stop();
     this.voice.stop();
@@ -644,7 +655,7 @@ class VNEngine {
     while (target >= 0 && (this.script[target]?.chapterEnd || this.script[target]?.volumeEnd)) {
       target--;
     }
-    if (target >= 0 && this.script[target]?.volumeId === this.currentNode?.volumeId) {
+    if (target >= 0 && this.script[target]?.chapterId === this.currentNode?.chapterId) {
       return this.renderNode(target, true);
     }
   }
