@@ -7,6 +7,7 @@ Object.assign(window.BACKGROUNDS, {
   tsath_palace: { label: '撒托王城 · 客房', src: 'assets/bg/bg-tsath-palace.webp', particle: 'dust' },
   tsath_council: { label: '撒托 · 最高议会厅', src: 'assets/bg/bg-tsath-council.webp', particle: 'eldritch' },
   jianghai_roof: { label: '江海医院 · 住院部天台', src: 'assets/bg/bg-jianghai-roof.webp', particle: 'snow' },
+  gallery_clock: { label: '江海艺术馆 · 时间展厅', src: 'assets/bg/bg-gallery-clock.webp', particle: 'dust' },
 });
 
 // 复用既有场景的粒子氛围：车站落雪、老街烤串飞灰、梦境星海气泡。
@@ -45,7 +46,7 @@ const vol3Beats = {
   '3.8': [[397, 'applause'], [7288, 'night']],
   '3.9': [[0, 'night'], [3459, 'sip']],
   '3.10': [[2118, 'drip'], [2799, 'knock'], [3238, 'breath'], [6088, 'clock']],
-  '3.11': [[1038, 'wind'], [2917, 'chimes'], [4533, 'sip'], [4624, 'burst'], [4994, 'door'], [5418, 'knock']],
+  '3.11': [[1038, 'wind'], [2917, 'chimes'], [4533, 'sip'], [4624, 'burst'], [4995, 'door'], [5418, 'knock']],
   '3.12': [[1129, 'tick'], [2098, 'alarm'], [3264, 'clock'], [4422, 'clock'], [5504, 'thunder']],
   '3.13': [[6403, 'clock'], [6893, 'fire'], [7440, 'burst'], [7446, 'glass']],
   '3.14': [[160, 'steps'], [6294, 'wind'], [6478, 'chimes']],

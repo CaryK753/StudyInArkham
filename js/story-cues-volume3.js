@@ -124,13 +124,14 @@ window.STORY_CHAPTERS_VOL3 = [
     cues: [
       ['钟声响起之后', { sfx: 'clock' }],
       ['布缓缓落下，兰.提戈斯显现出了祂的样子', { bgm: 'ritual', location: '江海艺术馆 · 零点正厅' }],
+      ['邵杨果断做出决定，他带着老闫奔向了最近的一个展厅', { bg: 'gallery_clock', location: '江海艺术馆 · 时间展厅' }],
       ['“哨子，快开门！你带进去的不是我！是蜡像啊！”', { cinema: { style: 'impact', kicker: '零点的敲门声' } }],
     ],
     key: 'galleryHall', serial: 42,
   },
   {
     id: '3.12', name: '时停回环', title: '3.12 · 时停回环',
-    stage: { bg: 'art_gallery', bgm: 'ossuary_rest', location: '江海艺术馆 · 时间展厅' },
+    stage: { bg: 'gallery_clock', bgm: 'ossuary_rest', location: '江海艺术馆 · 时间展厅' },
     cues: [
       ['隔着一扇门，老闫开始对邵杨讲述这几日他的经历', { bgm: 'ritual', location: '时间展厅 · 隔门自白' }],
       ['闫良露出了向往，狂热，却又悲哀的眼神', { bgm: 'anguish', location: '时间展厅 · 隔门自白' }],
@@ -139,10 +140,10 @@ window.STORY_CHAPTERS_VOL3 = [
   },
   {
     id: '3.13', name: '拨动破晓', title: '3.13 · 拨动破晓',
-    stage: { bg: 'art_gallery', bgm: 'ossuary_rest', location: '江海艺术馆 · 时间展厅' },
+    stage: { bg: 'gallery_clock', bgm: 'ossuary_rest', location: '江海艺术馆 · 时间展厅' },
     cues: [
-      ['（我也是大意了，哪有调查员进门后不侦查的', { bg: 'art_gallery', bgm: 'ossuary_rest', location: '时间展厅 · 逆转座钟', sfx: 'clock' }],
-      ['从玻璃门外照进的金灿灿的光芒', { bgm: 'gymnopedie_no1', location: '江海艺术馆 · 破晓正厅' }],
+      ['（我也是大意了，哪有调查员进门后不侦查的', { bg: 'gallery_clock', bgm: 'ossuary_rest', location: '时间展厅 · 逆转座钟', sfx: 'clock' }],
+      ['从玻璃门外照进的金灿灿的光芒', { bg: 'art_gallery', bgm: 'gymnopedie_no1', location: '江海艺术馆 · 破晓正厅' }],
       ['“火焰？！”', { bgm: 'anguish', location: '江海艺术馆 · 燃烧的正厅' }],
       ['从他的心脏处，有什么东西涌现', { cutaway: 'galleryAnomaly', bgm: 'anguish', location: '时间展厅 · 银黑异变' }],
       ['是犹如液态金属一般的，银黑色的物质！', { cutaway: 'galleryAnomaly', bgm: 'anguish', location: '时间展厅 · 银黑异变', sfx: 'storm' }],
