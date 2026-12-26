@@ -142,10 +142,17 @@ class VNEngine {
     this.opening = window.VolumeOpening ? new window.VolumeOpening() : null;
     this.atlas = window.VolumeAtlas ? new window.VolumeAtlas({
       onEnterChapter: async (chapterId, volumeId) => {
-        const idx = this.indexMap.get(`${chapterId}:0`) ?? 0;
+        const directIdx = this.indexMap.get(`${chapterId}:0`);
+        const idx = typeof directIdx === 'number'
+          ? directIdx
+          : this.script.findIndex((n) => n.chapterId === chapterId);
+        if (idx < 0) {
+          console.error('[VividNovel] 未找到章节演出节点:', chapterId, volumeId);
+          return;
+        }
         this.audio.unlock();
         const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
-        // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1）开始时显示
+        // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1 / 3.1）开始时显示
         if (vol && chapterId === vol.firstChapterId && this.opening) {
           await this.opening.play(volumeId || vol.openingKey, this.audio);
         }
@@ -198,7 +205,14 @@ class VNEngine {
       if (!this.atlas && window.VolumeAtlas) {
         this.atlas = new window.VolumeAtlas({
           onEnterChapter: async (chapterId, volumeId) => {
-            const idx = this.indexMap.get(`${chapterId}:0`) ?? 0;
+            const directIdx = this.indexMap.get(`${chapterId}:0`);
+            const idx = typeof directIdx === 'number'
+              ? directIdx
+              : this.script.findIndex((n) => n.chapterId === chapterId);
+            if (idx < 0) {
+              console.error('[VividNovel] 未找到章节演出节点:', chapterId, volumeId);
+              return;
+            }
             this.audio.unlock();
             const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
             if (vol && chapterId === vol.firstChapterId && this.opening) {

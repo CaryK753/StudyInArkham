@@ -173,7 +173,7 @@ const OPENING_THEMES = {
   vol3: {
     key: 'vol3',
     kicker: 'ACT III · 007',
-    title: '寒假生活007',
+    title: '寒假生活',
     latin: 'SUB TERRA',
     glow: ['#23403d', '#0e201f', '#060907'],
     spark: 'rgba(137, 214, 178,',

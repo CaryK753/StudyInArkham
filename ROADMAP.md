@@ -8,9 +8,9 @@
 
 # VividNovel《我在阿卡姆读大学》项目路线图与交接文档
 
-> 最后更新：2026-12-25  
+> 最后更新：2026-12-26  
 > 适用对象：后续接手的开发者 / AI Agent  
-> 核心红线：**严格仅改编原著 `main` 分支（`/Users/cary/Desktop/文章/akam`，项目内替身 `akam的替身`），严禁读取 `fanfic/*` 二创分支。**
+> 核心红线：**严格仅改编原著 `main` 分支（`/Users/cary/Desktop/文章/akam`，项目内替身 `akam的替身`），严禁读取 `fanfic/*` 二创分支。第三至第六卷在完成逐句精修前保持 `upcoming` 锁定状态。**
 
 ---
 
@@ -24,7 +24,8 @@
 | **多形态角色架构** | 已在 `characters.js` / `live2d.js` / `engine.js` 实装 `forms` | 支持查理（食尸鬼血脉）、丹（廷达罗斯异化）、史都华（修格斯异变）、格蕾（伊斯共鸣）；含独立立绘热插拔与实时绘画级气场渲染 |
 | **剧场排版动画** | 已实装无对话框全屏剧场文字层 `#cinema-text-layer` | 5 种剧情预设（`dossier` / `impact` / `dream` / `arcane` / `epilogue`），已在第二卷 5 处关键剧情实装 |
 | **闪回回忆动画** | 已实装 `flashback` 胶片回忆转场与常驻滤镜层 | 暖白光爆切入/切出 + 16mm 复古棕调滤镜、上下影院黑边、动态胶片划痕与顶部回忆眉标，已在 `2.8` / `2.11` / `2.16` 接入 |
-| **3D 沙盘地图** | `124×92` 阿卡姆全城环抱密大校区 + `42×30` 鹌鹑乡 + 多套室内剖面 | 支持昼夜/冬日/晨雾光照、拖动/滚轮缩放、**「全城鸟瞰」**、公开**「考据图纸」**（Lovecraft 1934 原图）、小节抽屉与自动顺延下一章 |
+| **3D 沙盘地图** | 已建成 **10 座大区域沙盘**（含 3–6 卷预建）+ 多套室内剖面 | `124×92` 阿卡姆全城环抱密大 + `42×30` 鹌鹑乡 + 上海/太平洋/东海岸 + 预建 **6 座后续卷大型沙盘**（深地昆扬撒托城 `depths`、白垩纪纳克特 `cretaceous`、1692 塞勒姆 `salem`、炎国苍山 `mountain`、炎国江海大学 `jianghaiUni`、深海沉船 `wreck`）与 **1920s 艺术馆展厅**室内剖面 `galleryHall` |
+| **UI、路由与部署** | 完整 Hash SPA 路由 + 美术鉴赏馆 + Vercel 公开部署 | 支持 `#/bookshelf`、`#/atlas/<vol>`、`#/play/<vol>/<ch>`、`#/gallery`、`#/inspector`；六卷专属居中开场动画与匹配 BGM；小节半透明主场景开篇卡 + 3 秒倒计时自动返图；已公开部署至 `https://studyinakam.vercel.app/` |
 | **美术与资源体积** | 11 名主要角色 Live2D 透明立绘 + 6 卷封面 + 19 背景 + 9 CG + 道具 | 全量 81 个视觉资产已转为高画质 **WebP**，总 `assets/` 从 `275.06 MB → 114.60 MB`（视觉资源压缩 89.3%） |
 | **音频与配音** | 18 首 CC-BY BGM + 24 个 CC0 WAV 音效 + TTS 引擎 | 书架/地图/演绎独立 BGM 切换；支持浏览器语音、ElevenLabs API 与 OpenAI 兼容 TTS |
 
@@ -81,9 +82,35 @@
   - 在第二卷 `2.16` 冬夜河畔结尾接入 `epilogue` 电影字幕风；
   - 评估在第一卷 `1.2` 高空深渊梦境、`1.4` 档案馆旧印爆发、`1.7` 午夜饥饿独白中引入 `dream` / `impact` / `arcane`。
 - [ ] **第二卷精细情绪与特效标注**：在 `js/story-dialogue.js` 的 `utterances` 中为第二卷高潮对白（`2.5` 酒吧对峙、`2.10` 卡特公馆混战、`2.13` 守秘人揭秘）补充逐句情绪（`shock` / `angry` / `uneasy` / `happy`）与音效微调。
-- [ ] **第三卷《寒假生活007》~ 第六卷《猫与死灵之书》制作**：
-  - 为第 III–VI 卷生成无中文纯艺术书架封面（仅保留罗马数字 `III`–`VI`）；
-  - 按标准流程清洗原文 → 人工级逐句标注 `volume3-speakers.js` … → 编写 `story-cues-volume3.js` … → 扩展 3D 沙盘新区域与专属卷首开场动画。
+- [ ] **第三卷《寒假生活》精修**与 **第四至第六卷筹备**（第四至第六卷保持 `upcoming` 锁定）：
+  - [x] 无中文纯艺术书架封面 `III`–`VI` 与 6 卷专属开场动画（SVG + Canvas + 主题 BGM）已就绪；
+  - [x] **7 座后续卷核心 3D 沙盘区域与室内剖面**已建成：
+    - `depths`（`48×36`，`subterranean_blue`）：第三/六卷深地昆扬撒托城三层黑玄武岩神殿、荧光地下冥河、石桥、晶簇与石笋；
+    - `cretaceous`（`56×42`，`cretaceous_amber`）：第四卷白垩纪纳克特大图书馆三层砂岩巨构、伊斯黄金时间环尖塔、古河道与巨型桫椤林；
+    - `salem`（`44×32`，`salem_night`）：第四卷 1692 塞勒姆古镇夜色、清教尖顶石教堂、广场篝火、殖民地暗木民居与枯黑橡树林；
+    - `mountain`（`48×36`，`alpine_mist`）：第五卷炎国苍山群峰、瀑布玉带溪、朱红山门牌坊、黛瓦古观、东侧八角亭与青松红枫；
+    - `jianghaiUni`（`48×36`，`summer_sun`）：第五卷炎国江海大学夏日校区、红砖钟塔主教学楼、生物学系玻璃顶实验楼、图书馆、喷泉广场与梧桐大道；
+    - `wreck`（`48×36`，`abyss_indigo`）：第六卷幽蓝海底倾斜古帆船残骸、幽紫《死灵之书》船长室、断裂主桅帆布与珊瑚暗礁；
+    - `galleryHall`（室内剖面，`indoor_dim`）：第三/四卷 1920s 典雅艺术馆展厅、红毯展道、镀金微光画框与丝绒围栏雕像台。
+  - [ ] 后续 3D 沙盘精细化（按解锁进度补齐）：
+    - 解锁每一卷前，按原著时间线为其全部小节补齐公历日期（`YYYY.MM.DD`）与精确 `STOP_ANCHORS` 棋子站位。
+  - [ ] 剧本与演出精修流水线（每卷解锁前必做）：清洗原文 → 人工级通读标注 `volume3-speakers.js`…`volume6-speakers.js`（清零 `unassigned`）→ 编写富演出 `story-cues-volume3.js`…`volume6.js`（场景、CG、道具、闪回、`cinema` 剧场文字、BGM/SFX）→ 实装分场景出场裁剪。
+
+#### 后续卷（第三至第六卷）美术资源规划总表
+
+> 统一画风：**《重返未来：1999》伪厚涂写实画风**（详见 [STYLE_GUIDE_R1999.md](STYLE_GUIDE_R1999.md)）；立绘采用纯中灰 `#808080` 棚拍底抠图转 RGBA WebP（`quality=92`），背景与 CG 输出 16:9 WebP（`quality=88`）；生成任何新角色前**务必先核对原著 `main` 分支人物描写**。
+
+| 卷次 / 篇幅 | 新增角色立绘与形态 (`assets/sprites/`) | 新增场景背景 (`assets/bg/`) | 规划关键事件 CG (`assets/cg/`) | 关键物品道具 (`assets/props/`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **第三卷《寒假生活》**<br>（`3.1`–`3.14` + `3.interlude40`，共 15 篇，暂保持 `upcoming` 锁定） | • ✅ `yan-liang-profile.webp` **闫良**（已接入）<br>• ✅ 邵杨第三卷已接入剧情态换装（`heart` 银黑同化、`tired`、`ward` 病号服）<br>• **待配额恢复优先补齐**：`li-hua-profile.webp` **李华**、`jean-profile.webp` **让·雅布**、`lin-xian-profile.webp` **林娴**，以及特殊服设（邵杨/查理/格蕾 **冬装大衣态**、安 **昆扬礼服/探险装**、闫良 **兰·提戈斯信徒异化态**） | • ✅ `bg-knyan-tsath.webp` 昆扬撒托城地下荧光大街与神殿<br>• ✅ `bg-miskatonic-winter.webp` 冬雪夜密大钟楼庭院<br>• ✅ `bg-art-gallery.webp` 深夜江海艺术馆展厅<br>• 待补：`bg-pickman-manor.webp` 皮克曼老宅会客室、`bg-jianghai-station.webp` 冬雪江海火车站、`bg-jianghai-winter.webp` 冬夜江海老街烧烤摊 | • ✅ `cg-3-gallery-anomaly.webp` 深夜艺术馆座钟与液态金属异变<br>• 待补：`cg-3-tsath-vista.webp` 深入地底初见撒托城全景、`cg-3-nkai-rift.webp` 恩凯祭坛时空裂隙 | • `prop-knyan-coin.webp` 昆扬青铜古币<br>• `prop-nyarlathotep-knife.webp` 奈亚拉托提普折刀<br>• `prop-talisman.webp` 玄君护身符箓 |
+| **第四卷《他来自白垩纪》**<br>（`4.1`–`4.28` + 3 篇番外/间章，共 31 篇） | 复用格蕾（含已就绪的 `grace-yith.webp` 伊斯共鸣态）、查理、戴尔、约书亚、史都华；按需评估补齐 **白垩纪学者/伊斯实验袍形态** | • ✅ `bg-pnakotus-library.webp` 白垩纪纳克特大图书馆宏景<br>• `bg-pnakotus-citadel.webp` 白垩纪纳克特砂岩巨城<br>• `bg-yith-chamber.webp` 伊斯精神交换仪室<br>• `bg-salem-1692.webp` 1692 年塞勒姆木屋夜雨古镇 | • `cg-4-pnakotus-sunset.webp` 白垩纪巨蕨荒原与纳克特大图书馆落日<br>• `cg-4-yith-conclave.webp` 伊斯伟大种族圆锥体群像与时间光环<br>• `cg-4-salem-trial.webp` 1692 塞勒姆火把夜影回溯 | • `prop-yith-tablet.webp` 伊斯金属时间刻板<br>• `prop-pnakotic-manuscript.webp` 《纳克特抄本》残页 |
+| **第五卷《清凉一夏》**<br>（`5.1`–`5.12` + `5.interlude86` + `5.break`，共 14 篇） | **炎国篇全新立绘（替换 `extra.svg` 占位）**：<br>• ✅ `shao-tang-profile.webp` **邵堂**<br>• ✅ `shen-shan-profile.webp` **沈山**<br>• `yan-liang-profile.webp` **闫良**<br>• `leader-li-profile.webp` **李组（李华）** | • ✅ `bg-cangshan-temple.webp` 苍山云雾山门、古观与瀑布<br>• `bg-jianghai-summer.webp` 炎国夏日江海街景与梧桐蝉鸣<br>• `bg-jianghai-uni.webp` 江海大学夏日林荫道/实验室 | • `cg-5-cangshan-mist.webp` 苍山云雾瀑布与古观遇险<br>• `cg-5-jianghai-incident.webp` 江海大学暑夜异变现场 | • `prop-cangshan-talisman.webp` 苍山旧木符/调查徽记<br>• `prop-summer-dossier.webp` 炎国特别调查档案袋 |
+| **第六卷《猫与死灵之书》**<br>（`6.1`–`6.16.alt` + 3 篇番外/NE1，共 20 篇） | 复用核心主角团（邵杨、查理、戴尔、格蕾、约书亚）；规划 **终章梦境态/黑猫同行特写立绘** | • ✅ `bg-abyss-wreck-deck.webp` 幽蓝海底沉船残骸与船长室<br>• `bg-abyss-captain-cabin.webp` 沉船船长室与幽紫法阵<br>• `bg-sea-cavern.webp` 深海荧光洞窟<br>• `bg-dreamlands-moon.webp` 幻梦境残月石阶与猫群荒原 | • `cg-6-necronomicon-wreck.webp` 海底船长室初见《死灵之书》幽紫裂隙<br>• `cg-6-dreamlands-cats.webp` 幻梦境残月下的猫群与归途<br>• `cg-6-finale-choice.webp` 终章双结局（正篇 / NE1）关键定格 | • `prop-necronomicon.webp` 铁扣皮面《死灵之书》<br>• `prop-abyss-compass.webp` 深海锈蚀黄铜罗盘 |
+
+> **制作批次建议**：
+> 1. **第一批（结构优先）**：第五卷 4 位无立绘新角色（`shao_tang`、`shen_shan`、`yan_liang`、`leader_li`）→ 消除后续卷人物占位剪影；
+> 2. **第二批（地标背景）**：每卷先出 2 张占比最高的代表性背景（昆扬撒托城、纳克特大图书馆、苍山古观、海底沉船），兼作小节开篇半透明背景卡；
+> 3. **第三批（高潮 CG 与道具）**：配合每卷逐句精修逐一落地，并同步登记进 `js/data/repertoire.js` 供书架「美术资源鉴赏馆」展示。
 
 ---
 
@@ -91,7 +118,7 @@
 
 - [x] **音频资源瘦身**：18 首 MP3 均为 96 kbps，合计约 32 MiB。
 - [ ] **AI 配音联调**：使用 ElevenLabs 或 Fish Audio 实测主要角色声线，填入推荐 `providerVoiceId` 并验证自动播放节奏与口型同步。
-- [ ] **附加体验功能**：新增「CG / 道具鉴赏画廊」、多槽位手动存档管理、移动端竖屏与平板端触控细节打磨。
+- [x] **附加体验功能**：已完成「CG / 道具美术资源鉴赏馆」（支持大图灯箱）、角色全形态预览、5 槽位手动存档管理与 Hash SPA 路由；后续持续打磨移动端竖屏与平板端触控细节。
 
 ---
 

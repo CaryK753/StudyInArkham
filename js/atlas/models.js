@@ -200,17 +200,67 @@ export function buildCharacterPawn(root, name, x, z, sizeMult = 1) {
   return g;
 }
 
+// 随剧情季节实时切换的树冠材质（仅秋季呈现红黄落叶色，冬/春/夏严格禁止黄树）
+const SEASON_PALETTES = {
+  autumn: {
+    deciduous: [0xb6582c, 0xdca03c, 0xcf7232],
+    evergreen: [0x1e5046, 0x356b56, 0x4b7a58],
+  },
+  winter: {
+    deciduous: [0x8c9aa4, 0xdce5ec, 0xb2c0ca],
+    evergreen: [0x1c3d38, 0x2c524a, 0xc8d8e0],
+  },
+  summer: {
+    deciduous: [0x3a6a38, 0x528446, 0x457640],
+    evergreen: [0x1e5046, 0x326a52, 0x487c54],
+  },
+  spring: {
+    deciduous: [0x4c8244, 0x6ba058, 0x5c904e],
+    evergreen: [0x22584c, 0x38725a, 0x528a62],
+  },
+};
+
+const deciduousMats = SEASON_PALETTES.autumn.deciduous.map(
+  (c) => new T.MeshStandardMaterial({ color: c, roughness: 0.86, metalness: 0.04 }),
+);
+const evergreenMats = SEASON_PALETTES.autumn.evergreen.map(
+  (c) => new T.MeshStandardMaterial({ color: c, roughness: 0.86, metalness: 0.04 }),
+);
+
+export function setFoliageSeason(season = 'autumn') {
+  const pal = SEASON_PALETTES[season] || SEASON_PALETTES.autumn;
+  pal.deciduous.forEach((hex, i) => deciduousMats[i].color.setHex(hex));
+  pal.evergreen.forEach((hex, i) => evergreenMats[i].color.setHex(hex));
+}
+
 export function tree(root, x, z, scale = 1, fall = false) {
   const g = cluster(root, x, z, 0, scale);
   drum(g, 0, 0.55, 0, 0.13, 0.07, 1.1, beam, 6);
   if (fall) {
-    orb(g, 0, 1.43, 0, 0.85, 0xb6582c);
-    orb(g, 0.24, 1.85, 0.07, 0.61, 0xdca03c);
-    orb(g, -0.35, 1.52, 0.25, 0.49, 0xcf7232);
+    const sph = shape('sphere', () => new T.DodecahedronGeometry(1, 0));
+    [
+      [0, 1.43, 0, 0.85, deciduousMats[0]],
+      [0.24, 1.85, 0.07, 0.61, deciduousMats[1]],
+      [-0.35, 1.52, 0.25, 0.49, deciduousMats[2]],
+    ].forEach(([ox, oy, oz, r, mat]) => {
+      const m = new T.Mesh(sph, mat);
+      m.position.set(ox, oy, oz);
+      m.scale.setScalar(r);
+      m.castShadow = m.receiveShadow = true;
+      g.add(m);
+    });
   } else {
-    drum(g, 0, 1.1, 0, 0.76, 0, 1.68, 0x1e5046, 7);
-    drum(g, 0, 1.72, 0, 0.58, 0, 1.5, 0x356b56, 7);
-    drum(g, 0, 2.2, 0, 0.38, 0, 1.25, 0x4b7a58, 7);
+    [
+      [0, 1.1, 0, 0.76, 1.68, evergreenMats[0]],
+      [0, 1.72, 0, 0.58, 1.5, evergreenMats[1]],
+      [0, 2.2, 0, 0.38, 1.25, evergreenMats[2]],
+    ].forEach(([cx, cy, cz, r, h, mat]) => {
+      const geo = shape(`pine/${r}/${h}`, () => new T.CylinderGeometry(0, r, h, 7));
+      const m = new T.Mesh(geo, mat);
+      m.position.set(cx, cy, cz);
+      m.castShadow = m.receiveShadow = true;
+      g.add(m);
+    });
   }
 }
 

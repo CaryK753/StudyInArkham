@@ -80,15 +80,18 @@ function storyDialogue(source, id) {
   if (!window.volumeSpeakers?.[id]) return [];
   const personal = utterances[id] || [];
   const spans = [];
+  let matched = 0;
   for (const match of source.matchAll(/[“"][^“”]*(?:”|(?=“)|$)/g)) {
     const start = match.index;
     const end = start + match[0].trimEnd().length;
     const explicit = personal.find(([line]) => match[0].startsWith(line));
     const speaker = window.volumeSpeakers[id].get(start);
     if (!speaker) continue;
+    matched++;
+    if (speaker === 'narrator_quote') continue;
     spans.push({ start, end, speaker, effect: explicit?.[2], emotion: explicit?.[3] });
   }
-  if (spans.length !== window.volumeSpeakers[id].size) {
+  if (matched !== window.volumeSpeakers[id].size) {
     throw new Error(id + ' 对白位置与原文不一致');
   }
   return spans;

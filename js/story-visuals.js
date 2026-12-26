@@ -50,6 +50,7 @@ const storyIllustrations = {
   joshuaWarning: { src: 'assets/cg/joshua-warning-profile.webp', label: '约书亚在林缘停步提醒邵杨' },
   speakeasyIntel: { src: 'assets/cg/speakeasy-intel.webp', label: '北区地下酒吧黄铜吧台上泛着微光的黄金蜂蜜酒' },
   carterGeometry: { src: 'assets/cg/carter-geometry.webp', label: '厚石膏抹平锐角的地下避难所里，发光天圣几何裂开金色星隙' },
+  galleryAnomaly: { src: 'assets/cg/cg-3-gallery-anomaly.webp', label: '深夜艺术馆座钟敲响，符箓封门、蜡像展柜爆出银黑液态金属裂隙' },
 };
 
 class StoryImage {

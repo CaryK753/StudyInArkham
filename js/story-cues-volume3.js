@@ -1,17 +1,149 @@
+// 第三卷《寒假生活》全 15 篇多场景精细演出队列（bg / bgm / location / cutaway / flashback / cinema）
 window.STORY_CHAPTERS_VOL3 = [
-  {"id":"3.1","name":"冬日校园","title":"3.1 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":31},
-  {"id":"3.2","name":"冬日校园","title":"3.2 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":32},
-  {"id":"3.3","name":"深地","title":"3.3 · 深地","stage":{"bg":"tunnel","bgm":"dark_archive","location":"深地"},"cues":[],"key":"depths","serial":33},
-  {"id":"3.4","name":"深地","title":"3.4 · 深地","stage":{"bg":"tunnel","bgm":"dark_archive","location":"深地"},"cues":[],"key":"depths","serial":34},
-  {"id":"3.5","name":"深地","title":"3.5 · 深地","stage":{"bg":"tunnel","bgm":"dark_archive","location":"深地"},"cues":[],"key":"depths","serial":35},
-  {"id":"3.6","name":"深地","title":"3.6 · 深地","stage":{"bg":"tunnel","bgm":"dark_archive","location":"深地"},"cues":[],"key":"depths","serial":36},
-  {"id":"3.7","name":"深地","title":"3.7 · 深地","stage":{"bg":"tunnel","bgm":"dark_archive","location":"深地"},"cues":[],"key":"depths","serial":37},
-  {"id":"3.8","name":"深地","title":"3.8 · 深地","stage":{"bg":"tunnel","bgm":"dark_archive","location":"深地"},"cues":[],"key":"depths","serial":38},
-  {"id":"3.9","name":"江海","title":"3.9 · 江海","stage":{"bg":"home","bgm":"shanghai_afternoon","location":"江海"},"cues":[],"key":"home","serial":39},
-  {"id":"3.interlude40","name":"幕间","title":"3.interlude40 · 幕间","stage":{"bg":"home","bgm":"shanghai_afternoon","location":"江海"},"cues":[],"key":"home","serial":40},
-  {"id":"3.10","name":"艺术馆","title":"3.10 · 艺术馆","stage":{"bg":"archive","bgm":"threshold","location":"艺术馆"},"cues":[],"key":"archive","serial":41},
-  {"id":"3.11","name":"艺术馆","title":"3.11 · 艺术馆","stage":{"bg":"archive","bgm":"threshold","location":"艺术馆"},"cues":[],"key":"archive","serial":42},
-  {"id":"3.12","name":"艺术馆","title":"3.12 · 艺术馆","stage":{"bg":"archive","bgm":"threshold","location":"艺术馆"},"cues":[],"key":"archive","serial":43},
-  {"id":"3.13","name":"艺术馆","title":"3.13 · 艺术馆","stage":{"bg":"archive","bgm":"threshold","location":"艺术馆"},"cues":[],"key":"archive","serial":44},
-  {"id":"3.14","name":"冬日校园","title":"3.14 · 冬日校园","stage":{"bg":"campus","bgm":"mystery_campus","location":"冬日校园"},"cues":[],"key":"gate","serial":45}
+  {
+    id: '3.1', name: '皮克曼的邀约', title: '3.1 · 皮克曼的邀约',
+    stage: { bg: 'miskatonic_winter', bgm: 'mystery_campus', location: '冬雪密大 · 校园' },
+    cues: [
+      ['投入精力做事时，时间总是过得很快', { bg: 'cafeteria', bgm: 'shanghai_afternoon', location: '密大 · 花园咖啡' }],
+      ['周末，邵杨和查理一起乘车前往皮克曼庄园', { bg: 'car', bgm: 'threshold', location: '前往皮克曼老宅' }],
+      ['“欸？人呢？”', { bg: 'archive', bgm: 'noir_investigation', location: '皮克曼老宅 · 会客室（留声机）' }],
+      ['邵杨一脸凝重地从会客室里出来的时候', { bg: 'miskatonic_winter', bgm: 'mystery_campus', location: '皮克曼老宅外庭' }],
+      ['前往皮克曼家的拜访只不过是个插曲', { bg: 'library', bgm: 'threshold', location: '密大 · 奥恩图书馆' }],
+    ],
+    key: 'winterCampus', serial: 31,
+  },
+  {
+    id: '3.2', name: '宾格镇与土丘', title: '3.2 · 宾格镇与土丘',
+    stage: { bg: 'dorm', bgm: 'threshold', location: '冬夜 · 密大男生宿舍' },
+    cues: [
+      ['俄克拉荷马州，宾格镇', { bg: 'forest', bgm: 'mystery_campus', location: '俄克拉荷马州 · 宾格镇' }],
+      ['“安慰好了吗？”', { bg: 'tunnel', bgm: 'dark_archive', location: '宾格镇西侧土丘 · 地下入口' }],
+      ['欢迎你来到我的故乡——昆扬', { bg: 'knyan_tsath', bgm: 'dark_archive', location: '深地 · 昆扬入口' }],
+    ],
+    key: 'winterDorm', serial: 32,
+  },
+  {
+    id: '3.3', name: '黄金城撒托', title: '3.3 · 黄金城撒托',
+    stage: { bg: 'knyan_tsath', bgm: 'dark_archive', location: '深地 · 戈扬山脉与尼斯平原' },
+    cues: [
+      ['邵杨不知道该怎么形容撒托这座城市', { bg: 'knyan_tsath', bgm: 'threshold', location: '深地 · 黄金城撒托' }],
+      ['包厢内有一扇窗户可以看到外面的景色', { bg: 'car', bgm: 'mystery_campus', location: '昆扬 · 地下蒸汽列车包厢' }],
+      ['（啧，该说一点都不意外吗？）', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '深地 · 幽嘶红光荒原（列车坠落）' }],
+    ],
+    key: 'tsathCity', serial: 33,
+  },
+  {
+    id: '3.4', name: '幽嘶惊变', title: '3.4 · 幽嘶惊变',
+    stage: { bg: 'tunnel', bgm: 'eldritch_horizon', location: '幽嘶荒原 · 脱轨列车车厢' },
+    cues: [
+      ['蛇人本是遵守自己的职责', { bg: 'knyan_tsath', bgm: 'dark_archive', location: '幽嘶与恩凯交界' }],
+      ['废了一些工夫，邵杨欣慰地叹了口气', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '脱轨车厢 · 与蛇人对峙' }],
+      ['“哗啦啦——”', { bg: 'dream', bgm: 'eldritch_horizon', location: '灵感现象 · 伊格诅咒降临' }],
+      ['时间倒回几分钟前，邵杨无言地睁开眼', { bg: 'tunnel', bgm: 'dark_archive', location: '脱轨车厢 · 无形之子逼近' }],
+    ],
+    key: 'yothWasteland', serial: 34,
+  },
+  {
+    id: '3.5', name: '五分之一', title: '3.5 · 五分之一',
+    stage: { bg: 'dream', bgm: 'eldritch_horizon', location: '幽嘶废墟 · 银黑意识苏醒' },
+    cues: [
+      ['让醒了过来，他依稀记得自己是被什么东西抓住了', { bg: 'tunnel', bgm: 'dark_archive', location: '幽嘶废墟 · 列车车厢' }],
+      ['天空中只有极为黯淡的朦胧红光', { bg: 'knyan_tsath', bgm: 'eldritch_horizon', location: '幽嘶红光 · 蛇人岗哨' }],
+    ],
+    key: 'yothWasteland', serial: 35,
+  },
+  {
+    id: '3.6', name: '恩凯祭坛', title: '3.6 · 恩凯祭坛',
+    stage: { bg: 'knyan_tsath', bgm: 'dark_archive', location: '恩凯通道 · 黑玄武岩神庙' },
+    cues: [
+      ['盖艾幽嘶挡到了让的身前', { bg: 'tunnel', bgm: 'eldritch_horizon', location: '恩凯神庙 · 撒托古亚祭坛' }],
+      ['犹格.索托斯的力量，在此释放！', { bg: 'dream', cinema: { style: 'arcane', kicker: '时空裂隙' } }],
+    ],
+    key: 'nkaiTemple', serial: 36,
+  },
+  {
+    id: '3.7', name: '撒托斗兽', title: '3.7 · 撒托斗兽',
+    stage: { bg: 'dorm', bgm: 'threshold', location: '撒托王城 · 客房苏醒与最高议会' },
+    cues: [
+      ['炎国，江海市。', { bg: 'miskatonic_winter', bgm: 'shanghai_afternoon', location: '炎国 · 冬雪江海火车站' }],
+      ['撒托，一座让人欲望放大的城市。', { bg: 'knyan_tsath', bgm: 'eldritch_horizon', location: '深地 · 撒托斗兽场' }],
+    ],
+    key: 'tsathArena', serial: 37,
+  },
+  {
+    id: '3.8', name: '暗誓归乡', title: '3.8 · 暗誓归乡',
+    stage: { bg: 'knyan_tsath', bgm: 'eldritch_horizon', location: '深地 · 撒托斗兽场' },
+    cues: [
+      ['“让身上带有恩凯的气息', { bg: 'archive', bgm: 'noir_investigation', location: '撒托 · 最高议会谈判' }],
+      ['回去的路上，两人都没有说话', { bg: 'dorm', bgm: 'threshold', location: '撒托住处 · 托付安与让' }],
+      ['邵杨没有在昆扬多做停留', { bg: 'car', bgm: 'mystery_campus', location: '归国列车 · 重返地面' }],
+      ['江海车站的盥洗室内', { bg: 'miskatonic_winter', bgm: 'shanghai_afternoon', location: '炎国 · 江海火车站' }],
+    ],
+    key: 'tsathCity', serial: 38,
+  },
+  {
+    id: '3.9', name: '江海暗流', title: '3.9 · 江海暗流',
+    stage: { bg: 'home', bgm: 'shanghai_afternoon', location: '江海冬夜 · 老街烧烤摊' },
+    cues: [
+      ['“我叫李华，七年前毕业于密斯卡托尼克大学', { bg: 'cafeteria', bgm: 'noir_investigation', location: '回忆 · 车站旁茶餐厅', flashback: { label: '回忆 · 两日前' } }],
+      ['签了一份临时工的合同后', { bg: 'home', bgm: 'shanghai_afternoon', location: '炎国 · 邵杨家中', flashback: null }],
+      ['就这样，邵杨开始跟着李华开始了他临时调查员的生涯', { bg: 'art_gallery', bgm: 'threshold', location: '江海市 · 暗流涌动' }],
+    ],
+    key: 'jianghaiStreet', serial: 39,
+  },
+  {
+    id: '3.interlude40', name: '间章 · 失踪档案', title: '3.interlude40 · 失踪档案',
+    stage: { bg: 'archive', bgm: 'noir_investigation', location: '回收记录 · 闫良邮箱' },
+    cues: [
+      ['（回收自江海市警局记录）', { bg: 'archive', bgm: 'noir_investigation', location: '江海市警局 · 1230 失踪案卷' }],
+      ['（回收自江海艺术馆监控记录）', { bg: 'art_gallery', bgm: 'eldritch_horizon', location: '江海艺术馆 · 午夜监控室' }],
+      ['（来源未知）', { bg: 'dream', bgm: 'dark_archive', location: '来源未知 · 天选者后台日志' }],
+    ],
+    key: 'jianghaiGallery', serial: 40,
+  },
+  {
+    id: '3.10', name: '蜡像馆之夜', title: '3.10 · 蜡像馆之夜',
+    stage: { bg: 'art_gallery', bgm: 'noir_investigation', location: '江海艺术馆 · 深夜正厅' },
+    cues: [
+      ['邵杨有些发愁地看着眼前被他捆起来的老闫', { bg: 'art_gallery', bgm: 'dark_archive', location: '江海艺术馆 · 正厅审问' }],
+    ],
+    key: 'jianghaiGallery', serial: 41,
+  },
+  {
+    id: '3.11', name: '时间展厅的敲门声', title: '3.11 · 时间展厅的敲门声',
+    stage: { bg: 'art_gallery', bgm: 'eldritch_horizon', location: '江海艺术馆 · 零点正厅' },
+    cues: [
+      ['“哨子，快开门！你带进去的不是我！是蜡像啊！”', { cinema: { style: 'impact', kicker: '零点敲门声' } }],
+    ],
+    key: 'galleryHall', serial: 42,
+  },
+  {
+    id: '3.12', name: '时停回环', title: '3.12 · 时停回环',
+    stage: { bg: 'art_gallery', bgm: 'noir_investigation', location: '江海艺术馆 · 时间展厅' },
+    cues: [
+      ['符箓除了能够防护部分神话生物外', { cutaway: 'galleryAnomaly' }],
+      ['隔着一扇门，老闫开始对邵杨讲述这几日他的经历', { cutaway: null, bg: 'art_gallery', bgm: 'dark_archive', location: '时间展厅 · 隔门自白' }],
+      ['闫良露出了向往，狂热，却又悲哀的眼神', { bg: 'dream', bgm: 'eldritch_horizon', location: '时间展厅 · 11:10 异变' }],
+    ],
+    key: 'galleryHall', serial: 43,
+  },
+  {
+    id: '3.13', name: '拨动破晓', title: '3.13 · 拨动破晓',
+    stage: { bg: 'art_gallery', bgm: 'eldritch_horizon', location: '江海艺术馆 · 时间展厅' },
+    cues: [
+      ['（我也是大意了，哪有调查员进门后不侦查的？', { bg: 'art_gallery', bgm: 'noir_investigation', location: '时间展厅 · 逆转座钟发条' }],
+      ['是犹如液态金属一般的，银黑色的物质！', { cutaway: 'galleryAnomaly', bgm: 'eldritch_horizon' }],
+    ],
+    key: 'galleryHall', serial: 44,
+  },
+  {
+    id: '3.14', name: '深夜群星', title: '3.14 · 深夜群星',
+    stage: { bg: 'hospital', bgm: 'shanghai_afternoon', location: '江海医院 · 病房休养' },
+    cues: [
+      ['此时的病房里弥漫着莫名紧张的气氛', { bg: 'hospital', bgm: 'threshold', location: '江海医院 · 精神分析' }],
+      ['深夜，住院部的天台上', { bg: 'library_night', bgm: 'mystery_campus', location: '江海医院 · 住院部星空天台' }],
+      ['黎明，还有很远很远。', { cinema: { style: 'epilogue', kicker: '第三卷 · 终' } }],
+    ],
+    key: 'jianghaiHospital', serial: 45,
+  },
 ];

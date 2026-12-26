@@ -2,16 +2,16 @@
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js';
-import { buildRegionMap, buildInteriorMap } from './scenery.js';
-import { buildCharacterPawn } from './models.js';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261226f';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261226f';
+import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261226f';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
 
 function shortChapterLabel(ch) {
   if (!ch?.id) return '';
-  if (ch.id.endsWith('.interlude')) return '幕间';
+  if (ch.id.includes('.interlude')) return '幕间';
   return ch.id;
 }
 
@@ -113,6 +113,7 @@ class VolumeAtlas {
 
       this.scene.add(this.pawnGroup);
       this.webglReady = true;
+      this.initWeather();
       this.$fallback.hidden = true;
     } catch (err) {
       console.warn('[VolumeAtlas] WebGL fallback:', err);
@@ -122,7 +123,115 @@ class VolumeAtlas {
     }
   }
 
-  applyLighting(modeKey) {
+  initWeather() {
+    const count = 360;
+    const pos = new Float32Array(count * 3);
+    const seed = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3]     = (Math.random() - 0.5) * 58;
+      pos[i * 3 + 1] = Math.random() * 26;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 58;
+      seed[i] = Math.random() * Math.PI * 2;
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    const mat = new T.PointsMaterial({
+      color: 0xf0f6ff,
+      size: 0.34,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+    });
+    this.weatherPoints = new T.Points(geo, mat);
+    this.weatherPoints.visible = false;
+    this.weatherSeed = seed;
+    this.weatherType = 'none';
+    this.weatherClock = 0;
+    this.scene.add(this.weatherPoints);
+  }
+
+  setWeather(type = 'none') {
+    if (!this.weatherPoints) return;
+    this.weatherType = type || 'none';
+    if (this.weatherType === 'none') {
+      this.weatherPoints.visible = false;
+      return;
+    }
+    const mat = this.weatherPoints.material;
+    if (this.weatherType === 'snow' || this.weatherType === 'snow_fog') {
+      mat.color.setHex(0xf2f7ff);
+      mat.size = 0.36;
+      mat.opacity = 0.84;
+    } else if (this.weatherType === 'fog') {
+      mat.color.setHex(0xd8e4ea);
+      mat.size = 2.4;
+      mat.opacity = 0.22;
+    } else if (this.weatherType === 'rain' || this.weatherType === 'drizzle') {
+      mat.color.setHex(0x9ec8e8);
+      mat.size = this.weatherType === 'drizzle' ? 0.20 : 0.25;
+      mat.opacity = this.weatherType === 'drizzle' ? 0.55 : 0.74;
+    } else if (this.weatherType === 'leaves') {
+      mat.color.setHex(0xd4843a);
+      mat.size = 0.40;
+      mat.opacity = 0.80;
+    } else if (this.weatherType === 'spores') {
+      mat.color.setHex(0x66f5e8);
+      mat.size = 0.32;
+      mat.opacity = 0.78;
+    } else if (this.weatherType === 'ash') {
+      mat.color.setHex(0xff7452);
+      mat.size = 0.30;
+      mat.opacity = 0.74;
+    }
+    this.weatherPoints.visible = true;
+  }
+
+  updateWeather() {
+    if (!this.weatherPoints || !this.weatherPoints.visible) return;
+    this.weatherClock += 0.016;
+    const attr = this.weatherPoints.geometry.getAttribute('position');
+    const arr = attr.array;
+    const seed = this.weatherSeed;
+    const t = this.weatherClock;
+    const w = this.weatherType;
+    this.weatherPoints.position.set(this.focus.x, 0, this.focus.z);
+
+    for (let i = 0; i < seed.length; i++) {
+      const i3 = i * 3;
+      let x = arr[i3], y = arr[i3 + 1], z = arr[i3 + 2];
+      if (w === 'snow' || w === 'snow_fog') {
+        y -= 0.065;
+        x += Math.sin(t * 0.9 + seed[i]) * 0.028;
+        z += Math.cos(t * 0.7 + seed[i]) * 0.022;
+        if (y < 0.2) { y = 25.5; x = (Math.random() - 0.5) * 58; z = (Math.random() - 0.5) * 58; }
+      } else if (w === 'fog') {
+        x += 0.036 + Math.sin(t * 0.35 + seed[i]) * 0.015;
+        y = Math.min(9.5, Math.max(0.8, y + Math.sin(t * 0.4 + seed[i]) * 0.012));
+        if (x > 29) { x = -29; y = 1.0 + Math.random() * 8.0; z = (Math.random() - 0.5) * 58; }
+      } else if (w === 'rain' || w === 'drizzle') {
+        y -= w === 'drizzle' ? 0.28 : 0.42;
+        x -= w === 'drizzle' ? 0.04 : 0.08;
+        if (y < 0.2) { y = 25.5; x = (Math.random() - 0.5) * 58; z = (Math.random() - 0.5) * 58; }
+      } else if (w === 'leaves') {
+        y -= 0.042;
+        x += Math.sin(t * 1.1 + seed[i]) * 0.048;
+        z += Math.cos(t * 0.8 + seed[i]) * 0.032;
+        if (y < 0.2) { y = 24.0; x = (Math.random() - 0.5) * 58; z = (Math.random() - 0.5) * 58; }
+      } else if (w === 'spores') {
+        y += 0.025;
+        x += Math.sin(t * 0.6 + seed[i]) * 0.02;
+        if (y > 24.0) { y = 0.4; x = (Math.random() - 0.5) * 58; z = (Math.random() - 0.5) * 58; }
+      } else if (w === 'ash') {
+        y += 0.032;
+        x += Math.sin(t * 0.8 + seed[i]) * 0.032;
+        if (y > 24.0) { y = 0.4; x = (Math.random() - 0.5) * 58; z = (Math.random() - 0.5) * 58; }
+      }
+      arr[i3] = x; arr[i3 + 1] = y; arr[i3 + 2] = z;
+    }
+    attr.needsUpdate = true;
+  }
+
+  applyLighting(modeKey, weatherOverride = null, isInterior = false, seasonOverride = null) {
     if (!this.webglReady) return;
     const m = LIGHTING_MOODS[modeKey] || LIGHTING_MOODS.day;
     this.scene.background.setHex(m.bg);
@@ -135,6 +244,11 @@ class VolumeAtlas {
     this.keyLight.position.set(...m.keyPos);
     this.rimLight.color.setHex(m.rimColor);
     this.rimLight.intensity = m.rimInt;
+    const effectiveWeather = isInterior ? 'none' : (weatherOverride ?? m.weather ?? 'none');
+    this.denseFog = !isInterior && (Boolean(m.denseFog) || effectiveWeather === 'fog' || effectiveWeather === 'snow_fog');
+    const season = seasonOverride || m.season || (effectiveWeather === 'snow' || effectiveWeather === 'snow_fog' ? 'winter' : 'autumn');
+    setFoliageSeason(season);
+    this.setWeather(effectiveWeather);
   }
 
   setVolume(volumeId) {
@@ -321,11 +435,26 @@ class VolumeAtlas {
       this.targetYaw = 0.06;
       this.targetPitch = 0.84;
       this.targetDist = 92;
-    } else if (this.currentRegion === 'quail') {
-      this.targetFocus.set(0, 0.6, 0);
+    } else if (this.currentRegion === 'depths') {
+      this.targetFocus.set(0, 0.8, 0);
+      this.targetYaw = 0.05;
+      this.targetPitch = 0.80;
+      this.targetDist = 66;
+    } else if (this.currentRegion === 'jianghai') {
+      this.targetFocus.set(-2, 0.8, 0);
+      this.targetYaw = 0.05;
+      this.targetPitch = 0.80;
+      this.targetDist = 62;
+    } else if (this.currentRegion === 'cretaceous') {
+      this.targetFocus.set(0, 0.8, -1);
+      this.targetYaw = 0.08;
+      this.targetPitch = 0.78;
+      this.targetDist = 52;
+    } else if (['salem', 'mountain', 'jianghaiUni', 'wreck', 'quail'].includes(this.currentRegion)) {
+      this.targetFocus.set(0, 0.8, 0);
       this.targetYaw = 0.06;
       this.targetPitch = 0.78;
-      this.targetDist = 42;
+      this.targetDist = 46;
     } else {
       this.targetFocus.set(0, 0.6, 0);
       this.targetYaw = 0.05;
@@ -429,7 +558,12 @@ class VolumeAtlas {
 
       this.currentRegion = nextRegion;
       this.currentInterior = nextInterior;
-      this.applyLighting(anchor.lighting);
+      this.applyLighting(
+        stop.lighting || anchor.lighting,
+        stop.weather ?? anchor.weather ?? null,
+        Boolean(nextInterior),
+        stop.season || anchor.season || null,
+      );
 
       while (this.pawnGroup.children.length) this.pawnGroup.remove(this.pawnGroup.children[0]);
       const baseX = nextInterior ? 0 : anchor.cx;
@@ -495,8 +629,8 @@ class VolumeAtlas {
 
     const aspect = this.camera.aspect || 1.6;
     const responsiveDist = aspect < 1.1 ? this.dist * (1.28 / Math.max(0.55, aspect)) : this.dist;
-    this.scene.fog.near = responsiveDist + 24;
-    this.scene.fog.far = responsiveDist + 78;
+    this.scene.fog.near = this.denseFog ? Math.max(4, responsiveDist - 4) : responsiveDist + 24;
+    this.scene.fog.far = this.denseFog ? responsiveDist + 36 : responsiveDist + 78;
 
     const cx = this.focus.x + Math.sin(this.yaw) * Math.cos(this.pitch) * responsiveDist;
     const cy = this.focus.y + Math.sin(this.pitch) * responsiveDist;
@@ -508,6 +642,7 @@ class VolumeAtlas {
   loop() {
     if (!this.isOpen) { this.rafId = null; return; }
     this.updateCamera();
+    this.updateWeather();
     this.renderer.render(this.scene, this.camera);
     this.rafId = requestAnimationFrame(() => this.loop());
   }

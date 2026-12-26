@@ -50,6 +50,14 @@ function correctVoice(page) {
 function storyForm(id, {chapterId:key,offset:n}) {
   const inRange = (lo,hi) => n >= lo && n < hi;
   if (key === '1.4' && id === 'stewart' && inRange(2633,3634)) return 'shoggoth';
+  if (key.startsWith('3.')) {
+    if (id === 'shao_yang') {
+      if (key === '3.5' || key === '3.6') return 'heart'; // 幽嘶/恩凯：银黑意识同化态
+      if (key === '3.7' || key === '3.8' || key === '3.10') return 'tired'; // 失忆苏醒/深夜异变疲惫态
+      if (key === '3.14') return 'ward'; // 江海医院住院病号服
+    }
+    return 'default';
+  }
   if (!key.startsWith('2.')) return 'default';
   const ch = key.slice(2);
   if (id === 'dan') {
