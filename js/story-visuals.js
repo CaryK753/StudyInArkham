@@ -1,5 +1,5 @@
 const storyProps = {
-  timeRecording: {src:'assets/props/prop-recording-tape.webp',label:'跨时空录音'},
+  timeRecording: {src:'assets/props/prop-recording-tape.webp?v=20261230c',label:'跨时空录音'},
   pnakoticPage: {src:'assets/props/prop-pnakotic-manuscript.webp?v=20261229w',label:'纳克特抄本残页'},
   silverBell: {src:'assets/props/prop-tzetza-bell.webp',label:'特兹查波特尔之铃'},
   'flat-key': { src:'assets/props/flat-key.webp', label:'辛普森公寓 · 房间钥匙' },

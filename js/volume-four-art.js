@@ -48,6 +48,32 @@ function volumeFourArt(page) {
   if(page.chapterId==='4.22' && page.prop==='elderSign' && page.offset>8950) page.prop=null;
   if(page.chapterId==='4.interlude58' && page.prop==='timeRecording' && page.offset>80) page.prop=null;
   if(page.chapterId==='4.bonus' && page.prop==='timeRecording' && page.offset>200) page.prop=null;
+  // 第四卷远程通讯/通话场景统一规则：隐藏远方人物立绘，居中展示通讯设备道具，并在对话框显示远方人物头像
+  const setRemote = (device) => {
+    page.remote = true;
+    page.phoneCall = device;
+  };
+  if (page.chapterId === '4.5' && ((page.speaker === 'tv_anchor' && page.offset >= 4350 && page.offset < 4800) || (page.speaker === 'future_shao' && page.offset >= 4880 && page.offset < 5400))) {
+    setRemote('yithTablet');
+  }
+  if (page.chapterId === '4.9' && page.speaker === 'yith_admin' && page.offset >= 3880 && page.offset < 4620) {
+    setRemote('yithTablet');
+  }
+  if (page.chapterId === '4.11' && page.speaker === 'yith_1219' && page.offset >= 4974) {
+    setRemote('yithTablet');
+  }
+  if (page.chapterId === '4.12' && page.speaker === 'yith_1219' && page.offset >= 3032 && page.offset < 7285) {
+    setRemote('yithTablet');
+  }
+  if (page.chapterId === '4.15' && page.speaker === 'yith_1219' && page.offset < 2755) {
+    setRemote('yithTablet');
+  }
+  if (page.chapterId === '4.18' && page.speaker === 'yith_admin' && page.offset >= 5208 && page.offset < 5900) {
+    setRemote('yithTablet');
+  }
+  if (page.chapterId === '4.18' && page.speaker === 'yith_shao' && page.offset >= 5900 && page.offset < 5960) {
+    setRemote('phoneCall');
+  }
   if(page.chapterId==='4.interlude51') {
     const off=page.offset;
     const raw=(page.text||'').trim();
