@@ -16,10 +16,11 @@ class SceneTransition {
     this.busy = false;
   }
 
-  async fade(chapter, changeScene, tone) {
+  async fade(chapter, changeScene, tone, options = {}) {
     this.cancel();
     const id = this.runId;
     this.busy = true;
+    const { skipFadeIn = false } = options;
     this.label.innerHTML = '';
     if (chapter && typeof chapter === 'object') {
       if (chapter.bgSrc) {
@@ -38,11 +39,12 @@ class SceneTransition {
       this.label.textContent = chapter || '';
     }
     this.veil.dataset.tone = tone;
+    this.veil.style.opacity = skipFadeIn ? '1' : '';
     this.veil.hidden = false;
     const duration = tone === 'flashback' ? 380 : tone === 'arcane' ? 350 : tone === 'illustration' ? 270 : 170;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     try {
-      if (!reduced) {
+      if (!reduced && !skipFadeIn) {
         const fadeIn = this.veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration, fill: 'both' });
         this.animation = fadeIn;
         await fadeIn.finished;
@@ -62,7 +64,10 @@ class SceneTransition {
       if (id === this.runId) throw error;
       return false;
     } finally {
-      if (id === this.runId) this.cancel();
+      if (id === this.runId) {
+        this.veil.style.opacity = '';
+        this.cancel();
+      }
     }
   }
 }

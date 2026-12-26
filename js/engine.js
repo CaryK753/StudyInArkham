@@ -210,11 +210,18 @@ class VNEngine {
         }
         this.audio.unlock();
         const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
-        // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1 / 3.1）开始时显示
+        // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1 / 3.1 / 4.1）开始时显示
         if (vol && chapterId === vol.firstChapterId && this.opening) {
-          await this.opening.play(volumeId || vol.openingKey, this.audio);
+          this.$dialogueShell.classList.add('hidden');
+          let started = false;
+          await this.opening.play(volumeId || vol.openingKey, this.audio, () => {
+            started = true;
+            this.startNew(idx, true);
+          });
+          if (!started) this.startNew(idx, true);
+        } else {
+          this.startNew(idx, false);
         }
-        this.startNew(idx);
       },
       onClose: () => {
         // 地图右上角“返回书架”或按 Esc 关闭地图时，统一回到书架并切换回书架 BGM
@@ -274,9 +281,16 @@ class VNEngine {
             this.audio.unlock();
             const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
             if (vol && chapterId === vol.firstChapterId && this.opening) {
-              await this.opening.play(volumeId || vol.openingKey, this.audio);
+              this.$dialogueShell.classList.add('hidden');
+              let started = false;
+              await this.opening.play(volumeId || vol.openingKey, this.audio, () => {
+                started = true;
+                this.startNew(idx, true);
+              });
+              if (!started) this.startNew(idx, true);
+            } else {
+              this.startNew(idx, false);
             }
-            this.startNew(idx);
           },
           onClose: () => {
             this.returnToBookshelf();
@@ -741,16 +755,17 @@ class VNEngine {
     }
   }
 
-  startNew(firstPage = 0) {
+  startNew(firstPage = 0, fromOpening = false) {
     this.closeAllModals(true);
     this.resetStageState();
     this.state = { idx: 0, bg: null, backlog: [] };
     this.$title.classList.add('hidden');
-    this.$dialogueShell.classList.remove('hidden');
-    return this.renderNode(firstPage);
+    // 过场期间保持文本框隐藏，待章节标题遮罩完全盖住舞台后再在 presentNode 内揭开，杜绝闪烁
+    this.$dialogueShell.classList.add('hidden');
+    return this.renderNode(firstPage, false, fromOpening);
   }
 
-  async renderNode(idx, restoring = false) {
+  async renderNode(idx, restoring = false, skipFadeIn = false) {
     const node = this.script[idx];
     if (!node || this.transition.busy) return;
     clearTimeout(this.autoTimer);
@@ -778,11 +793,16 @@ class VNEngine {
       if (flashbackChanged) this.playFlashbackBurst(Boolean(node.flashback));
       const completed = await this.transition.fade(
         chapterChanged ? { id: displayId, name: node.chapterName, bgSrc: this.chapterDominantBg?.get(node.chapterId) || '' } : '',
-        () => this.presentNode(idx, false),
+        () => {
+          this.$dialogueShell.classList.remove('hidden');
+          return this.presentNode(idx, false);
+        },
         tone,
+        { skipFadeIn },
       );
       if (!completed) return;
     } else {
+      this.$dialogueShell.classList.remove('hidden');
       await this.presentNode(idx, restoring);
     }
     this.startTypewriter(dialogueText(node));

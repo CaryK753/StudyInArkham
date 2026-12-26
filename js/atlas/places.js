@@ -3,7 +3,7 @@ import { connectRooms } from './district-rooms.js?v=20261227o';
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261227o';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261227v';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -64,8 +64,13 @@ export const STOP_ANCHORS = {
   pickmanParlor:    ark('pickmanManor', { lighting: 'indoor_warm',  interior: true }),
 
   // —— 第四至第六卷独立外部 3D 沙盘区域 ——
-  cretaceous:  { region: 'cretaceous',  cx: 0, cz: 0.5, dist: 26.0, lighting: 'cretaceous_amber',  interior: false },
-  salem:       { region: 'salem',       cx: 0, cz: 0.5, dist: 22.0, lighting: 'salem_night',       interior: false },
+  cretaceous:     { region: 'cretaceous',    cx: 0, cz: 0.5, dist: 26.0, lighting: 'cretaceous_amber',  interior: false },
+  australia1935:  { region: 'australia1935', cx: 0, cz: 0.5, dist: 25.0, lighting: 'cretaceous_amber',  weather: 'none', interior: false },
+  ancientYan:     { region: 'ancientYan',    cx: 0, cz: 0.5, dist: 25.0, lighting: 'starry_night',      weather: 'none', interior: false },
+  yithChamber:    { region: 'cretaceous',    cx: 0, cz: 0.0, dist: 14.0, lighting: 'indoor_warm',       weather: 'none', interior: true },
+  meadowHill:     { region: 'meadowHill',  cx: 0, cz: -1.5, dist: 25.0, lighting: 'salem_night',      weather: 'none', season: 'spring', interior: false },
+  exhibitionHall: { region: 'arkham',      cx: 0, cz: 0.0, dist: 14.0, lighting: 'indoor_dim',        weather: 'none', interior: true },
+  salem:          { region: 'salem',       cx: 0, cz: 0.5, dist: 22.0, lighting: 'salem_night',       interior: false },
   mountain:    { region: 'mountain',    cx: 0, cz: 0.5, dist: 24.0, lighting: 'alpine_mist',       interior: false },
   jianghaiUni: { region: 'jianghaiUni', cx: 0, cz: 0.5, dist: 23.5, lighting: 'summer_sun',        interior: false },
   wreck:       { region: 'wreck',       cx: 0, cz: 0.5, dist: 23.0, lighting: 'abyss_indigo',      interior: false },
@@ -512,6 +517,200 @@ export const thirdVolume = {
   ],
 };
 
+export const fourthVolume = {
+  id: 'vol4',
+  prefix: '4',
+  title: '他来自白垩纪',
+  chapters: [
+    {
+      id: '4.1', title: '返校与交换', date: '2026.02.28',
+      summary: '经塞勒姆返校的出租车窗外掠过白色石块。档案馆里，史都华抛出一纸令人难以置信的交换生邀请——目的地是一亿年前的白垩纪。',
+      stops: [
+        { key: 'winterCampus', label: '冬日密大校园', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -1.0, 2.2], [friend, 0.8, 2.0], [grace, 2.1, 1.8]] },
+        { key: 'ward', label: '圣玛丽医院 · 探望让', cast: [[scholar, -0.5, 0.4], [ann, 0.9, -0.2], [dan, 1.5, 0.6]] },
+        { key: 'archive', label: '档案馆 · 交换邀请', cast: [[scholar, -0.7, 0.4], [mentor, 0.6, 0.2], ['史都华', 1.4, -0.4]] },
+      ],
+    },
+    {
+      id: '4.2', title: '纳克特的邀请', date: '2026.03.01',
+      summary: '戴尔在夜色车中吐露担忧，花园咖啡里的讨论却难以打消疑虑；直到街角撞见约书亚，一幅名为《邵杨在纳克特》的预言画悄然展开。',
+      stops: [
+        { key: 'winterCampus', label: '夜色校园 · 戴尔送行', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.8, 2.0], [mentor, 1.0, 1.8]] },
+        { key: 'winterGarden', label: '花园咖啡 · 商议', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -1.1, 2.1], [friend, 0.5, 1.9], [grace, 1.9, 1.8]] },
+        { key: 'winterCampus', label: '街角 · 预言画', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[scholar, -0.7, 2.0], [seer, 0.9, 1.9]] },
+      ],
+    },
+    {
+      id: '4.3', title: '邵杨在纳克特', date: '2026.03.03',
+      summary: '超越者的启示将白垩纪与五朔节强行系于一条因果线。加密记忆、留下字条——出发前夜，邵杨在自习室郑重托付了两位同伴。',
+      stops: [
+        { key: 'winterCampus', label: '密大街角 · 问答', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[scholar, -0.8, 2.0], [seer, 0.9, 1.9]] },
+        { key: 'library', label: '奥恩图书馆 · 自习室', cast: [[scholar, -0.9, 0.3], [friend, 0.6, 0.2], [grace, 1.6, 0.1]] },
+      ],
+    },
+    {
+      id: '4.4', title: '初醒白垩纪', date: '白垩纪 · 约一亿年前',
+      summary: '意识坠入亿万年前的宏伟巨城。砂岩穹顶与黑色玄武岩高塔刺破苍穹，宽广的视野提醒着邵杨：此刻的他已身处伊斯之躯。',
+      stops: [
+        { key: 'cretaceous', label: '白垩纪 · 纳克特城', cast: [[scholar, -0.8, 1.8, 'yith'], ['伊斯·1096', 1.1, 1.7, 'yith']] },
+        { key: 'yithChamber', label: '伊斯精神交换仪室', cast: [[scholar, -0.5, 1.8, 'yith'], ['伊斯·1096', 1.0, 1.6, 'yith']] },
+        { key: 'winterDorm', label: '阿卡姆 · 2026.03.10', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, 0.0, 1.8]] },
+      ],
+    },
+    {
+      id: '4.5', title: '大图书馆', date: '白垩纪 · 约一亿年前',
+      summary: '落日与白雾漫过苏铁与巨蕨，圆锥体的学者们穿梭于宏阔的档案殿堂；而在时间的另一端，某种陌生的记录正在悄然启封。',
+      stops: [{ key: 'cretaceous', label: '纳克特大图书馆', cast: [[scholar, -0.7, 1.8, 'yith'], ['伊斯·1096', 1.1, 1.6, 'yith']] }],
+    },
+    {
+      id: '4.interlude51', title: '幕间 · 连接记录', date: '跨时空链路',
+      summary: '“已与伊斯 1219 成功建立连接。”数据在跨越亿万年的静默中流转，留下数段冷峻而诡谲的观测日志。',
+      stops: [{ key: 'yithChamber', label: '伊斯 1219 · 数据链路', cast: [[scholar, 0.0, 1.8, 'yith']] }],
+    },
+    {
+      id: '4.6', title: '南极与冈瓦纳', date: '白垩纪 · 约一亿年前',
+      summary: '一亿年前的澳洲尚与南极相连。在古老的季风与史前丛林之间，邵杨与编号 1925 的伊斯学者展开了跨物种的日常同行。',
+      stops: [{ key: 'cretaceous', label: '冈瓦纳古陆 · 科考', cast: [[scholar, -0.9, 1.8, 'yith'], ['伊斯·1925', 1.0, 1.8, 'yith']] }],
+    },
+    {
+      id: '4.7', title: '飞天水螅', date: '白垩纪 · 约一亿年前',
+      summary: '理应早已覆灭的宿敌骤然破土而出——无形的风啸与半隐的肉质触肢封锁了地底回廊。',
+      stops: [{ key: 'cretaceous', label: '纳克特 · 地下裂隙', cast: [[scholar, -0.8, 1.8, 'yith'], ['伊斯·1925', 1.0, 1.7, 'yith']] }],
+    },
+    {
+      id: '4.8', title: '电击炮', date: '白垩纪 · 约一亿年前',
+      summary: '形如老式相机的电击炮撕裂昏暗。在理性文明与远古梦魇的碰撞中，邵杨第一次真正触摸到了伊斯武器的边界。',
+      stops: [{ key: 'cretaceous', label: '遗迹回廊 · 遭遇战', cast: [[scholar, -0.8, 1.9, 'yith'], ['伊斯·1925', 0.9, 1.8, 'yith']] }],
+    },
+    {
+      id: '4.9', title: '理性之族', date: '白垩纪 · 约一亿年前',
+      summary: '征服了时间、摒弃了匮乏的种族，为何仍在黑暗中保持戒备？关于知识、记忆与文明命运的答案藏在高塔档案之间。',
+      stops: [{ key: 'cretaceous', label: '纳克特城 · 档案塔', cast: [[scholar, -0.8, 1.8, 'yith'], ['伊斯·1925', 1.0, 1.7, 'yith']] }],
+    },
+    {
+      id: '4.10', title: '城中审讯', date: '白垩纪 · 约一亿年前',
+      summary: '卫兵的目光汇向这位与众不同的交换者。每一次看似平静的问询，都在试探着记忆加密背后的隐秘。',
+      stops: [{ key: 'cretaceous', label: '纳克特 · 议事高塔', cast: [[scholar, -0.6, 1.8, 'yith'], ['伊斯·1096', 1.1, 1.7, 'yith']] }],
+    },
+    {
+      id: '4.11', title: '双线通信', date: '2026.03.07–03.20',
+      summary: '白垩纪与二十一世纪的消息在时间缝隙中交错，内应的阴影与五朔节的倒计时同时逼近。',
+      stops: [{ key: 'cretaceous', label: '纳克特 · 跨时空联络', cast: [[scholar, -0.6, 1.8, 'yith'], [friend, 1.0, 1.6], [grace, 2.1, 1.8]] }],
+    },
+    {
+      id: '4.interlude58', title: '幕间 · 简森档案', date: '2026.03 · 录音',
+      summary: '来自简森·德雷克的实习录音档案，意外披露了吉尔曼、古老者与凯夏·梅森之间错综的旧痕。',
+      stops: [{ key: 'archive', label: '录音档案 · 简森', cast: [['简森', 0.0, 0.3]] }],
+    },
+    {
+      id: '4.12', title: '阿卡姆暗查', date: '2026.03.13–03.17',
+      summary: '宝石红光芒散去后，查理与格蕾在阿卡姆循着超维几何与魔女旧案的线索，一步步逼近潜伏的真相。',
+      stops: [{ key: 'winterCampus', label: '阿卡姆 · 暗查', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[friend, -0.9, 2.0], [grace, 0.9, 1.9]] }],
+    },
+    {
+      id: '4.13', title: '古老者', date: '白垩纪 · 约一亿年前',
+      summary: '石门轰然开启，南极霸主与伊斯学者在白垩纪的风暴中再度狭路相逢。',
+      stops: [{ key: 'cretaceous', label: '纳克特 · 边境', cast: [[scholar, -0.7, 1.8, 'yith'], ['伊斯·1925', 1.1, 1.7, 'yith']] }],
+    },
+    {
+      id: '4.14', title: '教团内应', date: '2026.03.07',
+      summary: '密大内部的暗流终于浮出水面——草甸山的名字再次成为所有异常交汇的原点。',
+      stops: [{ key: 'library', label: '奥恩图书馆 · 线索', cast: [[scholar, -0.8, 0.3], [friend, 0.5, 0.2], [grace, 1.6, 0.2]] }],
+    },
+    {
+      id: '4.15', title: '三月二十日', date: '2026.03.20',
+      summary: '时间线在此刻再次收束，凯夏与塞勒姆的旧日回声跨越数百年，将众人推向失控的漩涡。',
+      stops: [{ key: 'cretaceous', label: '纳克特 · 03.20', cast: [[scholar, -0.9, 1.8, 'yith'], [friend, 0.7, 1.6], [grace, 1.9, 1.8]] }],
+    },
+    {
+      id: '4.16', title: '束缚与审讯', date: '1692 · 塞勒姆',
+      summary: '清醒时麻绳反缚，昏黄的火光映照出十七世纪清教徒狂热而冰冷的审讯目光。',
+      stops: [{ key: 'salem', label: '1692 · 塞勒姆', cast: [[friend, -0.6, 1.8]] }],
+    },
+    {
+      id: '4.17', title: '睡眠与梦痕', date: '2026.03.10–03.11',
+      summary: '人类的躯体终究需要沉眠。而在梦与清醒的缝隙间，另一个时代的意识正小心翼翼地观察着这个世界。',
+      stops: [{ key: 'winterDorm', label: '阿卡姆 · 03.10', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.4, 1.8]] }],
+    },
+    {
+      id: '4.18', title: '江海与暗流', date: '2026.03.12–04.10',
+      summary: '江海办公桌上的档案越堆越高，草甸山的异常也在春意渐浓时逼近临界点；通讯室里，格蕾发现了一个不该存在的记录。',
+      stops: [
+        { key: 'jianghaiStreet', label: '炎国江海 · 03.12', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [['李华', -0.9, 2.0], ['林娴', 1.0, 1.9]] },
+        { key: 'meadowHill', label: '草甸山 · 04.04', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, -0.8, 2.0], ['艾莉', 0.8, 1.9]] },
+      ],
+    },
+    {
+      id: '4.19', title: '对质与揭露', date: '2026.04.10',
+      summary: '“把电击炮卸了吧。”停滞块之内的茶叙表面平静，两位来自不同时间的观测者正将彼此的秘密逐一掀开。',
+      stops: [{ key: 'winterDorm', label: '密大 · 停滞块茶叙', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.8, 1.8], [grace, 0.8, 1.8]] }],
+    },
+    {
+      id: '4.20', title: '五朔节篝火', date: '2026.04.30',
+      summary: '荧光手环与篝火照亮草甸山谷。午夜的吟唱落幕时，真正的异变自白石地层之下骤然破土而出。',
+      stops: [{ key: 'meadowHill', label: '草甸山 · 篝火晚会', lighting: 'night', season: 'spring', weather: 'none', cast: [[scholar, -0.6, 2.0], ['艾莉', 1.0, 1.8]] }],
+    },
+    {
+      id: '4.21', title: '恐怖猎手', date: '2026.04.30',
+      summary: '恐怖猎手撕裂光罩上方的夜空。在人群慌乱撤离之际，一枚银铃与改装无人机挡在了黑影与林地之间。',
+      stops: [{ key: 'meadowHill', label: '草甸山 · 撤离防线', lighting: 'night', season: 'spring', weather: 'none', cast: [[scholar, -0.8, 2.0], [seer, 0.8, 1.9]] }],
+    },
+    {
+      id: '4.22', title: '对峙詹金', date: '2026.04.30',
+      summary: '展览馆与草甸山同时亮起不祥的讯号——所有的伏笔、预言与潜伏的旧敌，都将在五朔节迎来决算。',
+      stops: [
+        { key: 'exhibitionHall', label: '五朔节 · 展览馆', cast: [[grace, -0.9, 1.8], [dan, 0.9, 1.8]] },
+        { key: 'meadowHill', label: '五朔节 · 草甸山祭坛', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [[scholar, 0.0, 1.8]] },
+      ],
+    },
+    {
+      id: '4.23', title: '1692 塞勒姆', date: '1692 · 塞勒姆',
+      summary: '夜幕下的森林庇护着逃亡者，马瑟庄园地窖中的残破笔记第一次揭开了“西蒙·道尔”与十三人仪式的真相。',
+      stops: [{ key: 'salem', label: '1692 · 马瑟庄园', cast: [[friend, -0.8, 1.8]] }],
+    },
+    {
+      id: '4.24', title: '展览馆与空枪', date: '2026.05.01',
+      summary: '毒尘在密闭展馆中疯狂吸附侵蚀，而草甸山谷的赤印之内，一把看似空膛的 M1911 正在等待扣响扳机的瞬间。',
+      stops: [
+        { key: 'exhibitionHall', label: '五朔节 · 展览馆毒尘战', cast: [[dan, -0.4, 1.6]] },
+        { key: 'meadowHill', label: '五朔节 · 草甸山空枪', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [[scholar, 0.0, 1.8]] },
+      ],
+    },
+    {
+      id: '4.25', title: '1925的终局', date: '2026.05.01',
+      summary: '展览馆的救援及时抵达，草甸山的血战却迎来最后的告别。黑暗之中，微笑的化身向银黑蛇龙伸出了手。',
+      stops: [
+        { key: 'exhibitionHall', label: '五朔节 · 展览馆获救', cast: [[dan, -0.7, 1.6], [grace, 0.7, 1.6]] },
+        { key: 'meadowHill', label: '草甸山 · 终局与降临', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [[scholar, 0.0, 1.8]] },
+      ],
+    },
+    {
+      id: '4.26', title: '水螅暴走', date: '白垩纪 · 约一亿年前',
+      summary: '深绿色的血液在医疗点飞溅，失控的警报与电浆嘶鸣中，纳克特迎来了最残酷的时刻。',
+      stops: [{ key: 'yithChamber', label: '纳克特 · 医疗点', cast: [[scholar, -0.6, 1.8, 'yith'], ['伊斯·1925', 1.0, 1.7, 'yith']] }],
+    },
+    {
+      id: '4.27', title: '1935 澳洲手记', date: '1935 · 澳大利亚',
+      summary: '1935 年的澳洲废墟中，神秘男子翻开了跨越亿年的中文手记，读到了来自伊斯管理者的致信与警告。',
+      stops: [{ key: 'australia1935', label: '澳大利亚 · 1935 废墟', cast: [['神秘男子', -0.7, 2.2]] }],
+    },
+    {
+      id: '4.28', title: '约定与归来', date: '往昔 · 归来',
+      summary: '从苍州邵家到苍山夜星，那句“我会回来的，这是约定”跨越千年与亿年，最终化作一声久违的问候。',
+      stops: [
+        { key: 'yithChamber', label: '白垩纪 · 审讯与派遣', cast: [['伊斯1925', 0.0, 1.8, 'yith']] },
+        { key: 'ancientYan', label: '古代炎国 · 苍州邵家与苍山夜星', cast: [['伊斯1925', -0.9, 2.4], ['苍山女孩', 0.9, 2.4]] },
+        { key: 'square', label: '阿卡姆 · 归来', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.8, 2.0], [friend, 0.8, 2.0], [grace, 2.1, 1.9]] },
+      ],
+    },
+    {
+      id: '4.bonus', title: '番外 · 1925的录音', date: '跨时空录音',
+      summary: '“喂，听得见吗？你好，邵杨，这里是伊斯 1925……”一段迟到了约一亿年的轻松问候。',
+      stops: [{ key: 'cretaceous', label: '纳克特 · 告别录音', cast: [['伊斯·1925', 0.0, 1.8, 'yith']] }],
+    },
+  ],
+};
+
 function route(volume) {
   const chapters = volume.chaptersSource().map(({id, name, key, serial, stage}) => {
     const x = ((serial % 5) - 2) * 0.6;
@@ -528,7 +727,7 @@ export const VOLUMES_ATLAS = {
   ...Object.fromEntries(
     window.NOVEL_VOLUMES.slice(2)
       .filter((v) => v.status === 'playable' && typeof v.chaptersSource === 'function')
-      .map((v) => [v.id, v.id === 'vol3' ? thirdVolume : route(v)])
+      .map((v) => [v.id, v.id === 'vol3' ? thirdVolume : v.id === 'vol4' ? fourthVolume : route(v)])
   ),
   vol1: firstVolume,
   vol2: secondVolume,

@@ -47,6 +47,11 @@ function correctVoice(page) {
   if (id === '2.9' && [1160, 1262, 1314, 1420, 1459, 3588, 3810].includes(at) && page.speaker === 'dan') {
     page.speakerLabel = '丹 · 简讯';
   }
+  // 第四卷身份反转：4.19 @3725 格蕾揭穿伪装前，保持注册名「伊斯1219」；揭穿后切为「伊斯1925」并沿用邵杨人类躯体。
+  if (id.startsWith('4.') && page.speaker === 'yith_shao') {
+    const exposed = (id === '4.19' && at >= 3725) || ['4.20', '4.21', '4.22', '4.24', '4.25'].includes(id);
+    if (exposed) page.speakerLabel = '伊斯1925';
+  }
 }
 
 // 正文只切换目击者在这一刻确实看见的形态。人形交谈时不预先暴露真相。
@@ -82,6 +87,25 @@ function storyForm(id, {chapterId:key,offset:n}) {
     if (id === 'jean' && key === '3.8' && n >= 5409 && n < 7194) return 'bandaged';
     if (id === 'jean' && key === '3.8' && n < 5371) return 'imobihuo';
     if (id === 'yan_liang' && (key === '3.11' || key === '3.12' || key === '3.13')) return 'cultist';
+    return 'default';
+  }
+  // 第四卷：白垩纪使用伊斯圆锥本体（yith）；伊斯邵使用冷静版邵杨（yith_shao）；2月末-3月中旬阿卡姆用冬装，3月27日后用常服。
+  if (key.startsWith('4.')) {
+    if (id === 'shao_yang') {
+      if (key === '4.4') return n < 2588 ? 'yith' : 'yith_shao';
+      if (['4.5', '4.6', '4.7', '4.8', '4.9', '4.10', '4.13', '4.15', '4.26', '4.27', '4.bonus', '4.interlude51'].includes(key)) {
+        if (key === '4.5' && n >= 5355) return 'default'; // 结尾「纳克特，？」未来邵博士人类形态
+        return 'yith';
+      }
+      if (['4.17', '4.19', '4.20', '4.21', '4.22', '4.24', '4.25'].includes(key)) return 'yith_shao';
+      if (key === '4.18' && n >= 3900) return 'yith_shao';
+    }
+    const winterCast = id === 'shao_yang' || id === 'charlie' || id === 'grace' || id === 'ann';
+    if (!winterCast) return 'default';
+    if (key === '4.1' || key === '4.2' || key === '4.3' || key === '4.11' || key === '4.12' || key === '4.14' || key === '4.17') {
+      return 'winter';
+    }
+    if (key === '4.18' && n < 2802) return 'winter';
     return 'default';
   }
   if (!key.startsWith('2.')) return 'default';

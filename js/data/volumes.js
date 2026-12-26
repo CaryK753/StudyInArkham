@@ -71,8 +71,17 @@ window.NOVEL_VOLUMES = [
     title: '他来自白垩纪',
     displayTitle: '第四卷 · 他来自白垩纪',
     cover: 'assets/volume-four.webp',
-    mapBgm: 'alchemy_class',
     status: 'upcoming',
+    openingKey: 'vol4',
+    mapBgm: 'alchemy_class',
+    firstChapterId: '4.1',
+    subtitle: '原著第四卷 · 4.1–4.28、幕间与番外全文演出',
+    ending: {
+      title: '第四卷 · 他来自白垩纪',
+      subtitle: '《我在阿卡姆读大学[克苏鲁]》',
+      note: '已读完原著第四卷（含幕间与番外，共 31 篇）。',
+    },
+    chaptersSource: () => window.STORY_CHAPTERS_VOL4 || [],
   },
   {
     id: 'vol5',

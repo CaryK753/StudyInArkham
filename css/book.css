@@ -26,6 +26,9 @@
 #title-screen .title-actions {
   display:flex;
   flex-wrap:wrap;
+  align-items:center;
+  width:auto;
+  max-width:100%;
   margin:0;
   gap:8px;
 }
@@ -34,6 +37,8 @@
   border:1px solid #b7975c;
   color:#f5e1b5;
   padding:10px 18px;
+  white-space:nowrap;
+  flex:0 0 auto;
 }
 #title-screen .title-actions button:hover,#title-screen #btn-start {background:#934631}
 #title-screen .title-credit {position:static;grid-column:1/-1;margin:4px 0 0;color:#e1cda8}
@@ -143,8 +148,10 @@
 #entries button:is(:hover,[aria-pressed=true]) {background:#283e35;color:white}
 @media(max-width:760px){
   #title-screen {justify-content:safe center}
-  #title-screen .title-sheet {display:flex;align-items:flex-start;padding:18px}
-  #title-screen .title-actions button {padding:8px}
+  .title-main span {display:inline}
+  #title-screen .title-sheet {display:flex;flex-direction:column;align-items:flex-start;padding:18px}
+  #title-screen .title-actions {width:100%}
+  #title-screen .title-actions button {padding:8px 12px}
   .book-card img {height:min(40dvh,56vw)}
   .shelf {padding-inline:6vw;scroll-snap-type:x proximity}
   .book-card {scroll-snap-align:center}

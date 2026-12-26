@@ -23,8 +23,38 @@ function animal(root,x,z,scale,canine) {
   return g;
 }
 
+// 伊斯伟大种族圆锥体棋子（参考 cg-4-yith-conclave.webp：青铜绿虹彩圆锥身、黄铜环饰、四条顶生触肢与双目）
+function yithCone(root, x, z, scale) {
+  const g = cluster(root, x, z, 0, scale);
+  const body = 0x5c7262;
+  const trim = 0x8e7d52;
+  // 圆形底座
+  drum(g, 0, 0.06, 0, 0.42, 0.46, 0.12, ink, 16);
+  drum(g, 0, 0.13, 0, 0.40, 0.42, 0.04, brass, 16);
+  // 标志性粗壮圆锥躯干（下宽上窄，带棱纹层次）
+  drum(g, 0, 0.48, 0, 0.27, 0.40, 0.68, body, 10);
+  drum(g, 0, 0.94, 0, 0.17, 0.27, 0.34, 0x6b8272, 10);
+  drum(g, 0, 0.80, 0, 0.24, 0.24, 0.055, brass, 12);
+  drum(g, 0, 1.15, 0, 0.10, 0.17, 0.16, trim, 10);
+  // 头部两侧大眼珠与额眼
+  orb(g, -0.10, 0.98, 0.16, 0.068, 0x9cd8e4);
+  orb(g,  0.10, 0.98, 0.16, 0.068, 0x9cd8e4);
+  orb(g,  0.00, 1.07, 0.14, 0.032, 0xffe49c);
+  // 顶部四条触肢：两根高耸喇叭状感官触手 + 两根外展蟹钳触肢
+  for (const side of [-1, 1]) {
+    const outer = drum(g, side * 0.20, 1.32, 0.02, 0.026, 0.032, 0.44, 0x7b8a7a, 6);
+    outer.rotation.z = side * -0.46;
+    orb(g, side * 0.30, 1.50, 0.02, 0.052, brass);
+    const inner = drum(g, side * 0.08, 1.38, -0.02, 0.022, 0.026, 0.50, 0x7b8a7a, 6);
+    inner.rotation.z = side * -0.18;
+    orb(g, side * 0.13, 1.62, -0.02, 0.044, 0x9ee8dc);
+  }
+  return g;
+}
+
 export function storyPawn(root,name,x,z,scale,pose) {
   if (pose==='hound' || pose==='downDog') return animal(root,x,z,scale,pose==='hound');
+  if (pose==='yith') return yithCone(root,x,z,scale);
   const g=buildCharacterPawn(root,name,x,z,scale);
   if (pose==='bound') {
     for(const y of [.44,.56,.68]) drum(g,0,y,0,.31,.31,.066,0xc09859,16);

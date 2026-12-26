@@ -33,6 +33,8 @@
   costume('shao_yang','ward','住院观察','shao-ward',.134,.45,.98);
   costume('shao_yang','tired','疲惫','shao-tired',.145,.5,.98);
   costume('shao_yang','heart','银黑触须','shao-heart',.143,.45,.98);
+  costume('shao_yang','yith_shao','邵杨 · 1219（待重绘）','shao-academy',.146,.51,.98);
+  beast('shao_yang','yith','伊斯 · 白垩纪本体','yith-cone',.44,.5,.96);
   costume('joe','station','车站旅客','traveller',.18,.48,.96);
   costume('joe','lady','房东太太','landlady',.17,.515,.72);
   costume('hills','bar','酒保','bartender',.158,.49,1);

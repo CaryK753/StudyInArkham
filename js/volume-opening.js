@@ -454,7 +454,7 @@ class VolumeOpening {
     this.rafId = requestAnimationFrame((ts) => this.drawFrame(ts));
   }
 
-  play(volumeKey = 'vol1', audio = null) {
+  play(volumeKey = 'vol1', audio = null, onBeforeFadeOut = null) {
     if (!this.$root) return Promise.resolve();
     this.stop();
 
@@ -496,6 +496,7 @@ class VolumeOpening {
       const finish = () => {
         if (!this.active) return;
         clearTimeout(this.timer);
+        if (typeof onBeforeFadeOut === 'function') onBeforeFadeOut();
         this.$root.classList.add('fading-out');
         setTimeout(() => {
           this.stop();

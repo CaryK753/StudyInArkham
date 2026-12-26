@@ -592,7 +592,7 @@ window.BACKGROUNDS = {
   campus: { label: '哈尔西广场 · 新生交流会', src: 'assets/bg/bg_campus-wiki.webp', particle: 'leaves' },
   knyan_tsath: { label: '深地 · 昆扬撒托城', src: 'assets/bg/bg-knyan-tsath.webp', particle: 'mist' },
   art_gallery: { label: '江海艺术馆 · 深夜展厅', src: 'assets/bg/bg-art-gallery.webp', particle: 'dust' },
-  miskatonic_winter: { label: '冬雪密大 · 校园庭院', src: 'assets/bg/bg-miskatonic-winter.webp', particle: 'mist' },
+  miskatonic_winter: { label: '冬雪密大 · 校园庭院', src: 'assets/bg/bg-miskatonic-winter.webp', particle: 'snow' },
   pnakotus_library: { label: '白垩纪 · 纳克特大图书馆', src: 'assets/bg/bg-pnakotus-library.webp', particle: 'dust' },
   cangshan_temple: { label: '炎国 · 苍山云雾古观', src: 'assets/bg/bg-cangshan-temple.webp', particle: 'mist' },
   abyss_wreck: { label: '深海 · 幽蓝沉船残骸', src: 'assets/bg/bg-abyss-wreck-deck.webp', particle: 'eldritch' },

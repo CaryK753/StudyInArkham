@@ -70,6 +70,35 @@
 - [ ] **撒托斗兽场掀盔 CG（让 vs 另一具伊莫比合）** → `assets/cg/jean-unmask.webp`
   - 让的面容、短黑碎发与橄榄灰肤色严格对齐 `assets/sprites/jean-profile.webp`，身体为夸张兽形伊莫比合；
   - **关键修正**：斗兽场中拎起让并掀飞其古典铁头盔的对手改为**另一具更庞大的重装机械改造伊莫比合**（而非有角猿猴兽形怪物）。
+- [ ] **第四卷《他来自白垩纪》美术、配乐与音效需求总表（待配额恢复后按批次制作）**
+  - **画风约束**：所有立绘、形态变体、背景、道具**及事件 CG** 须严格遵守 [README.md](README.md) 与 [STYLE_GUIDE_R1999.md](STYLE_GUIDE_R1999.md)（《重返未来：1999》伪厚涂写实画风，强制传入既有立绘/背景作为视觉参考图，严禁脱离既有设计）。
+  - **新增角色立绘与头像（`assets/sprites/` / `assets/portraits/`）**：
+    - `yith_1219`（伊斯 · 1219，大图书馆学者）、`yith_1925`（伊斯 · 1925，科考同行伙伴，圆锥体躯干与多触须机械工具特征）
+    - `yith_shao`（注册名：**邵杨 · 1219**）：必须基于既有 `assets/sprites/shao-academy.webp` 重绘独立新立绘（严禁用滤镜敷衍），外貌/发型/校服与邵杨常态高度一致，但神态更克制冷静、少活泼开朗感。
+    - `cotton_mather`（小柯顿·马瑟，1692 塞勒姆青年牧师）、`keziah`（凯夏·梅森，1692 女巫）、`oberon`（奥伯伦·詹金，教团祭司）、`brown_jenkin`（布朗·詹金，人面鼠妖）
+    - `jensen`（简森·德雷克，密大高年级学生）、`xiaowei`（维莱娜/小维）、`taxi_driver`（马瑟先生 · 出租车司机）、`freeborn`（弗利伯恩教授）
+    - `elder_thing`（古老者，桶形星首海星辐射对称体）、`flying_polyp`（飞天水螅，半隐形肉质风啸生物）
+  - **新增场景背景（`assets/bg/`，16:9 WebP）**：
+    - 白垩纪线：`bg-pnakotus-citadel.webp`（纳克特砂岩巨城与黑玄武岩高塔全景）、`bg-gondwana-coast.webp`（一亿年前冈瓦纳/澳洲与南极海岸丛林）、`bg-polyp-ruins.webp`（飞天水螅封锁的地下玄武岩裂隙）
+    - 现代与 1692 线：`bg-meadow-hill.webp`（阿卡姆北郊草甸山、溪谷白石与五朔节石阵）、`bg-exhibition-hall.webp`（五朔节展览馆毒尘战厅）、`bg-witch-house-1692.webp`（1692 魔女之屋内部）
+  - **新增事件 CG（`assets/cg/`，16:9 WebP，强制参考既有立绘）**：
+    - `cg-4-pnakotus-sunset.webp`（白垩纪落日下初醒纳克特巨城）
+    - `cg-4-polyp-ambush.webp`（电击炮撕裂地下裂隙中的飞天水螅）
+    - `cg-4-prophecy-painting.webp`（约书亚展示预言画《邵杨在纳克特》）
+    - `cg-4-salem-trial.webp`（1692 塞勒姆火把夜林逃亡与查理退回人形）
+    - `cg-4-dan-toxic-dust.webp`（五朔节展览馆中廷达罗斯形态的丹硬抗蓝绿毒尘）
+    - `cg-4-1935-ruins.webp`（1935 年澳大利亚遗迹重见天日与时间落幕）
+  - **新增关键道具（`assets/props/`，透明 RGBA WebP）**：
+    - `prop-pnakotic-manuscript.webp`（《纳克特抄本》残页）、`prop-prophecy-sketch.webp`（《邵杨在纳克特》预言素描）、`prop-recording-tape.webp`（简森/1925 跨时空录音磁带）
+  - **新增配乐需求（`assets/bgm/`，优先寻找无版权 / CC BY 4.0 曲目）**：
+    - 白垩纪史前奇观/恢宏氛围曲（替代通用 `cosmic_dread`，用于 `4.4`–`4.6` / `4.9`）
+    - 飞天水螅地底压迫战曲（低频风啸 + 金属颤音，用于 `4.7`–`4.8` / `4.26`）
+    - 1692 塞勒姆阴郁巴洛克/宗教弦乐（用于 `4.16` / `4.23` / `4.25`）
+    - 五朔节草甸山祭祀鼓点与展览馆毒尘战曲（用于 `4.22` / `4.24`）
+  - **新增音效需求（`assets/sfx/`，优先 CC0 公开录音）**：
+    - `yith_swap.wav`（精神交换高频时空谐振）、`lightning_gun.wav`（电击炮充能与电浆爆鸣）
+    - `polyp_whistle.wav`（飞天水螅尖锐怪异风啸）、`toxic_hiss.wav`（毒尘腐蚀滋啦声）
+    - `ritual_drum.wav`（五朔节祭祀低鼓）、`rope_bind.wav`（麻绳捆绑/挣脱声）、`tape_click.wav`（简森/1925 录音机按键起停声）
 
 #### 1. 第二卷缺失重要人物立绘
 - [x] **哈维·沃尔特斯（`walters`）** → `assets/sprites/walters-profile.webp`

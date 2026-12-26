@@ -13,7 +13,7 @@ import {
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
 } from './models.js?v=20261226g';
-import { ARKHAM_WORLD } from './world-blueprint.js?v=20261227o';
+import { ARKHAM_WORLD } from './world-blueprint.js?v=20261227v';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
 
@@ -720,6 +720,43 @@ export function buildInteriorMap(stopKey) {
       block(g, gx, 0.38, 1.8, 1.25, 0.76, 2.6, 0x543426);
       block(g, gx, 1.45, 1.8, 1.08, 1.4, 2.2, 0x32464e); // 玻璃蜡像展柜
     }
+  } else if (stopKey === 'yithChamber') {
+    // 第四卷 · 纳克特 · 伊斯精神交换仪室（三面满高墙剖面 + 中央黄金时间交换环座 + 金属刻板档案架）
+    roomShell(g, 13.0, 9.0, 4.8, 0x6f5a3c, 0xc0a06c, 0x5c472c);
+    // 中央八角时间交换石台与黄金时间环
+    drum(g, 0, 0.22, -0.4, 2.8, 3.1, 0.44, 0x8f7448, 8);
+    drum(g, 0, 0.46, -0.4, 2.35, 2.35, 0.08, brass, 24);
+    for (let i = 0; i < 3; i++) {
+      const ring = new T.Mesh(
+        new T.TorusGeometry(1.45 - i * 0.26, 0.055, 6, 32),
+        new T.MeshStandardMaterial({ color: i === 1 ? 0x72f0dc : brass, emissive: i === 1 ? 0x1a5a52 : 0x3b2a10, roughness: 0.3, metalness: 0.72 }),
+      );
+      ring.position.set(0, 1.95, -0.4);
+      ring.rotation.set(i * 0.62, i * 0.85, i * 0.35);
+      g.add(ring);
+    }
+    orb(g, 0, 1.95, -0.4, 0.42, 0xffe494);
+    // 左右两侧伊斯金属时间刻板档案柱
+    for (const sx of [-4.6, 4.6]) {
+      block(g, sx, 1.65, -2.6, 1.6, 3.3, 0.8, 0x4c4030);
+      for (let ry = 0.7; ry <= 2.6; ry += 0.62) {
+        block(g, sx, ry, -2.18, 1.18, 0.32, 0.08, brass);
+      }
+      drum(g, sx, 0.55, 1.4, 0.55, 0.72, 1.1, 0x7e6844, 8);
+    }
+  } else if (stopKey === 'exhibitionHall') {
+    // 第四卷 4.22/4.24 · 五朔节展览馆（三面满高墙剖面 + 碎裂展柜 + 廷达罗斯蓝绿毒尘微光）
+    roomShell(g, 13.4, 9.2, 4.8, 0x2f353b, 0x495058, 0x252a30);
+    block(g, 0, 0.05, 0.4, 5.2, 0.06, 7.2, 0x3a2a2e);
+    for (const [px, pz] of [[-3.8, -1.8], [0, -2.4], [3.8, -1.8], [-3.6, 1.4], [3.6, 1.4]]) {
+      block(g, px, 0.55, pz, 1.3, 1.1, 1.3, 0x5c5850);
+      block(g, px, 1.55, pz, 1.0, 0.9, 1.0, 0x3e6268);
+    }
+    // 毒尘与碎裂的蓝绿非欧几何晶簇
+    for (const [dx, dy, dz, r] of [[-1.6, 0.75, 0.2, 0.24], [1.4, 0.9, -0.4, 0.28], [0.2, 1.1, 0.9, 0.2], [-2.5, 1.3, 0.8, 0.18], [2.4, 1.2, 0.6, 0.22]]) {
+      const crystal = drum(g, dx, dy, dz, 0.04, r, r * 2.8, 0x62f2df, 4);
+      crystal.rotation.set(dx * 0.4, dz * 0.6, dy * 0.5);
+    }
   } else if (stopKey === 'pickmanParlor') {
     // 第三卷 3.1 · 皮克曼老宅会客室（胡桃木护墙板、壁炉、皮沙发与纳尔逊·皮克曼传声的黄铜大喇叭留声机）
     roomShell(g, 12.2, 8.6, 4.6, 0x3d2a20, 0x685040, 0x2b1d16);
@@ -1265,10 +1302,160 @@ function buildJianghaiUni() {
   return g;
 }
 
+function buildMeadowHill() {
+  // 第四卷：阿卡姆北郊 · 草甸山与石阵溪谷（48×36，黑色山峦、溪谷白石、五朔节祭坛与北郊林径）
+  const g = new T.Group();
+  const rand = mulberry32(4042026);
+  slab(g, 48, 36, 0x2f3b32);
+
+  // 北侧与东西起伏的黑色山峦（原文 4.20 阿卡姆北郊黑色山峦）
+  hillMound(g, -16, -12, 10.5, 5.4, 8.2, 0x222624);
+  hillMound(g,  15, -11, 11.0, 5.8, 8.8, 0x202422);
+  hillMound(g,   0, -14, 12.0, 4.6, 6.8, 0x242826);
+  hillMound(g, -18,  10,  8.5, 3.0, 6.2, 0x283029);
+
+  // 蜿蜒溪谷与白石（4.1 出租车窗外掠过的溪谷白色石块）
+  block(g, 0, 0.05, 5.2, 42, 0.08, 3.4, 0x2b5a64);
+  for (let i = 0; i < 16; i++) {
+    const sx = -16 + i * 2.2 + (rand() - 0.5) * 0.6;
+    const sz = 5.2 + (rand() - 0.5) * 2.4;
+    const w = 0.65 + rand() * 0.7;
+    const h = 0.5 + rand() * 1.1;
+    block(g, sx, h / 2, sz, w, h, w * 0.85, 0xd8dfd8).rotation.y = rand() * Math.PI;
+  }
+
+  // 上山土径与五朔节石阵祭坛（4.22 草甸山）
+  roadStrip(g, 0, 14, 0, -4, 2.4, 0x625a48);
+  block(g, 0, 0.25, 5.2, 3.2, 0.3, 4.2, 0x706c64); // 溪谷石桥
+  drum(g, 0, 0.14, -3.5, 6.8, 7.2, 0.28, 0x454944, 12);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const px = Math.cos(a) * 5.8;
+    const pz = -3.5 + Math.sin(a) * 5.8;
+    block(g, px, 1.5, pz, 0.9, 3.0, 0.7, 0xd0d6cf).rotation.y = -a;
+  }
+  block(g, 0, 0.55, -3.5, 2.2, 0.7, 1.4, 0x525652);
+  orb(g, 0, 1.35, -3.5, 0.42, 0xc880f0);
+  orb(g, 0, 1.55, -3.5, 0.22, 0xffdc92);
+
+  // 山坡林木
+  for (let i = 0; i < 38; i++) {
+    const x = (rand() - 0.5) * 42;
+    const z = (rand() - 0.5) * 30;
+    if (Math.hypot(x, z + 3.5) < 8.0) continue;
+    if (Math.abs(z - 5.2) < 2.6) continue;
+    if (Math.abs(x) < 2.4 && z > -2) continue;
+    tree(g, x, z, 0.85 + rand() * 0.7, false);
+  }
+  return g;
+}
+
+function buildAncientYan() {
+  // 第四卷 4.28：古代炎国 · 苍州邵家宅院与苍山夜星坡
+  const g = new T.Group();
+  const rand = mulberry32(4281925);
+  slab(g, 48, 36, 0x3b443e);
+
+  // 青石板庭院与粉墙黛瓦围墙
+  block(g, 0, 0.08, 3.2, 20, 0.16, 15, 0x626664);
+  block(g, 0, 1.1, 10.6, 20, 2.0, 0.55, 0xc8c2b4);
+  block(g, -9.8, 1.1, 3.2, 0.55, 2.0, 15.0, 0xc8c2b4);
+  block(g, 9.8, 1.1, 3.2, 0.55, 2.0, 15.0, 0xc8c2b4);
+  // 墙顶黛瓦压檐
+  block(g, 0, 2.18, 10.6, 20.6, 0.24, 0.9, 0x2c3438);
+  block(g, -9.8, 2.18, 3.2, 0.9, 0.24, 15.6, 0x2c3438);
+  block(g, 9.8, 2.18, 3.2, 0.9, 0.24, 15.6, 0x2c3438);
+  // 院门牌楼
+  block(g, 0, 1.6, 10.6, 4.2, 3.0, 0.85, 0x5c2e28);
+  block(g, 0, 3.3, 10.6, 5.4, 0.4, 1.6, 0x262f34);
+  orb(g, -1.6, 2.4, 11.2, 0.22, 0xffb86a);
+  orb(g,  1.6, 2.4, 11.2, 0.22, 0xffb86a);
+
+  // 邵府正堂（朱漆柱、黛瓦重檐与暖灯）
+  block(g, 0, 0.3, -1.8, 13.6, 0.6, 6.2, 0x585c5a);
+  block(g, 0, 2.3, -1.8, 11.8, 3.4, 5.0, 0xbfb4a0);
+  for (const px of [-5.2, -2.0, 2.0, 5.2]) {
+    drum(g, px, 2.3, 0.9, 0.22, 0.24, 3.4, 0x7c342b, 8);
+  }
+  block(g, 0, 4.25, -1.8, 14.4, 0.5, 6.8, 0x263036);
+  block(g, 0, 4.95, -1.8, 10.8, 0.9, 4.6, 0x2c3840);
+  block(g, 0, 5.55, -1.8, 11.4, 0.25, 1.1, 0x3b484e);
+  orb(g, -2.0, 3.1, 1.2, 0.26, 0xffc676);
+  orb(g,  2.0, 3.1, 1.2, 0.26, 0xffc676);
+  // 庭院石井与石径
+  roadStrip(g, 0, 10.4, 0, 1.0, 2.2, 0x868a84);
+  drum(g, -4.6, 0.45, 5.2, 1.0, 1.05, 0.85, 0x6f7370, 10);
+  block(g, -4.6, 0.9, 5.2, 1.1, 0.14, 1.1, 0x243844);
+
+  // 北侧苍山坡与夜星亭（1925与女孩立约处）
+  hillMound(g, -10.5, -11.5, 12.0, 5.6, 7.6, 0x28322c);
+  hillMound(g,  11.5, -11.0, 11.5, 5.0, 7.2, 0x242e29);
+  hillMound(g,   0.0, -12.6, 13.0, 4.4, 6.4, 0x2c3630);
+  drum(g, 0, 4.4, -12.2, 2.4, 2.6, 0.4, 0x646864, 6);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    drum(g, Math.cos(a) * 1.9, 5.6, -12.2 + Math.sin(a) * 1.9, 0.14, 0.14, 2.2, 0x7c342b, 6);
+  }
+  drum(g, 0, 6.9, -12.2, 0.15, 2.9, 1.1, 0x263036, 6);
+  orb(g, 0, 6.1, -12.2, 0.28, 0xd8ecff);
+
+  // 苍山古松
+  for (let i = 0; i < 32; i++) {
+    const x = (rand() - 0.5) * 42;
+    const z = (rand() - 0.5) * 30;
+    if (Math.abs(x) < 11.8 && z > -5.5 && z < 12.2) continue;
+    if (Math.hypot(x, z + 12.2) < 4.5) continue;
+    tree(g, x, z, 0.9 + rand() * 0.65, false);
+  }
+  return g;
+}
+
+function buildAustralia1935() {
+  // 第四卷 4.27：1935 澳大利亚荒漠 · 半埋的纳克特玄武岩残垣与手记营地
+  const g = new T.Group();
+  const rand = mulberry32(19350427);
+  slab(g, 52, 38, 0x9c6e46);
+
+  // 风蚀赤红沙丘与岩脊
+  hillMound(g, -17, -11, 10.5, 4.4, 8.0, 0x8b5b36);
+  hillMound(g,  16, -12, 11.2, 4.8, 8.4, 0x805130);
+  hillMound(g,  -4, -14,  9.5, 3.6, 6.2, 0x94643c);
+  hillMound(g,  19,   9,  7.8, 2.8, 6.0, 0x8e5d38);
+
+  // 半埋的伊斯巨城玄武岩残柱与断裂拱门
+  const ruinColor = 0x3b3d3e;
+  block(g, -6.5, 2.4, -2.5, 2.2, 5.2, 2.2, ruinColor).rotation.z = 0.14;
+  block(g, -2.0, 1.8, -4.0, 2.4, 4.0, 2.0, ruinColor).rotation.z = -0.18;
+  block(g,  4.8, 2.8, -3.2, 2.6, 5.8, 2.4, ruinColor).rotation.z = 0.09;
+  block(g,  9.2, 1.2, -1.0, 3.4, 2.2, 1.8, ruinColor).rotation.y = 0.4;
+  block(g, -4.2, 4.4, -3.2, 6.2, 0.85, 1.6, 0x4b4a46).rotation.z = -0.1;
+  // 幽暗地窟入口（通往被束缚的飞天水螅）
+  block(g, 0.4, 1.6, -5.8, 5.8, 3.4, 2.6, 0x262829);
+  block(g, 0.4, 1.1, -4.4, 3.4, 2.3, 0.5, 0x0d0f12);
+
+  // 散落沙石与营地木箱（存放邵杨手记）
+  block(g, -1.6, 0.45, 3.6, 1.5, 0.9, 1.1, 0x6b4e34);
+  block(g, -0.2, 0.32, 3.9, 0.9, 0.64, 0.7, 0x5c422c);
+  block(g, -1.6, 0.96, 3.6, 0.72, 0.12, 0.54, 0xe8dec2); // 摊开的炎国文字手记
+  orb(g, -0.9, 1.05, 3.2, 0.24, 0xffcc70);
+
+  for (let i = 0; i < 24; i++) {
+    const sx = (rand() - 0.5) * 44;
+    const sz = (rand() - 0.5) * 30;
+    if (Math.hypot(sx, sz - 2.0) < 6.0) continue;
+    const s = 0.4 + rand() * 0.9;
+    block(g, sx, s * 0.35, sz, s * 1.3, s * 0.7, s, i % 3 === 0 ? 0x424445 : 0x7c4e2e).rotation.y = rand() * Math.PI;
+  }
+  return g;
+}
+
 export function buildRegionMap(regionId) {
   if (regionId === 'depths') return buildDepths();
   if (regionId === 'jianghai') return buildJianghai();
   if (regionId === 'cretaceous') return buildCretaceous();
+  if (regionId === 'australia1935') return buildAustralia1935();
+  if (regionId === 'ancientYan') return buildAncientYan();
+  if (regionId === 'meadowHill') return buildMeadowHill();
   if (regionId === 'salem') return buildSalem();
   if (regionId === 'mountain') return buildMountain();
   if (regionId === 'jianghaiUni') return buildJianghaiUni();
