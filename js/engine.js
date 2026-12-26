@@ -26,19 +26,23 @@ class ParticleLayer {
   }
 
   setMode(mode) {
-    this.mode = mode || 'dust';
-    this.seed(this.mode === 'leaves' ? 28 : this.mode === 'eldritch' ? 48 : 34);
+    const next = mode || 'dust';
+    // 同一粒子模式下切场景不重置粒子，避免画面每页重新洒落一次。
+    if (this.mode === next && this.particles.length) return;
+    this.mode = next;
+    this.seed({ leaves: 28, eldritch: 48, snow: 64, embers: 46, mist: 18, bubbles: 30 }[next] || 34);
   }
 
   seed(count) {
+    const mist = this.mode === 'mist';
     this.particles = Array.from({ length: count }, () => ({
       x: Math.random() * this.w,
       y: Math.random() * this.h,
-      r: 1.4 + Math.random() * 3.4,
+      r: mist ? 28 + Math.random() * 40 : 1.4 + Math.random() * 3.4,
       vx: (Math.random() - 0.5) * 0.45,
       vy: 0.15 + Math.random() * 0.45,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.2 + Math.random() * 0.55,
+      alpha: mist ? 0.24 + Math.random() * 0.3 : 0.2 + Math.random() * 0.55,
     }));
   }
 
@@ -46,40 +50,90 @@ class ParticleLayer {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.w, this.h);
     const t = performance.now() / 1000;
+    const mode = this.mode;
 
     for (const p of this.particles) {
-      if (this.mode === 'leaves') {
+      if (mode === 'leaves') {
         p.x += p.vx + Math.sin(t + p.phase) * 0.65;
         p.y += p.vy + 0.55;
-      } else if (this.mode === 'eldritch') {
+      } else if (mode === 'eldritch') {
         p.x += Math.sin(t * 0.7 + p.phase) * 0.35;
         p.y -= p.vy * 0.55;
+      } else if (mode === 'snow') {
+        p.x += p.vx * 0.6 + Math.sin(t * 0.6 + p.phase) * 0.35;
+        p.y += 0.22 + p.vy * 0.95;
+      } else if (mode === 'embers') {
+        p.x += p.vx * 0.4 + Math.sin(t * 1.4 + p.phase) * 0.45;
+        p.y -= 0.25 + p.vy * 1.55;
+      } else if (mode === 'mist') {
+        p.x += 0.12 + p.vx * 0.08;
+        p.y += Math.sin(t * 0.25 + p.phase) * 0.06;
+      } else if (mode === 'bubbles') {
+        p.x += Math.sin(t * 0.5 + p.phase) * 0.28;
+        p.y -= 0.12 + p.vy * 0.35;
       } else {
         p.x += p.vx * 0.5;
         p.y -= p.vy * 0.18;
       }
 
-      if (p.y > this.h + 10) { p.y = -10; p.x = Math.random() * this.w; }
-      if (p.y < -12) { p.y = this.h + 10; p.x = Math.random() * this.w; }
-      if (p.x > this.w + 10) p.x = -10;
-      if (p.x < -10) p.x = this.w + 10;
+      if (p.y > this.h + 20) { p.y = -20; p.x = Math.random() * this.w; }
+      if (p.y < -24) { p.y = this.h + 20; p.x = Math.random() * this.w; }
+      if (p.x > this.w + 30) p.x = -30;
+      if (p.x < -30) p.x = this.w + 30;
 
       ctx.save();
-      ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(t * 2 + p.phase));
-      if (this.mode === 'leaves') {
+      if (mode === 'mist') {
+        ctx.globalAlpha = p.alpha;
+        const radius = p.r * 4.2;
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+        grad.addColorStop(0, 'rgba(204, 220, 226, 0.16)');
+        grad.addColorStop(0.55, 'rgba(186, 206, 214, 0.07)');
+        grad.addColorStop(1, 'rgba(186, 206, 214, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        continue;
+      }
+      ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(t * (mode === 'embers' ? 3.4 : 2) + p.phase));
+      if (mode === 'leaves') {
         ctx.fillStyle = p.phase > 3 ? '#d88c43' : '#b8503c';
         ctx.translate(p.x, p.y);
         ctx.rotate(t * 1.1 + p.phase);
         ctx.beginPath();
         ctx.ellipse(0, 0, p.r * 1.8, p.r * 0.9, 0, 0, Math.PI * 2);
         ctx.fill();
-      } else if (this.mode === 'eldritch') {
+      } else if (mode === 'eldritch') {
         ctx.fillStyle = p.phase > 3.1 ? '#5fd1b5' : '#9ee5d5';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2);
         ctx.fill();
+      } else if (mode === 'snow') {
+        ctx.fillStyle = '#f3f7fb';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (mode === 'embers') {
+        ctx.fillStyle = p.phase > 3.1 ? '#ffd58c' : p.phase > 1.6 ? '#ff9a4d' : '#ffb861';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (mode === 'bubbles') {
+        const rad = p.r * 1.5;
+        ctx.fillStyle = 'rgba(186, 222, 255, 0.1)';
+        ctx.strokeStyle = p.phase > 3.1 ? 'rgba(255, 224, 176, 0.62)' : 'rgba(196, 232, 255, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(p.x - rad * 0.32, p.y - rad * 0.32, Math.max(0.6, rad * 0.16), 0, Math.PI * 2);
+        ctx.fill();
       } else {
-        ctx.fillStyle = this.mode === 'warm' ? '#f5d292' : '#d8dfec';
+        ctx.fillStyle = mode === 'warm' ? '#f5d292' : '#d8dfec';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
         ctx.fill();

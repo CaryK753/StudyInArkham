@@ -29,3 +29,26 @@
 | `threshold.mp3` | 阈限 | 旧印、神力测试和约书亚的告诫 |
 
 以上三曲由 Sound 为本项目生成，以轻声室内乐为方向，均可随本项目本地播放。新增曲目采用统一响度及短淡入淡出，原有 CC BY 4.0 曲目的署名见上表。
+
+
+## 第三卷起补充配乐（Kevin MacLeod，CC BY 4.0）
+
+以下 13 首同样来自 incompetech.com，官方曲库标注 CC BY 4.0，转为 96 kbps 立体声 MP3 供本项目循环播放。
+
+| 本地文件 | 曲目与官方来源 | 使用位置 |
+| --- | --- | --- |
+| `sneaky_snitch.mp3` | [Sneaky Snitch](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3) | 3.10 正厅捆绑问话 |
+| `ossuary_rest.mp3` | [Ossuary 5 - Rest](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%205%20-%20Rest.mp3) | 3.3 坠毁荒原、3.4 幽嘶、3.9–3.13 艺术馆深夜 |
+| `floating_cities.mp3` | [Floating Cities](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3) | 3.6 恩凯祭坛柱神释放 |
+| `eastern_thought.mp3` | [Eastern Thought](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eastern%20Thought.mp3) | 3.1 图书馆尾声、3.8 盥洗室、3.9 江海老街 |
+| `curse_scarab.mp3` | [Curse of the Scarab](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Curse%20of%20the%20Scarab.mp3) | 3.3 黄金城撒托 |
+| `ritual.mp3` | [Ritual](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ritual.mp3) | 3.6 祭坛、3.11 兰·提戈斯显形、3.12 隔门自白 |
+| `dreamy_flashback.mp3` | [Dreamy Flashback](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamy%20Flashback.mp3) | 3.8 归途、3.14 医院天台 |
+| `anguish.mp3` | [Anguish](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Anguish.mp3) | 3.10–3.13 异变高潮、间章系统日志 |
+| `moonlight_hall.mp3` | [Moonlight Hall](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Moonlight%20Hall.mp3) | 3.1 皮克曼庄园、3.8 最高议会厅 |
+| `ishikari_lore.mp3` | [Ishikari Lore](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ishikari%20Lore.mp3) | 3.2 宾格镇 |
+| `gymnopedie_no1.mp3` | [Gymnopedie No 1](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3) | 3.14 江海医院病房 |
+| `enchanted_valley.mp3` | [Enchanted Valley](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Enchanted%20Valley.mp3) | 3.9 邵杨家中 |
+| `clash_defiant.mp3` | [Clash Defiant](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clash%20Defiant.mp3) | 3.7–3.8 撒托斗兽场 |
+
+以上曲目同样依据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用，署名保留 Kevin MacLeod（incompetech.com）。

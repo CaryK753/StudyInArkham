@@ -92,6 +92,71 @@ window.BGM_TRACKS = {
     src: 'assets/bgm/carter_dread.mp3',
     fallbackMood: 'dread',
   },
+  sneaky_snitch: {
+    label: 'Sneaky Snitch · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/sneaky_snitch.mp3',
+    fallbackMood: 'mystery',
+  },
+  ossuary_rest: {
+    label: 'Ossuary 5 - Rest · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/ossuary_rest.mp3',
+    fallbackMood: 'dread',
+  },
+  floating_cities: {
+    label: 'Floating Cities · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/floating_cities.mp3',
+    fallbackMood: 'mystery',
+  },
+  eastern_thought: {
+    label: 'Eastern Thought · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/eastern_thought.mp3',
+    fallbackMood: 'warm',
+  },
+  curse_scarab: {
+    label: 'Curse of the Scarab · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/curse_scarab.mp3',
+    fallbackMood: 'archive',
+  },
+  ritual: {
+    label: 'Ritual · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/ritual.mp3',
+    fallbackMood: 'dread',
+  },
+  dreamy_flashback: {
+    label: 'Dreamy Flashback · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/dreamy_flashback.mp3',
+    fallbackMood: 'warm',
+  },
+  anguish: {
+    label: 'Anguish · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/anguish.mp3',
+    fallbackMood: 'tense',
+  },
+  moonlight_hall: {
+    label: 'Moonlight Hall · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/moonlight_hall.mp3',
+    fallbackMood: 'archive',
+  },
+  ishikari_lore: {
+    label: 'Ishikari Lore · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/ishikari_lore.mp3',
+    fallbackMood: 'warm',
+  },
+  gymnopedie_no1: {
+    label: 'Gymnopedie No 1 · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/gymnopedie_no1.mp3',
+    fallbackMood: 'warm',
+  },
+  enchanted_valley: {
+    label: 'Enchanted Valley · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/enchanted_valley.mp3',
+    fallbackMood: 'warm',
+  },
+  clash_defiant: {
+    label: 'Clash Defiant · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/clash_defiant.mp3',
+    fallbackMood: 'tense',
+  },
 };
 
 const recordedCues = {
@@ -119,6 +184,18 @@ const recordedCues = {
   pour: { src: 'assets/sfx/pour.wav', volume: 0.22 },
   fire: { src: 'assets/sfx/fire.wav', volume: 0.18 },
   dog: { src: 'assets/sfx/dog.wav', volume: 0.20 },
+  thunder: { src: 'assets/sfx/thunder.wav', volume: 0.28 },
+  cat: { src: 'assets/sfx/cat.wav', volume: 0.20 },
+  applause: { src: 'assets/sfx/applause.wav', volume: 0.20 },
+  tick: { src: 'assets/sfx/tick.wav', volume: 0.18 },
+  alarm: { src: 'assets/sfx/alarm.wav', volume: 0.20 },
+  train: { src: 'assets/sfx/train.wav', volume: 0.24 },
+  drip: { src: 'assets/sfx/drip.wav', volume: 0.18 },
+  breath: { src: 'assets/sfx/breath.wav', volume: 0.20 },
+  siren: { src: 'assets/sfx/siren.wav', volume: 0.14 },
+  burst: { src: 'assets/sfx/burst.wav', volume: 0.24 },
+  frogs: { src: 'assets/sfx/frogs.wav', volume: 0.22 },
+  crickets: { src: 'assets/sfx/crickets.wav', volume: 0.20 },
 };
 
 class AudioManager {

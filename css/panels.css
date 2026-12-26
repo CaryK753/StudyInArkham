@@ -340,6 +340,39 @@
   background: radial-gradient(ellipse at 50% 4%, #c1e1dc35 0%, transparent 57%),
     linear-gradient(160deg, transparent 56%, #21365148);
 }
+[data-effect="fire"] #scene-fx {
+  background:
+    radial-gradient(ellipse at 50% 112%, #ff7b2f59 0%, #ffb34726 34%, transparent 66%),
+    radial-gradient(ellipse at 12% 78%, #ff572226 0%, transparent 44%),
+    linear-gradient(0deg, #2a0d0766 0%, transparent 58%);
+}
+[data-effect="rift"] #scene-fx {
+  background:
+    radial-gradient(circle at 50% 46%, #ffffff66 0%, #ffe9a84d 16%, #b898ff2e 34%, #55d7ff1f 52%, transparent 72%),
+    conic-gradient(from 18deg at 50% 46%, #ffd77a1f, #ff8fc81a, #7fd8ff21, #b7ffd41a, #ffd77a1f);
+  mix-blend-mode: screen;
+}
+[data-effect="quake"] #scene-fx {
+  background:
+    radial-gradient(ellipse at 50% 110%, #9a5a3a3d 0%, transparent 58%),
+    radial-gradient(ellipse at 50% 48%, transparent 38%, #180f0c80 100%);
+}
+[data-effect="system"] #scene-fx {
+  background:
+    repeating-linear-gradient(0deg, #6ee2f01c 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 50%, #6ee2f026 0%, #103a4352 52%, #07182b8c 100%);
+  animation: vn-system-scan 2.2s linear infinite;
+}
+[data-effect="flash"] #scene-fx {
+  background: transparent;
+}
+@keyframes vn-system-scan {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 22px, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-effect="system"] #scene-fx { animation: none; }
+}
 [data-effect="chant"] #dialogue-text {
   color: #773c26;
   letter-spacing: .075em;

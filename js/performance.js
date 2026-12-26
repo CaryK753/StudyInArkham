@@ -54,8 +54,8 @@ function storyForm(id, {chapterId:key,offset:n}) {
     if (id === 'shao_yang') {
       if (key === '3.1' || key === '3.9') return 'winter'; // 寒假：密大冬装 / 江海冬夜
       if (key === '3.5' || key === '3.6') return 'heart'; // 幽嘶/恩凯：银黑意识同化态
-      if (key === '3.7' || key === '3.8' || key === '3.10') return 'tired'; // 失忆苏醒/深夜异变疲惫态
-      if (key === '3.13' && n >= 7822) return 'heart'; // 拨动破晓：银黑物质覆体
+      if (key === '3.7' || key === '3.8' || key === '3.10' || key === '3.11' || key === '3.12') return 'tired'; // 失忆苏醒/艺术馆深夜连战（同一夜晚连续状态）
+      if (key === '3.13') return n >= 7822 ? 'heart' : 'tired'; // 拨动破晓：银黑物质覆体前保持深夜状态
       if (key === '3.14') return 'ward'; // 江海医院住院病号服
       return 'default';
     }

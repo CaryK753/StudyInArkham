@@ -35,3 +35,23 @@
 | pour.wav | [antwash](https://freesound.org/s/118559/) · CC0 | [1-118559-A-17.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-118559-A-17.wav) |
 | fire.wav | [Everard](https://freesound.org/s/17808/) · CC0 | [1-17808-A-12.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-17808-A-12.wav) |
 | dog.wav | [rickyjezz](https://freesound.org/s/122104/) · CC0 | [2-122104-A-0.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/2-122104-A-0.wav) |
+
+
+## 第三批补充音效（ESC-50 · CC0）
+
+同样取自 [ESC-50](https://github.com/karolpiczak/ESC-50) 中逐条标注为 CC0 的 Freesound 录音，裁掉首尾静音、取能量最高片段并做峰值归一与淡入淡出，保留 44.1 kHz 单声道 WAV。
+
+| 本地文件 | 用途 | 原录音（作者 · CC0） | ESC-50 文件 |
+| --- | --- | --- | --- |
+| `thunder.wav` | 地动轰鸣、雷声 | [csengeri #115521](https://freesound.org/s/115521/) | [1-115521-A-19.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-115521-A-19.wav) |
+| `cat.wav` | 幻梦境与猫的场景 | [sazman #34094](https://freesound.org/s/34094/) | [1-34094-A-5.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-34094-A-5.wav) |
+| `applause.wav` | 撒托斗兽场观众 | [sorohanro #104089](https://freesound.org/s/104089/) | [1-104089-A-22.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-104089-A-22.wav) |
+| `tick.wav` | 展厅座钟、时间流逝 | [dobroide #21934](https://freesound.org/s/21934/) | [1-21934-A-38.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-21934-A-38.wav) |
+| `alarm.wav` | 天选者系统提示 | [hookhead #13613](https://freesound.org/s/13613/) | [1-13613-A-37.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-13613-A-37.wav) |
+| `train.wav` | 昆扬地下蒸汽列车 | [Benboncan #119125](https://freesound.org/s/119125/) | [1-119125-A-45.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-119125-A-45.wav) |
+| `drip.wav` | 地下空间滴水 | [www.bonson.ca #12653](https://freesound.org/s/12653/) | [1-12653-A-15.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-12653-A-15.wav) |
+| `breath.wav` | 苏醒与紧张呼吸 | [Walter_Odington #18631](https://freesound.org/s/18631/) | [1-18631-A-23.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-18631-A-23.wav) |
+| `siren.wav` | 警报、异变预兆 | [dobroide #31482](https://freesound.org/s/31482/) | [1-31482-A-42.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-31482-A-42.wav) |
+| `burst.wav` | 符箓、法术爆裂 | [matucha #115545](https://freesound.org/s/115545/) | [1-115545-A-48.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-115545-A-48.wav) |
+| `frogs.wav` | 苍山夏夜蛙鸣 | [reinsamba #15689](https://freesound.org/s/15689/) | [1-15689-A-4.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-15689-A-4.wav) |
+| `crickets.wav` | 夏夜虫鸣 | [J - Luc #57316](https://freesound.org/s/57316/) | [1-57316-A-13.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-57316-A-13.wav) |

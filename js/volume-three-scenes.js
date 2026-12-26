@@ -1,13 +1,19 @@
 // 第三卷专用场景背景与逐页演出微调；场景切换统一由 story-cues-volume3.js 的 cues 负责。
 Object.assign(window.BACKGROUNDS, {
   pickman_hall: { label: '皮克曼庄园 · 正厅', src: 'assets/bg/bg-pickman-hall.webp', particle: 'dust' },
-  yoth_wasteland: { label: '幽嘶红光荒原', src: 'assets/bg/bg-yoth-wasteland.webp', particle: 'dust' },
+  yoth_wasteland: { label: '幽嘶红光荒原', src: 'assets/bg/bg-yoth-wasteland.webp', particle: 'embers' },
   nkai_temple: { label: '恩凯通道 · 黑玄武岩神庙', src: 'assets/bg/bg-nkai-temple.webp', particle: 'eldritch' },
-  tsath_arena: { label: '撒托 · 斗兽场', src: 'assets/bg/bg-tsath-arena.webp', particle: 'dust' },
+  tsath_arena: { label: '撒托 · 斗兽场', src: 'assets/bg/bg-tsath-arena.webp', particle: 'embers' },
   tsath_palace: { label: '撒托王城 · 客房', src: 'assets/bg/bg-tsath-palace.webp', particle: 'dust' },
   tsath_council: { label: '撒托 · 最高议会厅', src: 'assets/bg/bg-tsath-council.webp', particle: 'eldritch' },
   jianghai_roof: { label: '江海医院 · 住院部天台', src: 'assets/bg/bg-jianghai-roof.webp', particle: 'snow' },
 });
+
+// 复用既有场景的粒子氛围：车站落雪、老街烤串飞灰、梦境星海气泡。
+if (window.BACKGROUNDS.jianghai_station) Object.assign(window.BACKGROUNDS.jianghai_station, { particle: 'snow' });
+if (window.BACKGROUNDS.jianghai_winter) Object.assign(window.BACKGROUNDS.jianghai_winter, { particle: 'embers' });
+if (window.BACKGROUNDS.dream) Object.assign(window.BACKGROUNDS.dream, { particle: 'bubbles' });
+if (window.BACKGROUNDS.tsath_arena) Object.assign(window.BACKGROUNDS.tsath_arena, { particle: 'embers' });
 
 // 特写 CG 只挂在对应动作的页面上，动作结束即撤下。
 const vol3Illustrations = {
@@ -28,9 +34,25 @@ const vol3Props = {
 const vol3Beats = {
   '3.1': [[6110, 'door']],
   '3.2': [[441, 'page']],
+  '3.3': [[5699, 'train']],
+  '3.6': [[5189, 'burst']],
+  '3.7': [[5878, 'applause']],
   '3.9': [[0, 'night']],
+  '3.10': [[3238, 'breath']],
   '3.11': [[2917, 'chimes']],
-  '3.14': [[6294, 'wind']],
+  '3.12': [[2098, 'alarm'], [5504, 'thunder']],
+  '3.13': [[6893, 'fire'], [7440, 'burst']],
+  '3.14': [[6294, 'wind'], [6478, 'chimes']],
+};
+
+// 全屏光影特效区间（含起止偏移，末段用大值表示延续至章末）。
+const vol3Effects = {
+  '3.6': [[5073, 99999, 'rift']], // 柱神之力自心口迸发
+  '3.10': [[4711, 99999, 'omen']], // 身后响起老闫的声音
+  '3.11': [[2917, 3036, 'chant'], [3036, 3423, 'omen']], // 兰·提戈斯显形
+  '3.12': [[2098, 2149, 'system'], [5504, 5900, 'quake']], // 天选者系统提示 / 地面剧震
+  '3.13': [[6893, 7822, 'fire'], [7822, 99999, 'rift']], // 燃烧蜡像 / 银黑物质涌现
+  '3.interlude40': [[3609, 99999, 'system']], // 来源未知 · 天选者系统日志
 };
 
 function volumeThreeDirection(page) {
@@ -40,7 +62,8 @@ function volumeThreeDirection(page) {
   // 每页默认清空上一页遗留的道具特写与全屏滤镜；需要时按区间重新挂上。
   page.prop = null;
   page.effect = null;
-  if (id === '3.11' && n >= 2917 && n < 3036) page.effect = 'chant';
+  const fx = vol3Effects[id]?.find(within);
+  if (fx) page.effect = fx[2];
   const prop = vol3Props[id]?.find(([at]) => at === n);
   if (prop) page.prop = prop[1];
 
