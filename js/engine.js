@@ -675,12 +675,16 @@ class VNEngine {
 
   hideOutro() {
     clearTimeout(this.outroTimer);
+    clearTimeout(this.outroStartTimer);
     clearInterval(this.outroInterval);
+    clearInterval(this.outroTypeTimer);
     if (this._cleanupOutroKey) {
       this._cleanupOutroKey();
       this._cleanupOutroKey = null;
     }
     this.$outro.onclick = null;
+    this.$outro.classList.remove('is-visible');
+    delete this.$outro.dataset.mode;
     this.$outro.hidden = true;
   }
 
@@ -697,13 +701,11 @@ class VNEngine {
     actions.innerHTML = '';
 
     if (node.chapterEnd) {
-      kicker.textContent = `${node.chapterId} · ${node.chapterName}`;
-      main.textContent = 'To be continued';
-      let remaining = 3;
-      const updateSub = () => {
-        sub.textContent = `${remaining} 秒后自动返回沙盘地图（点击空白处或按 Enter 立即返回）`;
-      };
-      updateSub();
+      this.$outro.dataset.mode = 'continue';
+      kicker.textContent = '';
+      sub.textContent = '';
+      main.textContent = '';
+      main.classList.remove('typing');
 
       const returnToMap = () => {
         const volId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
@@ -730,21 +732,37 @@ class VNEngine {
       window.addEventListener('keydown', onKey);
       this._cleanupOutroKey = () => window.removeEventListener('keydown', onKey);
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn-primary';
-      btn.textContent = '立即返回地图 ▸';
-      btn.onclick = (e) => { e.stopPropagation(); returnToMap(); };
-      actions.appendChild(btn);
       this.$outro.onclick = returnToMap;
       this.$outro.hidden = false;
+      this.$outro.classList.remove('is-visible');
+      void this.$outro.offsetWidth;
+      this.$outro.classList.add('is-visible');
 
-      this.outroInterval = setInterval(() => {
-        remaining--;
-        if (remaining > 0) updateSub();
-      }, 1000);
-      this.outroTimer = setTimeout(returnToMap, 3000);
+      const phrase = 'to be continued...';
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        main.textContent = phrase;
+      } else {
+        this.outroStartTimer = setTimeout(() => {
+          let i = 0;
+          main.classList.add('typing');
+          this.outroTypeTimer = setInterval(() => {
+            i++;
+            main.textContent = phrase.slice(0, i);
+            if (i >= phrase.length) {
+              clearInterval(this.outroTypeTimer);
+              main.classList.remove('typing');
+            }
+          }, 90);
+        }, 320);
+      }
+
+      // 5 秒倒计时自动返回沙盘（点击空白处或按 Enter / Space 可立即返回）
+      this.outroTimer = setTimeout(returnToMap, 5000);
     } else {
+      this.$outro.dataset.mode = 'end';
+      this.$outro.classList.add('is-visible');
+      main.classList.remove('typing');
       kicker.textContent = node.ending?.title || '第一卷 · 欢迎来到密大';
       main.textContent = 'The End';
       sub.textContent = node.ending?.note || '第一卷全篇演绎完毕。';

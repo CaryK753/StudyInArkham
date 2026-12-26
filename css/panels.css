@@ -238,11 +238,11 @@
   margin-bottom: 20px;
 }
 
-/* 章节结束幕（To be continued / The End） */
+/* 章节结束幕（小节：纯黑场淡入 + 右下角花体打字机 to be continued；大卷：The End） */
 #chapter-outro {
   position: absolute;
   inset: 0;
-  z-index: 32;
+  z-index: 40;
   display: grid;
   place-items: center;
   text-align: center;
@@ -251,6 +251,59 @@
   cursor: pointer;
 }
 #chapter-outro[hidden] { display: none; }
+
+#chapter-outro[data-mode="continue"] {
+  display: block;
+  padding: 0;
+  background: #000000;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+#chapter-outro[data-mode="continue"].is-visible {
+  opacity: 1;
+}
+#chapter-outro[data-mode="continue"] .outro-card {
+  position: absolute;
+  right: clamp(32px, 6vw, 84px);
+  bottom: clamp(28px, 6vh, 64px);
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: right;
+}
+#chapter-outro[data-mode="continue"] .outro-kicker,
+#chapter-outro[data-mode="continue"] .outro-sub,
+#chapter-outro[data-mode="continue"] .outro-actions {
+  display: none;
+}
+#chapter-outro[data-mode="continue"] .outro-main {
+  margin: 0;
+  font-family: "Snell Roundhand", "Apple Chancery", "Edwardian Script ITC", "Zapfino", "Brush Script MT", "Didot", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #f3e9d2;
+  text-shadow: 0 2px 18px rgba(243, 233, 210, 0.16);
+  white-space: nowrap;
+}
+#chapter-outro[data-mode="continue"] .outro-main.typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.78em;
+  margin-left: 10px;
+  vertical-align: -0.06em;
+  background: rgba(243, 233, 210, 0.78);
+  animation: outroCaret 0.7s steps(2, start) infinite;
+}
+@keyframes outroCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
 .outro-card {
   width: min(580px, 92vw);
   padding: 46px 32px;
