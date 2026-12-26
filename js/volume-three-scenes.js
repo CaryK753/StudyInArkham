@@ -97,11 +97,24 @@ function volumeThreeDirection(page) {
   if (beat && !page.sfx) page.sfx = beat[1];
 
   // 3.8 戴尔教授、查理、格蕾的越洋来电：不展示远方立绘，展示通讯手机道具并在对话框显示远方头像。
-  if (id === '3.8' && n >= 7756 && n < 8060 && (speaker === 'dyer' || speaker === 'charlie' || speaker === 'grace')) {
+  if (id === '3.8' && n >= 7746 && n < 8060 && (speaker === 'dyer' || speaker === 'charlie' || speaker === 'grace')) {
     page.remote = true;
     page.phoneCall = 'phoneCall';
     page.prop = 'phoneCall';
     page.speakerLabel = speaker === 'dyer' ? '戴尔教授 · 来电' : speaker === 'charlie' ? '查理 · 来电' : '格蕾 · 来电';
+  }
+  // 3.1 纳尔逊·皮克曼并非真身在场，而是通过桌面留声装置对话：不展示人物立绘，对话框显示留声机头像。
+  if (id === '3.1' && n >= 6280 && n < 7820 && speaker === 'nelson_pickman') {
+    page.remote = true;
+    page.speakerLabel = '纳尔逊·皮克曼 · 留声装置';
+  }
+  // 3.2 奈亚拉托提普来信（556..927）：全篇信文均展示信件物品图片，并以头像署名为来信而非人物立绘。
+  if (id === '3.2' && n >= 550 && n <= 960) {
+    page.prop = 'letter';
+    page.remote = true;
+    page.dialogue = true;
+    page.speaker = 'dexter';
+    page.speakerLabel = '奈亚拉托提普 · 来信';
   }
 }
 

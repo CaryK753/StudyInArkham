@@ -550,7 +550,7 @@ window.CHARACTERS = {
       imobihuo: {
         label: '伊莫比合 · 摘盔',
         sprite: 'assets/sprites/jean-imobihuo.webp',
-        scale: 0.84, creature: true,
+        scale: 0.94, offsetY: 0.03, creature: true, alignBaseline: true,
         face: { eyes: 0.15, mouth: 0.201 },
         avatar: { x: 0.74, span: 0.35 },
         tag: '第三卷 · 斗兽场伊莫比合',
@@ -559,7 +559,7 @@ window.CHARACTERS = {
       bandaged: {
         label: '伊莫比合 · 包扎后',
         sprite: 'assets/sprites/jean-imobihuo-bandaged.webp',
-        scale: 0.84, creature: true,
+        scale: 0.94, offsetY: 0.03, creature: true, alignBaseline: true,
         face: { eyes: 0.15, mouth: 0.201 },
         avatar: { x: 0.74, span: 0.35 },
         tag: '第三卷 · 救治后的让',

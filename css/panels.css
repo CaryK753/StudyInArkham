@@ -131,6 +131,20 @@
   transition: filter .2s ease;
 }
 
+/* 斗兽场掀盔 CG 主体（让）位于画面下沿，抬高画幅至对话框上方，留白由 #cg-matte 模糊底图自然承接 */
+.story-cg[src*="jean-unmask"] {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 58px 0 198px;
+  box-sizing: border-box;
+  background: transparent;
+}
+@media (max-width: 720px) {
+  .story-cg[src*="jean-unmask"] {
+    padding: 54px 0 162px;
+  }
+}
+
 .story-prop {
   z-index: 9;
   width: min(575px, 88vw);

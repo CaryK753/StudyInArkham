@@ -208,7 +208,7 @@ class Live2DSpriteActor {
     const baseline = portrait
       ? Math.min(1.02, 0.30 + frame / stageH)
       : 1 + (formMeta?.offsetY ?? this.meta.offsetY ?? 0.03);
-    const baseY = formMeta?.creature
+    const baseY = formMeta?.creature && !formMeta?.alignBaseline
       ? Math.min(stageH * .81, Math.max(baseH + stageH * .05, stageH * .73))
       : cameraAnchor + (stageH * baseline - cameraAnchor) * zoom;
     const chestWeight = (y) => Math.pow(Math.max(0, 1 - Math.abs(y - 0.43) / 0.19), 2);

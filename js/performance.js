@@ -156,6 +156,10 @@ function storyForm(id, {chapterId:key,offset:n}) {
         ch === '13' && n >= 384 || ch === '14' || ch === '15' && n < 1052) return 'ward';
     if (ch === '12' && inRange(488,1864)) return 'heart';
     if (ch === '11' || (ch === '12' && n >= 1864)) return 'tired';
+    if ((ch === '15' && n >= 1052) || ch === '16') return 'winter';
+  }
+  if ((id === 'charlie' || id === 'grace' || id === 'ann') && ((ch === '15' && n >= 1052) || ch === '16')) {
+    return 'winter';
   }
   if (id === 'joe' && ch === '13') {
     if (inRange(3068,3188)) return 'station';

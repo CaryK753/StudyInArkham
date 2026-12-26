@@ -161,7 +161,8 @@ function arrangeCast(pages, chapterId) {
     const firstSpoken = new Map();
     for (let i = s; i < e; i++) {
       const sp = pages[i].speaker;
-      if (sp && window.CHARACTERS?.[sp] && !firstSpoken.has(sp)) {
+      const isRemote = Boolean(pages[i].remote || pages[i].phoneCall);
+      if (sp && !isRemote && window.CHARACTERS?.[sp] && !firstSpoken.has(sp)) {
         firstSpoken.set(sp, i);
       }
     }
@@ -169,11 +170,12 @@ function arrangeCast(pages, chapterId) {
     const lastSpoken = new Map();
     for (let i = s; i < e; i++) {
       const p = pages[i];
+      const isRemote = Boolean(p.remote || p.phoneCall);
       if (!p.speaker && !p.actors.length) {
         if (p.text.trim().length > 65) lastSpoken.clear();
         continue;
       }
-      if (p.speaker && window.CHARACTERS?.[p.speaker]) {
+      if (p.speaker && !isRemote && window.CHARACTERS?.[p.speaker]) {
         lastSpoken.set(p.speaker, i);
       }
       if (p.cinema || p.stageOnly || p.cutaway || p.prop) {
@@ -182,11 +184,11 @@ function arrangeCast(pages, chapterId) {
       }
 
       // 收集本页真正活跃的舞台角色：
-      // - 当前说话人必在场
+      // - 当前说话人必在场（远程通话/通讯角色绝不以立绘上台）
       // - 本场景段内最近 4 页发过言的角色保留在场（最多 3 人，按最近发言排序）
       // - 未在本场景段发过言的角色，不提前入场（除旁白直接点名且 2 页内即将开口的过渡镜）
       const activeIds = [];
-      if (p.speaker && window.CHARACTERS?.[p.speaker]) {
+      if (p.speaker && !isRemote && window.CHARACTERS?.[p.speaker]) {
         activeIds.push(p.speaker);
       }
       const recent = [...lastSpoken.entries()]

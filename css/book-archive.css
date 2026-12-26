@@ -1,0 +1,491 @@
+/* ===== 古书样式 · 美术资源总典（dialog#archive[data-view="book"]） ===== */
+dialog#archive[data-view="book"] {
+  width: min(1260px, 96vw);
+  max-width: 96vw;
+  height: min(820px, 90dvh);
+  max-height: 90dvh;
+  padding: 0 114px 0 0;
+  box-sizing: border-box;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.tome-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, #2b1d13 0%, #3d2a1c 2%, #241810 4%, #2c1e14 48.5%, #160f0a 50%, #2c1e14 51.5%, #241810 96%, #3d2a1c 98%, #2b1d13 100%);
+  border: 2px solid #755832;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 2px rgba(218, 184, 118, 0.25),
+    inset 0 0 36px rgba(0, 0, 0, 0.65);
+}
+
+/* 左侧书脊装订与四角黄铜护角 */
+.tome-shell::before,
+.tome-shell::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border: 1px solid rgba(212, 178, 114, 0.26);
+  border-radius: 3px;
+}
+
+.tome-bookmarks {
+  position: absolute;
+  top: 44px;
+  right: -106px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 5;
+}
+
+dialog#archive .tome-ribbon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 108px;
+  padding: 10px 14px 10px 12px;
+  background: linear-gradient(90deg, #4b3124, #653f2f);
+  color: #efe1c4;
+  border: 1px solid rgba(216, 182, 118, 0.42);
+  border-left: 0;
+  clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%);
+  font: 600 13px/1 var(--font-serif);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: 6px 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+dialog#archive .tome-ribbon:hover {
+  transform: translateX(4px);
+  background: linear-gradient(90deg, #623f2c, #81503a);
+  color: #fff6e0;
+}
+dialog#archive .tome-ribbon.active {
+  transform: translateX(10px);
+  background: linear-gradient(90deg, #8b3b2c, #b1513d);
+  color: #fff7e6;
+  border-color: #e6c684;
+}
+.tome-ribbon small {
+  font-family: Georgia, serif;
+  font-size: 10px;
+  opacity: 0.82;
+}
+
+.tome-spread {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 3px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 232, 0.35), transparent 72%),
+    linear-gradient(90deg,
+      #e6d8bc 0%,
+      #f2e8d2 6%,
+      #ede1c6 46%,
+      #cbb893 49.4%,
+      #9c8865 50%,
+      #cbb893 50.6%,
+      #ede1c6 54%,
+      #f2e8d2 94%,
+      #e6d8bc 100%
+    );
+  color: #2b2116;
+  box-shadow: inset 0 0 28px rgba(84, 62, 34, 0.32);
+}
+
+.tome-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 22px 12px;
+  border-bottom: 1px solid rgba(110, 82, 48, 0.28);
+  background: rgba(235, 222, 194, 0.55);
+}
+
+.tome-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.tome-title {
+  font: 700 20px/1 var(--font-serif);
+  letter-spacing: 0.12em;
+  color: #2c2014;
+  white-space: nowrap;
+}
+.tome-kicker {
+  font: 500 10px/1 Georgia, serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7d613e;
+  white-space: nowrap;
+}
+
+.tome-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.tome-search {
+  width: min(260px, 42vw);
+  padding: 7px 12px;
+  background: rgba(255, 250, 238, 0.82);
+  border: 1px solid rgba(116, 86, 52, 0.42);
+  color: #2b2116;
+  font: 500 13px/1.2 var(--font-serif);
+  outline: none;
+}
+.tome-search:focus {
+  border-color: #8b3b2c;
+  background: #fffaf0;
+}
+.tome-search::placeholder { color: #8c7455; }
+
+dialog#archive .tome-close {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(110, 82, 48, 0.42);
+  background: rgba(255, 248, 234, 0.55);
+  color: #3d2c1c;
+  font-size: 20px;
+  cursor: pointer;
+}
+dialog#archive .tome-close:hover {
+  background: #8b3b2c;
+  color: #fff6e6;
+  border-color: #8b3b2c;
+}
+
+.tome-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 22px;
+  border-bottom: 1px solid rgba(110, 82, 48, 0.2);
+}
+
+dialog#archive .tome-chip {
+  padding: 4px 11px;
+  border: 1px solid rgba(116, 86, 52, 0.36);
+  background: rgba(255, 249, 236, 0.46);
+  color: #4f3a24;
+  font: 500 12px/1.2 var(--font-serif);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+dialog#archive .tome-chip:hover { border-color: #8b3b2c; color: #2b1d12; }
+dialog#archive .tome-chip.active {
+  background: #8b3b2c;
+  border-color: #8b3b2c;
+  color: #fdf3de;
+}
+
+.tome-count {
+  margin-left: auto;
+  font: 500 12px/1 var(--font-serif);
+  color: #725838;
+}
+
+/* 书页主体：列表网格模式 */
+.tome-grid-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 24px;
+  overscroll-behavior: contain;
+}
+
+.tome-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 16px 20px;
+}
+.tome-grid.is-wide {
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+}
+
+dialog#archive .tome-card {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: #f9f2e4;
+  border: 1px solid rgba(116, 86, 52, 0.32);
+  box-shadow: 0 3px 10px rgba(62, 44, 22, 0.14);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+dialog#archive .tome-card:hover {
+  transform: translateY(-2px);
+  border-color: #8b3b2c;
+  box-shadow: 0 8px 18px rgba(62, 44, 22, 0.24);
+}
+
+.tome-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #23201b;
+}
+.tome-thumb.is-char {
+  aspect-ratio: 3 / 4;
+  background: radial-gradient(circle at 50% 40%, #3d362d 0%, #1d1a16 100%);
+}
+.tome-thumb.is-prop {
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  background: radial-gradient(circle at 50% 45%, #e8dcc4 0%, #c9b794 100%);
+}
+.tome-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tome-thumb.is-char img,
+.tome-thumb.is-prop img {
+  object-fit: contain;
+}
+
+.tome-card-meta {
+  padding: 7px 4px 3px;
+}
+.tome-card-name {
+  font: 700 13px/1.3 var(--font-serif);
+  color: #2b2015;
+}
+.tome-card-sub {
+  margin-top: 2px;
+  font: 500 11px/1.3 var(--font-serif);
+  color: #775d3e;
+}
+
+/* 书页双页摊开精览（左页可缩放拖动画布 + 右页档案/形态/翻页） */
+.tome-reader {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.72fr);
+}
+
+.tome-viewer-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 14px 20px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tome-canvas-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(112, 82, 48, 0.48);
+  background:
+    radial-gradient(circle at 50% 44%, #35302a 0%, #191613 100%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.52);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tome-canvas-box.dragging { cursor: grabbing; }
+.tome-canvas-box.is-prop {
+  background:
+    radial-gradient(circle at 50% 44%, #e9dec7 0%, #b9a480 100%);
+}
+
+.tome-pan-target {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+.tome-pan-target img {
+  max-width: 96%;
+  max-height: 96%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.tome-zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.tome-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+dialog#archive .tome-btn {
+  padding: 5px 11px;
+  border: 1px solid rgba(112, 82, 48, 0.46);
+  background: rgba(255, 249, 236, 0.65);
+  color: #342416;
+  font: 600 12px/1.2 var(--font-serif);
+  cursor: pointer;
+}
+dialog#archive .tome-btn:hover {
+  background: #8b3b2c;
+  color: #fff6e0;
+  border-color: #8b3b2c;
+}
+.tome-zoom-val {
+  min-width: 48px;
+  text-align: center;
+  font: 600 12px/1 Georgia, serif;
+  color: #4f3a24;
+}
+.tome-zoom-hint {
+  font: 500 11px/1.2 var(--font-serif);
+  color: #7c6344;
+}
+
+.tome-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 22px;
+  overflow-y: auto;
+  min-width: 0;
+  border-left: 1px solid rgba(112, 82, 48, 0.24);
+}
+.tome-info-kicker {
+  font: 600 10px/1.2 Georgia, serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8b3b2c;
+}
+.tome-info-name {
+  font: 700 24px/1.25 var(--font-serif);
+  color: #261b10;
+  border-bottom: 1px double rgba(112, 82, 48, 0.36);
+  padding-bottom: 8px;
+}
+.tome-info-tag {
+  font: 600 12px/1.3 var(--font-serif);
+  color: #7b532c;
+}
+.tome-info-bio {
+  font: 500 14px/1.8 var(--font-serif);
+  color: #36281a;
+  white-space: pre-wrap;
+}
+.tome-forms-label {
+  font: 700 12px/1 var(--font-serif);
+  letter-spacing: 0.12em;
+  color: #6b4e2e;
+  margin-top: 4px;
+}
+.tome-forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+dialog#archive .tome-form-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid rgba(112, 82, 48, 0.34);
+  background: rgba(255, 249, 236, 0.56);
+  color: #2f2316;
+  font: 500 12px/1.25 var(--font-serif);
+  cursor: pointer;
+  text-align: left;
+}
+dialog#archive .tome-form-btn img {
+  width: 34px;
+  height: 44px;
+  object-fit: contain;
+  background: #23201b;
+  flex: none;
+}
+dialog#archive .tome-form-btn.active {
+  border-color: #8b3b2c;
+  background: rgba(139, 59, 44, 0.14);
+  color: #612116;
+  font-weight: 700;
+}
+
+.tome-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #7d6344;
+  font: 500 15px/1.6 var(--font-serif);
+}
+
+@media (max-width: 980px) {
+  dialog#archive[data-view="book"] {
+    width: 96vw;
+    height: 92dvh;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .tome-bookmarks {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 14px 0;
+    right: auto;
+  }
+  dialog#archive .tome-ribbon {
+    width: auto;
+    padding: 6px 12px;
+    clip-path: none;
+    border-left: 1px solid rgba(216, 182, 118, 0.42);
+    transform: none !important;
+  }
+  .tome-shell {
+    flex-direction: column;
+    padding: 8px;
+  }
+  .tome-reader {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(260px, 1.3fr) minmax(180px, 0.9fr);
+  }
+  .tome-info-col {
+    border-left: 0;
+    border-top: 1px solid rgba(112, 82, 48, 0.24);
+  }
+}

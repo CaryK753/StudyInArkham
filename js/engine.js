@@ -392,8 +392,8 @@ class VNEngine {
       }
     });
 
-    document.getElementById('btn-title-inspector').addEventListener('click', () => {
-      this.openModal('modal-inspector');
+    document.getElementById('btn-title-inspector')?.addEventListener('click', () => {
+      window.openArtGallery?.('chars');
     });
 
     document.getElementById('btn-title-voice').addEventListener('click', () => {
@@ -551,12 +551,12 @@ class VNEngine {
     });
   }
 
-  resetStageState() {
+  resetStageState(preserveOutro = false) {
     this.setPaused(false);
     this.autoPlay = false;
     const autoBtn = document.getElementById('btn-auto');
     if (autoBtn) { autoBtn.classList.remove('active'); autoBtn.setAttribute('aria-pressed', 'false'); }
-    this.hideOutro();
+    if (!preserveOutro) this.hideOutro();
     this.opening?.stop();
     this.voice.stop();
     this.audio.stopSFX();
@@ -673,9 +673,40 @@ class VNEngine {
     }, 2600);
   }
 
+  transitionOutroToMap(volId, targetCh, openDrawer = false) {
+    clearTimeout(this.outroTimer);
+    clearTimeout(this.outroStartTimer);
+    clearTimeout(this.outroFadeTimer);
+    clearInterval(this.outroInterval);
+    clearInterval(this.outroTypeTimer);
+    if (this._cleanupOutroKey) {
+      this._cleanupOutroKey();
+      this._cleanupOutroKey = null;
+    }
+    this.$outro.onclick = null;
+    // 保持纯黑幕不撤下，待 3D 沙盘完成首帧绘制后再平滑淡出，彻底消除切图闪烁
+    this.resetStageState(true);
+    const atlas = this.ensureAtlas?.() || this.atlas;
+    if (atlas) {
+      this.audio.playBGM(this.getMapBgm(volId));
+      atlas.open(targetCh, volId, openDrawer);
+      window.VNRouter?.sync(`atlas/${volId}/${targetCh}`);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          this.$outro.classList.remove('is-visible');
+          this.outroFadeTimer = setTimeout(() => this.hideOutro(), 460);
+        });
+      });
+    } else {
+      this.hideOutro();
+      this.returnToBookshelf();
+    }
+  }
+
   hideOutro() {
     clearTimeout(this.outroTimer);
     clearTimeout(this.outroStartTimer);
+    clearTimeout(this.outroFadeTimer);
     clearInterval(this.outroInterval);
     clearInterval(this.outroTypeTimer);
     if (this._cleanupOutroKey) {
@@ -710,17 +741,7 @@ class VNEngine {
       const returnToMap = () => {
         const volId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
         const nextCh = node.nextChapterId || '1.1';
-        this.hideOutro();
-        this.resetStageState();
-        const atlas = this.ensureAtlas?.() || this.atlas;
-        if (atlas) {
-          this.audio.playBGM(this.getMapBgm(volId));
-          // 小章节结束后回到所属大章节沙盘页面，自动切换到下一小章节并默认打开右侧抽屉
-          atlas.open(nextCh, volId, true);
-          window.VNRouter?.sync(`atlas/${volId}/${nextCh}`);
-        } else {
-          this.returnToBookshelf();
-        }
+        this.transitionOutroToMap(volId, nextCh, true);
       };
 
       const onKey = (e) => {
@@ -770,16 +791,7 @@ class VNEngine {
       const returnToVolumeMap = () => {
         const endVolId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
         const targetCh = node.chapterId || window.NOVEL_VOLUMES?.find((v) => v.id === endVolId)?.firstChapterId || '1.1';
-        this.hideOutro();
-        this.resetStageState();
-        const atlas = this.ensureAtlas?.() || this.atlas;
-        if (atlas) {
-          this.audio.playBGM(this.getMapBgm(endVolId));
-          atlas.open(targetCh, endVolId);
-          window.VNRouter?.sync(`atlas/${endVolId}/${targetCh}`);
-        } else {
-          this.returnToBookshelf();
-        }
+        this.transitionOutroToMap(endVolId, targetCh, false);
       };
 
       const onKey = (e) => {

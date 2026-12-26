@@ -61,7 +61,8 @@
       }
 
       if (view === 'gallery') {
-        const kind = parts[1] === 'props' ? 'props' : parts[1] === 'bg' ? 'bg' : 'cg';
+        const sub = parts[1] || 'chars';
+        const kind = sub === 'props' ? 'props' : sub === 'bg' || sub === 'bgs' ? 'bgs' : sub === 'cg' || sub === 'cgs' ? 'cgs' : 'chars';
         engine.closeAllModals?.(true);
         if (engine.atlas?.isOpen) engine.atlas.close();
         engine.$title?.classList.remove('hidden');
@@ -78,10 +79,10 @@
       }
 
       if (view === 'inspector') {
-        closeArchive();
+        engine.closeAllModals?.(true);
         if (engine.atlas?.isOpen) engine.atlas.close();
         engine.$title?.classList.remove('hidden');
-        engine.openInspectorRoute?.(parts[1] || null, parts[2] || null, true);
+        window.openArtGallery?.('chars', true, parts[1] || null, parts[2] || null);
         return;
       }
 

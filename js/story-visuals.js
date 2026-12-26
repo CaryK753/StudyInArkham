@@ -1,7 +1,7 @@
 const storyProps = {
   timeRecording: {src:'assets/props/prop-recording-tape.webp?v=20261230c',label:'跨时空录音'},
   pnakoticPage: {src:'assets/props/prop-pnakotic-manuscript.webp?v=20261229w',label:'纳克特抄本残页'},
-  silverBell: {src:'assets/props/prop-tzetza-bell.webp',label:'特兹查波特尔之铃'},
+  silverBell: {src:'assets/props/prop-tzetza-bell.webp?v=20261230k',label:'特兹查波特尔之铃'},
   'flat-key': { src:'assets/props/flat-key.webp', label:'辛普森公寓 · 房间钥匙' },
   'wall-safe': { src:'assets/props/wall-safe.webp', label:'墙内的成排药瓶' },
   'silver-band': { src:'assets/props/silver-band.webp', label:'停滞块 · 银灰色胶带' },
@@ -166,4 +166,6 @@ class StoryVisuals {
   }
 }
 
+window.storyProps = storyProps;
+window.storyIllustrations = storyIllustrations;
 window.StoryVisuals = StoryVisuals;

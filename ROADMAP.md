@@ -113,7 +113,10 @@
 - [x] 补全第四卷 3 个剩余 `extra.svg` 占位头像（`4.4` `voice` → `night-hunger.webp`、`4.5` `junior_voice` → `v4-miskatonic_boy.webp`、`4.24` `dark_voice` → `v2-shade.webp`）。
 - [x] 实装第四卷幕间专属演出层 `#transmission-layer`：`4.interlude51`（跨时空 `T:`/`R:` 通讯终端 + `ERROR` 故障闪动 + 手记 + 残卷 + 1925 独白）与 `4.interlude58`（简森·德雷克磁带双盘旋转播放机 + `DATA 01`–`DATA 17` 轨号与损坏态）。
 - [x] 本地解封第五卷《清凉一夏》路由与书架入口（`5.4`–`5.6`/`5.interlude86` 接入 `cangshan_temple`，`5.11`–`5.12` 指向 `jianghaiUni` 3D 沙盘）。
-- [ ] **待图像配额恢复后执行（2026-12-26 触发 HTTP 429 `RESOURCE_EXHAUSTED`）**：
+- [x] 已完成：3.7 `jeanUnmask` CG 抬高避开对话框、让（改造形态）立绘脚部与人类角色齐平、3.8 越洋来电远方角色只显示头像不再残留立绘、小章节结束黑场（`to be continued...` / `The End.`）过渡 3D 沙盘防闪烁淡出（含 `outroFadeTimer` 防竞态）。
+- [x] 已完成：书架首页合并为单个「美术资源」按钮，重绘为古书样式（书签切换 `人物 35` / `物品 41` / `CG 54` / `背景 84`、关键词检索 + 卷别/多形态筛选、左页全资源含人物立绘滚轮缩放/拖拽平移/双击放大、右页档案与全部形态切换）；顺手裁除 `prop-tzetza-bell.webp` 底部残留的抄本裁边。
+- [x] 已完成：2.15（`n >= 1052`）与 2.16 邵杨/格蕾/查理冬季服装切换；3.1 纳尔逊·皮克曼留声装置头像与远端标识；3.2 奈亚拉托提普来信全篇（556–927）展示信件物品图与 `dexter` 头像。
+- [ ] **待生图服务容量恢复后执行（2026-12-27 重试遇 HTTP 503 `UNAVAILABLE`: `gemini-nano-banana-3` 暂无可用容量）**：
   - 局部修复 `assets/cg/dexter-encounter.webp` 德克斯特左手腕穿入木桌面的穿模问题（其余构图与人物完全保持不变）。
   - 参考 `assets/portraits/annie.webp` 为**安妮（`annie`）**生成 2:3 透明背景全身/七分身立绘 `assets/sprites/annie-profile.webp`，并注册进 `js/characters.js` 接入 `1.13` / `4.1` / `4.18` / `4.21`。
 - [ ] 配角服装、表情、受伤状态的进一步扩充继续按原文出场推进。
