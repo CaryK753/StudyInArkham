@@ -1,3 +1,4 @@
+import { connectRooms } from './district-rooms.js';
 /**
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
@@ -30,12 +31,12 @@ function ark(lmKey, overrides = {}) {
 export const STOP_ANCHORS = {
   faculty: ark('science', {lighting:'indoor_warm', interior:true}),
   readingDesk: ark('library', {lighting:'indoor_warm', interior:true}),
-  newsroom: {region:'quail', cx:5.5, cz:-1.8, dist:13.5, lighting:'indoor_warm', interior:true},
+  newsroom: {region:'quail', cx:1.2, cz:-5.2, dist:9.2, lighting:'indoor_warm', interior:true},
   neighbor: ark('simpson', {lighting:'indoor_dim', interior:true}),
   restaurant: ark('boathouse', {lighting:'indoor_warm', interior:true}),
   testHall: ark('llAndA', {lighting:'indoor_warm', interior:true}),
-  checkup: ark('clinic', {lighting:'indoor_warm', interior:true}),
-  ward: ark('clinic', {lighting:'indoor_warm', interior:true}),
+  checkup: { ...ark('clinic', {lighting:'indoor_warm', dist:8.6}), openRoom:true, cx:L['clinic'].x - 4.74 },
+  ward: { ...ark('clinic', {lighting:'indoor_warm', dist:8.6}), openRoom:true, cx:L['clinic'].x + 0 },
   quietHall: ark('clinic', {lighting:'indoor_dim', interior:true}),
   lobby: ark('carterMansion', {lighting:'indoor_dim', interior:true}),
   rubble: ark('carterMansion', {lighting:'indoor_dim', interior:true}),
@@ -90,7 +91,7 @@ export const STOP_ANCHORS = {
   avenue:      ark('avenue',       { lighting: 'day', dist: 17.0 }),
   square:      ark('square',       { lighting: 'day', dist: 18.5 }),
   dorm:        ark('dorm',         { lighting: 'dusk', dist: 18.0 }),
-  room:        ark('dorm',         { lighting: 'indoor_warm', interior: true }),
+  room:        { ...ark('dorm', {lighting:'indoor_warm', dist:8.6}), openRoom:true, cx:L['dorm'].x + 0 },
   tunnel:      ark('tunnel',       { lighting: 'indoor_dim', interior: true }),
   observatory: ark('observatory',  { lighting: 'day', dist: 18.5 }),
   science:     ark('science',      { lighting: 'indoor_warm', interior: true }),
@@ -113,8 +114,18 @@ export const STOP_ANCHORS = {
 
   // —— 鹌鹑乡独立外部 3D 区域（焦点略偏右，确保地标落在右侧抽屉左侧的开阔视野中） ——
   quailTown:    { region: 'quail', cx: 5.5,  cz: -1.8, dist: 21.5, lighting: 'misty_morning', interior: false },
-  douglasHome:  { region: 'quail', cx: 16.8, cz: 6.2,  dist: 19.5, lighting: 'misty_morning', interior: false },
+  douglasHome:  { region: 'quail', cx: 13.8, cz: 5.8,  dist: 19.5, lighting: 'misty_morning', interior: false },
+
+  // —— 章节停靠点补充锚点（河岸、暗巷、北岸车站与鹌鹑乡警局/公用电话） ——
+  busArrival:   { region: 'arkham', cx: L.ryStation.x,        cz: L.ryStation.z + 2.6, dist: 18.0, lighting: 'dusk',          interior: false },
+  meetingPlace: { region: 'arkham', cx: L.boathouse.x + 5.4,  cz: L.boathouse.z + 2.0, dist: 15.0, lighting: 'day',           interior: false },
+  darkAlley:    { region: 'arkham', cx: L.simpson.x - 0.8,    cz: L.simpson.z + 4.0,  dist: 11.5, lighting: 'rainy_night',   interior: false, pitch: 1.02 },
+  snowBank:     ark('boathouse', { lighting: 'winter_night', dist: 16.5 }),
+  townPhone:    { region: 'quail',  cx: 2.6,  cz: -1.0,  dist: 11.0, lighting: 'winter_dusk',   interior: false },
+  policeDesk:   { region: 'quail',  cx: 8.8,  cz: -2.75, dist: 10.5, lighting: 'misty_morning', interior: false },
 };
+
+connectRooms(STOP_ANCHORS,L);
 
 export const firstVolume = {
   id: 'vol1',
@@ -126,86 +137,96 @@ export const firstVolume = {
       summary: '“就像荧光石，只有在夜晚的黑暗中，才会露出真正属于它自己的光辉。祝你十八岁生日快乐。”',
       stops: [
         { key: 'fair', label: '报考咨询会', cast: [[scholar, -0.3, 2.2], ['德克斯特', -2.3, 1.5], ['家长', 2.4, 2.3]] },
-        { key: 'home', label: '家中', cast: [[scholar, -0.6, 1.4], ['邵父', 1.4, 0.7], ['邵母', 2.3, 1.6]] },
+        { key: 'home', label: '家中', cast: [[scholar, -1.3, 0.24], ['邵父', 0.08, 0.58], ['邵母', 1.17, 0.1]] },
       ],
     },
     {
       id: '1.2', title: '越过太平洋', date: '2025.08.24–08.25',
       summary: '万米高空的雷云深处，有什么睁开了眼。信封里的墨迹尚未苏醒，班车已沿着密斯卡托尼克河驶入秋雾。',
       stops: [
-        { key: 'flight', label: '跨洋航班', cast: [[scholar, 0.9, 3.0], ['空乘', -3.4, 2.9]] },
-        { key: 'newYork', label: '纽约机场', cast: [[scholar, -1.2, 2.2], ['空乘', 0.8, 1.9]] },
-        { key: 'providence', label: '普罗维登斯', cast: [[scholar, -1.7, 2.1], [seer, 1.5, 2.2]] },
+        { key: 'flight', label: '跨洋航班', cast: [[scholar, 0.35, 0.23], ['空乘', -0.67, 0.18]] },
+        { key: 'newYork', label: '纽约 · 机场候机', cast: [[scholar, 0.04, 2.2]] },
+        { key: 'providence', label: '普罗维登斯 · 车站', cast: [[scholar, -0.7, 0.3]] },
+        { key: 'busArrival', label: '阿卡姆 · 班车到站', cast: [[scholar, -1.34, 0.4], ['白发男生', 0.21, -0.19], ['金发女生', 1.14, 0.18]] },
       ],
     },
     {
       id: '1.3', title: '旧印', date: '2025.08.25',
       summary: '“恶物不可侵。”推荐信上的字母像活物般游动重组——他终于读清了那位引荐人真正的署名。',
-      stops: [{ key: 'gate', label: '密大校门', cast: [[scholar, -1.2, 2.3], [mentor, 1.2, 2.0]] }],
+      stops: [{ key: 'meetingPlace', label: '河畔 · 核对引荐信', cast: [[scholar, -0.85, 0.3], [mentor, 0.77, 0.15]] }],
     },
     {
       id: '1.4', title: '入学测试', date: '2025.08.26',
       summary: '礼貌周全的教务管理员在档案馆内融化为漆黑的潮水。唯有胸口发烫的青铜星纹，替他守住了最后一道门。',
-      stops: [{ key: 'archive', label: '档案馆', cast: [[scholar, 0.0, 1.9], ['史都华', -1.8, 0.6], [mentor, 1.9, 0.9]] }],
+      stops: [{ key: 'archive', label: '档案馆', cast: [[scholar, -0.66, 0.47], ['史都华', 0.89, -1.18], [mentor, 1.2, 0.26]] }],
     },
     {
       id: '1.5', title: '调查员之路', date: '2025.08.26',
       summary: '一瓶原初之水，一次圣玛丽医院的问诊，还有奥恩图书馆深处沉甸甸的禁书目录。真正的课程尚未开讲。',
       stops: [
-        { key: 'clinic', label: '圣玛丽医院', cast: [[scholar, -1.5, 2.2], [mentor, 0.3, 2.4], ['卡特', 1.9, 1.9]] },
-        { key: 'library', label: '奥恩图书馆', cast: [[scholar, 0.4, 2.6], [mentor, 2.1, 2.4], ['阿米蒂奇', -1.6, 2.1]] },
+        { key: 'checkup', label: '医院顶层 · 精神检查', cast: [[scholar, -1.23, 0.57], [mentor, -0.46, -0.07], ['卡特', 0.9, -0.14]] },
+        { key: 'library', label: '奥恩图书馆', cast: [[scholar, -1.19, 0.28], [mentor, 1.17, 0.13], ['阿米蒂奇', 0.23, -0.76]] },
       ],
     },
     {
       id: '1.6', title: '我的室友', date: '2025.08.27',
       summary: '吉他、淡淡香气，与皮肤光洁得过分的新室友。当夜深人静，书桌上那本《怪物之锤》自己翻开了书页。',
-      stops: [{ key: 'dorm', label: '东宿舍楼', cast: [[scholar, -1.4, 2.3], [friend, 1.3, 2.4]] }],
+      stops: [
+        { key: 'room', label: '寝室 · 初见', cast: [[scholar, -0.34, 0.14], [friend, 1.35, 0.24]] },
+        { key: 'room', label: '寝室 · 查理伏桌', cast: [[scholar, -0.27, 0.09], [friend, 1.58, -0.06, 'slumped']] },
+        { key: 'room', label: '寝室 · 邵杨被扑倒', cast: [[scholar, -0.4, 0.85, 'fallen'], [friend, 0, 0, 'resting']] }
+      ],
     },
     {
       id: '1.7', title: '夜行', date: '2025.08.28',
       summary: '阳光下的哈尔西广场笑语晏晏；可午夜钟声敲响后，无法抑制的饥饿驱使着某个影子走向无人的图书馆。',
       stops: [
         { key: 'square', label: '哈尔西广场', cast: [[scholar, -0.8, 2.4], [friend, -2.5, 1.8], ['艾伦', 2.0, 1.9]] },
-        { key: 'midnight', label: '深夜图书馆', cast: [['夜行者', -1.4, 2.6]] },
+        { key: 'librarySteps', label: '深夜 · 图书馆前', cast: [[scholar, -1.2, 0], ['巡逻犬', 0.34, 0.06, 'downDog'], ['人影', 1.63, -0.1]] },
       ],
     },
     {
       id: '1.8', title: '神力测试', date: '2025.09.01',
       summary: '穿过形而上学院楼幽暗的地下隧道，手掌按上冰冷石板——不属于此世的回响，在签文上落下了墨痕。',
-      stops: [{ key: 'tunnel', label: '地下教室', cast: [[scholar, 1.2, 1.6], [friend, -0.4, 1.8], [grace, -1.9, 0.8]] }],
+      stops: [{ key: 'tunnel', label: '地下教室', cast: [[scholar, -1.26, 0.12], [friend, -0.42, 0.12], [grace, 0.47, 0.12], ['皮洛森教授', -0.41, -0.7]] }],
     },
     {
       id: '1.9', title: '室友的秘密', date: '2025.09.01–09.02',
       summary: '有些坦白发生在熄灯后的寝室，有些真相藏在皮克曼泛黄的画册背面——人类与非人的界线，原比想象更近。',
       stops: [
+        { key: 'tunnel', label: '课间后 · 双胞胎教授', cast: [[scholar, -1.26, 0.12], [friend, -0.42, 0.12], [grace, 0.47, 0.12], ['皮洛森教授', -0.41, -0.7]] },
         { key: 'room', label: '寝室夜谈', cast: [[scholar, -0.6, 1.7], [friend, 1.4, 1.5]] },
-        { key: 'stacks', label: '阅览室', cast: [[scholar, -1.4, 1.8], [grace, 1.5, 1.5]] },
+        { key: 'stacks', label: '阅览室', cast: [[scholar, -0.52, -0.65], [grace, 1.14, 0.19]] },
       ],
     },
     {
       id: '1.10', title: '借来的时间', date: '2025.09.03',
       summary: '林荫道上落叶轻响，冷静的短发少女平静道出跨越千万年的借宿——而远方，熟悉的嘲弄笑声再度响起。',
-      stops: [{ key: 'avenue', label: '林荫道', cast: [[scholar, -0.7, 1.6], [grace, 1.4, 1.2]] }],
+      stops: [
+        { key: 'librarySteps', label: '阅览室外 · 格蕾的告诫', cast: [[scholar, -0.68, 0.17], [grace, 0.63, 0.03]] },
+        { key: 'librarySteps', label: '草坪旁 · 独自歇息', cast: [[scholar, -0.76, 1.37, 'fallen']] },
+      ],
     },
     {
       id: '1.11', title: '魔力考核', date: '2025.09.12',
       summary: '天文楼顶层的落地窗俯瞰着整座密大。水晶、萤石、辰砂与玉排成一列，威尔女士的目光从未松懈。',
-      stops: [{ key: 'observatory', label: '天文楼', cast: [[scholar, -1.6, 2.3], [friend, -0.1, 2.6], ['威尔女士', 1.9, 2.1]] }],
+      stops: [{ key: 'observatory', label: '天文楼 · 圆形教室', cast: [[scholar, -0.35, 0.71], [friend, -1.45, 0.71], ['威尔女士', -0.4, -0.79]] }],
     },
     {
       id: '1.12', title: '寻龙法', date: '2025.09.13',
       summary: '理学楼黑板上的超维几何尚未消化，手里的物神之笔便已在秋林边缘微微发烫，指向地脉深处。',
       stops: [
-        { key: 'science', label: '理学楼教室', cast: [[scholar, -0.8, 1.6], [grace, -2.1, 1.0], ['吉尔曼', 1.5, 0.9]] },
-        { key: 'practice', label: '林间空地', cast: [[scholar, -1.4, 2.1], [friend, 0.4, 2.4], ['威尔女士', 2.0, 1.6]] },
+        { key: 'science', label: '理学楼教室', cast: [[scholar, -0.9, 0.09], [grace, -1.83, 0.08], ['吉尔曼', 1.58, -0.65]] },
+        { key: 'practice', label: '林间空地', cast: [[scholar, -1.54, 0.12], [friend, -0.48, 0.21], ['威尔女士', 1.16, 0.03], [seer, 2.24, 0.15], ['爱丽丝', -2.58, 0.15]] },
       ],
     },
     {
       id: '1.13', title: '林中警告', date: '2025.10.28',
       summary: '“你身上有奈亚留下的力量……最好不要离开密大的校区。”十月末的寒风里，中期考核的简讯悄然抵达。',
       stops: [
-        { key: 'forest', label: '密林深处', cast: [[scholar, -1.5, 1.8], [seer, 1.5, 2.0]] },
-        { key: 'garden', label: '花园咖啡', cast: [[scholar, 0.5, 1.9]] },
+        { key: 'forest', label: '密林深处', cast: [[scholar, -0.81, 0.06], [seer, 0.61, 0.14]] },
+        { key: 'practice', label: '林缘 · 考核归队', cast: [[scholar, -1.02, 0.1], ['威尔女士', -0.06, 0.81], [seer, 1.24, 0.07], ['安妮', 2.04, 0.36]] },
+        { key: 'tunnel', label: '查收考核邮件', cast: [[scholar, -0.53, 0.39]] },
       ],
     },
   ],
@@ -220,67 +241,68 @@ export const secondVolume = {
       id: '2.1', title: '调查员初体验', date: '2025.10.29',
       summary: '教授看过旧印后，邵杨赶去礼堂听取考核说明。',
       stops: [
-        { key: 'faculty', label: '地质学系办公室', cast: [[scholar, -1.85, 1.42], [mentor, -0.28, 1.94], [CHARACTERS.armitage.name.split(/[.·]/)[0], 1.29, 1.42]] },
-        { key: 'testHall', label: '中期考核礼堂', cast: [[scholar, -2.63, 1.61], [friend, -1.06, 2.13], [grace, 0.51, 1.61], [CHARACTERS.walters.name.split(/[.·]/)[0], 2.08, 2.13]] }
+        { key: 'faculty', label: '地质学系办公室', cast: [[scholar, -0.4, 0.26], [mentor, 0.97, -1.21], [CHARACTERS.armitage.name.split(/[.·]/)[0], 1.48, 0.26]] },
+        { key: 'testHall', label: '中期考核礼堂', cast: [[scholar, -1.32, 0.22], [friend, -0.39, 0.24], [grace, 0.56, 0.19], [CHARACTERS.walters.name.split(/[.·]/)[0], -0.52, -0.65]] }
       ],
     },
     {
       id: '2.2', title: '辛普森公寓', date: '2025.10.30',
       summary: '三人在图书馆分工，邵杨和格蕾同行。',
       stops: [
-        { key: 'readingDesk', label: '图书馆自习室', cast: [[scholar, -1.57, 1.61], [grace, 0.00, 2.13], [friend, 1.57, 1.61]] },
-        { key: 'southside', label: '核桃街', cast: [[scholar, -0.79, 1.80], [grace, 0.79, 2.32]] },
-        { key: 'simpson', label: '丹的出租屋', cast: [[scholar, -1.57, 1.42], [grace, 0.00, 1.94], [DIALOGUE_PORTRAITS.duraji.name, 1.57, 1.42]] }
+        { key: 'readingDesk', label: '图书馆自习室', cast: [[scholar, -1.09, 0.12], [grace, 1.12, 0.1], [friend, 0.1, 0.94]] },
+        { key: 'apartmentDoor', label: '公寓门口 · 借钥匙', cast: [[scholar, -0.93, 0.11], [grace, 0.16, 0.03], [DIALOGUE_PORTRAITS.duraji.name, 1.16, -0.31]] },
+        { key: 'simpson', label: '丹的出租屋', cast: [[scholar, -0.62, 0.39], [grace, 0.4, -0.54]] }
       ],
     },
     {
       id: '2.3', title: '隔壁房客', date: '2025.10.30',
       summary: '挨家敲门，走访隔壁的母女和一楼的房东。',
       stops: [
-        { key: 'neighbor', label: '邻居家', cast: [[scholar, -2.08, 1.80], [grace, -0.51, 2.32], [DIALOGUE_PORTRAITS.mona.name, 1.06, 1.80], [DIALOGUE_PORTRAITS.lucia.name, 2.63, 2.32]] },
-        { key: 'southside', label: '离开公寓', cast: [[scholar, -0.51, 1.42], [grace, 1.06, 1.94]] }
+        { key: 'neighbor', label: '邻居家', cast: [[scholar, -1.53, 0.6], [grace, -0.39, 0.94], [DIALOGUE_PORTRAITS.mona.name, 0.58, 0.14], [DIALOGUE_PORTRAITS.lucia.name, 1.52, 0.62]] },
+        { key: 'apartmentDoor', label: '离开公寓', cast: [[scholar, -0.78, 0.09], [grace, 0.37, 0.11]] }
       ],
     },
     {
       id: '2.4', title: '暗巷追踪', date: '2025.10.30–10.31',
       summary: '跟踪者绕进巷子，调查在此中断。',
       stops: [
-        { key: 'southside', label: '南区暗巷', cast: [[scholar, -1.85, 1.42], [grace, -0.28, 1.94], [DIALOGUE_PORTRAITS.stalker.name, 1.29, 1.42]] },
-        { key: 'ward', label: '病房', cast: [[scholar, -1.85, 1.61], [friend, -0.28, 2.13], [grace, 1.29, 1.61]] }
+        { key: 'darkAlley', label: '南区暗巷', cast: [[scholar, -1.72, 0.23], [grace, -0.57, 0.14], [DIALOGUE_PORTRAITS.stalker.name, 0.59, 0.07, 'fallen']] },
+        { key: 'ward', label: '病床旁 · 查理守候', cast: [[scholar, 0, 0, 'resting'], [friend, -0.29, 0.21]] }
       ],
     },
     {
       id: '2.5', title: '北区地下酒吧', date: '2025.11.01',
       summary: '查理与邵杨循着制服的线索去了北区。',
       stops: [
-        { key: 'ward', label: '医院', cast: [[scholar, -1.57, 1.61], [grace, 0.00, 2.13], [friend, 1.57, 1.61]] },
-        { key: 'downtown', label: '北区街口', cast: [[scholar, -0.79, 1.80], [friend, 0.79, 2.32]] },
-        { key: 'speakeasy', label: '地下酒吧', cast: [[scholar, -1.57, 1.42], [friend, 0.00, 1.94], [CHARACTERS.hills.name.split(/[.·]/)[0], 1.57, 1.42]] }
+        { key: 'ward', label: '医院', cast: [[scholar, 0, 0, 'resting'], [grace, -0.28, -0.35], [friend, 0.54, 0.73]] },
+        { key: 'cityCorner', label: '北区 · 前往地下酒吧', cast: [[scholar, -0.76, 0.04], [friend, 0.54, 0.11]] },
+        { key: 'speakeasy', label: '地下酒吧', cast: [[scholar, -0.81, 0.59], [friend, 0.66, 0.62], [CHARACTERS.hills.name.split(/[.·]/)[0], 0.16, -1.05]] }
       ],
     },
     {
       id: '2.6', title: '无声的支配', date: '2025.11.02',
       summary: '同伴在病房交谈，邵杨随后独自向委托负责人汇报。',
       stops: [
-        { key: 'ward', label: '病房', cast: [[scholar, -1.29, 1.80], [friend, 0.28, 2.32], [grace, 1.85, 1.80]] },
-        { key: 'office', label: '考核汇报', cast: [[scholar, -0.51, 1.42], [CHARACTERS.walters.name.split(/[.·]/)[0], 1.06, 1.94]] }
+        { key: 'ward', label: '病房 · 单独探望', cast: [[scholar, 0, 0], [grace, 0, 0, 'resting']] },
+        { key: 'office', label: '考核汇报', cast: [[scholar, -0.42, 0.28], [CHARACTERS.walters.name.split(/[.·]/)[0], 0.82, -1.21]] }
       ],
     },
     {
       id: '2.interlude', title: '幕间 · 往来邮件', date: '2025.10.12–10.14',
       summary: '安提供材料，邵杨整理日志。丹对调查的记录由此展开。',
       stops: [
-        { key: 'archive', label: '邮件归档', cast: [[scholar, -1.06, 1.42], [ann, 0.51, 1.94]] },
-        { key: 'southside', label: '丹的笔记', cast: [[dan, -0.28, 1.61]] }
+        { key: 'archive', label: '邮件归档 · 安提供资料', cast: [[scholar, -0.08, 0.12]] },
+        { key: 'simpson', label: '回溯 · 丹的私人日志', cast: [[dan, -0.71, 0.19]] }
       ],
     },
     {
       id: '2.7', title: '鹌鹑乡之雾', date: '2025.11.04–11.05',
       summary: '从报社到警局，查阅道格拉斯家旧案。',
       stops: [
-        { key: 'newsroom', label: '小报编辑部', cast: [[scholar, -0.79, 1.61], [DIALOGUE_PORTRAITS.editor.name, 0.79, 2.13]] },
-        { key: 'office', label: '回忆 · 提交报告', cast: [[scholar, -0.79, 1.80], [CHARACTERS.walters.name.split(/[.·]/)[0], 0.79, 2.32]] },
-        { key: 'ward', label: '回忆 · 病房商议', cast: [[scholar, -1.57, 1.42], [friend, 0.00, 1.94], [grace, 1.57, 1.42]] },
+        { key: 'newsroom', label: '小报编辑部', cast: [[scholar, -0.67, 0.24], [DIALOGUE_PORTRAITS.editor.name, 0.9, -1.21]] },
+        { key: 'policeDesk', label: '警局 · 查阅卷宗', cast: [[scholar, -0.27, 0.24]] },
+        { key: 'office', label: '回忆 · 提交报告', cast: [[scholar, -0.65, 0.32], [CHARACTERS.walters.name.split(/[.·]/)[0], 0.98, -1.28]] },
+        { key: 'ward', label: '回忆 · 病房商议', cast: [[scholar, -0.29, -0.19], [friend, 0.91, 0.32], [grace, 0, 0, 'resting']] },
         { key: 'quailTown', label: '次日 · 雾雪走访', lighting: 'misty_morning', weather: 'snow_fog', season: 'winter', cast: [[scholar, 0.00, 1.61]] }
       ],
     },
@@ -288,10 +310,10 @@ export const secondVolume = {
       id: '2.8', title: '猎犬的阴影', date: '2025.11.05',
       summary: '邵杨拜访探长。与此同时，查理接到一通电话。',
       stops: [
-        { key: 'douglasHome', label: '探长家 · 细雪', lighting: 'winter_day', weather: 'snow', cast: [[scholar, -0.51, 1.80], [CHARACTERS.douglas.name.split(/[.·]/)[0], 1.06, 2.32]] },
-        { key: 'clinic', label: '查理离院', cast: [[friend, 0.28, 1.42]] },
-        { key: 'speakeasy', label: '酒吧门外', cast: [[friend, -0.51, 1.61], [CHARACTERS.hills.name.split(/[.·]/)[0], 1.06, 2.13]] },
-        { key: 'hillslope', label: '山坡上的公馆', lighting: 'rainy_night', weather: 'rain', cast: [[friend, -0.51, 1.80], [dan, 1.06, 2.32]] },
+        { key: 'douglasHome', label: '探长家 · 细雪', lighting: 'winter_day', weather: 'snow', cast: [[scholar, -0.83, 0.21], [CHARACTERS.douglas.name.split(/[.·]/)[0], 0.31, 0.44]] },
+        { key: 'hospitalSteps', label: '查理离院', cast: [[friend, 0.32, 0.11]] },
+        { key: 'streetDoor', label: '酒吧门外', cast: [[friend, -0.51, 1.61], [CHARACTERS.hills.name.split(/[.·]/)[0], 1.06, 2.13]] },
+        { key: 'lobby', label: '旧公馆 · 扶起丹', lighting: 'rainy_night', weather: 'rain', cast: [[friend, -0.23, -0.11], [dan, 0.61, 0.05]] },
         { key: 'ryStation', label: '车站候车 · 飘雪', lighting: 'winter_dusk', weather: 'snow', cast: [[scholar, 0.28, 1.42]] }
       ],
     },
@@ -299,69 +321,69 @@ export const secondVolume = {
       id: '2.9', title: '公馆重逢', date: '2025.11.05',
       summary: '公用电话、返程与门侧的讯息。两组人分别追向公馆。',
       stops: [
-        { key: 'quailTown', label: '公用电话 · 飞雪', lighting: 'winter_dusk', weather: 'snow', cast: [[scholar, -0.28, 1.42]] },
-        { key: 'hillslope', label: '绕往公馆侧面', lighting: 'rainy_night', weather: 'rain', cast: [[scholar, -0.28, 1.61]] },
-        { key: 'library', label: '图书馆 · 格蕾 · 紧急通讯', cast: [[grace, -0.28, 1.80]] },
-        { key: 'lobby', label: '公馆门厅', cast: [[scholar, -1.85, 1.42], [friend, -0.28, 1.94], [dan, 1.29, 1.42]] }
+        { key: 'townPhone', label: '公用电话 · 飞雪', lighting: 'winter_dusk', weather: 'snow', cast: [[scholar, 0.24, 0.14]] },
+        { key: 'lane', label: '绕到公馆侧门', lighting: 'rainy_night', weather: 'rain', cast: [[scholar, -1.34, 0.18]] },
+        { key: 'hospitalSteps', label: '医院外 · 收到紧急通讯', cast: [[grace, 0.58, 0.12, 'crutch']] },
+        { key: 'lobby', label: '门厅 · 被缚门柱', cast: [[scholar, -1.74, -0.3, 'bound'], [friend, 1.69, -0.27, 'bound'], [dan, 0.15, 1]] }
       ],
     },
     {
       id: '2.10', title: '破门而入', date: '2025.11.05',
       summary: '门厅与侧廊之间，四个人在寻找破局的机会。',
       stops: [
-        { key: 'lobby', label: '公馆门厅', cast: [[scholar, -2.35, 1.61], [grace, -0.79, 2.13], [dan, 0.79, 1.61], [friend, 2.35, 2.13]] },
-        { key: 'rubble', label: '吊灯坠落后', cast: [[scholar, -1.57, 1.80], [friend, 0.00, 2.32], [dan, 1.57, 1.80]] }
+        { key: 'lobby', label: '门厅 · 格蕾赶到', cast: [[scholar, -1.74, -0.3, 'bound'], [friend, 1.69, -0.27, 'bound'], [dan, 0.74, 0.64], [grace, -0.68, 1.18]] },
+        { key: 'rubble', label: '吊灯坠落 · 丹昏迷', cast: [[scholar, -1.36, 0.41], [friend, 0.49, -0.69], [grace, -0.47, -0.61], [dan, 0.82, 0.99, 'fallen']] }
       ],
     },
     {
       id: '2.11', title: '折角倒数', date: '2025.11.05',
       summary: '白雾从墙角涌出。邵杨在追逐中默数间隔。',
       stops: [
-        { key: 'rubble', label: '旧公馆 · 大厅', cast: [[scholar, -2.08, 1.80], [friend, -0.51, 2.32], [grace, 1.06, 1.80], [dan, 2.63, 2.32]] },
-        { key: 'lobby', label: '折角走廊', cast: [[scholar, -0.51, 1.42], ['猎犬', 1.06, 1.94]] }
+        { key: 'rubble', label: '大厅 · 同伴受伤', cast: [[scholar, -1.89, 0.16], [friend, -1.48, 1.02, 'fallen'], [grace, 0.82, 1.07, 'fallen'], ['猎犬', -0.03, -0.57, 'hound']] },
+        { key: 'sidePassage', label: '走廊 · 墙根倒计时', cast: [[scholar, -1.85, 0.32, 'fallen']] }
       ],
     },
     {
       id: '2.12', title: '天圣几何', date: '2025.11.05',
       summary: '手机照亮了被石膏封住转角的密室。那里留下了一道未完成的难题。',
       stops: [
-        { key: 'lobby', label: '公馆侧廊', cast: [[scholar, -1.06, 1.42], ['猎犬', 0.51, 1.94]] },
-        { key: 'carter', label: '储藏室 · 几何阵', cast: [[scholar, -0.28, 1.61]] }
+        { key: 'sidePassage', label: '侧廊 · 追逐', cast: [[scholar, -1.32, 0.32], ['猎犬', 0.76, -0.17, 'hound']] },
+        { key: 'carter', label: '储藏间 · 几何阵', cast: [[scholar, 0.07, 0.06]] }
       ],
     },
     {
       id: '2.13', title: '守秘人', date: '2025.11.06',
       summary: '病房门外响起了敲门声，两位学姐带来了考核的另一面。',
       stops: [
-        { key: 'ward', label: '苏醒', cast: [[scholar, -1.57, 1.61], [friend, 0.00, 2.13], [grace, 1.57, 1.61]] },
-        { key: 'ward', label: '病房会谈', cast: [[scholar, -1.57, 1.80], [ann, 0.00, 2.32], [CHARACTERS.joe.name.split(/[.·]/)[0], 1.57, 1.80]] }
+        { key: 'ward', label: '苏醒', cast: [[scholar, 0, 0, 'resting'], [friend, -0.37, -0.34], [grace, 0.49, 0.78]] },
+        { key: 'ward', label: '敲门 · 学姐来访', cast: [[scholar, 0, 0, 'resting'], [friend, -0.4, -0.72], [grace, -0.28, 0.6], [ann, 0.69, -0.29], [CHARACTERS.joe.name.split(/[.·]/)[0], 1.38, 0.83]] }
       ],
     },
     {
       id: '2.14', title: '空无残留', date: '2025.11.06–11.12',
       summary: '复查结束，邵杨和约书亚在回病房的路上迷了路。',
       stops: [
-        { key: 'ward', label: '病房', cast: [[scholar, -1.29, 1.80], [friend, 0.28, 2.32], [grace, 1.85, 1.80]] },
-        { key: 'checkup', label: '心理复查', cast: [[scholar, -2.08, 1.42], [mentor, -0.51, 1.94], [CHARACTERS.carter.name.split(/[.·]/)[0], 1.06, 1.42], [seer, 2.63, 1.94]] },
-        { key: 'quietHall', label: '特护区拐角', cast: [[scholar, -1.29, 1.61], [seer, 0.28, 2.13], ['简森', 1.85, 1.61]] }
+        { key: 'ward', label: '病房', cast: [[scholar, -0.31, -0.23], [friend, 0.36, 0.83], [grace, 1.17, 0.1, 'crutch']] },
+        { key: 'checkup', label: '心理复查', cast: [[scholar, -1.19, 0.52], [mentor, -0.32, 0.15], [CHARACTERS.carter.name.split(/[.·]/)[0], 0.66, 0.75], [seer, 1.6, 0.02]] },
+        { key: 'quietHall', label: '特护区 · 护士与约书亚赶到', cast: [[scholar, -0.78, 0.69, 'fallen'], [seer, -0.8, -0.4], ['简森', 0.41, 0.7], ['护士', 1.42, 0.19]] }
       ],
     },
     {
       id: '2.15', title: '赛船之夜', date: '2025.11.19',
       summary: '三人先在图书阅览室碰头。到了晚上，他们按约来到河畔。',
       stops: [
-        { key: 'stacks', label: '图书阅览室', cast: [[scholar, -1.85, 1.42], [friend, -0.28, 1.94], [grace, 1.29, 1.42]] },
-        { key: 'restaurant', label: '赛船餐厅', cast: [[scholar, -2.63, 1.61], [friend, -1.06, 2.13], [grace, 0.51, 1.61], [dan, 2.08, 2.13]] },
-        { key: 'riverNight', label: '餐厅外的河岸 · 细雪', lighting: 'winter_night', weather: 'snow', cast: [[scholar, -1.06, 1.80], [dan, 0.51, 2.32]] }
+        { key: 'stacks', label: '图书阅览室', cast: [[scholar, -1.23, 0.14], [friend, 0.01, 0.87], [grace, 1.2, 0.14]] },
+        { key: 'restaurant', label: '赛船餐厅', cast: [[scholar, -0.91, 0.89], [friend, 0.99, 0.96], [grace, -0.89, -0.75], [dan, 0.86, -0.76]] },
+        { key: 'snowBank', label: '餐厅外的河岸 · 细雪', lighting: 'winter_night', weather: 'snow', cast: [[scholar, -1.06, 1.80], [dan, 0.51, 2.32]] }
       ],
     },
     {
       id: '2.16', title: '棋局未终', date: '2025.11.19',
       summary: '河边的对谈、走访记录，以及等在不远处的伙伴。',
       stops: [
-        { key: 'riverNight', label: '岸边对谈 · 细雪', lighting: 'winter_night', weather: 'snow', cast: [[scholar, -0.79, 1.61], [dan, 0.79, 2.13]] },
-        { key: 'douglasHome', label: '回忆 · 探长家', lighting: 'winter_day', weather: 'snow', cast: [[scholar, -0.79, 1.80], [CHARACTERS.douglas.name.split(/[.·]/)[0], 0.79, 2.32]] },
-        { key: 'riverNight', label: '灯下告别 · 细雪', lighting: 'winter_night', weather: 'snow', cast: [[scholar, -1.57, 1.42], [friend, 0.00, 1.94], [grace, 1.57, 1.42]] }
+        { key: 'snowBank', label: '岸边对谈 · 细雪', lighting: 'winter_night', weather: 'snow', cast: [[scholar, -0.79, 1.61], [dan, 0.79, 2.13]] },
+        { key: 'douglasHome', label: '回忆 · 探长家', lighting: 'winter_day', weather: 'snow', cast: [[scholar, -0.83, 0.21], [CHARACTERS.douglas.name.split(/[.·]/)[0], 0.31, 0.44]] },
+        { key: 'snowBank', label: '灯下告别 · 细雪', lighting: 'winter_night', weather: 'snow', cast: [[scholar, -1.57, 1.42], [friend, 0.00, 1.94], [grace, 1.57, 1.42]] }
       ],
     },
   ],

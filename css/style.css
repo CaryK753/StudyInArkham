@@ -58,10 +58,16 @@ html, body {
   pointer-events: none;
 }
 
-/* 固定背景与人物插画比例，避免切换或聚焦时人物突然缩放。 */
-#bg-layer, #story-cg, #story-prop {
+/* 固定背景比例，杜绝演绎时背景突然缩放；仅对道具特写保留微幅构图。 */
+#bg-layer {
+  scale: 1;
+  background-position: center;
+  transition: opacity .27s ease, filter .3s ease;
+}
+
+#story-cg, #story-prop {
   scale: var(--lens-scale, 1);
-  transition: opacity .27s ease, filter .3s ease, scale 1.85s ease-in-out, background-position 1.8s ease;
+  transition: opacity .27s ease, filter .3s ease, scale 1.85s ease-in-out;
 }
 
 @starting-style {

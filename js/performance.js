@@ -109,6 +109,10 @@ function finishBlocking(pages) {
       if (p.remote || p.stageOnly) p.actors = [];
       continue;
     }
+    if (window.localCast[p.speaker] && p.dialogue && !p.remote && !p.stageOnly && !p.prop && !p.cinema && !p.cutaway) {
+      p.actors = [{id:p.speaker,form:'default',x:0,active:true,emotion:'neutral'}];
+      p.shot = null;
+    }
     if (key[0] !== '2' && key !== '1.4') continue;
     if (p.stageOnly || p.prop || p.cutaway || p.cinema || p.remote) {
       p.actors = [];

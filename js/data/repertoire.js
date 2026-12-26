@@ -45,13 +45,19 @@
   });
   for (const [id,file] of Object.entries({...pictures,jensen:'patient',stranger:'shade',hound:'pursuer'})) {
     const role = DIALOGUE_PORTRAITS[id];
-    role.src = file === 'pursuer' ? sprite(file) : 'assets/portraits/v2-'+file+'.webp';
+    role.src = 'assets/portraits/v2-'+file+'.webp';
     role.crop = 1;
   }
   DIALOGUE_PORTRAITS.remote = {name:'电话里的声音', src:'assets/sprites/traveller.webp',color:'#b8a989'};
   DIALOGUE_PORTRAITS.duet.src = 'assets/portraits/team.webp';
   DIALOGUE_PORTRAITS.observer = {name:'犹格·索托斯', src:'assets/portraits/yog-sothoth.webp', color:'#b7a6d8'};
 
+  for (const id of ['teacher','parent','clerk','students','classmate']) {
+    DIALOGUE_PORTRAITS[id].src = 'assets/portraits/v1-'+id+'.webp';
+  }
+  DIALOGUE_PORTRAITS.remote.src = 'assets/portraits/v2-shade.webp';
+  DIALOGUE_PORTRAITS.editor.src = 'assets/portraits/v1-editor.webp';
+  DIALOGUE_PORTRAITS.thief = {name:'受诅咒的黑影', src:'assets/portraits/v1-shade.webp', color:'#658478'};
   if (typeof Image === "undefined") return;
   for (const [id, meta] of Object.entries(CHARACTERS)) {
     if (meta.forms) for (const form of Object.values(meta.forms)) {

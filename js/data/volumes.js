@@ -13,6 +13,7 @@ window.NOVEL_VOLUMES = [
     cover: 'assets/volume-one.webp',
     status: 'playable',
     openingKey: 'vol1',
+    mapBgm: 'field_notes',
     firstChapterId: '1.1',
     subtitle: '原著第一卷 · 1.1–1.13 全文演出',
     ending: {
@@ -32,6 +33,7 @@ window.NOVEL_VOLUMES = [
     cover: 'assets/volume-two.webp',
     status: 'playable',
     openingKey: 'vol2',
+    mapBgm: 'noir_investigation',
     firstChapterId: '2.1',
     subtitle: '原著第二卷 · 2.1–2.16 与幕间全文演出',
     ending: {
@@ -51,6 +53,7 @@ window.NOVEL_VOLUMES = [
     cover: 'assets/volume-three.webp',
     status: 'playable',
     openingKey: 'vol3',
+    mapBgm: 'winter_river',
     firstChapterId: '3.1',
     subtitle: '原著第三卷 · 3.1–3.14 与幕间全文演出',
     ending: {
@@ -68,6 +71,7 @@ window.NOVEL_VOLUMES = [
     title: '他来自白垩纪',
     displayTitle: '第四卷 · 他来自白垩纪',
     cover: 'assets/volume-four.webp',
+    mapBgm: 'alchemy_class',
     status: 'upcoming',
   },
   {
@@ -78,6 +82,7 @@ window.NOVEL_VOLUMES = [
     title: '清凉一夏',
     displayTitle: '第五卷 · 清凉一夏',
     cover: 'assets/volume-five.webp',
+    mapBgm: 'shanghai_afternoon',
     status: 'upcoming',
   },
   {
@@ -88,6 +93,7 @@ window.NOVEL_VOLUMES = [
     title: '猫与死灵之书',
     displayTitle: '第六卷 · 猫与死灵之书',
     cover: 'assets/volume-six.webp',
+    mapBgm: 'night_prowl',
     status: 'upcoming',
   },
 ];

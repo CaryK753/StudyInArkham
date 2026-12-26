@@ -1,9 +1,12 @@
+import { storyPawn, settlePawn } from './pawn-states.js';
+import { districtSlot } from './district-rooms.js';
+import { roomSlot } from './open-rooms.js';
 /**
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261226g';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261226g';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261227k';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261227k';
 import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261226g';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
@@ -468,11 +471,12 @@ class VolumeAtlas {
     const anchor = stop ? STOP_ANCHORS[stop.key] : null;
     if (!anchor) return;
     this.targetYaw = 0.05;
-    this.targetPitch = anchor.interior ? 0.54 : 0.6;
+    this.targetPitch = anchor.pitch ?? (stop.key === 'room' ? 1.14 : anchor.layout ? 1.09 : anchor.openRoom ? .83 : anchor.interior ? 0.54 : 0.6);
     this.targetDist = anchor.dist;
     const fx = anchor.interior ? 0 : anchor.cx;
     const fz = anchor.interior ? 0 : anchor.cz;
-    this.targetFocus.set(fx, 0.8, fz);
+    const panelShift = anchor.openRoom && this.camera.aspect > 1.1 ? .85 : 0;
+    this.targetFocus.set(fx + panelShift, 0.8, fz);
     if (snap) {
       this.focus.copy(this.targetFocus);
       this.yaw = this.targetYaw;
@@ -568,10 +572,22 @@ class VolumeAtlas {
       while (this.pawnGroup.children.length) this.pawnGroup.remove(this.pawnGroup.children[0]);
       const baseX = nextInterior ? 0 : anchor.cx;
       const baseZ = nextInterior ? 0 : anchor.cz;
-      const pawnScale = nextInterior ? INTERIOR_PAWN_SCALE : OUTDOOR_PAWN_SCALE;
-      for (const [name, dx, dz] of stop.cast) {
-        buildCharacterPawn(this.pawnGroup, name, baseX + dx, baseZ + dz, pawnScale);
+      const pawnScale = anchor.openRoom ? .55 : nextInterior ? INTERIOR_PAWN_SCALE : OUTDOOR_PAWN_SCALE;
+      const debris = this.activeGroup.userData.fallenLight;
+      if (debris) {
+        debris.visible = ['wreck','passage','study'].includes(anchor.layout);
+        this.activeGroup.userData.hallLamp.visible = !debris.visible;
       }
+      stop.cast.forEach(([name, dx, dz, state = 'standing']) => {
+        const [x,z,height,pose] = anchor.openRoom
+          ? anchor.layout ? districtSlot(anchor.layout,dx,dz,state) : roomSlot(dx,dz,state)
+          : [dx,dz,0,state];
+        const pawn = storyPawn(this.pawnGroup,name,baseX+x,baseZ+z,pawnScale,pose);
+        pawn.name = name;
+        pawn.userData.pose = pose;
+        pawn.position.y = height;
+        settlePawn(pawn,pose,height);
+      });
 
       this.recenterCamera(snapCamera);
       this.updateCamera();

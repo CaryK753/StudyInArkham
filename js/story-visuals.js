@@ -29,6 +29,9 @@ const storyProps = {
 };
 
 const storyIllustrations = {
+  forestTest: {src:'assets/cg/forest-test.webp', label:'林地考核 · 寻龙法'},
+  barCall: {src:'assets/cg/bar-call.webp', label:'酒吧外 · 查理的来电'},
+  townPhone: {src:'assets/cg/town-phone.webp', label:'鹌鹑乡 · 公用电话'},
   'archive-surge': { src:'assets/cg/archive-surge.webp', label:'旧印抵住黑潮' },
   'orrery': { src:'assets/cg/orrery.webp', label:'星轨下的同伴' },
   'hound-angle': { src:'assets/cg/hound-angle.webp', label:'折角里涌出的白雾' },
@@ -131,11 +134,12 @@ class StoryVisuals {
     this.subject = null;
     if (!shot) return;
     const [target, x, y, scale] = shot;
+    if (target === 'bg-layer') return;
     const subject = document.getElementById(target);
+    if (!subject) return;
     this.subject = subject;
     const anchor = x + '% ' + y + '%';
     subject.style.transformOrigin = anchor;
-    if (target === 'bg-layer') subject.style.backgroundPosition = anchor;
     if (target === 'story-cg') subject.style.objectPosition = anchor;
     subject.style.setProperty('--lens-scale', scale);
   }

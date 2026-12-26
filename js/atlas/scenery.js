@@ -1,3 +1,5 @@
+import { buildDistrictRooms, buildLocalRoom } from './district-rooms.js';
+import { buildCampusRooms } from './open-rooms.js';
 /**
  * 扩大版连续 3D 区域地图 + 独立 3D 室内剖面场景构建器
  *
@@ -72,10 +74,7 @@ function buildShanghai() {
   house(g, -14.0, -5.5, 3.6, 2.8, 4.2, 0x7e8788, slate);
   house(g,  14.2, -5.2, 3.4, 2.6, 4.0, 0x8d7b6b, slate);
 
-  const home = cluster(g, 8.2, 0.4);
-  house(home, -0.8, -3.2, 5.8, 3.2, 4.0, 0xd8a876, 0x763a38);
-  house(home,  3.6, -3.3, 3.2, 2.7, 2.9, chalk, jade);
-
+  buildLocalRoom(g,'home',8.2,.4);
   pineLine(g, [
     [-14.2, 0.2, 1.45, true], [-13.6, 5.8, 1.2], [-2.5, -1.5, 1.35, true], [2.4, -1.8, 1.25],
     [0.0, 5.6, 1.15, true], [4.2, 5.8, 1.1], [14.5, 0.5, 1.4], [14.0, 5.5, 1.2, true],
@@ -194,7 +193,7 @@ function buildArkham() {
   // 3) 绞架山、法兰西山与低矮丘陵
   hillMound(g, -51.5, -16.0, 7.6, 2.5, 10.5, 0x555e3c);
   hillMound(g, -50.5, -2.0,  6.8, 2.0, 8.8, 0x555e3c);
-  hillMound(g, -46.5, 16.5,  7.4, 1.5, 6.2, 0x5c6442);
+  hillMound(g, -49.4, 21.7, 3.2, .75, 2.4, 0x5c6442);
   hillMound(g, 48.0, -13.0,  7.8, 2.6, 11.5, 0x5d574a);
   hillMound(g, 16.0, 14.5,   5.8, 0.95, 3.6, 0x626a43);
   hillMound(g, 6.0, 38.0,   12.0, 1.6, 6.0, 0x495938);
@@ -255,9 +254,6 @@ function buildArkham() {
     const a = (i / 8) * Math.PI;
     block(gate, Math.cos(a) * 1.0, 1.7 + Math.sin(a) * 0.9, -0.2, 0.34, 0.34, 0.44, chalk).rotation.z = a;
   }
-  const lla = cluster(g, L.llAndA.x, L.llAndA.z, 0, 1.18);
-  house(lla, 0, -1.0, 5.8, 2.4, 3.0, 0xa87654, slate);
-  tower(lla, 0, 0.1, 4.1, false);
   const sq = cluster(g, L.square.x, L.square.z, 0, 1.18);
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4;
@@ -272,53 +268,13 @@ function buildArkham() {
     block(ave, bx, 0.36, -0.6, 1.45, 0.12, 0.52, beam);
     block(ave, bx, 0.22, -0.6, 1.25, 0.4, 0.26, 0x4d3227);
   }
-  const lib = cluster(g, L.library.x, L.library.z, 0, 1.25);
-  house(lib, 0, -1.2, 5.8, 2.8, 3.5, 0xcfa972, 0x3b4e54);
-  house(lib, -2.9, -1.0, 2.1, 2.0, 2.6, 0xc19863, slate);
-  house(lib,  2.9, -1.0, 2.1, 2.0, 2.6, 0xc19863, slate);
-  tower(lib, 0, -0.4, 5.0);
-  const sci = cluster(g, L.science.x, L.science.z, 0, 1.18);
-  house(sci, 0, -0.9, 4.2, 2.2, 2.9, 0x899ca1, slate);
-  drum(sci, 0, 3.35, -0.9, 1.05, 1.05, 0.5, jade, 12);
-  const dorm = cluster(g, L.dorm.x, L.dorm.z, 0, 1.15);
-  house(dorm, -0.6, -0.9, 4.2, 2.3, 3.2, 0xd4a472, 0x763737);
-  const tun = cluster(g, L.tunnel.x, L.tunnel.z, 0, 1.18);
-  block(tun, 0, 1.38, -0.8, 3.8, 2.75, 2.0, 0x445963);
-  drum(tun, 0, 0.08, 0.65, 1.45, 1.45, 0.14, brass, 24);
-  drum(tun, 0, 0.16, 0.65, 1.25, 1.25, 0.1, jade, 6);
-  for (let i = 0; i <= 8; i++) {
-    const a = (i / 8) * Math.PI;
-    block(tun, Math.cos(a) * 1.25, 1.05 + Math.sin(a) * 1.15, 0.12, 0.42, 0.42, 0.38, 0xb8a582).rotation.z = a;
-  }
+  buildDistrictRooms(g,L);
+  buildCampusRooms(g, L);
   const mus = cluster(g, L.museum.x, L.museum.z, 0, 1.14);
   house(mus, 0, -0.8, 4.4, 2.4, 2.8, 0xcab998, 0x405359);
   for (let x = -1.6; x <= 1.6; x += 0.8) drum(mus, x, 1.15, 0.48, 0.13, 0.11, 2.3, chalk, 8);
-  const obs = cluster(g, L.observatory.x, L.observatory.z, 0, 1.15);
-  drum(obs, 0.6, 1.65, -0.6, 1.32, 1.32, 3.3, 0xd0ba8a);
-  orb(obs, 0.6, 3.35, -0.6, 1.3, jade);
-  drum(obs, 0.6, 3.28, -0.6, 1.42, 1.42, 0.2, brass);
-  drum(obs, 1.35, 4.25, -0.6, 0.18, 0.24, 2.3, ink).rotation.z = -0.95;
-  const arch = cluster(g, L.archive.x, L.archive.z, 0, 1.22);
-  house(arch, 0, -1.0, 5.4, 2.5, 2.8, 0x997358, slate);
-  tower(arch, 0, -0.2, 3.6, false);
-  for (let x = -2.0; x <= 2.0; x += 0.8) drum(arch, x, 1.2, 0.28, 0.13, 0.11, 2.4, chalk, 8);
-  const cafe = cluster(g, L.garden.x, L.garden.z, 0, 1.15);
-  house(cafe, -1.0, -1.4, 3.4, 2.0, 2.3, 0xd5a470, 0x763737);
-  for (const cx of [-1.4, 0.4, 2.0]) {
-    drum(cafe, cx, 0.58, 0.4, 0.58, 0.58, 0.12, chalk);
-    drum(cafe, cx, 1.1, 0.4, 0.06, 0.06, 2.1, beam);
-    drum(cafe, cx, 2.1, 0.4, 1.05, 0.08, 0.44, 0xa84326, 8);
-  }
-
   // 8) 围墙之外 —— 圣玛丽医院 (SW)
-  const clinic = cluster(g, L.clinic.x, L.clinic.z, 0, 1.28);
-  house(clinic, 0, -1.0, 5.8, 2.8, 3.5, 0xcfb99b, slate);
-  house(clinic, -3.0, -0.8, 2.1, 2.0, 2.6, 0xc7b296, slate);
-  block(clinic, 0, 4.45, 0.1, 1.45, 1.2, 0.26, chalk);
-  for (const rot of [0, Math.PI / 2]) block(clinic, 0, 4.45, 0.26, 0.22, 0.88, 0.08, 0xaa2f24).rotation.z = rot;
-
   // 9) 围墙之外 —— 真正的阿卡姆 Downtown 商业市区（平顶街铺、遮篷橱窗、基督教堂尖塔、路灯）
-  townStorefront(g, L.speakeasy.x, L.speakeasy.z, 5.2, 2.8, 3.2, 0x4b352f, oxblood);
   gothicChurch(g, L.christChurch.x, L.christChurch.z, 1.15);
   townStorefront(g, -2.5,  -20.2, 5.0, 2.6, 3.4, 0x6f4338, 0x2e5e54);
   townStorefront(g,  3.6,  -20.2, 4.6, 2.6, 2.9, 0x5c4c40, 0x8f3a2e);
@@ -403,10 +359,9 @@ function buildArkham() {
   }
 
   // 11) 围墙之外 —— 低地南区贫民公寓（锈铁火梯、屋顶水箱、巷灯）
-  tenementBlock(g, L.simpson.x, L.simpson.z, 5.2, 2.9, 4.2, 0x6f685f);
-  tenementBlock(g, 22.0, 18.2, 4.4, 2.7, 3.4, 0x5c5750);
+  tenementBlock(g, 18.6, 18.2, 4.4, 2.7, 3.4, 0x5c5750);
   tenementBlock(g, 35.8, 18.6, 4.6, 2.7, 3.6, 0x625a54);
-  tenementBlock(g, 28.0, 23.6, 4.8, 2.5, 3.0, 0x58524c);
+  tenementBlock(g, 32.0, 26.5, 4.8, 2.5, 3.0, 0x58524c);
   drum(g, 32.8, 1.2, 20.6, 0.07, 0.05, 2.4, ink, 6);
   orb(g, 32.8, 2.45, 20.6, 0.16, 0xffd27a);
 
@@ -414,31 +369,13 @@ function buildArkham() {
   const bh = cluster(g, L.boathouse.x, L.boathouse.z, 0, 1.22);
   block(bh, 0, 0.15, -2.0, 2.4, 0.18, 3.0, 0x6b472d);
   for (const px of [-0.95, 0.95]) block(bh, px, 0.35, -3.3, 0.14, 0.65, 0.14, beam);
-  block(bh, 0, 0.72, 0, 5.6, 1.4, 2.4, 0x864f33);
-  drum(bh, -2.8, 0.72, 0, 1.18, 0.96, 1.4, 0x7a462c, 6);
-  drum(bh,  2.8, 0.72, 0, 1.18, 1.18, 1.4, 0x7a462c, 6);
-  block(bh, 0, 1.46, 0, 5.8, 0.16, 2.55, chalk);
-  for (const wx of [-1.9, -0.95, 0, 0.95, 1.9]) {
-    drum(bh, wx, 0.85, 1.24, 0.21, 0.21, 0.08, 0xffd27a, 10).rotation.x = Math.PI / 2;
-  }
-  drum(bh, 0, 2.75, 0, 0.1, 0.06, 3.9, chalk, 8);
-  block(bh, 0.9, 2.75, 0, 1.95, 1.75, 0.08, 0xf2e4c4);
-  orb(bh, 0, 4.75, 0, 0.17, 0xffd27a);
-
   // 13) 西南山坡：旧卡特公馆庄园（围墙铁栅、歪斜烟囱、枯树）
-  const cm = cluster(g, L.carterMansion.x, L.carterMansion.z, 0.14, 1.3);
-  colonialHouse(cm, 0, -1.0, 5.4, 3.2, 3.6, 0x4b4742, 0x1e2122);
-  tower(cm, -2.2, -1.2, 4.4, true);
-  const chim = block(cm, 1.9, 4.1, -1.4, 0.54, 1.9, 0.54, 0x3b3632);
-  chim.rotation.z = -0.14;
-  for (let fx = -3.8; fx <= 3.8; fx += 0.9) {
-    if (Math.abs(fx) < 0.8) continue;
-    block(cm, fx, 0.48, 1.8, 0.1, 0.96, 0.1, ink);
+  // 屋前铁门留出中间的入口，避免与两侧的棋子重合。
+  const cm = cluster(g,L.carterMansion.x,L.carterMansion.z);
+  for (const x of [-2.32,2.32]) {
+    block(cm,x,.55,2.02,.22,1.1,.22,ink);
+    orb(cm,x,1.16,2.02,.14,brass);
   }
-  block(cm, -2.3, 0.86, 1.8, 3.0, 0.08, 0.08, ink);
-  block(cm,  2.3, 0.86, 1.8, 3.0, 0.08, 0.08, ink);
-  drum(cm, 3.6, 1.35, -0.4, 0.16, 0.06, 2.7, 0x2c2623, 6);
-  drum(cm, 3.9, 2.25, -0.4, 0.06, 0.02, 1.2, 0x2c2623, 5).rotation.z = -0.65;
 
   // 14) 大尺度多层森林系统（270+ 株松杉与秋枫）
   const placed = [];
@@ -449,16 +386,22 @@ function buildArkham() {
       const x = zone.minX + rand() * (zone.maxX - zone.minX);
       const z = zone.minZ + rand() * (zone.maxZ - zone.minZ);
       if (Math.hypot(x - L.practice.x, z - L.practice.z) < 4.8) continue;
-      if (Math.hypot(x - L.forest.x, z - L.forest.z) < 3.6) continue;
+      if (Math.hypot(x - L.forest.x, z - L.forest.z) < 6.6) continue;
       if (Math.abs(z - 33.4) < 1.5 && x > 11 && x < 35) continue;
+      if (x>L.carterMansion.x-3.6 && x<L.carterMansion.x+8.5 && Math.abs(z-L.carterMansion.z)<6) continue;
       if (placed.some(([px, pz]) => Math.hypot(x - px, z - pz) < 1.7)) continue;
       placed.push([x, z]);
-      tree(g, x, z, 1.0 + rand() * 0.95, rand() < zone.fallRatio);
+      const height = 1.0 + rand() * .95;
+      const autumn = rand() < zone.fallRatio;
+      // 保留随机数序列，给开放房间正前方留出俯视通道。
+      if (Math.abs(x-L.dorm.x)<3.6 && z>L.dorm.z-2 && z<L.dorm.z+5) continue;
+      if (x>L.clinic.x-8 && x<L.clinic.x+3 && z>L.clinic.z-2 && z<L.clinic.z+5) continue;
+      tree(g, x, z, height, autumn);
       added++;
     }
   }
   pineLine(g, [
-    [-26.5, -1.0, 1.35, true], [-16.0, -5.2, 1.25], [-8.5, -5.8, 1.3, true], [-21.5, 4.5, 1.3],
+    [-26.5, -1.0, 1.35, true], [-16.0, -5.2, 1.25], [-8.6, -9.96, .67, true], [-21.5, 4.5, 1.3],
     [-11.5, 4.8, 1.25, true], [-6.5, 8.2, 1.3], [3.5, 9.2, 1.25, true], [-33.5, 6.0, 1.35],
     [13.5, -4.0, 1.3, true], [13.5, 10.0, 1.25], [35.0, -14.5, 1.3, true], [32.0, 10.0, 1.35],
   ]);
@@ -508,10 +451,7 @@ function buildQuailRidge() {
   block(st, 0, 0.18, 1.5, 6.2, 0.22, 1.1, chalk);
 
   // 《鹌鹑乡小报》报社（木构斜顶报馆 + 招牌）
-  const press = cluster(g, 1.2, -5.2, 0, 1.22);
-  house(press, 0, 0, 5.0, 2.6, 3.0, 0xc8a477, 0x4f3830);
-  block(press, 0, 2.25, 1.36, 2.2, 0.42, 0.12, ink);
-  block(press, 0, 2.25, 1.43, 1.8, 0.16, 0.05, brass);
+  buildLocalRoom(g,'newsroom',1.2,-5.2);
 
   // 鹌鹑乡警局（红砖警署 + 门前暖灯）
   const pd = cluster(g, 8.8, -5.0, 0, 1.2);
@@ -521,17 +461,7 @@ function buildQuailRidge() {
   }
 
   // 道格拉斯探长老宅（石烟囱农舍、白木栅栏与菜园）
-  const dg = cluster(g, 13.8, 5.8, -0.1, 1.22);
-  house(dg, 0, 0, 4.6, 2.7, 2.8, 0xd4c8b2, 0x3b4950);
-  block(dg, -1.9, 2.2, -0.8, 0.56, 2.5, 0.56, 0x7b756c); // 粗石烟囱
-  // 白木篱笆
-  for (let fx = -3.4; fx <= 3.4; fx += 0.85) {
-    if (Math.abs(fx) < 0.7) continue;
-    block(dg, fx, 0.4, 2.0, 0.09, 0.72, 0.09, chalk);
-  }
-  block(dg, -2.1, 0.62, 2.0, 2.7, 0.07, 0.07, chalk);
-  block(dg,  2.1, 0.62, 2.0, 2.7, 0.07, 0.07, chalk);
-  block(dg, 3.0, 0.09, 0.6, 1.8, 0.12, 2.2, 0x5c4b37); // 菜畦
+  buildLocalRoom(g,'douglasHome',13.8,5.8);
 
   // 四周起伏山丘与雾中松枫林带
   hillMound(g, -11.5, -10.5, 7.2, 1.9, 4.2, 0x5d684a);

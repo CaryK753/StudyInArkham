@@ -87,10 +87,7 @@ class DialogueAvatar {
     this.canvas.setAttribute('aria-label', label || meta.name);
     this.canvas.dataset.character = id;
     this.canvas.dataset.form = form;
-    this.canvas.dataset.form = form;
     this.canvas.dataset.emotion = emotion;
-    this.canvas.dataset.character = id;
-    this.canvas.dataset.form = form;
     this.canvas.hidden = false;
   }
 

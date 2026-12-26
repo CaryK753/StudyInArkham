@@ -147,12 +147,12 @@ const propFocus = {
 function planShot(page) {
   // 只推近没有立绘的景物；立绘、CG、头像和多人同框均不受影响。
   if (page.stageOnly || page.cutaway || page.cinema || page.actors.length) return null;
+  if (page.chapterId === '2.12' && page.prop === 'chalk') return ['story-prop',28,62,1.12];
+  if (page.chapterId === '2.12' && page.prop === 'ritual-book') return ['story-prop',70,32,1.14];
+  if (page.chapterId === '2.15' && page.offset === 8079) return ['story-prop',56,47,1.11];
   if (page.prop) {
     const [x,y,scale] = propFocus[page.prop] || [50,45,1.08];
     return ['story-prop',x,y,scale];
   }
-  if (page.bg === 'plane') return ['bg-layer',78,36,1.14];
-  if (page.bg === 'dream') return ['bg-layer',54,23,1.18];
-  if (!page.speaker) return ['bg-layer',50,38,1.05];
   return null;
 }

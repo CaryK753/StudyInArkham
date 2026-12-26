@@ -100,50 +100,132 @@ const VOL2_SVG = `
 `;
 
 const VOL3_SVG = `
-  <g class="op-ring-outer" transform-origin="600 300" fill="none" stroke="#89d6b2" opacity="0.55">
-    <circle cx="600" cy="300" r="205" stroke-width="1" stroke-dasharray="14 8"/>
-    <line x1="600" y1="70" x2="600" y2="530" stroke-width="0.8" opacity="0.4"/>
-    <line x1="370" y1="300" x2="830" y2="300" stroke-width="0.8" opacity="0.4"/>
+  <defs>
+    <radialGradient id="op3Glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58e0cc" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#1c4a4c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070d0e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="op3Brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4dca6"/>
+      <stop offset="50%" stop-color="#c69b54"/>
+      <stop offset="100%" stop-color="#6ce2cf"/>
+    </linearGradient>
+  </defs>
+  <!-- 昆扬荧光青绿与子夜寒雾晕影（严格居中 600, 280） -->
+  <circle class="op-eclipse-glow" cx="600" cy="280" r="230" fill="url(#op3Glow)"/>
+  <!-- 外圈：深夜艺术馆「时间展厅」复古座钟刻度与黄铜齿环 -->
+  <g class="op-ring-outer" fill="none" stroke="url(#op3Brass)">
+    <circle cx="600" cy="280" r="206" stroke-width="1.5" opacity="0.72"/>
+    <circle cx="600" cy="280" r="184" stroke-width="1" stroke-dasharray="10 7" opacity="0.58"/>
+    <g stroke="#e8cf98" stroke-width="1.6" opacity="0.78">
+      <line x1="600" y1="74" x2="600" y2="96"/>
+      <line x1="600" y1="464" x2="600" y2="486"/>
+      <line x1="394" y1="280" x2="416" y2="280"/>
+      <line x1="784" y1="280" x2="806" y2="280"/>
+      <line x1="703" y1="102" x2="692" y2="120"/>
+      <line x1="778" y1="177" x2="760" y2="188"/>
+      <line x1="778" y1="383" x2="760" y2="372"/>
+      <line x1="703" y1="458" x2="692" y2="440"/>
+      <line x1="497" y1="458" x2="508" y2="440"/>
+      <line x1="422" y1="383" x2="440" y2="372"/>
+      <line x1="422" y1="177" x2="440" y2="188"/>
+      <line x1="497" y1="102" x2="508" y2="120"/>
+    </g>
+    <polygon points="600,62 607,74 600,86 593,74" fill="#f0d494" opacity="0.88"/>
+    <polygon points="600,474 607,486 600,498 593,486" fill="#6ce2cf" opacity="0.82"/>
   </g>
-  <g class="op-elder-sign" fill="none" stroke="#e4f3ea" stroke-width="1.6">
-    <polygon points="600,210 678,345 522,345" opacity="0.82"/>
-    <circle cx="600" cy="300" r="36" stroke="#c8523f" stroke-width="2"/>
+  <!-- 内圈：反向旋转的昆扬玄武岩八芒星印与荧光罗盘 -->
+  <g class="op-ring-inner" fill="none" stroke="#6ce2cf">
+    <rect x="506" y="186" width="188" height="188" stroke-width="1.3" opacity="0.62"/>
+    <rect x="506" y="186" width="188" height="188" transform="rotate(45 600 280)" stroke-width="1.3" stroke="#d8b46e" opacity="0.66"/>
+    <circle cx="600" cy="280" r="102" stroke-width="1.1" stroke-dasharray="5 6" opacity="0.72"/>
+  </g>
+  <!-- 核心：凝滞于零点的座钟双针、朱砂符印与折刀菱芒 -->
+  <g class="op-elder" fill="none" stroke-linecap="round">
+    <circle cx="600" cy="280" r="64" stroke="#f0d8a2" stroke-width="1.6" opacity="0.86"/>
+    <polygon points="600,196 626,280 600,364 574,280" stroke="#76eee0" stroke-width="1.4" fill="#5ce0cc" fill-opacity="0.08"/>
+    <!-- 指向零点（12:00）的复古座钟指针 -->
+    <line x1="600" y1="280" x2="600" y2="210" stroke="#f6e3b8" stroke-width="2.6"/>
+    <line x1="600" y1="280" x2="600" y2="232" stroke="#c8523f" stroke-width="1.8"/>
+    <!-- 居中朱砂宝石轴心 -->
+    <circle cx="600" cy="280" r="8" fill="#0c1517" stroke="#e4b86a" stroke-width="2"/>
+    <circle cx="600" cy="280" r="3.5" fill="#d95842"/>
+  </g>
+  <!-- 底部左右建筑剪影：左侧昆扬黑玄武岩祭坛，右侧上海/江海复古天际线与艺术馆穹顶 -->
+  <g class="op-spires">
+    <!-- 左侧：昆扬深地祭坛（双尖碑、阶梯祭台与青蓝荧光火盆） -->
+    <g fill="#071012" stroke="#62dac8" stroke-opacity="0.34" stroke-width="1.15">
+      <!-- 主阶梯祭台 -->
+      <path d="M96 640 L96 584 L132 584 L132 556 L176 556 L176 532 L324 532 L324 556 L368 556 L368 584 L404 584 L404 640 Z"/>
+      <!-- 祭坛中央弧形石龛与供台 -->
+      <path d="M214 532 L214 494 Q250 472 286 494 L286 532 Z"/>
+      <!-- 左右两座昆扬尖碑 -->
+      <polygon points="146,556 154,468 164,454 174,468 182,556"/>
+      <polygon points="318,556 326,468 336,454 346,468 354,556"/>
+      <!-- 祭坛火盆荧光青焰与红光幽嘶微芒 -->
+      <ellipse cx="250" cy="516" rx="22" ry="6" fill="#5ce8d4" fill-opacity="0.45" stroke="none"/>
+      <path d="M238 516 Q250 486 262 516 Z" fill="#7af4e2" fill-opacity="0.62" stroke="none"/>
+      <circle cx="164" cy="448" r="4" fill="#68f0dc" stroke="none" opacity="0.75"/>
+      <circle cx="336" cy="448" r="4" fill="#68f0dc" stroke="none" opacity="0.75"/>
+    </g>
+    <!-- 右侧：上海/江海复古天际线（外滩式 Art Deco 钟楼、古典艺术馆穹顶与坡顶洋房） -->
+    <g fill="#081014" stroke="#e2c286" stroke-opacity="0.32" stroke-width="1.15">
+      <!-- 右侧古典艺术馆穹顶与柱廊 -->
+      <path d="M796 640 L796 558 L820 558 L820 536 L908 536 L908 558 L924 558 L924 640 Z"/>
+      <path d="M830 536 Q864 490 898 536 Z"/>
+      <line x1="864" y1="490" x2="864" y2="474" stroke="#e2c286" stroke-opacity="0.5"/>
+      <!-- 上海外滩风 Art Deco 阶梯钟楼尖顶 -->
+      <path d="M928 640 L928 512 L944 512 L944 484 L956 484 L956 462 L970 434 L984 462 L984 484 L996 484 L996 512 L1012 512 L1012 640 Z"/>
+      <circle cx="970" cy="498" r="7" fill="#f0cf88" fill-opacity="0.65" stroke="none"/>
+      <!-- 临江复古坡顶楼与暖灯窗格 -->
+      <path d="M1018 640 L1018 548 L1056 526 L1094 548 L1094 640 Z"/>
+      <g fill="#f0c87a" fill-opacity="0.48" stroke="none">
+        <rect x="836" y="556" width="8" height="14"/>
+        <rect x="858" y="556" width="8" height="14"/>
+        <rect x="880" y="556" width="8" height="14"/>
+        <rect x="954" y="532" width="7" height="12"/>
+        <rect x="978" y="532" width="7" height="12"/>
+        <rect x="1040" y="562" width="8" height="12"/>
+        <rect x="1064" y="562" width="8" height="12"/>
+      </g>
+    </g>
   </g>
 `;
 
 const VOL4_SVG = `
-  <g class="op-ring-outer" transform-origin="600 300" fill="none" stroke="#f0c168" opacity="0.62">
-    <ellipse cx="600" cy="300" rx="220" ry="96" stroke-width="1.2"/>
-    <ellipse cx="600" cy="300" rx="220" ry="96" transform="rotate(60 600 300)" stroke-width="1"/>
-    <ellipse cx="600" cy="300" rx="220" ry="96" transform="rotate(-60 600 300)" stroke-width="1"/>
+  <g class="op-ring-outer" fill="none" stroke="#f0c168" opacity="0.62">
+    <ellipse cx="600" cy="280" rx="220" ry="96" stroke-width="1.2"/>
+    <ellipse cx="600" cy="280" rx="220" ry="96" transform="rotate(60 600 280)" stroke-width="1"/>
+    <ellipse cx="600" cy="280" rx="220" ry="96" transform="rotate(-60 600 280)" stroke-width="1"/>
   </g>
-  <g class="op-elder-sign" fill="none" stroke="#f7dca0" stroke-width="1.8">
-    <polygon points="560,230 640,230 600,300 640,370 560,370 600,300"/>
+  <g class="op-elder" fill="none" stroke="#f7dca0" stroke-width="1.8">
+    <polygon points="560,210 640,210 600,280 640,350 560,350 600,280"/>
   </g>
 `;
 
 const VOL5_SVG = `
-  <g class="op-ring-outer" transform-origin="600 300" fill="none" stroke="#8fd0ef" opacity="0.55">
-    <circle cx="600" cy="300" r="196" stroke-width="1"/>
-    <line x1="220" y1="320" x2="980" y2="320" stroke="#e5c88e" stroke-width="1.2" opacity="0.65"/>
+  <g class="op-ring-outer" fill="none" stroke="#8fd0ef" opacity="0.55">
+    <circle cx="600" cy="280" r="196" stroke-width="1"/>
+    <line x1="220" y1="300" x2="980" y2="300" stroke="#e5c88e" stroke-width="1.2" opacity="0.65"/>
   </g>
-  <g class="op-elder-sign" fill="none" stroke="#bce8fa" stroke-width="1.6">
-    <path d="M440 352 Q520 326 600 352 T760 352" opacity="0.85"/>
-    <path d="M480 382 Q540 362 600 382 T720 382" opacity="0.6"/>
+  <g class="op-elder" fill="none" stroke="#bce8fa" stroke-width="1.6">
+    <path d="M440 332 Q520 306 600 332 T760 332" opacity="0.85"/>
+    <path d="M480 362 Q540 342 600 362 T720 362" opacity="0.6"/>
   </g>
 `;
 
 const VOL6_SVG = `
-  <g class="op-ring-outer" transform-origin="600 300" fill="none" stroke="#d9a1eb" opacity="0.52">
-    <circle cx="600" cy="300" r="204" stroke-width="1.1" stroke-dasharray="8 6"/>
-    <circle cx="600" cy="300" r="158" stroke-width="0.9"/>
+  <g class="op-ring-outer" fill="none" stroke="#d9a1eb" opacity="0.52">
+    <circle cx="600" cy="280" r="204" stroke-width="1.1" stroke-dasharray="8 6"/>
+    <circle cx="600" cy="280" r="158" stroke-width="0.9"/>
   </g>
-  <g class="op-elder-sign" fill="none" stroke="#f2cf88" stroke-width="2">
-    <path d="M624 226 A74 74 0 1 0 624 374 A56 56 0 1 1 624 226 Z" fill="#f2cf8822"/>
-    <ellipse cx="576" cy="300" rx="14" ry="8" stroke="#f2cf88"/>
-    <ellipse cx="624" cy="300" rx="14" ry="8" stroke="#f2cf88"/>
-    <line x1="576" y1="293" x2="576" y2="307"/>
-    <line x1="624" y1="293" x2="624" y2="307"/>
+  <g class="op-elder" fill="none" stroke="#f2cf88" stroke-width="2">
+    <path d="M624 206 A74 74 0 1 0 624 354 A56 56 0 1 1 624 206 Z" fill="#f2cf8822"/>
+    <ellipse cx="576" cy="280" rx="14" ry="8" stroke="#f2cf88"/>
+    <ellipse cx="624" cy="280" rx="14" ry="8" stroke="#f2cf88"/>
+    <line x1="576" y1="273" x2="576" y2="287"/>
+    <line x1="624" y1="273" x2="624" y2="287"/>
   </g>
 `;
 
@@ -172,13 +254,13 @@ const OPENING_THEMES = {
   },
   vol3: {
     key: 'vol3',
-    kicker: 'ACT III · 007',
+    kicker: 'ACT III · WINTER BREAK',
     title: '寒假生活',
-    latin: 'SUB TERRA',
-    glow: ['#23403d', '#0e201f', '#060907'],
-    spark: 'rgba(137, 214, 178,',
+    latin: 'SUB TERRA · HOROLOGIUM NOCTIS',
+    glow: ['#173638', '#0a191b', '#05090a'],
+    spark: 'rgba(104, 224, 206,',
     bgm: 'winter_river',
-    sfx: 'wind',
+    sfx: 'clock',
     svg: VOL3_SVG,
   },
   vol4: {
@@ -323,14 +405,21 @@ class VolumeOpening {
         ctx.stroke();
       }
     } else if (this.theme.key === 'vol3') {
-      // 第三卷：飘落冬雪
+      // 第三卷：飘落冬雪 + 缓缓浮升的昆扬青蓝荧光微粒
       for (const p of this.particles) {
-        p.x += Math.sin(t * 1.1 + p.phase) * 0.7;
-        p.y += Math.abs(p.vy) * 1.6 + 0.4;
-        if (p.y > h + 8) { p.y = -8; p.x = Math.random() * w; }
-        ctx.fillStyle = `rgba(224, 242, 236, ${0.3 + 0.45 * Math.sin(t + p.phase)})`;
+        if (p.gold) {
+          p.x += Math.sin(t * 0.7 + p.phase) * 0.45;
+          p.y -= Math.abs(p.vy) * 0.9 + 0.25;
+          if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+          ctx.fillStyle = `rgba(102, 232, 214, ${0.24 + 0.42 * (0.5 + 0.5 * Math.sin(t * 2 + p.phase))})`;
+        } else {
+          p.x += Math.sin(t * 1.1 + p.phase) * 0.65;
+          p.y += Math.abs(p.vy) * 1.45 + 0.35;
+          if (p.y > h + 8) { p.y = -8; p.x = Math.random() * w; }
+          ctx.fillStyle = `rgba(228, 242, 244, ${0.28 + 0.42 * (0.5 + 0.5 * Math.sin(t + p.phase))})`;
+        }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 1.1, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * 1.05, 0, Math.PI * 2);
         ctx.fill();
       }
     } else if (this.theme.key === 'vol4') {
