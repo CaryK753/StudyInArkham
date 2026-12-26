@@ -44,6 +44,9 @@ function correctVoice(page) {
     if (at < 438) page.speaker = 'remote';
     else page.speakerLabel = '丹 · 电话';
   }
+  if (id === '2.9' && [1160, 1262, 1314, 1420, 1459, 3588, 3810].includes(at) && page.speaker === 'dan') {
+    page.speakerLabel = '丹 · 简讯';
+  }
 }
 
 // 正文只切换目击者在这一刻确实看见的形态。人形交谈时不预先暴露真相。

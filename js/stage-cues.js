@@ -95,6 +95,7 @@ function stagePerformance(p) {
       if (n === start && start) p.transition = true;
     }
     if (id === '2.9' && n < 1047 && p.speaker === 'dan') { p.remote = true; p.phoneCall = 'phoneCall'; }
+    if (id === '2.9' && [1160, 1262, 1314, 1420, 1459, 3588, 3810].includes(n) && p.speaker === 'dan') { p.remote = true; p.phoneCall = 'notice'; }
     if (id === '2.8' && n >= 2324 && n < 2680 && p.speaker === 'hills') { p.remote = true; p.phoneCall = 'phoneCall'; }
     if (id === '2.12' && p.speaker === 'larry' || id === '2.16' && n >= 10899 && n < 11217) p.remote = true;
     if (id === '2.13' && n < 384 || id === '2.11' && n < 874 || id === '2.4' && n >= 1715 && n < 2569) p.remote = true;
