@@ -30,6 +30,8 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'knyan_tsath', bgm: 'threshold', location: '深地 · 戈扬山脉' },
     cues: [
       ['邵杨不知道该怎么形容撒托这座城市', { bgm: 'curse_scarab', location: '深地 · 黄金城撒托' }],
+      ['邵杨本想惊叫出声', { cinema: { style: 'epilogue', kicker: '深地 · 撒托城' } }],
+      ['高耸的塔尖放射出千万道耀眼的金光', { cinema: null }],
       ['包厢内有一扇窗户可以看到外面的景色', { bg: 'knyan_train', bgm: 'mystery_campus', location: '昆扬 · 地下蒸汽列车包厢' }],
       ['（啧，该说一点都不意外吗？）', { bg: 'yoth_wasteland', bgm: 'ossuary_rest', location: '幽嘶红光荒原 · 坠毁列车', sfx: 'storm' }],
     ],
@@ -42,7 +44,8 @@ window.STORY_CHAPTERS_VOL3 = [
       ['蛇人本是遵守自己的职责', { bg: 'yoth_wasteland', bgm: 'ossuary_rest', location: '幽嘶与恩凯交界 · 蛇人巡逻队' }],
       ['废了一些工夫，邵杨欣慰地叹了口气', { bg: 'yoth_wasteland', bgm: 'threshold', location: '幽嘶荒原 · 脱轨列车残骸' }],
       ['“哗啦啦——”', { bgm: 'dark_archive', location: '脱轨列车 · 盥洗室' }],
-      ['时间倒回几分钟前', { bg: 'yoth_wasteland', bgm: 'cosmic_dread', location: '脱轨列车 · 数分钟前', flashback: { label: '数分钟前' } }],
+      ['时间倒回几分钟前', { bg: 'yoth_wasteland', bgm: 'cosmic_dread', location: '脱轨列车 · 数分钟前', flashback: { label: '数分钟前' }, cinema: { style: 'dream', kicker: '数分钟前' } }],
+      ['意识到自己语气的不友好', { cinema: null }],
     ],
     key: 'yothWasteland', serial: 34,
   },
@@ -51,7 +54,7 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'dream', bgm: 'cosmic_dread', location: '幽嘶废墟 · 银黑意识苏醒' },
     cues: [
       ['让醒了过来', { bg: 'yoth_wasteland', bgm: 'dark_archive', location: '幽嘶废墟 · 列车残骸' }],
-      ['天空中只有极为黯淡的朦胧红光', { bg: 'yoth_wasteland', bgm: 'cosmic_dread', location: '幽嘶荒原 · 蛇人岗哨外' }],
+      ['天空中只有极为黯淡的朦胧红光', { bg: 'yoth_wasteland', bgm: 'winter_river', location: '幽嘶荒原 · 蛇人岗哨外' }],
     ],
     key: 'yothWasteland', serial: 35,
   },
@@ -100,8 +103,8 @@ window.STORY_CHAPTERS_VOL3 = [
     id: '3.interlude40', name: '间章 · 失踪档案', title: '3.interlude40 · 失踪档案',
     stage: { bg: 'archive', bgm: 'noir_investigation', location: '回收记录 · 闫良邮箱' },
     cues: [
-      ['（回收自江海市警局记录）', { bg: 'archive', bgm: 'noir_investigation', location: '江海市警局 · 1230 失踪案卷' }],
-      ['（回收自江海艺术馆监控记录）', { bg: 'art_gallery', bgm: 'night_prowl', location: '江海艺术馆 · 午夜监控室' }],
+      ['（回收自江海市警局记录）', { bg: 'archive', bgm: 'noir_investigation', location: '江海市警局 · 1230 失踪案卷', cinema: { style: 'dossier', kicker: '江海市警局 · 1230 失踪案卷' } }],
+      ['（回收自江海艺术馆监控记录）', { bg: 'art_gallery', bgm: 'night_prowl', location: '江海艺术馆 · 午夜监控室', cinema: null }],
       ['（来源未知）', { bg: 'dream', bgm: 'anguish', location: '来源未知 · 天选者系统日志' }],
     ],
     key: 'jianghaiGallery', serial: 40,
@@ -121,7 +124,7 @@ window.STORY_CHAPTERS_VOL3 = [
     cues: [
       ['钟声响起之后', { sfx: 'clock' }],
       ['布缓缓落下，兰.提戈斯显现出了祂的样子', { bgm: 'ritual', location: '江海艺术馆 · 零点正厅' }],
-      ['“哨子，快开门！你带进去的不是我！是蜡像啊！”', { sfx: 'knock', cinema: { style: 'impact', kicker: '零点的敲门声' } }],
+      ['“哨子，快开门！你带进去的不是我！是蜡像啊！”', { cinema: { style: 'impact', kicker: '零点的敲门声' } }],
     ],
     key: 'galleryHall', serial: 42,
   },
@@ -139,6 +142,8 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'art_gallery', bgm: 'ossuary_rest', location: '江海艺术馆 · 时间展厅' },
     cues: [
       ['（我也是大意了，哪有调查员进门后不侦查的', { bg: 'art_gallery', bgm: 'ossuary_rest', location: '时间展厅 · 逆转座钟', sfx: 'clock' }],
+      ['从玻璃门外照进的金灿灿的光芒', { bgm: 'gymnopedie_no1', location: '江海艺术馆 · 破晓正厅' }],
+      ['“火焰？！”', { bgm: 'anguish', location: '江海艺术馆 · 燃烧的正厅' }],
       ['从他的心脏处，有什么东西涌现', { cutaway: 'galleryAnomaly', bgm: 'anguish', location: '时间展厅 · 银黑异变' }],
       ['是犹如液态金属一般的，银黑色的物质！', { cutaway: 'galleryAnomaly', bgm: 'anguish', location: '时间展厅 · 银黑异变', sfx: 'storm' }],
     ],
