@@ -346,7 +346,7 @@ class VNEngine {
     };
     const volume = document.getElementById('volume');
     volume.onclick = () => openMap('vol1');
-    startButton.addEventListener('click', () => openMap(null, chapter));
+    startButton?.addEventListener('click', () => openMap(null, chapter));
 
     // 可游玩分卷封面（vol1、vol2...）直接打开对应卷 3D 沙盘地图
     document.querySelectorAll('.book-card[data-volume]:not(#volume)').forEach((card) => {
@@ -1741,7 +1741,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   try {
     const story = await window.loadOriginalStory();
     window.vnEngine = new VNEngine(story);
-    document.getElementById('btn-start').disabled = false;
+    const startBtn = document.getElementById('btn-start');
+    if (startBtn) startBtn.disabled = false;
     window.VNRouter?.init();
   } catch (error) {
     document.getElementById('story-load-error').hidden = false;
