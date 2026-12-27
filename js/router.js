@@ -40,9 +40,109 @@
       return { view, parts };
     },
 
+    _setMeta(selector, attr, value) {
+      let el = document.head?.querySelector(selector);
+      if (!el && value) {
+        el = document.createElement('meta');
+        const m = selector.match(/\[(name|property)="([^"]+)"\]/);
+        if (m) el.setAttribute(m[1], m[2]);
+        document.head?.appendChild(el);
+      }
+      if (el && value) el.setAttribute(attr, value);
+    },
+
+    _findChapterName(chId, vol) {
+      if (!chId) return '';
+      const sources = [];
+      if (vol?.chaptersSource) sources.push(vol.chaptersSource() || []);
+      for (const v of (window.NOVEL_VOLUMES || [])) {
+        if (v !== vol && v.chaptersSource) sources.push(v.chaptersSource() || []);
+      }
+      for (const list of sources) {
+        const hit = list.find((c) => c.id === chId);
+        if (hit) return hit.name || hit.title || chId;
+      }
+      return '';
+    },
+
+    updateMeta(raw) {
+      const SITE_NAME = '我在阿卡姆读大学';
+      const DEFAULT_TITLE = '我在阿卡姆读大学 · 互动视觉小说';
+      const DEFAULT_DESC = '踏入被迷雾、古籍与星海低语笼罩的阿卡姆。基于原著改编的非商用互动视觉小说演绎，含第一至第五卷共 90 篇演出、3D 章节沙盘、450+ 美术资产、动态配音与古典声景。';
+      const origin = window.location.origin || 'https://studyinarkham.vercel.app';
+      const { view, parts } = this.parse(raw);
+      const norm = this.normalizePath(raw ?? window.location.pathname);
+      const displayPath = norm === '/bookshelf' ? '/' : norm;
+      const fullUrl = `${origin}${displayPath}`;
+
+      let title = DEFAULT_TITLE;
+      let description = DEFAULT_DESC;
+      let ogPath = '/assets/og/og-home.jpg';
+      let ogType = 'website';
+
+      if (view === 'gallery') {
+        const sub = parts[1] === 'props' ? '关键物品道具'
+          : parts[1] === 'bg' || parts[1] === 'bgs' ? '场景背景档案'
+          : parts[1] === 'cg' || parts[1] === 'cgs' ? '事件 CG 图鉴'
+          : '角色立绘与全形态';
+        title = `${sub} · 美术资源鉴赏馆 — ${SITE_NAME}`;
+        description = `浏览《${SITE_NAME}》${sub}：统一《重返未来：1999》复古厚涂质感，支持检索、筛选与自由缩放鉴赏。`;
+      } else if (view === 'inspector') {
+        const charName = parts[1] && window.CHARACTERS?.[parts[1]]?.name;
+        title = charName ? `${charName} · 角色全形态预览 — ${SITE_NAME}` : `角色全形态预览 — ${SITE_NAME}`;
+        description = `在线检视《${SITE_NAME}》全角色立绘、换装形态与动态呼吸演绎。`;
+      } else if (view === 'saves') {
+        title = `读取存档 — ${SITE_NAME}`;
+        description = '继续你在阿卡姆、昆扬、白垩纪与苍山的阅读进度。';
+      } else if (view === 'atlas') {
+        const volId = parts[1] || 'vol1';
+        const vol = window.NOVEL_VOLUMES?.find((v) => v.id === volId && v.status === 'playable');
+        const chId = parts[2];
+        if (vol) {
+          ogPath = `/assets/og/og-${vol.id}.jpg`;
+          const chName = chId ? this._findChapterName(chId, vol) : '';
+          if (chId && chName) {
+            title = `${chId} ${chName} · ${vol.displayTitle}沙盘 — ${SITE_NAME}`;
+            description = `在 3D 章节沙盘中定位《${vol.displayTitle}》第 ${chId} 篇「${chName}」。${vol.subtitle || ''}`;
+          } else {
+            title = `${vol.displayTitle} · 3D 沙盘 — ${SITE_NAME}`;
+            description = `${vol.subtitle || vol.displayTitle} — 在 3D 沙盘中漫游探索阿卡姆与原著各卷地域。`;
+          }
+        }
+      } else if (view === 'play') {
+        const chId = parts[2] || parts[1] || '1.1';
+        const vol = window.getVolumeByChapterId?.(chId) || window.NOVEL_VOLUMES?.find((v) => v.id === parts[1]);
+        if (vol) {
+          ogPath = `/assets/og/og-${vol.id}.jpg`;
+          ogType = 'article';
+          const chName = this._findChapterName(chId, vol);
+          title = chName
+            ? `${chId} ${chName} · ${vol.displayTitle} — ${SITE_NAME}`
+            : `${vol.displayTitle} — ${SITE_NAME}`;
+          description = chName
+            ? `正在演绎《${SITE_NAME}》${vol.displayTitle}第 ${chId} 篇「${chName}」。`
+            : `${vol.subtitle || vol.displayTitle}`;
+        }
+      }
+
+      document.title = title;
+      this._setMeta('meta[name="description"]', 'content', description);
+      this._setMeta('meta[property="og:type"]', 'content', ogType);
+      this._setMeta('meta[property="og:url"]', 'content', fullUrl);
+      this._setMeta('meta[property="og:title"]', 'content', title);
+      this._setMeta('meta[property="og:description"]', 'content', description);
+      this._setMeta('meta[property="og:image"]', 'content', `${origin}${ogPath}`);
+      this._setMeta('meta[name="twitter:title"]', 'content', title);
+      this._setMeta('meta[name="twitter:description"]', 'content', description);
+      this._setMeta('meta[name="twitter:image"]', 'content', `${origin}${ogPath}`);
+      const canon = document.head?.querySelector('link[rel="canonical"]');
+      if (canon) canon.setAttribute('href', fullUrl);
+    },
+
     sync(path, replace = false) {
       const target = this.normalizePath(path);
       const displayPath = target === '/bookshelf' ? '/' : target;
+      this.updateMeta(displayPath);
       if (window.location.pathname === displayPath && !window.location.hash) {
         this._lastPath = displayPath;
         return;
@@ -62,6 +162,7 @@
     },
 
     apply(raw) {
+      this.updateMeta(raw);
       const engine = window.vnEngine;
       if (!engine || !engine.script?.length) return;
       const { view, parts } = this.parse(raw);
@@ -159,6 +260,7 @@
       }
       const initialPath = this.normalizePath(window.location.pathname);
       this._lastPath = initialPath === '/bookshelf' ? '/' : initialPath;
+      this.updateMeta(this._lastPath);
       if (initialPath !== '/bookshelf') {
         this.apply(initialPath);
       } else if (window.location.pathname === '/bookshelf' || window.location.pathname === '/index.html') {

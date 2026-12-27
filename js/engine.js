@@ -1050,9 +1050,14 @@ class VNEngine {
 
   presentNode(idx, restoring, options = {}) {
     const node = this.script[idx];
+    const prevChapterId = this.currentNode?.chapterId;
     window.SceneAcoustics?.apply(node,this.audio);
     this.state.idx = idx;
     this.currentNode = node;
+    if (node.chapterId && node.chapterId !== prevChapterId) {
+      const volId = node.volumeId || window.getVolumeByChapterId?.(node.chapterId)?.id || 'vol1';
+      window.VNRouter?.updateMeta?.(`play/${volId}/${node.chapterId}`);
+    }
     const displayNode = node.phoneCall && !node.prop && !node.cutaway
       ? { ...node, prop: typeof node.phoneCall === 'string' ? node.phoneCall : 'phoneCall' }
       : node;
