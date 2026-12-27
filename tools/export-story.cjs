@@ -23,11 +23,11 @@ async function exportStory() {
     '({recordedCues,storyProps,storyIllustrations})', sandbox);
   const portraits = Object.values(sandbox.CHARACTERS).flatMap(actor =>
     [actor.sprite, ...Object.values(actor.forms || {}).map(form => form.sprite)]);
-  for (const file of portraits.filter(Boolean)) assert(fs.existsSync(path.join(root,file)), file);
+  for (const file of portraits.filter(Boolean)) assert(fs.existsSync(path.join(root,file.split('?')[0])), file);
   const assets = {recordedCues, bgm:sandbox.BGM_TRACKS, props:storyProps,
     illustrations:storyIllustrations, backgrounds:sandbox.BACKGROUNDS, portraits:sandbox.DIALOGUE_PORTRAITS};
   for (const item of Object.values(assets)) {
-    for (const {src} of Object.values(item)) if (src) assert(fs.existsSync(path.join(root,src)), src);
+    for (const {src} of Object.values(item)) if (src) assert(fs.existsSync(path.join(root,src.split('?')[0])), src);
   }
   for (const page of script) {
     assert(!ids.has(page.id),page.id);

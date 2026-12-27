@@ -81,6 +81,8 @@ function correctVoice(page) {
 
 // 正文只切换目击者在这一刻确实看见的形态。人形交谈时不预先暴露真相。
 function storyForm(id, {chapterId:key,offset:n}) {
+  const expanded=window.expandedArtForm?.(id,key,n);
+  if(expanded) return expanded;
   const inRange = (lo,hi) => n >= lo && n < hi;
   if (key === '1.4' && id === 'stewart' && inRange(2633,3634)) return 'shoggoth';
   if (key.startsWith('3.')) {
@@ -267,7 +269,7 @@ function finishBlocking(pages) {
       });
     }
   }
-  return pages;
+  return window.expandedArtBlocking?.(pages) || pages;
 }
 window.storyForm = storyForm;
 window.correctVoice = correctVoice;

@@ -88,6 +88,7 @@ function openArchive(engine, writing, fromRoute = false) {
 
 // 统一归类标签便于古书筛选栏使用
 function inferVolumeTag(key, src, label) {
+  const explicit=window.artResourceVolume?.(key,src,label); if(explicit) return explicit;
   const s = `${key} ${src} ${label}`;
   if (/cg-4-|v4-|pnakot|polyp|elder-city|gondwana|australia-1935|salem|meadow|exhibition|ancient-yan|yith|tzetza/i.test(s)) return '第四卷';
   if (/cg-3-|knyan|tsath|yoth|nkai|gallery|train-|jianghai-|pickman|surface-night|security-room|binger|nyarlathotep|talisman|knyan-/i.test(s)) return '第三卷';
@@ -117,9 +118,9 @@ function collectBookData() {
       tag: ch.tag || ch.title || '',
       bio: ch.bio || '',
       src: ch.sprite,
-      volTag: forms.some((f) => /yith|白垩纪|伊斯/.test(`${f.label}${f.tag}${ch.tag}`)) ? '第四卷'
+      volTag: ch.artVolume || (forms.some((f) => /yith|白垩纪|伊斯/.test(`${f.label}${f.tag}${ch.tag}`)) ? '第四卷'
         : /第三卷|昆扬|江海/.test(`${ch.tag}${ch.bio}`) ? '第三卷'
-        : /第二卷|酒吧|私家侦探|道格拉斯/.test(`${ch.tag}${ch.bio}`) ? '第二卷' : '第一卷',
+        : /第二卷|酒吧|私家侦探|道格拉斯/.test(`${ch.tag}${ch.bio}`) ? '第二卷' : '第一卷'),
       hasForms: forms.length > 1,
       forms,
       search: `${ch.name} ${ch.title || ''} ${ch.tag || ''} ${ch.bio || ''} ${forms.map((f) => f.label + ' ' + f.name).join(' ')}`.toLowerCase(),
@@ -357,7 +358,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
   const renderFilters = () => {
     filterBar.innerHTML = '';
     const chips = state.mode === 'chars'
-      ? ['全部', '多形态', '第一卷', '第二卷', '第三卷', '第四卷']
+      ? ['全部', '多形态', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷']
       : ['全部', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷'];
     for (const label of chips) {
       const b = document.createElement('button');

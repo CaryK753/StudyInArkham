@@ -126,6 +126,7 @@ function assembleChapter(chapter, source) {
     if (chapter.id.startsWith('3.')) window.volumeThreeDirection?.(page);
     if (chapter.id.startsWith('4.')) window.volumeFourArt(page);
     window.volumeInterludeStyle?.(page);
+    window.expandedArtPage?.(page);
     page.speakerForm = storyForm(page.speaker, page);
     for (const actor of page.actors) actor.form = storyForm(actor.id, page);
   }
