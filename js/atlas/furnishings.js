@@ -1,4 +1,4 @@
-import {block, drum, orb, brass, jade, chalk, beam, ink, oxblood} from './models.js?v=20270101z';
+import {block, drum, orb, brass, jade, chalk, beam, ink, oxblood} from './models.js?v=20270102simon';
 
 // 人体约 0.94，桌面高 0.45，坐面高 0.25。物品中心相对房间中心。
 export const deck = .22;

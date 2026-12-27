@@ -99,7 +99,9 @@ window.STORY_CHAPTERS_VOL2 = [
     id: '2.10', name: '破门而入', title: '2.10 · 破门而入',
     stage: { bg: 'archive_horror', location: '旧卡特公馆 · 激战', bgm: 'carter_dread', effect: 'shock', cast: ['shao_yang', 'grace', 'dan'] },
     cues: [
+      ['话音刚刚落下，格蕾先发制人', { effect: 'flash', sfx: 'lightning_gun' }],
       ['“电击炮，你是伊斯人。”', { prop: 'stunGun', sfx: 'glass', effect: 'shock' }],
+      ['轰的一声，天花板被打掉了一块', { effect: 'quake', sfx: 'burst' }],
       ['从外部看，卡特公馆是一栋二层带阁楼的洋房', { bg: 'manor', prop: null, location: '旧卡特公馆 · 夜色', bgm: 'carter_dread', effect: 'omen', sfx: 'rain', cast: ['dan'] }],
       ['“已经没有力气了吗，食尸鬼？”', { bg: 'mansionLit', location: '旧卡特公馆 · 门厅', bgm: 'tense_horror', effect: 'chant', sfx: 'crow', cast: ['charlie', 'dan'] }],
     ],
@@ -108,7 +110,9 @@ window.STORY_CHAPTERS_VOL2 = [
     id: '2.11', name: '倒数十秒', title: '2.11 · 倒数十秒',
     stage: { bg: 'corridor', location: '旧卡特公馆 · 内廊', bgm: 'tense_horror', effect: 'chant', sfx: 'clock', cast: ['shao_yang'], cinema: { style: 'impact', kicker: 'COUNTDOWN · TEN SECONDS' } },
     cues: [
-      ['时间拨回大约十分钟前。', { bg: 'brokenLobby', location: '旧卡特公馆 · 坍塌门厅', bgm: 'cosmic_dread', effect: 'echo', sfx: 'wind', flashback: { label: '回忆 · 十分钟前' }, cinema: { style: 'dream', kicker: 'TEN MINUTES EARLIER' } }],
+      ['犹如附骨之疽般，从白雾中', { effect: 'omen', effectSpan: { id: 'v2_11_hound', effect: 'warp' }, sfx: 'whisper_void' }],
+      ['“砰”的一声，束缚住丹的停滞块突然断开', { effectSpan: null, effect: 'shock', sfx: 'glass' }],
+      ['时间拨回大约十分钟前。', { bg: 'brokenLobby', location: '旧卡特公馆 · 坍塌门厅', bgm: 'cosmic_dread', effectSpan: null, effect: 'echo', sfx: 'wind', flashback: { label: '回忆 · 十分钟前' }, cinema: { style: 'dream', kicker: 'TEN MINUTES EARLIER' } }],
       ['（查理和格蕾…怎么样了', { bg: 'corridor', location: '旧卡特公馆 · 内廊', bgm: 'threshold', effect: 'omen', sfx: 'steps', flashback: null, cinema: null }],
     ],
   },

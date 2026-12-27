@@ -89,14 +89,18 @@ export const STOP_ANCHORS = {
   // —— 第六卷专属：浅层梦境 / 幻梦境 / 江海中学 / 哈佛 / 芝加哥 / 特殊江海（终章三篇与番外） ——
   dreamSteps:       { region: 'shallowDream',   cx: 0,    cz: -2,   dist: 52.0, fy: 9.0,  floorY: 0.4,  pitch: 0.40, lighting: 'starry_night',  weather: 'none', season: 'winter', interior: false },
   olathoeTemple:    { region: 'dreamlands',     cx: -30,  cz: -10,  dist: 24.0, fy: 1.6,  floorY: 0.84, pitch: 0.56, lighting: 'winter_night',  weather: 'snow', season: 'winter', interior: false },
-  galleyCabin:      { region: 'dreamlands',     cx: -28,  cz: 29,   dist: 22.0, fy: 1.4,  floorY: 0.36, pitch: 0.56, lighting: 'indoor_warm',   weather: 'none', season: 'winter', interior: false },
-  olathoeWreck:     { region: 'dreamlands',     cx: -10,  cz: 18,   dist: 36.0, fy: 2.0,  floorY: 0.10, pitch: 0.52, lighting: 'winter_day',    weather: 'snow', season: 'winter', interior: false },
+  galleyCabin:      { region: 'dreamlands',     cx: -1,   cz: 23,   dist: 28.0, fy: 2.3,  floorY: 1.08, pitch: 0.42, lighting: 'indoor_warm',   weather: 'none', season: 'winter', interior: false },
+  shipGalley:       { region: 'dreamlands',     cx: -3.5, cz: 23,   dist: 19.0, fy: 2.2,  floorY: 1.08, pitch: 0.42, lighting: 'indoor_warm',   weather: 'none', season: 'winter', interior: false },
+  shipCabin:        { region: 'dreamlands',     cx: 4.8,  cz: 23,   dist: 19.0, fy: 2.2,  floorY: 1.08, pitch: 0.42, lighting: 'indoor_warm',   weather: 'none', season: 'winter', interior: false },
+  olathoeRuins:     { region:'dreamlands', cx:-28, cz:14, dist:31, fy:1.5, floorY:.33, pitch:.56, lighting:'winter_day', weather:'snow', season:'winter', interior:false },
+  olathoeWreck:     { region: 'dreamlands',     cx: -2,   cz: 23,   dist: 42.0, fy: 2.6,  floorY: 0.10, pitch: 0.46, lighting: 'winter_day',    weather: 'snow', season: 'winter', interior: false },
   dreamSky:         { region: 'dreamlands',     cx: 4,    cz: -21,  dist: 42.0, fy: 11.5, floorY: 13.8, pitch: 0.36, lighting: 'abyss_indigo',  weather: 'none', season: 'winter', interior: false },
   basaltAbyss:      { region: 'dreamlands',     cx: 33,   cz: 5,    dist: 36.0, fy: 1.5,  floorY: 0.40, pitch: 0.56, lighting: 'abyss_indigo',  weather: 'none', season: 'winter', interior: false },
   jhClassroom:      { region: 'jianghaiSchool', cx: -22,  cz: 18,   dist: 22.0, fy: 1.8,  floorY: 0.30, pitch: 0.56, lighting: 'indoor_dim',    weather: 'none', season: 'summer', interior: false },
   jhSchool:         { region: 'jianghaiSchool', cx: -21,  cz: -7,   dist: 44.0, fy: 2.0,  floorY: 0.10, pitch: 0.58, lighting: 'summer_sun',    weather: 'none', season: 'summer', interior: false },
   jhMountain:       { region: 'jianghaiSchool', cx: 24,   cz: 1,    dist: 44.0, fy: 3.0,  floorY: 0.10, pitch: 0.58, lighting: 'summer_sun',    weather: 'none', season: 'summer', interior: false },
   harvardQuad:      { region: 'harvard',        cx: -10,  cz: -3,   dist: 46.0, fy: 3.5,  floorY: 0.10, pitch: 0.56, lighting: 'day',           weather: 'none', season: 'autumn', interior: false },
+  harvardVault:     { region:'harvard',cx:15,cz:-12,dist:19,fy:1.6,floorY:.44,pitch:.56,lighting:'indoor_dim',weather:'none',interior:false },
   harvardLab:       { region: 'harvard',        cx: 15,   cz: 10,   dist: 23.0, fy: 1.8,  floorY: 0.44, pitch: 0.56, lighting: 'indoor_dim',    weather: 'none', season: 'autumn', interior: false },
   aspinwallFirm:    { region: 'chicago',        cx: -14,  cz: 0,    dist: 48.0, fy: 7.0,  floorY: 0.10, pitch: 0.48, lighting: 'dusk',          weather: 'none', season: 'autumn', interior: false },
   chicagoHighway:   { region: 'chicago',        cx: -2,   cz: 14,   dist: 36.0, fy: 1.6,  floorY: 0.16, pitch: 0.52, lighting: 'dusk',          weather: 'none', season: 'autumn', interior: false },
@@ -755,7 +759,7 @@ export const fourthVolume = {
       stops: [
         { key: 'yithChamber', label: '纳克特 · 审讯室', cast: [['伊斯1925', 0.0, 1.8, 'yith']] },
         { key: 'ancientYan', label: '苍州邵家 · 苍山山亭', cast: [['伊斯1925', -0.479, 3.416], ['苍山女孩', 1.321, 3.416]] },
-        { key: 'meadowHill', label: '草甸山', lighting: 'day', season: 'summer', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
+        { key: 'meadowHill', sceneState: 'aftermath', label: '草甸山', lighting: 'day', season: 'summer', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
       ],
     },
     {
@@ -922,27 +926,29 @@ export const sixthVolume = {
       summary: '幽暗湿热的洞穴尽头并非火焰洞穴，而是风雪覆盖的洛玛人之城——奥拉索尔。',
       stops: [
         { key: 'tunnel', label: '幻梦境 · 通道尽头', cast: [[scholar, -0.6, 0.5], ['乌撒黑猫', 0.4, 0.7, 'blackCat']] },
-        { key: 'olathoeWreck', label: '奥拉索尔 · 白色废墟', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.6, 2.1, 'blackCat']] },
+        { key: 'olathoeRuins', label: '奥拉索尔 · 白色废墟', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.8, 7.5, 'simonWrist'], ['乌撒黑猫', 0.8, 7.5, 'blackCat']] },
       ],
     },
     {
       id: '6.6', title: '避风神庙', date: '████.██.██',
       summary: '指尖第一次燃起的橘色火焰，避风白色神庙中的活火焰，以及与乌撒黑猫的拌嘴取暖。',
-      stops: [{ key: 'olathoeTemple', label: '奥拉索尔 · 白色神庙', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -1.6, 1.4], ['乌撒黑猫', 1.4, 1.4, 'blackCat']] }],
+      stops: [{ key: 'olathoeTemple', label: '奥拉索尔 · 白色神庙', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -1.6, 1.4, 'simonWrist'], ['乌撒黑猫', 1.4, 1.4, 'blackCat']] }],
     },
     {
       id: '6.7', title: '雪原黑帆商船', date: '████.██.██',
       summary: '白色废墟广场上坠落着因伽诺克的黑帆桨帆船，阴影中隐藏着沉眠的夏塔克鸟与巨蛋。',
       stops: [
-        { key: 'olathoeWreck', label: '奥拉索尔 · 商船残骸', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.7, 3.8], ['乌撒黑猫', 0.6, 4.1, 'blackCat']] },
-        { key: 'galleyCabin', label: '因伽诺克商船 · 客舱与厨房', lighting: 'indoor_warm', cast: [[scholar, 0.2, 0.8], ['乌撒黑猫', -1.2, 1.1, 'blackCat']] },
+        { key: 'olathoeWreck', label: '奥拉索尔 · 商船残骸', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -1.2, 6.2, 'simonBuds'], ['乌撒黑猫', 0.6, 6.2, 'blackCat']] },
+        { key: 'shipGalley', label: '因伽诺克商船 · 厨房', lighting: 'indoor_warm', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
+        { key: 'shipCabin', label: '因伽诺克商船 · 客舱', lighting: 'indoor_warm', cast: [[scholar, -1.8, 1.5, 'simonShoulder'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
       ],
     },
     {
       id: '6.8', title: '月亮果与往事', date: '████.██.██',
       summary: '商船厨房里的月亮果与黄金螺旋床柱的客舱，梦境与往事的边界逐渐松动。',
       stops: [
-        { key: 'galleyCabin', label: '因伽诺克商船 · 客舱与厨房', cast: [[scholar, 0.2, 0.8], ['乌撒黑猫', -1.2, 1.1, 'blackCat']] },
+        { key: 'shipGalley', label: '因伽诺克商船 · 厨房', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
+        { key: 'shipCabin', label: '因伽诺克商船 · 客舱', cast: [[scholar, -1.8, 1.5, 'simonBuds'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
         { key: 'jhSchool', label: '江海中学 · 校园', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
       ],
     },
@@ -950,14 +956,14 @@ export const sixthVolume = {
       id: '6.9', title: '飞越奥拉索尔', date: '████.██.██',
       summary: '装上鞍具的幼年夏塔克鸟夜航遭夜魇追逐，冲入玄武岩海洞后切回现世——阿米蒂奇闯入戴尔办公室，哈佛死灵书失窃。',
       stops: [
-        { key: 'dreamSky', label: '幻梦境 · 高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.4, 2.0, 'blackCat']] },
-        { key: 'basaltAbyss', label: '西部海面 · 玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.5, 2.0, 'blackCat']] },
+        { key: 'dreamSky', label: '幻梦境 · 高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.4, 2.0, 'blackCat']] },
+        { key: 'basaltAbyss', label: '西部海面 · 玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.5, 2.0, 'blackCat']] },
         { key: 'office', label: '地质学系 · 办公室', cast: [[mentor, -0.7, 0.4], [friend, 0.6, 0.3], [grace, 1.4, 0.3]] },
       ],
     },
     {
       id: '6.10', title: '原初之水', date: '████.██.██',
-      summary: '滞留现世的“星之种”借邵杨之身在食堂暴食、课堂狂言与野外夜谈，面对查理追问后将其击晕独自离开。',
+      summary: '滞留现世的西蒙·道尔借邵杨之身在食堂暴食、课堂狂言与野外夜谈，面对查理追问后将其击晕独自离开。',
       stops: [
         { key: 'practice', label: '阿卡姆郊外 · 野外营地', lighting: 'night', season: 'autumn', weather: 'none', cast: [[scholar, -0.6, 1.8], [friend, 0.7, 1.8]] },
         { key: 'square', label: '密大 · 食堂与课堂', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -0.7, 2.0], [friend, 0.6, 2.0]] },
@@ -965,7 +971,7 @@ export const sixthVolume = {
     },
     {
       id: '6.11', title: '乌撒与死灵', date: '2026.09',
-      summary: '查理与格蕾拨通正在练车的“星之种”电话；另一线邵杨醒来致电顾玄寒核对高中人数，复盘情况 A 与 B。',
+      summary: '查理与格蕾拨通正在练车的西蒙·道尔电话；另一线邵杨醒来致电顾玄寒核对高中人数，复盘情况 A 与 B。',
       stops: [
         { key: 'winterCampus', label: '密斯卡托尼克大学 · 校园', lighting: 'day', season: 'autumn', weather: 'none', cast: [[friend, -0.7, 2.0], [grace, 0.7, 1.8]] },
         { key: 'office', label: '地质学系 · 办公室', cast: [[scholar, -0.6, 0.4], [mentor, 0.8, 0.3]] },
@@ -976,14 +982,15 @@ export const sixthVolume = {
       summary: '圣玛丽心理咨询室里值班的约书亚给出两条建议；查理与格蕾赴哈佛大学调查威德纳图书馆地下的死灵书修复室；绿眸袭击者踏入芝加哥律所。',
       stops: [
         { key: 'ward', label: '圣玛丽 · 心理咨询室', cast: [[scholar, -0.7, 0.4], [seer, 0.8, 0.3]] },
-        { key: 'harvardQuad', label: '哈佛大学 · 威德纳图书馆', lighting: 'day', season: 'autumn', weather: 'none', cast: [[friend, -0.7, 2.0], [grace, 0.7, 2.0]] },
-        { key: 'harvardLab', label: '哈佛 · 死灵书修复室', lighting: 'indoor_dim', cast: [[friend, -2.6, 1.2], [grace, 3.2, 1.2]] },
-        { key: 'aspinwallFirm', label: '芝加哥 · 阿斯平沃尔律所', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [['奥萝拉', 0.6, 1.8]] },
+        { key: 'harvardQuad', label: '哈佛大学 · 威德纳图书馆', lighting: 'day', season: 'autumn', weather: 'none', cast: [[friend,-1.5,5],[grace,0,5],['朱诺',1.5,5]] },
+        { key:'harvardVault',label:'哈佛 · 地下书库',lighting:'indoor_dim',cast:[[friend,-2,3.4],[grace,0,3.4],['朱诺',2,3.4]] },
+        { key: 'harvardLab', label: '哈佛 · 死灵书修复室', lighting: 'indoor_dim', cast: [[friend,-2.2,3.3],[grace,0,3.3],['朱诺',2.2,3.3]] },
+        { key: 'aspinwallFirm', label: '芝加哥 · 阿斯平沃尔律所', lighting: 'day', season: 'autumn', weather: 'none', cast: [['奥萝拉', 0.6, 1.8]] },
       ],
     },
     {
       id: '6.13', title: '奥萝拉与律所', date: '2026.09',
-      summary: '阿斯平沃尔律所遇袭后，“星之种”载着奥萝拉驶向夕阳城区，拆解死灵书调包诡计并向她发出“诱饵”邀约。',
+      summary: '阿斯平沃尔律所遇袭后，西蒙·道尔载着奥萝拉驶向夕阳城区，拆解死灵书调包诡计并向她发出“诱饵”邀约。',
       stops: [
         { key: 'chicagoHighway', label: '芝加哥 · 城际公路', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -0.7, 2.0], ['奥萝拉', 0.8, 1.9]] },
         { key: 'aspinwallFirm', label: '芝加哥 · 律所外', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[friend, -0.6, 2.0], [grace, 0.7, 1.8]] },

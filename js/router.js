@@ -68,7 +68,7 @@
     updateMeta(raw) {
       const SITE_NAME = '我在阿卡姆读大学';
       const DEFAULT_TITLE = '我在阿卡姆读大学 · 互动视觉小说';
-      const DEFAULT_DESC = '踏入被迷雾、古籍与星海低语笼罩的阿卡姆。基于原著改编的非商用互动视觉小说演绎，含第一至第五卷共 90 篇演出、3D 章节沙盘、450+ 美术资产、动态配音与古典声景。';
+      const DEFAULT_DESC = '踏入被迷雾、古籍与星海低语笼罩的阿卡姆。基于原著改编的非商用互动视觉小说演绎，含第一至第六卷共 110 篇演出、3D 章节沙盘、480+ 美术资产、动态配音与古典声景。';
       const origin = window.location.origin || 'https://studyinarkham.vercel.app';
       const { view, parts } = this.parse(raw);
       const norm = this.normalizePath(raw ?? window.location.pathname);
@@ -93,7 +93,7 @@
         description = `在线检视《${SITE_NAME}》全角色立绘、换装形态与动态呼吸演绎。`;
       } else if (view === 'saves') {
         title = `读取存档 — ${SITE_NAME}`;
-        description = '继续你在阿卡姆、昆扬、白垩纪与苍山的阅读进度。';
+        description = '继续你在阿卡姆、昆扬、白垩纪、苍山与幻梦境的阅读进度。';
       } else if (view === 'atlas') {
         const volId = parts[1] || 'vol1';
         const vol = window.NOVEL_VOLUMES?.find((v) => v.id === volId && v.status === 'playable');

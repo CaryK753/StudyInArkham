@@ -1,3 +1,4 @@
+import { buildHarvardRooms } from './harvard-rooms.js?v=20270102b';
 import { buildDistrictRooms, buildLocalRoom } from './district-rooms.js?v=20261227o';
 import { buildCampusRooms } from './open-rooms.js?v=20261227o';
 /**
@@ -12,7 +13,7 @@ import {
   block, cluster, drum, orb, house, colonialHouse, townStorefront, tenementBlock, gothicChurch,
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
-} from './models.js?v=20270101z';
+} from './models.js?v=20270102simon';
 import { ARKHAM_WORLD } from './world-blueprint.js?v=20270102d';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
@@ -1752,6 +1753,7 @@ function buildMeadowHill() {
   // 上山土径、溪谷石桥与谷外临时停车场（4.20 艾莉的轿车与 4.21 撤离防线）
   roadStrip(g, 0, 22, 0, -4, 2.8, 0x625a48);
   block(g, 0, 0.25, 8.2, 3.8, 0.34, 4.8, 0x706c64); // 溪谷石桥
+  const festiveStart=g.children.length;
   block(g, -11.5, 0.06, 16.5, 13.0, 0.08, 7.6, 0x45433b); // 临时停车坪
   for (const [cx, cz, col, ang] of [[-14.2, 15.8, 0x4a6268, 0.15], [-9.8, 15.4, 0x6e443b, -0.08], [-12.0, 18.6, 0x5c5b52, 0.05]]) {
     const car = cluster(g, cx, cz, ang, 1.0);
@@ -1779,7 +1781,7 @@ function buildMeadowHill() {
     block(g, px, 1.35, pz, 0.92, 2.7, 0.72, 0xd4dcd4).rotation.y = -a;
   }
   // 居中巨大白石祭坛与赤印环（4.22 / 4.24 / 4.25）
-  block(g, 0, 0.65, -3.5, 2.6, 0.95, 1.8, 0xd4dad2);
+  const whiteStone=block(g, 0, 0.65, -3.5, 2.6, 0.95, 1.8, 0xd4dad2);
   const redSign = new T.Mesh(
     new T.TorusGeometry(3.6, 0.065, 6, 32),
     new T.MeshStandardMaterial({ color: 0xe05872, emissive: 0x5c1828, roughness: 0.35 }),
@@ -1809,6 +1811,7 @@ function buildMeadowHill() {
   domeRing.position.set(0, 0.45, -1.5);
   g.add(domeRing);
 
+  g.userData.festivalProps=g.children.slice(festiveStart).filter(node=>node!==whiteStone);
   // 山坡密林
   for (let i = 0; i < 68; i++) {
     const x = (rand() - 0.5) * 60;
@@ -2349,76 +2352,110 @@ function buildDreamlands() {
   flameGlow.position.set(0, 3.4, 0.6);
   temple.add(flameGlow);
 
-  // 南侧：因伽诺克商船客舱与厨房开放剖面（6.7/6.8，拆掉天花板与正面墙）
-  const cabin = cluster(g, -28, 29);
-  block(cabin, 0, 0.18, 0, 12.6, 0.36, 9.2, 0x3b2a22); // 深色木甲板地板
-  block(cabin, 0, 2.15, -4.35, 12.6, 3.8, 0.45, 0x4d372b); // 背板墙
-  block(cabin, -6.05, 2.15, 0, 0.45, 3.8, 9.0, 0x443025); // 左板墙
-  block(cabin,  6.05, 2.15, 0, 0.45, 3.8, 9.0, 0x443025); // 右板墙
-  // 背墙黄铜舷窗
-  for (const px of [-3.2, 3.2]) {
-    drum(cabin, px, 2.55, -4.08, 0.72, 0.72, 0.16, brass, 12).rotation.x = Math.PI / 2;
-    addEmissiveOrb(cabin, px, 2.55, -4.02, 0.48, 0xd8ecff, 0x628eb8, 0.65);
+  // 中西雪原：坠落的因伽诺克黑帆桨帆船（一体化开放剖面，面向读者 +z 无前墙与天花板，内含货舱/厨房/檀木走廊/客舱/舵楼）
+  const wreck = cluster(g, -2, 23);
+  // 龙骨与主甲板（室内统一底面 top y = 1.05）
+  block(wreck, 0, 0.48, 0, 24.4, 0.96, 7.6, 0x1c1512); // 龙骨底舱
+  block(wreck, 0, 1.00, 0, 25.0, 0.14, 7.8, 0x593d2c); // 内部檀木甲板
+  // 背墙（-z）、前侧低矮剖面门槛（+z，不遮挡室内与棋子）
+  block(wreck, 0, 2.85, -3.86, 25.0, 3.7, 0.42, 0x2b201b);
+  block(wreck, 0, 1.16, 3.86, 25.0, 0.24, 0.26, 0x3b2a20);
+  // 船首（-x）：尖首、斜桅与黄金漩涡徽记
+  block(wreck, -13.3, 2.05, 0, 3.4, 1.9, 5.2, 0x241b17).rotation.y = Math.PI / 4;
+  block(wreck, -12.35, 2.55, 0, 0.36, 3.1, 7.2, 0x33241c); // 船首低隔板
+  const bowsprit = drum(wreck, -16.8, 3.35, 0, 0.2, 0.11, 6.2, 0x2a201d, 8);
+  bowsprit.rotation.z = Math.PI / 2 - 0.32;
+  block(wreck, -13.6, 2.35, 2.2, 1.8, 0.82, 0.18, brass);
+  block(wreck, -13.6, 2.35, -2.2, 1.8, 0.82, 0.18, brass);
+  // 船尾舵楼（+x）：高台、船舵与暖光尾灯
+  block(wreck, 12.6, 2.15, 0, 3.4, 2.3, 7.6, 0x33251e);
+  block(wreck, 12.6, 3.45, -3.65, 3.4, 1.15, 0.28, 0x453125);
+  block(wreck, 14.18, 3.45, 0, 0.28, 1.15, 7.5, 0x453125);
+  drum(wreck, 11.4, 4.05, 0, 0.56, 0.56, 0.14, brass, 12).rotation.z = Math.PI / 2; // 船舵
+  addEmissiveOrb(wreck, 14.1, 4.2, -2.2, 0.24, 0xffd686, 0xd88828, 1.25);
+  addEmissiveOrb(wreck, 14.1, 4.2,  2.2, 0.24, 0xffd686, 0xd88828, 1.25);
+  // 背墙黄铜舷窗（从外到内清晰呼应）
+  for (const px of [-8.8, -1.6, 6.8]) {
+    drum(wreck, px, 3.15, -3.62, 0.68, 0.68, 0.16, brass, 12).rotation.x = Math.PI / 2;
+    addEmissiveOrb(wreck, px, 3.15, -3.56, 0.44, 0xd8ecff, 0x628eb8, 0.68);
   }
-  // 黄金螺旋床柱客床（6.8）
-  block(cabin, -3.4, 0.72, -2.0, 3.2, 0.68, 2.2, 0x6e4434);
-  block(cabin, -3.4, 1.12, -2.0, 2.9, 0.2, 1.9, 0xebe0c6);
-  for (const [bx, bz] of [[-4.85, -3.0], [-1.95, -3.0], [-4.85, -1.0], [-1.95, -1.0]]) {
-    drum(cabin, bx, 1.35, bz, 0.12, 0.14, 2.0, brass, 8);
-  }
-  // 厨房操作台、炉灶与月亮果木桌
-  block(cabin, 3.2, 0.85, -3.0, 4.4, 1.1, 1.6, 0x5c4638);
-  block(cabin, 3.8, 1.46, -3.0, 1.2, 0.12, 1.1, 0x26282e);
-  block(cabin, 2.2, 0.82, 0.8, 2.6, 0.16, 1.6, 0x7c5838);
-  for (const lx of [1.2, 3.2]) block(cabin, lx, 0.54, 0.8, 0.12, 0.64, 1.3, 0x4b3526);
-  addEmissiveOrb(cabin, 2.2, 1.08, 0.8, 0.28, 0xf2f0ff, 0x9ab0e8, 0.95); // 月亮果
-  const cabinGlow = new T.PointLight(0xffcb82, 2.8, 20);
-  cabinGlow.position.set(0, 3.6, 1.2);
-  cabin.add(cabinGlow);
+  // 船体后缘（-z）断裂主桅、后桅与撕裂黑帆（不遮挡面向读者的房间剖面）
+  const mainMast = drum(wreck, -2.2, 6.1, -3.95, 0.3, 0.2, 10.2, 0x2a221f, 8);
+  mainMast.rotation.x = -0.14; mainMast.rotation.z = -0.1;
+  const yard1 = drum(wreck, -2.0, 8.6, -4.15, 0.12, 0.11, 8.4, 0x332824, 6);
+  yard1.rotation.z = Math.PI / 2 - 0.12;
+  const sail1 = block(wreck, -1.2, 6.9, -4.15, 6.8, 3.8, 0.14, 0x14171c);
+  sail1.rotation.set(-0.14, 0.1, -0.1);
+  const mizzen = drum(wreck, 8.8, 4.9, -3.95, 0.2, 0.13, 6.6, 0x2d2420, 8);
+  mizzen.rotation.x = -0.1; mizzen.rotation.z = 0.18;
+  const sail2 = block(wreck, 7.6, 5.4, -4.1, 3.6, 2.2, 0.12, 0x1b1f26);
+  sail2.rotation.set(-0.12, -0.1, 0.14);
 
-  // 中西雪原：坠落的因伽诺克黑帆桨帆船（置于废墟东侧开阔雪原，完全避开残柱）
-  const wreck = cluster(g, -2, 20);
-  wreck.rotation.y = 0.26;
-  const shipBody = new T.Group();
-  shipBody.rotation.z = -0.13;
-  wreck.add(shipBody);
-  // 龙骨、主船体、船尾楼与尖首
-  block(shipBody, 0, 0.55, 0, 13.8, 0.9, 3.6, 0x1c1716);
-  block(shipBody, 0, 1.45, 0, 14.6, 1.15, 4.4, 0x2b221f);
-  block(shipBody, 5.2, 2.55, 0, 4.2, 1.35, 4.2, 0x332722); // 船尾舵楼
-  block(shipBody, -7.8, 1.55, 0, 2.8, 1.3, 2.8, 0x29211d).rotation.y = Math.PI / 4; // 船首
-  const bowsprit = drum(shipBody, -10.5, 2.55, 0, 0.16, 0.09, 4.8, 0x2a201d, 8);
-  bowsprit.rotation.z = Math.PI / 2 - 0.34;
-  // 黄金漩涡船首徽记与舷侧桨孔
-  block(shipBody, -7.9, 1.65, 1.45, 1.5, 0.72, 0.18, brass);
-  block(shipBody, -7.9, 1.65, -1.45, 1.5, 0.72, 0.18, brass);
-  for (const side of [-1, 1]) {
-    block(shipBody, 0, 2.15, side * 2.15, 14.2, 0.35, 0.2, 0x3e2f27); // 护栏
-    for (let k = -4; k <= 4; k++) {
-      block(shipBody, k * 1.35, 1.35, side * 2.25, 0.22, 0.22, 0.14, 0x121010);
-      if (k % 2 === 0) addEmissiveOrb(shipBody, k * 1.35, 1.68, side * 2.26, 0.18, 0xffc66d, 0xd88828, 1.0);
-    }
+  // ——— 内部分隔：左→右 货舱 / 厨房 / 客舱，后侧贯通檀木走廊（z = -3.6..-1.9） ———
+  // 走廊地毯带与暖灯
+  block(wreck, 2.6, 1.09, -2.75, 16.4, 0.06, 1.25, 0x6f4332);
+  for (const lx of [-4.2, 1.4, 5.2]) {
+    addEmissiveOrb(wreck, lx, 3.9, -3.35, 0.18, 0xffd280, 0xd8882a, 1.0);
   }
-  // 客舱暖光窗
-  addEmissiveOrb(shipBody, 5.2, 2.55, 2.16, 0.34, 0xffd284, 0xd98a32, 1.2);
-  addEmissiveOrb(shipBody, 6.4, 2.55, 2.16, 0.28, 0xffc46c, 0xd98a32, 1.1);
-  // 断裂主桅、后桅与撕裂黑帆
-  const mainMast = drum(shipBody, -0.5, 5.2, 0, 0.26, 0.18, 7.6, 0x2a221f, 8);
-  mainMast.rotation.z = -0.18;
-  const yard1 = drum(shipBody, -0.2, 7.0, 0, 0.11, 0.1, 6.2, 0x332824, 6);
-  yard1.rotation.x = Math.PI / 2; yard1.rotation.y = 0.28;
-  const sail1 = block(shipBody, 0.6, 5.1, 0.35, 5.4, 3.8, 0.14, 0x14171c);
-  sail1.rotation.set(0.08, 0.34, -0.16);
-  const sail2 = block(shipBody, 2.2, 3.9, -0.45, 2.8, 2.1, 0.12, 0x1b1f26);
-  sail2.rotation.set(-0.1, 0.22, -0.26);
-  const mizzen = drum(shipBody, 4.6, 4.5, 0, 0.18, 0.12, 4.2, 0x2d2420, 8);
-  mizzen.rotation.z = 0.32;
-  // 散落在雪地上的货箱与木桶
-  for (const [cx, cz, s, col] of [[-5.2, 4.2, 1.1, 0x6b4b30], [-3.8, 4.9, 0.85, 0x583c26], [3.6, 4.4, 1.0, 0x765434], [5.8, 3.4, 0.9, 0x4f3622]]) {
+  // 隔墙 1：货舱 ↔ 厨房（x = -5.6，后侧留走廊开口）
+  block(wreck, -5.6, 2.55, 0.85, 0.34, 3.05, 5.4, 0x483224);
+  // 隔墙 2：厨房 ↔ 客舱（x = +2.8，留通道开口 + 空心黄铜圆形门框）
+  block(wreck, 2.8, 2.55, 1.95, 0.34, 3.05, 3.2, 0x483224);
+  block(wreck, 2.8, 2.55, -1.75, 0.34, 3.05, 0.55, 0x483224);
+  const roundDoor = new T.Mesh(new T.TorusGeometry(0.86, 0.11, 10, 20), new T.MeshStandardMaterial({ color: brass, metalness: 0.65, roughness: 0.32 }));
+  roundDoor.rotation.y = Math.PI / 2;
+  roundDoor.position.set(2.8, 2.15, -0.55);
+  wreck.add(roundDoor);
+  // 隔墙 3：客舱 ↔ 舵楼（x = +10.8）
+  block(wreck, 10.8, 2.55, 0, 0.34, 3.05, 7.2, 0x483224);
+
+  // 房间 1：船首货舱（x = -12.0 .. -5.8）
+  for (const [bx, bz, s, col] of [[-10.4, -0.8, 1.3, 0x6b4b30], [-9.2, 0.6, 1.05, 0x583c26], [-7.6, -1.2, 1.15, 0x765434]]) {
+    block(wreck, bx, 1.07 + s * 0.46, bz, s, s * 0.92, s * 0.95, col).rotation.y = 0.14;
+  }
+  drum(wreck, -10.0, 1.56, 1.8, 0.48, 0.48, 1.02, 0x4e3726, 10);
+  drum(wreck, -8.8, 1.56, 2.1, 0.44, 0.44, 1.02, 0x5b402c, 10);
+
+  // 房间 2：厨房（x = -5.4 .. +2.6）
+  block(wreck, -2.5, 1.62, -1.2, 4.6, 1.12, 1.35, 0x5c4638); // 操作台
+  block(wreck, -3.9, 2.24, -1.2, 1.25, 0.14, 1.05, 0x26282e); // 铁炉灶
+  drum(wreck, -1.4, 2.38, -1.25, 0.28, 0.28, 0.42, brass, 10); // 铜锅
+  block(wreck, -0.8, 1.60, 1.55, 2.8, 0.16, 1.65, 0x7c5838); // 木餐桌
+  for (const lx of [-1.85, 0.25]) block(wreck, lx, 1.32, 1.55, 0.12, 0.56, 1.35, 0x4b3526);
+  addEmissiveOrb(wreck, -0.8, 1.86, 1.55, 0.26, 0xf2f0ff, 0x9ab0e8, 0.95); // 月亮果
+  // 厨房角落：巨大的夏塔克鸟蛋（6.7 原著）
+  const egg = new T.Mesh(new T.SphereGeometry(0.68, 16, 14), new T.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.45 }));
+  egg.scale.set(0.86, 1.26, 0.86);
+  egg.position.set(1.55, 1.86, -0.65);
+  wreck.add(egg);
+
+  // 房间 3：客舱（x = +3.0 .. +10.6）—— 黄金螺旋床柱大床 + 灰色火山岩小雕像
+  block(wreck, 6.2, 1.10, 1.25, 4.2, 0.06, 3.0, 0x6c3e32); // 客舱地毯
+  block(wreck, 8.2, 1.44, -0.1, 3.2, 0.72, 2.25, 0x6e4434); // 床架
+  block(wreck, 8.2, 1.86, -0.1, 2.9, 0.22, 1.95, 0xebe0c6); // 米白床褥
+  for (const [bx, bz] of [[6.75, -1.12], [9.65, -1.12], [6.75, 0.92], [9.65, 0.92]]) {
+    drum(wreck, bx, 2.15, bz, 0.11, 0.13, 2.15, brass, 8); // 黄金螺旋床柱
+  }
+  block(wreck, 5.65, 1.38, -0.85, 0.95, 0.68, 0.8, 0x5c3f2e); // 床边矮柜
+  drum(wreck, 5.65, 1.94, -0.85, 0.16, 0.22, 0.48, 0x727880, 8); // 灰色火山岩雕像
+
+  // 室内暖光（货舱微灯 + 厨房主灯 + 客舱暖灯）
+  const holdGlow = new T.PointLight(0xffb86c, 1.6, 12);
+  holdGlow.position.set(-8.8, 3.2, 1.0);
+  wreck.add(holdGlow);
+  const galleyGlow = new T.PointLight(0xffcb82, 3.0, 18);
+  galleyGlow.position.set(-1.4, 3.8, 1.2);
+  wreck.add(galleyGlow);
+  const cabinGlow = new T.PointLight(0xffc074, 3.0, 18);
+  cabinGlow.position.set(6.8, 3.8, 1.2);
+  wreck.add(cabinGlow);
+
+  // 散落在雪地前方的货箱与木桶（留出观察室内剖面的通道）
+  for (const [cx, cz, s, col] of [[-11.8, 6.2, 1.05, 0x6b4b30], [-9.8, 6.9, 0.82, 0x583c26], [8.8, 6.4, 0.95, 0x765434], [11.2, 5.8, 0.88, 0x4f3622]]) {
     block(wreck, cx, s * 0.45, cz, s, s * 0.9, s * 0.95, col).rotation.y = rand() * 0.9;
   }
-  drum(wreck, -1.8, 0.48, 4.2, 0.42, 0.42, 0.96, 0x4e3726, 10);
-  drum(wreck, -0.8, 0.42, 4.8, 0.38, 0.38, 0.84, 0x5b402c, 10);
+  drum(wreck, -8.2, 0.46, 6.3, 0.40, 0.40, 0.92, 0x4e3726, 10);
+  drum(wreck, 7.2, 0.42, 6.9, 0.36, 0.36, 0.84, 0x5b402c, 10);
 
   // 东部北方海面：层叠六棱玄武岩柱林与终极深渊黑洞（6.9）
   for (let i = 0; i < 36; i++) {
@@ -2788,38 +2825,7 @@ function buildHarvard() {
     block(westHall, 3.85, 5.0, wz, 0.1, 1.4, 1.2, 0xd2e2ec);
   }
 
-  // 东南：死灵书地下修复室剖面（高安保气密门 + 中央玻璃展柜与发光古书 + 符文阵 + 实验台 + 监控探头）
-  const lab = cluster(g, 15, 10);
-  block(lab, 0, 0.22, 0, 20.0, 0.42, 16.5, 0x3b4048); // 金属混泥土地面
-  block(lab, 0, 3.1, -8.0, 20.0, 5.8, 0.55, 0x525862);
-  block(lab, -9.8, 3.1, 0, 0.55, 5.8, 16.0, 0x4b515c);
-  // 重型气密防爆门与状态灯
-  block(lab, -9.45, 2.1, -3.5, 0.28, 3.6, 2.8, 0x76808a);
-  addEmissiveOrb(lab, -9.3, 4.25, -3.5, 0.22, 0xff5a4e, 0xd42820, 1.25);
-  // 地面微光防卫符文圆环
-  addGlowRing(lab, 0.8, 0.46, 0.2, 3.8, 0.06, 0xf2c86c, 0xa87620, 0.78);
-  addGlowRing(lab, 0.8, 0.47, 0.2, 2.7, 0.04, 0x7ad0e6, 0x266882, 0.65);
-  // 中央玻璃防弹展柜 + 死灵书底座
-  block(lab, 0.8, 1.15, 0.2, 2.6, 1.4, 2.2, 0x262a30);
-  const glassMat = new T.MeshStandardMaterial({
-    color: 0xb8e4f0, transparent: true, opacity: 0.34, roughness: 0.1, metalness: 0.1,
-  });
-  const glassBox = new T.Mesh(new T.BoxGeometry(2.3, 1.65, 1.9), glassMat);
-  glassBox.position.set(0.8, 2.65, 0.2);
-  lab.add(glassBox);
-  block(lab, 0.8, 2.02, 0.2, 1.15, 0.26, 0.85, 0x3b241c); // 深褐皮装死灵书
-  addEmissiveOrb(lab, 0.8, 2.35, 0.2, 0.35, 0xffe49c, 0xd49630, 0.9);
-  const labGlow = new T.PointLight(0xffd888, 2.4, 18);
-  labGlow.position.set(0.8, 4.2, 0.2);
-  lab.add(labGlow);
-  // 钢制修复工作台、档案箱架与双角监控探头
-  block(lab, 5.8, 0.92, -4.8, 5.6, 1.2, 2.2, 0x626b74);
-  block(lab, 5.8, 1.6, -4.8, 1.6, 0.1, 1.0, 0xf2ead6);
-  block(lab, -4.2, 2.2, -6.9, 5.2, 3.8, 1.2, 0x3e444c);
-  for (const [cx, cz] of [[-9.1, 6.2], [8.8, -7.2]]) {
-    block(lab, cx, 5.2, cz, 0.55, 0.35, 0.72, 0x1e2228);
-    addEmissiveOrb(lab, cx, 5.15, cz + (cz > 0 ? -0.36 : 0.36), 0.08, 0xff4238, 0xc81818, 1.2);
-  }
+  buildHarvardRooms(g);
 
   // 哈佛庭院秋色枫树与橡树（严格避开图书馆、邻楼、修复室）
   for (let i = 0; i < 34; i++) {
@@ -2827,7 +2833,7 @@ function buildHarvard() {
     const tz = -22 + rand() * 44;
     if (tx > -24 && tx < 4 && tz > -20 && tz < 1) continue;
     if (tx > -33 && tx < -22 && tz > -5 && tz < 11) continue;
-    if (tx > 3 && tx < 27 && tz > 0 && tz < 20) continue;
+    if (tx > 3 && tx < 27 && tz > -21 && tz < 20) continue;
     if (Math.abs(tx + 10) < 2.8 && tz > -1) continue;
     if (Math.abs(tz - 10) < 2.6 && tx > -30 && tx < 4) continue;
     tree(g, tx, tz, 0.9 + rand() * 0.65, i % 2 === 0);

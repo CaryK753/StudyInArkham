@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const output = process.argv[2] && path.resolve(process.argv[2]);
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const sandbox = {console, fetch: async file => ({ok:true, text:async () => read(file.split('?')[0])})};
+const sandbox = {console, location:{hostname:'export.invalid'}, fetch: async file => ({ok:true, text:async () => read(file.split('?')[0])})};
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 for (const [, file] of read('index.html').matchAll(/<script src="(js\/[^"?]+\.js)/g)) {

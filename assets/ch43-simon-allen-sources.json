@@ -1,0 +1,173 @@
+[
+  {
+    "asset": "assets/sprites/allen-student.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-fd5ba6d1-5808-41ce-b17f-8e3d25e861c9.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/simon-small-serpent.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-22ea4767-88ed-4317-89b8-e31183563f64.png",
+    "size": [
+      1400,
+      933
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/simon-human-teen.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8872606c-30da-4d12-a7fd-01ea02e22f5f.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/shao-simon-wrist.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-6629f450-34ac-46b1-a2b1-8b6f4ce7f184.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/shao-simon-robe.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c985c7c6-e869-4720-b7d8-28d28e122482.png",
+    "size": [
+      885,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/bg/bg-st-mary-window.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-3ce6dd5a-3e13-4420-b041-9030726346c4.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/cg/cg-4-jensen-cult-trio.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-71af4b58-6177-4983-971a-f7e234d8fbae.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/cg/cg-4-pickman-hotel-purple.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-453fc1fe-4c74-436c-b5e2-1826191b6241.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/cg/cg-4-hotel-hypergeometry.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-256a1afc-8604-416c-9b97-e01db9d56463.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/cg/cg-4-jensen-attic-oberon.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-f89bf0cc-b9cf-4634-b5fe-7112f38889d7.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/cg/cg-4-vicena-purple-eyes.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0cd2ae3b-6b1e-42f1-96cc-e1045fafadbd.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/props/prop-witch-ritual-bowl.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8a5b92e9-e255-4d69-93f4-60fc964f9c1c.png",
+    "size": [
+      1000,
+      667
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/cg/cg-6-simon-gentle-touch.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-6bb0c224-3478-4595-8e2a-ac22972193fa.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/sprites/simon-serpent-buds.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-807a820e-e8ad-48a1-aa78-c3cadef32812.png",
+    "size": [
+      1400,
+      933
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/shao-simon-wrist-buds.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-165a5f05-212e-4f78-88b8-8ef5ddd86999.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/bg/bg-witch-attic.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4bd8cbbf-1965-4570-b306-500231d17597.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/cg/cg-4-jensen-window.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-3d981523-5a53-4ee7-970e-738549667039.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/sprites/simon-human-oldsign.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0f535eb0-af1d-45c7-91e2-af11ca7a9ec1.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/shao-simon-shoulder.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-7919a299-f74e-409d-916b-9318845ec6e0.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  }
+]

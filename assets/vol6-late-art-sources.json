@@ -1,0 +1,122 @@
+{
+  "tool": "built-in imagegen",
+  "assets": [
+    {
+      "asset": "assets/sprites/juno-conservator.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-183d632b-82b5-4a11-8c09-9d666da0e88b.png",
+      "kind": "sprite",
+      "size": [
+        932,
+        1400
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-chicago-spanish-restaurant.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-5d4e2d17-2322-4319-8ebd-f2dd4dcd47b7.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-harvard-secure-vault.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-e0b9fefd-b259-4bf4-8b09-623443393f20.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-harvard-conservation-room.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8f3bffcc-3eed-432a-a75a-6851dfe61576.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-aspinwall-law-lobby.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ee3e2ad1-5e1f-4e81-94a0-a84846262f86.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-beihuang-dorm-night.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-43704c60-c75c-416c-beb3-f98482770c10.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-dreamlands-abyss-sea.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-bdd6416c-e756-4e55-9a17-13cee2c85252.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-chicago-restaurant-washroom.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-5a6c68ec-7f63-4472-b672-ce7f71b7661d.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/bg/bg-widener-library-front.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ba898775-49a2-471a-bc46-4a151600bd38.png",
+      "kind": "bg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/props/prop-bookbinding-tools.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-a32fd6ef-9b35-48bb-bd16-cf32f6637f51.png",
+      "kind": "prop",
+      "size": [
+        1000,
+        667
+      ]
+    },
+    {
+      "asset": "assets/cg/cg-6-apples-empty-ward.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-f0aa1875-7828-4c51-971f-4f49a5bd26b9.png",
+      "kind": "cg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/cg/cg-6-nightgaunt-chase.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ac3a26e9-56d2-4727-bd21-0afbc7044268.png",
+      "kind": "cg",
+      "size": [
+        1440,
+        810
+      ]
+    },
+    {
+      "asset": "assets/props/prop-harvard-restored-book.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-9020ddbf-9f91-499f-a45c-e94d00a7f308.png",
+      "kind": "prop",
+      "size": [
+        1000,
+        667
+      ]
+    }
+  ]
+}

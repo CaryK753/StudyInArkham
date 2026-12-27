@@ -1,13 +1,13 @@
-import { storyPawn, settlePawn } from './pawn-states.js?v=20270102a';
+import { storyPawn, settlePawn } from './pawn-states.js?v=20270102simon';
 import { districtSlot } from './district-rooms.js?v=20261227o';
 import { roomSlot } from './open-rooms.js?v=20261227o';
 /**
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270102e';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270102d';
-import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270101z';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270102ship3';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270102ship3';
+import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270102simon';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
@@ -1024,6 +1024,7 @@ class VolumeAtlas {
         this.scene.add(this.activeGroup);
       }
 
+      for (const prop of this.activeGroup.userData.festivalProps || []) prop.visible=stop.sceneState !== 'aftermath';
       this.currentRegion = nextRegion;
       this.currentInterior = nextInterior;
       this.updateVoidSkirt();

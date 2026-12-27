@@ -65,7 +65,7 @@ export const PAWN_DESIGNS = {
   邵母:   { body: 0x9f4b44, accent: 0xefe3cb, hair: 0x2c201b, skin: 0xebd3ba, scale: 1.0,  width: 0.96, trait: 'bun' },
   空乘:   { body: 0x35697c, accent: 0xd9a84e, hair: 0x2b2420, skin: 0xebd6bd, scale: 1.02, width: 0.92, trait: 'cap' },
   家长:   { body: 0x8f5642, accent: 0xd9c7a6, hair: 0x2a2320, skin: 0xe2c6a6, scale: 1.04, width: 1.06 },
-  艾伦:   { body: 0x2e7564, accent: 0xe0b96a, hair: 0x4b3526, skin: 0xe9cfaf, scale: 1.08, width: 1.02 },
+  艾伦:   { body: 0x303f54, accent: 0xb9c7d1, hair: 0x796353, skin: 0xf0d4c8, scale: 1.08, width: 1.02 },
   卡特:   { body: 0x7c3a54, accent: 0xe6d5b8, hair: 0x2b1f1e, skin: 0xebd6c0, scale: 1.02, width: 0.95, trait: 'bun' },
   阿米蒂奇: { body: 0x5c3728, accent: 0xc8a468, hair: 0xd6d2c7, skin: 0xe2c9ae, scale: 1.1, width: 1.06, trait: 'spectacles' },
   威尔女士: { body: 0x4d3458, accent: 0xc8a062, hair: 0x1c181e, skin: 0xeee0d0, scale: 1.04, width: 0.94, trait: 'witch_brim' },
@@ -80,7 +80,7 @@ export const PAWN_DESIGNS = {
   道格拉斯:{ body: 0x38464d, accent: 0xc9a86c, hair: 0x9a968e, skin: 0xe0c4a6, scale: 1.08, width: 1.08, trait: 'spectacles' },
   奥萝拉: { body: 0x2c5c4b, accent: 0xe0bc6e, hair: 0x8f5932, skin: 0xf2e1ce, scale: 1.01, width: 0.92, trait: 'bun' },
   李华:   { body: 0x2c3844, accent: 0xd0a252, hair: 0x1b1e22, skin: 0xe5caab, scale: 1.10, width: 1.02, trait: 'spectacles' },
-  西蒙:   { body: 0x3b4450, accent: 0xd9a84e, hair: 0x1a1e24, skin: 0xebd3b3, scale: 1.05, width: 0.98, trait: 'elder_sign' },
+  西蒙:   { body: 0x404449, accent: 0xdedbd2, hair: 0x322c29, skin: 0xe7d4c8, scale: 0.94, width: 0.86 },
 };
 
 /**

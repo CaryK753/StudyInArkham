@@ -110,6 +110,7 @@ window.STORY_CHAPTERS_VOL5 = [
       ['进入视野的是各种各样被白布蒙着的物体', { bg: 'shen_studio', bgm: 'cafe_autumn', location: '沈山工作室 · 雕塑之间' }],
       ['拿起一旁凉凉的玻璃镇纸', { prop: 'butterflyWeight', bgm: 'enchanted_valley', sfx: 'chimes' }],
       ['沈山嘟囔着，把镇纸放回了架子', { prop: null, bgm: 'cafe_autumn' }],
+      ['咦？还有什么东西在发光吗？', { effect: 'omen', sfx: 'colour_shimmer' }],
       ['已经快七点了，没想到和沈山聊了这么久', { bg: 'jianghai_infected_grass', bgm: 'colorless_aura', sfx: 'colour_shimmer', location: '江海西区 · 暮色草丛', transition: true }],
       ['“您不要紧吧？”', { bgm: 'shanghai_afternoon' }],
     ],

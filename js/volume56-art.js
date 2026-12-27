@@ -110,9 +110,9 @@ window.expandedArtForm=(id,key,n)=>{
     if(key==='6.8') return n>=2601 && n<10488 ? 'memory_shirt' : 'dream_robe';
     if(key==='6.9' && n<8712) return 'dream_flight';
     if(key==='6.9' && n>=10056) return 'memory_shirt';
-    if(key==='6.10' && n>=1400 && n<2800) return 'seed_repair';
-    if(key==='6.11' && n<2200) return 'seed_repair';
-    if(['6.13','6.interlude104'].includes(key)) return 'seed_repair';
+    if(key==='6.10' && n>=1400 && n<2800) return 'default';
+    if(key==='6.11' && n<2200) return 'default';
+    if(['6.13','6.interlude104'].includes(key)) return 'default';
   }
   if(id==='joshua' && key==='6.12' && n<3347) return 'cassock';
   return vol56PriorForm?.(id,key,n);
@@ -144,6 +144,7 @@ window.expandedArtPage=page=>{
     if(text.includes('带着邵杨走出房间')) {page.bg='wardHall';page.location='圣玛丽 · 副楼走廊';}
     if(text.includes('奥萝拉.阿斯平沃尔交还的死灵书就放在那里')) show('prop','necronomicon');
   }
+  if(key==='6.11' && text.includes('打开盒子，里面是条做工精美的挂坠')) show('prop','elderSign');
   if(key==='6.13' && text.includes('一边阿斯平沃尔小姐的手里出现了死灵书')) show('prop','necronomicon');
   if(key==='6.interlude104' && text.includes('—芝加哥，某小巷—')) {page.bg='southAlley';page.location='芝加哥 · 夜色小巷';}
   if(key==='6.14' && text.includes('他的余光扫到了一本厚厚的书——《怪物之锤》')) show('prop','bestiary');
@@ -154,6 +155,12 @@ window.expandedArtPage=page=>{
   if(key==='6.13' && n<=370 && page.speaker==='charlie') page.remote=true;
   if(key==='6.10' && n===368) page.speaker='star_seed';
   if(key==='6.10' && text.includes('蓝墨水一般的液体')) show('prop','primalWater');
+  // 第六卷星种邵统一署名为 西蒙·道尔（无双引号），头像使用邵杨寻常默认头像
+  if(key.startsWith('6.') && page.speaker==='star_seed') {
+    page.speakerLabel='西蒙·道尔';
+    page.avatarSpeaker='shao_yang';
+    page.avatarForm='default';
+  }
 };
 const vol56PriorBlocking=window.expandedArtBlocking;
 window.expandedArtBlocking=pages=>{
@@ -163,6 +170,11 @@ window.expandedArtBlocking=pages=>{
     for(const a of p.actors) a.form=window.expandedArtForm(a.id,p.chapterId,p.offset)||a.form;
     if(p.speaker==='shao_yang') p.speakerForm=window.expandedArtForm('shao_yang',p.chapterId,p.offset)||'default';
     if(p.speaker==='ulthar_cat') p.speakerForm='default';
+    if(p.speaker==='star_seed') {
+      p.speakerLabel='西蒙·道尔';
+      p.avatarSpeaker='shao_yang';
+      p.avatarForm='default';
+    }
     if(p.feature==='shantak' && !p.cutaway && !p.prop) {
       p.actors=[{id:'shantak',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
@@ -170,7 +182,7 @@ window.expandedArtBlocking=pages=>{
       p.actors=[{id:p.speaker,form:window.expandedArtForm(p.speaker,p.chapterId,p.offset)||'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
     if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && p.speaker==='star_seed' && ['6.10','6.13','6.interlude104'].includes(p.chapterId)) {
-      p.actors=[{id:'shao_yang',form:'seed_repair',x:0,active:true,emotion:'neutral'}];p.shot=null;
+      p.actors=[{id:'shao_yang',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
   }
   return pages;

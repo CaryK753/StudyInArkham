@@ -1179,7 +1179,7 @@ class VNEngine {
     }
 
     const isRemoteSpeaker = Boolean(node.remote || node.phoneCall);
-    const stageSpeakerId = node.speaker === 'yith_shao' && node.actors.some(actor => actor.id === 'shao_yang')
+    const stageSpeakerId = (node.speaker === 'yith_shao' || node.speaker === 'star_seed') && node.actors.some(actor => actor.id === 'shao_yang')
       ? 'shao_yang'
       : node.speaker;
     const visibleActors = this.cinemaActive
@@ -1192,7 +1192,9 @@ class VNEngine {
     this.$speakerTag.classList.toggle('narrator', !speaker);
     this.$dialogueShell.dataset.line = node.thought ? 'thought' : node.dialogue ? 'speech' : 'narration';
     const offscreen = hiddenStage || isRemoteSpeaker || !visibleActors.some(actor => actor.id === stageSpeakerId);
-    const portrait = this.avatar.show(node.dialogue && speaker && offscreen && !this.transmissionActive ? node.speaker : null, node.emotion, label, node.speakerForm);
+    const avatarId = node.avatarSpeaker || node.speaker;
+    const avatarForm = node.avatarForm || node.speakerForm;
+    const portrait = this.avatar.show(node.dialogue && speaker && offscreen && !this.transmissionActive ? avatarId : null, node.emotion, label, avatarForm);
     if (speaker) {
       this.$speakerName.textContent = label;
       this.$speakerDot.style.background = speaker.color;
@@ -1324,9 +1326,9 @@ class VNEngine {
   fitDialogueBox(text) {
     if (!this.$dialogueBox || !this.$text) return;
     const isMobile = window.innerWidth <= 760;
-    const baseH = isMobile ? 132 : 148;
+    const baseH = isMobile ? 48 : 52;
     const maxH = Math.min(Math.round(window.innerHeight * 0.46), isMobile ? 340 : 380);
-    // 用完整文本离屏预估高度：常规文本严格保持基准高度，仅在超出时临时增高且不逐字抖动
+    // 完整文本一次性预估高度，兼顾头像；短句不留大块空白，逐字显示期间不改变高度。
     const boxCs = getComputedStyle(this.$dialogueBox);
     const padY = (parseFloat(boxCs.paddingTop) || 0) + (parseFloat(boxCs.paddingBottom) || 0);
     const borderY = (parseFloat(boxCs.borderTopWidth) || 0) + (parseFloat(boxCs.borderBottomWidth) || 0);
@@ -1346,10 +1348,10 @@ class VNEngine {
     m.style.lineHeight = textCs.lineHeight;
     m.textContent = text;
     const contentH = m.getBoundingClientRect().height;
-    const availH = baseH - padY - borderY;
-    const targetH = contentH <= availH
-      ? baseH
-      : Math.min(maxH, Math.ceil(contentH + padY + borderY + 6));
+    const avatar = document.getElementById('dialogue-avatar');
+    const avatarH = avatar && !avatar.hidden ? avatar.getBoundingClientRect().height : 0;
+    const targetH = Math.min(maxH, Math.max(baseH, Math.ceil(Math.max(contentH, avatarH) + padY + borderY + 6)));
+    this.$dialogueBox.style.minHeight = `${targetH}px`;
     this.$dialogueBox.style.height = `${targetH}px`;
     this.$text.style.maxHeight = `${Math.max(60, targetH - padY - borderY)}px`;
   }

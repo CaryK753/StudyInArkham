@@ -52,7 +52,7 @@ window.STORY_CHAPTERS_VOL4 = [
     id: '4.4', name: '初醒白垩纪', title: '4.4 · 初醒白垩纪',
     stage: { bg: 'yith_chamber', bgm: 'echoes_of_time', sfx: 'yith_swap', location: '白垩纪 · 纳克特交换室' },
     cues: [
-      ['—纳克特，白垩纪—', { bg: 'pnakotus_library', bgm: 'echoes_of_time', cutaway: 'yithConclave', location: '白垩纪 · 纳克特', transition: true }],
+      ['—纳克特，白垩纪—', { bg: 'pnakotus_library', bgm: 'echoes_of_time', cutaway: 'yithConclave', effect: 'arcane', sfx: 'yith_swap', location: '白垩纪 · 纳克特', transition: true }],
       ['—阿卡姆，3月10日—', { bg: 'dorm', bgm: 'dark_archive', cutaway: null, location: '阿卡姆 · 3月10日', transition: true }],
     ],
     key: 'cretaceous', serial: 49,
@@ -305,9 +305,9 @@ window.STORY_CHAPTERS_VOL4 = [
     id: '4.27', name: '风吹澳洲', title: '4.27 · 风吹澳洲',
     stage: { bg: 'yith_chamber', bgm: 'cosmic_dread', location: '白垩纪 · 医院' },
     cues: [
-      ['—澳大利亚，1935—', { bg: 'australia_1935', bgm: 'lost_frontier', location: '澳大利亚 · 1935', transition: true }],
+      ['—澳大利亚，1935—', { bg: 'australia_1935', bgm: 'lost_frontier', effect: 'echo', effectSpan: { id: 'v4_27_australia', effect: 'echo' }, location: '澳大利亚 · 1935', transition: true }],
       ['“外来者，你现在正在阅读这段文字。”', { bgm: 'dark_archive', sfx: 'page', prop: 'yithTablet' }],
-      ['—纳克特，白垩纪—', { prop: null, bg: 'yith_chamber', bgm: 'echoes_of_time', sfx: 'chimes', location: '白垩纪 · 新生水箱', transition: true }],
+      ['—纳克特，白垩纪—', { prop: null, bg: 'yith_chamber', bgm: 'echoes_of_time', effectSpan: null, effect: null, sfx: 'chimes', location: '白垩纪 · 新生水箱', transition: true }],
     ],
     key: 'cretaceous', serial: 74,
   },
@@ -316,7 +316,7 @@ window.STORY_CHAPTERS_VOL4 = [
     stage: { bg: 'yith_chamber', bgm: 'dark_archive', location: '白垩纪 · 审讯与派遣' },
     cues: [
       ['说到苍州邵家', { bg: 'ancient_yan_shao', bgm: 'shenyang', location: '古代炎国 · 苍州邵家', transition: true }],
-      ['“我会回来的，这是约定。”', { bg: 'cangshan_temple', bgm: 'gymnopedie_no1', location: '古代炎国 · 苍山夜星' }],
+      ['“我会回来的，这是约定。”', { bg: 'cangshan_temple', bgm: 'gymnopedie_no1', effect: 'arcane', sfx: 'chimes', location: '古代炎国 · 苍山夜星' }],
       ['“我接受处罚，只是我有个请求', { bg: 'yith_chamber', bgm: 'echoes_of_time', sfx: 'yith_swap', location: '白垩纪 · 纳克特', transition: true }],
       ['“我回来了。”', { bg: 'campus', bgm: 'prelude_in_c', location: '阿卡姆 · 归来', transition: true }],
     ],
