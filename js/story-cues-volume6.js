@@ -2,8 +2,9 @@
 window.STORY_CHAPTERS_VOL6 = [
   {
     id: '6.1', name: '猫与南极', title: '6.1 · 猫与南极',
-    stage: { bg: 'campus_summer', bgm: 'cafe_autumn', location: '新学期 · 密大校门外', cast: ['shao_yang'] },
+    stage: { bg: 'road_town', bgm: 'cafe_autumn', sfx: 'train', location: '阿卡姆车站 · 阴凉处', cast: ['shao_yang'] },
     cues: [
+      ['猫歪着头看着邵杨，叫了一声喵', { sfx: 'cat' }],
       ['“阿卡姆，我回来了。”', { bg: 'campus_summer', bgm: 'mystery_campus', location: '密大 · 初秋校园', sfx: 'birds', cast: ['shao_yang'] }],
       ['图书馆前的巡逻犬还是一如既往地好脾气', { bg: 'campus', bgm: 'field_notes', location: '奥恩图书馆 · 前坪草地', cast: ['shao_yang'] }],
       ['敲响了门。', { bg: 'geology', bgm: 'warm_dorm', sfx: 'knock', location: '地质学系 · 戴尔办公室', transition: true, cast: ['shao_yang', 'dyer'] }],
@@ -276,7 +277,7 @@ window.STORY_CHAPTERS_VOL6 = [
       ['今天，为了完成古代文献课的任务，他来到了图书馆。', { bg: 'library', bgm: 'reading_room', location: '奥恩图书馆 · 古籍区', transition: true, cast: ['shao_yang'] }],
       ['“the star seed…星之种？”', { bgm: 'cosmic_dread', effect: 'omen', sfx: 'page' }],
       ['坐在密斯卡托尼克河的河畔', { bg: 'arkham_gate', bgm: 'shadowlands_horizon', effect: null, location: '密斯卡托尼克河畔', transition: true, cast: ['shao_yang'] }],
-      ['“去阿卡姆车站看看吧…”', { bg: 'jianghai_station_summer', bgm: 'echoes_of_time', location: '阿卡姆车站 · 夕阳', transition: true, cast: ['shao_yang'] }],
+      ['“去阿卡姆车站看看吧…”', { bg: 'road_town', bgm: 'echoes_of_time', location: '阿卡姆车站 · 夕阳', transition: true, cast: ['shao_yang'] }],
       ['他举起报纸，透过洞口看去', { sfx: 'page', effect: 'echo' }],
       ['“快醒醒，笨蛋邵杨！”', { bgm: 'clash_defiant', effect: 'shock', sfx: 'chimes', cast: ['shao_yang', 'ulthar_cat'] }],
       ['世界碎裂成了色块', { bgm: 'echoes_of_time', sfx: 'mind_surge', effect: 'shock', effectSpan: { id: 'v6_14_sunset', effect: 'arcane' }, location: '幻视 · 碎裂的夕阳' }],

@@ -169,8 +169,16 @@
 #dialogue-text {white-space:pre-line}
 #dialogue-footer {margin-top:5px;padding-top:5px}
 @media (max-width:760px) {
+  #dialogue-box {min-height:108px}
   #title-screen .title-actions {width:100%}
   #title-screen .title-actions button {flex:auto}
   #title-screen .title-sheet {gap:6px}
   .shelf:has(#sections:not([hidden])) {scroll-snap-type:none}
+}
+@media (max-width:760px) and (orientation:portrait) {
+  #dialogue-shell {inset-inline:8px; bottom:0}
+  #dialogue-box {
+    min-height:clamp(148px, 20dvh, 188px);
+    padding:12px 16px max(22px, env(safe-area-inset-bottom)) !important;
+  }
 }

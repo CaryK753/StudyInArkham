@@ -196,8 +196,11 @@ class Live2DSpriteActor {
     // 计算绘制尺寸（立绘贴近舞台底边）
     const aspect = activeImg.naturalWidth / activeImg.naturalHeight;
     // 共用舞台标尺。换人、独白和同伴进出均不改变画幅。
-    const portrait = stageW < 620 && stageH > stageW;
-    const frame = Math.min(stageH * 0.86, stageW * (portrait ? 0.975 : 0.64)) * zoom;
+    const portrait = stageW <= 760 && stageH > stageW;
+    const frame = Math.min(
+      stageH * (portrait ? 0.80 : 0.86),
+      stageW * (portrait ? (slots > 1 ? 1.04 : 1.24) : 0.64)
+    ) * zoom;
     const bodyH = frame * (formMeta?.scale ?? this.meta.scale);
     const build = formMeta?.build ?? this.meta.build;
     const maxWidth = stageW * (slots > 1 ? 1.06 / slots : .91);
@@ -206,11 +209,15 @@ class Live2DSpriteActor {
 
     const centerX = stageW * 0.5 + this.currentX * (stageW * 0.5);
     const cameraAnchor = stageH * 0.23;
-    const baseline = portrait
-      ? Math.min(1.02, 0.30 + frame / stageH)
-      : 1 + (formMeta?.offsetY ?? this.meta.offsetY ?? 0.03);
+    const baseline = 1 + (formMeta?.offsetY ?? this.meta.offsetY ?? 0.03);
+    const portraitBoxH = Math.min(188, Math.max(148, stageH * 0.20));
+    const liveBox = portrait ? document.getElementById('dialogue-box') : null;
+    const liveBoxTop = liveBox && liveBox.offsetParent ? liveBox.getBoundingClientRect().top : 0;
+    const creatureFloor = portrait
+      ? (liveBoxTop > stageH * 0.45 ? liveBoxTop - 2 : stageH - portraitBoxH - 12)
+      : stageH * 0.81;
     const baseY = formMeta?.creature && !formMeta?.alignBaseline
-      ? Math.min(stageH * .81, Math.max(baseH + stageH * .05, stageH * .73))
+      ? Math.min(creatureFloor, Math.max(baseH + stageH * .05, portrait ? creatureFloor : stageH * .73))
       : cameraAnchor + (stageH * baseline - cameraAnchor) * zoom;
     const chestWeight = (y) => Math.pow(Math.max(0, 1 - Math.abs(y - 0.43) / 0.19), 2);
     const breathPixels = Math.min(0.65, baseH * p.breathAmp * 0.32);

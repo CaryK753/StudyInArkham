@@ -72,7 +72,7 @@
   five.stage.bg='boardgame_shop';
   five.cues.find(c=>c[0]==='对话发生在桌游店的房间里')[1].bg='boardgame_shop';
   const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
-  Object.assign(six('6.1').stage,{location:'新学期 · 密大'});
+  Object.assign(six('6.1').stage,{bg:'road_town',location:'阿卡姆车站 · 阴凉处'});
   six('6.1').cues.push(['镜子里是一只圆脸',{cutaway:'tabbyMirror',prop:null}]);
   Object.assign(six('6.2').stage,{bg:'dorm',location:'密大 · 宿舍'});
   six('6.2').cues.push(
