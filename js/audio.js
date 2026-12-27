@@ -331,7 +331,12 @@ class AudioManager {
     this.muted = savedMuted;
     this.effectsMuted = false;
     this.activeCue = null;
+    this._lastCue = null;
+    this.activeBufferSource = null;
     this.layeredCues = new Set();
+    this.layeredBufferSources = new Set();
+    this.activeSfxFinish = null;
+    this.sfxGen = 0;
     this.currentKey = null;
     this.currentAudio = null;
     this.fadeTimer = null;
@@ -341,7 +346,41 @@ class AudioManager {
     this.userUnlocked = false;
     this.preloadedAudio = new Set();
     this.blobUrls = new Map();
+    this.buffers = new Map();
+    this.bufferPromises = new Map();
     this.inflightAudio = new Map();
+  }
+
+  getBuffer(url, fallbackUrl = null) {
+    if (!url || !this.ctx) return Promise.resolve(null);
+    const cacheKey = fallbackUrl || url;
+    if (this.buffers.has(cacheKey)) return Promise.resolve(this.buffers.get(cacheKey));
+    if (this.bufferPromises.has(cacheKey)) return this.bufferPromises.get(cacheKey);
+    const task = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .catch((err) => {
+        if (fallbackUrl && fallbackUrl !== url) {
+          return fetch(fallbackUrl).then((res) => {
+            if (!res.ok) throw err;
+            return res.arrayBuffer();
+          });
+        }
+        throw err;
+      })
+      .then((arr) => this.ctx.decodeAudioData(arr))
+      .then((buf) => {
+        this.buffers.set(cacheKey, buf);
+        return buf;
+      })
+      .catch(() => null)
+      .finally(() => {
+        this.bufferPromises.delete(cacheKey);
+      });
+    this.bufferPromises.set(cacheKey, task);
+    return task;
   }
 
   resolveSrc(src) {
@@ -561,24 +600,108 @@ class AudioManager {
   }
 
   stopSFX() {
+    this.sfxGen++;
     this.activeCue?.pause();
     this.activeCue = null;
+    this._lastCue = null;
+    if (this.activeBufferSource) {
+      try { this.activeBufferSource.stop(); } catch { /* ignore */ }
+      this.activeBufferSource = null;
+    }
+    this.activeSfxFinish?.();
+    this.activeSfxFinish = null;
     for (const c of this.layeredCues) {
       try { c.pause(); } catch { /* ignore */ }
     }
     this.layeredCues.clear();
+    for (const src of this.layeredBufferSources) {
+      try { src.stop(); } catch { /* ignore */ }
+    }
+    this.layeredBufferSources.clear();
   }
 
   playSFX(type, options = {}) {
     const cue = recordedCues[type];
-    if (!cue || this.effectsMuted) return;
+    if (!cue || this.effectsMuted) return Promise.resolve();
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     const layered = Boolean(options.layer);
+    const gen = layered ? this.sfxGen : ++this.sfxGen;
+    this._lastCue = null;
     if (!layered) {
       this.activeCue?.pause();
       this.activeCue = null;
+      if (this.activeBufferSource) {
+        try { this.activeBufferSource.stop(); } catch { /* ignore */ }
+        this.activeBufferSource = null;
+      }
+      this.activeSfxFinish?.();
+      this.activeSfxFinish = null;
     }
     const resolvedSrc = this.resolveSrc(cue.src);
+    const maxWaitMs = 3500;
+
+    // 优先使用已解锁的 WebAudio AudioContext 播放解码缓冲，彻底规避“自动”模式 setTimeout 下 new Audio().play() 被浏览器拦截导致的漏放
+    if (this.ctx && this.ctx.state === 'running') {
+      return new Promise((resolve) => {
+        let settled = false;
+        let capTimer = null;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          if (capTimer) clearTimeout(capTimer);
+          if (!layered && this.activeSfxFinish === finish) this.activeSfxFinish = null;
+          resolve();
+        };
+        if (!layered) this.activeSfxFinish = finish;
+        capTimer = setTimeout(finish, maxWaitMs);
+        this.getBuffer(resolvedSrc, cue.src).then((buf) => {
+          if (settled || (!layered && gen !== this.sfxGen)) { finish(); return; }
+          if (!buf || !this.ctx || this.ctx.state !== 'running') {
+            this._playSFXElement(cue, resolvedSrc, layered, finish);
+            return;
+          }
+          try {
+            const source = this.ctx.createBufferSource();
+            source.buffer = buf;
+            const gain = this.ctx.createGain();
+            gain.gain.value = cue.volume;
+            source.connect(gain);
+            if (!window.SceneAcoustics?.connectNode?.(gain, false)) {
+              gain.connect(this.ctx.destination);
+            }
+            const onEnd = () => {
+              this.layeredBufferSources.delete(source);
+              if (this.activeBufferSource === source) this.activeBufferSource = null;
+              try { source.disconnect(); gain.disconnect(); } catch { /* ignore */ }
+              finish();
+            };
+            source.onended = onEnd;
+            if (layered) this.layeredBufferSources.add(source);
+            else this.activeBufferSource = source;
+            source.start(0);
+          } catch {
+            this._playSFXElement(cue, resolvedSrc, layered, finish);
+          }
+        });
+      });
+    }
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const capTimer = setTimeout(() => { if (!settled) { settled = true; resolve(); } }, maxWaitMs);
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(capTimer);
+        if (!layered && this.activeSfxFinish === finish) this.activeSfxFinish = null;
+        resolve();
+      };
+      if (!layered) this.activeSfxFinish = finish;
+      this._playSFXElement(cue, resolvedSrc, layered, finish);
+    });
+  }
+
+  _playSFXElement(cue, resolvedSrc, layered, finish) {
     const audio = new Audio(resolvedSrc);
     audio.preload = 'auto';
     audio.volume = cue.volume;
@@ -586,6 +709,8 @@ class AudioManager {
     const cleanup = () => {
       this.layeredCues.delete(audio);
       if (this.activeCue === audio) this.activeCue = null;
+      if (this._lastCue === audio) this._lastCue = null;
+      finish?.();
     };
     const retryRaw = () => {
       if (retriedRaw) { cleanup(); return; }
@@ -596,6 +721,7 @@ class AudioManager {
     };
     audio.addEventListener('ended', cleanup, { once: true });
     audio.addEventListener('error', retryRaw, { once: true });
+    this._lastCue = audio;
     if (layered) this.layeredCues.add(audio);
     else this.activeCue = audio;
     audio.play().catch((err) => {

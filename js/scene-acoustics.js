@@ -149,6 +149,48 @@
       }
       return curve;
     }
+    _ensureGraph(ctx) {
+      if (this.ctx === ctx && this.convolver) return;
+      this.ctx=ctx;
+      this.convolver=ctx.createConvolver();
+      this.wet=ctx.createGain();
+      this.convolver.connect(this.wet); this.wet.connect(ctx.destination);
+      // 远程通讯失真链路（高通/低通电话频带 + 轻度软削波）
+      this.commsHp=ctx.createBiquadFilter();
+      this.commsHp.type='highpass'; this.commsHp.frequency.value=360; this.commsHp.Q.value=.7;
+      this.commsLp=ctx.createBiquadFilter();
+      this.commsLp.type='lowpass'; this.commsLp.frequency.value=2850; this.commsLp.Q.value=.8;
+      this.commsDrive=ctx.createWaveShaper();
+      this.commsDrive.curve=this._makeDistortionCurve(14);
+      this.commsDrive.oversample='2x';
+      this.commsGain=ctx.createGain();
+      this.commsGain.gain.value=.92;
+      this.commsHp.connect(this.commsLp);
+      this.commsLp.connect(this.commsDrive);
+      this.commsDrive.connect(this.commsGain);
+      this.commsGain.connect(ctx.destination);
+      this.commsGain.connect(this.convolver);
+      this.setProfile(this.profile);
+    }
+    connectNode(node, isRemote=null) {
+      const ctx=this.manager?.ctx;
+      if (!node || !ctx || ctx.state !== 'running') return false;
+      try {
+        this._ensureGraph(ctx);
+        const remote = isRemote === null ? this.remoteActive : Boolean(isRemote);
+        if (remote) {
+          node.connect(this.commsHp);
+        } else {
+          node.connect(ctx.destination);
+          node.connect(this.convolver);
+        }
+        this.routedCount++;
+        return true;
+      } catch (error) {
+        console.warn('场景混响保持干声：',error.message);
+        return false;
+      }
+    }
     route(audio) {
       const ctx=this.manager?.ctx;
       // 浏览器 TTS 不提供音频流；未解锁或不支持 WebAudio 时维持原有干声播放。
@@ -156,28 +198,7 @@
       const url=new URL(audio.currentSrc || audio.src,window.location.href);
       if (/^https?:$/.test(url.protocol) && url.origin !== window.location.origin && audio.crossOrigin !== 'anonymous') return false;
       try {
-        if (!this.ctx) {
-          this.ctx=ctx;
-          this.convolver=ctx.createConvolver();
-          this.wet=ctx.createGain();
-          this.convolver.connect(this.wet); this.wet.connect(ctx.destination);
-          // 远程通讯失真链路（高通/低通电话频带 + 轻度软削波）
-          this.commsHp=ctx.createBiquadFilter();
-          this.commsHp.type='highpass'; this.commsHp.frequency.value=360; this.commsHp.Q.value=.7;
-          this.commsLp=ctx.createBiquadFilter();
-          this.commsLp.type='lowpass'; this.commsLp.frequency.value=2850; this.commsLp.Q.value=.8;
-          this.commsDrive=ctx.createWaveShaper();
-          this.commsDrive.curve=this._makeDistortionCurve(14);
-          this.commsDrive.oversample='2x';
-          this.commsGain=ctx.createGain();
-          this.commsGain.gain.value=.92;
-          this.commsHp.connect(this.commsLp);
-          this.commsLp.connect(this.commsDrive);
-          this.commsDrive.connect(this.commsGain);
-          this.commsGain.connect(ctx.destination);
-          this.commsGain.connect(this.convolver);
-          this.setProfile(this.profile);
-        }
+        this._ensureGraph(ctx);
         const source=ctx.createMediaElementSource(audio);
         if (this.remoteActive) {
           source.connect(this.commsHp);
@@ -199,9 +220,11 @@
   window.SCENE_REVERBS=presets;
   window.SceneAcoustics=new SceneAcoustics();
   const sfx=AudioManager.prototype.playSFX;
-  AudioManager.prototype.playSFX=function(type) {
-    sfx.call(this,type);
-    if (this.activeCue) window.SceneAcoustics.route(this.activeCue);
+  AudioManager.prototype.playSFX=function(type, options) {
+    const result=sfx.call(this,type,options);
+    const target=options?.layer ? this._lastCue : this.activeCue;
+    if (target) window.SceneAcoustics.route(target);
+    return result;
   };
   const stopSFX=AudioManager.prototype.stopSFX;
   AudioManager.prototype.stopSFX=function() {
@@ -215,9 +238,9 @@
       return stop.call(this);
     };
     const voice=VoiceManager.prototype.playAudioUrl;
-    VoiceManager.prototype.playAudioUrl=function(url) {
-      const result=voice.call(this,url);
-      window.SceneAcoustics.route(this.currentAudio);
+    VoiceManager.prototype.playAudioUrl=function(url, fallbackUrl) {
+      const result=voice.call(this,url,fallbackUrl);
+      if (this.currentAudio) window.SceneAcoustics.route(this.currentAudio);
       return result;
     };
   }

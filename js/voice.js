@@ -18,6 +18,7 @@ class VoiceManager {
     this.dbPromise = this.openDB();
 
     this.currentAudio = null;
+    this.currentBufferSource = null;
     this.synthPulseTimer = null;
     this.speakingLevel = 0;
     this.isSpeaking = false;
@@ -633,6 +634,10 @@ class VoiceManager {
   stop() {
     this.request?.abort();
     this.request = null;
+    if (this.currentBufferSource) {
+      try { this.currentBufferSource.stop(); } catch { /* ignore */ }
+      this.currentBufferSource = null;
+    }
     if (this.currentAudio) this.currentAudio.pause();
     this.finishPlayback?.();
     this.finishPlayback = null;
@@ -663,8 +668,7 @@ class VoiceManager {
     // 1. 非类人角色（伊斯锥体、飞天水螅、古老者、蛇人、旧日支配者等）直接播放专属交流音效
     const creatureSfx = window.VOICE_CAST?.resolveNonHumanSfx?.(node);
     if (creatureSfx) {
-      window.vnEngine?.audio?.playSFX?.(creatureSfx, { layer: true });
-      return;
+      return window.vnEngine?.audio?.playSFX?.(creatureSfx, { layer: true });
     }
 
     const clean = this.cleanText(node.text);
@@ -773,6 +777,67 @@ class VoiceManager {
   }
 
   playAudioUrl(url, fallbackUrl = null) {
+    const audioMgr = window.vnEngine?.audio;
+    // 若 WebAudio AudioContext 已解锁且运行中，优先走 AudioBufferSourceNode 播放，杜绝“自动”模式定时器下 NotAllowedError 漏音
+    if (audioMgr?.ctx && audioMgr.ctx.state === 'running' && audioMgr.getBuffer) {
+      return new Promise((resolve) => {
+        let settled = false;
+        let source = null;
+        let gain = null;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (this.finishPlayback === done) this.finishPlayback = null;
+          if (this.currentBufferSource === source) this.currentBufferSource = null;
+          if (source) {
+            try { source.disconnect(); } catch { /* ignore */ }
+          }
+          if (gain) {
+            try { gain.disconnect(); } catch { /* ignore */ }
+          }
+          if (this.synthPulseTimer) {
+            clearInterval(this.synthPulseTimer);
+            this.synthPulseTimer = null;
+          }
+          this.isSpeaking = false;
+          this.speakingLevel = 0;
+          if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+          resolve();
+        };
+        this.finishPlayback = done;
+        const isRemote = Boolean(window.SceneAcoustics?.remoteActive);
+        audioMgr.getBuffer(url, fallbackUrl).then((buf) => {
+          if (settled || this.finishPlayback !== done) return;
+          if (!buf || !audioMgr.ctx || audioMgr.ctx.state !== 'running') {
+            this.finishPlayback = null;
+            this._playAudioElement(url, fallbackUrl).then(resolve);
+            return;
+          }
+          try {
+            source = audioMgr.ctx.createBufferSource();
+            source.buffer = buf;
+            gain = audioMgr.ctx.createGain();
+            gain.gain.value = Math.max(0, Math.min(1, Number(this.config.volume ?? 0.9)));
+            source.connect(gain);
+            if (!window.SceneAcoustics?.connectNode?.(gain, isRemote)) {
+              gain.connect(audioMgr.ctx.destination);
+            }
+            this.currentBufferSource = source;
+            this.isSpeaking = true;
+            if (this.onSpeakingChange) this.onSpeakingChange(true, 0.5);
+            source.onended = done;
+            source.start(0);
+          } catch {
+            this.finishPlayback = null;
+            this._playAudioElement(url, fallbackUrl).then(resolve);
+          }
+        });
+      });
+    }
+    return this._playAudioElement(url, fallbackUrl);
+  }
+
+  _playAudioElement(url, fallbackUrl = null) {
     return new Promise((resolve) => {
       const audio = new Audio(url);
       audio.preload = 'auto';

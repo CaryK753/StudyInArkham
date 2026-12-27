@@ -209,7 +209,8 @@ class Live2DSpriteActor {
 
     const centerX = stageW * 0.5 + this.currentX * (stageW * 0.5);
     const cameraAnchor = stageH * 0.23;
-    const baseline = 1 + (formMeta?.offsetY ?? this.meta.offsetY ?? 0.03);
+    const portraitLift = portrait ? (formMeta?.creature ? 0.05 : 0.065) : 0;
+    const baseline = 1 + (formMeta?.offsetY ?? this.meta.offsetY ?? 0.03) - portraitLift;
     const portraitBoxH = Math.min(188, Math.max(148, stageH * 0.20));
     const liveBox = portrait ? document.getElementById('dialogue-box') : null;
     const liveBoxTop = liveBox && liveBox.offsetParent ? liveBox.getBoundingClientRect().top : 0;

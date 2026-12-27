@@ -504,6 +504,7 @@ class VNEngine {
     });
 
     document.getElementById('btn-auto').addEventListener('click', (e) => {
+      this.audio.unlock();
       this.autoPlay = !this.autoPlay;
       e.currentTarget.classList.toggle('active', this.autoPlay);
       e.currentTarget.setAttribute('aria-pressed', String(this.autoPlay));
@@ -1125,9 +1126,10 @@ class VNEngine {
       this.$dialogueShell.classList.remove('hidden');
       await this.presentNode(idx, restoring, { suppressLocation: chapterChanged });
     }
-    this.startTypewriter(dialogueText(node));
-    if (!restoring && node.sfx) this.audio.playSFX(node.sfx);
+    // 先启动音效与配音并记录完成 Promise，再启动打字机（避免短/空文本同步触发 scheduleAuto 时误抓上一句的旧 Promise）
+    this.sfxDone = (!restoring && node.sfx) ? (this.audio.playSFX(node.sfx) || Promise.resolve()) : Promise.resolve();
     this.voiceDone = this.voice.speakNode ? this.voice.speakNode(node) : Promise.resolve();
+    this.startTypewriter(dialogueText(node));
   }
 
   presentNode(idx, restoring, options = {}) {
@@ -1502,8 +1504,9 @@ class VNEngine {
     const delay = Math.max(650, Math.min(2400, 380 + this.fullText.trim().length * 24));
     const node = this.currentNode;
     const voice = this.voiceDone;
+    const sfx = this.sfxDone || Promise.resolve();
     this.autoTimer = setTimeout(async () => {
-      await voice;
+      await Promise.all([voice, sfx]);
       if (this.autoPlay && node === this.currentNode && voice === this.voiceDone && !archive.open) this.advance();
     }, delay);
   }
