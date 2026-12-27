@@ -160,6 +160,8 @@ window.expandedArtPage=page=>{
   if(key==='6.12') {
     if(text.includes('带着邵杨走出房间')) {page.bg='wardHall';page.location='圣玛丽 · 副楼走廊';}
     if(text.includes('奥萝拉.阿斯平沃尔交还的死灵书就放在那里')) show('prop','necronomicon');
+    if(page.speaker==='clerk' && n>=10960) {page.speakerLabel='律所前台';}
+    if(page.speaker==='outsider' && n>=10960) {page.speakerLabel='金发男子';}
   }
   if(key==='6.11' && text.includes('打开盒子，里面是条做工精美的挂坠')) show('prop','elderSign');
   if(key==='6.13' && text.includes('一边阿斯平沃尔小姐的手里出现了死灵书')) show('prop','necronomicon');
@@ -188,6 +190,8 @@ window.expandedArtPage=page=>{
       for(const [tag,snd] of i104Sfx) {
         if(text.includes(tag)) {page.sfx=snd;break;}
       }
+      if(text.includes('咦？我有电话')) page.sfx='phone_ring_vintage';
+      if(text.includes('刚刚是皮克曼基金会的调查员来的电话')) page.sfx='phone_hangup';
     }
     if(text.includes('/隐约的笑声/') || text.includes('/漏风的声音/')) page.effect='omen';
     if(text.includes('/打手声/') || text.includes('/咣当！/')) page.effect='shake';
@@ -339,14 +343,71 @@ window.expandedArtBlocking=pages=>{
         p.shot=null;
       }
     }
-    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker) && !['6.9','6.13','6.interlude104'].includes(p.chapterId)) {
-      p.actors=[{id:p.speaker,form:window.expandedArtForm(p.speaker,p.chapterId,p.offset)||'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
-    }
     if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && p.speaker==='star_seed' && p.chapterId==='6.10') {
       p.actors=[{id:'shao_yang',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
     // 任意单人画面统一居中，避免单角色停留在左半屏或反复平移
     if(p.actors.length===1) p.actors[0].x=0;
+  }
+  // 第六卷通用站位稳定器：同一场景内连续对话时，若两名角色在前后页反复交替出现，保持稳定并排站位，消除立绘左右闪烁平移
+  const byCh={};
+  for(const p of pages) {
+    if(p.chapterId?.startsWith('6.') && !['6.13','6.interlude104','6.16.alt'].includes(p.chapterId) && !(p.chapterId==='6.9' && p.offset<8712)) {
+      (byCh[p.chapterId] ||= []).push(p);
+    }
+  }
+  for(const ps of Object.values(byCh)) {
+    const canKeep=p=>!p.cutaway && !p.prop && !p.cinema && !p.remote && !p.feature && !p.stageOnly;
+    let runStart=0;
+    while(runStart<ps.length) {
+      const bg=ps[runStart].bg;
+      let runEnd=runStart;
+      while(runEnd<ps.length && ps[runEnd].bg===bg) runEnd++;
+      // 对长度>=2的同背景连续段，计算每个角色出现窗口，让短暂退出（<=3页）的角色保持稳定留场
+      const seen=new Map();
+      for(let i=runStart;i<runEnd;i++) {
+        if(!canKeep(ps[i])) continue;
+        for(const a of ps[i].actors) {
+          if(!seen.has(a.id)) seen.set(a.id,{first:i,last:i,form:a.form});
+          else {seen.get(a.id).last=i;seen.get(a.id).form=a.form;}
+        }
+      }
+      // 构建相邻对话窗（gap<=4）并仅在<=2人时稳定并排，避免三人拥挤
+      for(let i=runStart;i<runEnd;i++) {
+        const p=ps[i];
+        if(!canKeep(p) || !p.actors.length) continue;
+        const present=new Set(p.actors.map(a=>a.id));
+        if(present.size>=2) {
+          // 按首次出现顺序排布，避免左右互换
+          const ordered=[...p.actors].sort((a,b)=>(seen.get(a.id)?.first??0)-(seen.get(b.id)?.first??0));
+          const span=ordered.length===2?0.45:0.62;
+          p.actors=ordered.map((a,idx)=>({...a,x:ordered.length===1?0:ordered.length===2?(idx===0?-span:span):(idx-1)*span}));
+          continue;
+        }
+        // 单人页：若另一名角色在前后<=3页内都出场（属于对话插句或轮流发言），保持双人并排
+        let companion=null;
+        for(const [id] of seen) {
+          if(present.has(id)) continue;
+          let prev=-1,next=-1;
+          for(let j=i-1;j>=Math.max(runStart,i-3);j--) if(canKeep(ps[j]) && ps[j].actors.some(a=>a.id===id)) {prev=j;break;}
+          for(let j=i+1;j<=Math.min(runEnd-1,i+3);j++) if(canKeep(ps[j]) && ps[j].actors.some(a=>a.id===id)) {next=j;break;}
+          if(prev>=0 && next>=0) {companion=id;break;}
+        }
+        if(companion) {
+          const base=p.actors[0];
+          const compForm=window.expandedArtForm(companion,p.chapterId,p.offset)||seen.get(companion)?.form||'default';
+          const pair=[
+            {...base},
+            {id:companion,form:compForm,x:0,active:p.speaker===companion,emotion:'neutral'},
+          ].sort((a,b)=>(seen.get(a.id)?.first??0)-(seen.get(b.id)?.first??0));
+          pair[0].x=-0.45;pair[1].x=0.45;
+          p.actors=pair;p.shot=null;
+        } else {
+          p.actors[0].x=0;
+        }
+      }
+      runStart=runEnd;
+    }
   }
   return pages;
 };

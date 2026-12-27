@@ -83,7 +83,7 @@
     blocking?.(pages);
     for (const p of pages) {
       if (['appleWard','nightgauntChase'].includes(p.cutaway)) {p.actors=[];p.shot=null;}
-      if (p.chapterId==='6.12' && p.offset>=5714 && p.offset<9832 && p.dialogue && !p.remote && !p.prop && !p.cutaway && !p.cinema) {
+      if (p.chapterId==='6.12' && p.offset>=5714 && p.offset<9832 && !p.remote && !p.prop && !p.cutaway && !p.cinema) {
         p.actors=['charlie','grace','juno'].map((id,i)=>({id,x:(i-1)*.65,
           form:window.expandedArtForm?.(id,p.chapterId,p.offset)||'default',
           emotion:p.speaker===id ? p.emotion : 'neutral',active:p.speaker===id}));

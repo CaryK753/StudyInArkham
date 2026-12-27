@@ -816,9 +816,19 @@ class VNEngine {
         const track = window.BGM_TRACKS?.[node.bgm];
         if (track?.src) audio.add(track.src);
       }
+      if (node.bg) {
+        const fallbackBgm = window.BACKGROUNDS?.[node.bg]?.audio?.bgm;
+        const fTrack = fallbackBgm ? window.BGM_TRACKS?.[fallbackBgm] : null;
+        if (fTrack?.src) audio.add(fTrack.src);
+      }
       if (node.sfx) {
         const cue = window.recordedCues?.[node.sfx];
         if (cue?.src) audio.add(cue.src);
+      }
+      if (node.dialogue && node.speaker) {
+        const creatureSfx = window.VOICE_CAST?.resolveNonHumanSfx?.(node);
+        const cCue = creatureSfx ? window.recordedCues?.[creatureSfx] : null;
+        if (cCue?.src) audio.add(cCue.src);
       }
     }
     return { images: [...images], audio: [...audio] };

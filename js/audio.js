@@ -331,6 +331,7 @@ class AudioManager {
     this.muted = savedMuted;
     this.effectsMuted = false;
     this.activeCue = null;
+    this.layeredCues = new Set();
     this.currentKey = null;
     this.currentAudio = null;
     this.fadeTimer = null;
@@ -339,19 +340,28 @@ class AudioManager {
     this.ambientNodes = [];
     this.userUnlocked = false;
     this.preloadedAudio = new Set();
+    this.blobUrls = new Map();
     this.inflightAudio = new Map();
   }
 
-  preloadAsset(src, timeoutMs = 12000) {
+  resolveSrc(src) {
+    return (src && this.blobUrls.get(src)) || src;
+  }
+
+  preloadAsset(src, timeoutMs = 15000) {
     if (!src) return Promise.resolve(true);
-    if (this.preloadedAudio.has(src)) return Promise.resolve(true);
+    if (this.blobUrls.has(src)) return Promise.resolve(true);
     if (this.inflightAudio.has(src)) return this.inflightAudio.get(src);
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
     const task = fetch(src, { signal: controller?.signal })
       .then(async (res) => {
         if (!res.ok) return false;
-        await res.arrayBuffer();
+        const blob = await res.blob();
+        if (!blob || blob.size === 0) return false;
+        if (!this.blobUrls.has(src)) {
+          this.blobUrls.set(src, URL.createObjectURL(blob));
+        }
         this.preloadedAudio.add(src);
         return true;
       })
@@ -365,16 +375,15 @@ class AudioManager {
   }
 
   unlock() {
-    if (this.userUnlocked) return;
     this.userUnlocked = true;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC && !this.ctx) this.ctx = new AC();
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     } catch {
       // ignore
     }
-    if (this.currentKey && !this.muted && this.currentAudio) {
+    if (this.currentKey && !this.muted && this.currentAudio && this.currentAudio.paused) {
       const a = this.currentAudio;
       a.play().then(() => {
         if (this.currentAudio === a && a.volume < this.volume * 0.9) {
@@ -427,17 +436,29 @@ class AudioManager {
     this.fadeOutCurrent();
     this.stopAmbientFallback();
 
-    const audio = new Audio(track.src);
+    const resolvedSrc = this.resolveSrc(track.src);
+    const audio = new Audio(resolvedSrc);
+    audio.preload = 'auto';
     audio.loop = true;
     audio.muted = this.muted;
     audio.volume = 0;
     this.currentAudio = audio;
+    let retriedRaw = resolvedSrc === track.src;
 
-    audio.onerror = () => {
-      if (this.currentAudio === audio) {
-        this.startAmbientFallback(track.fallbackMood);
+    const handleFailure = () => {
+      if (this.currentAudio !== audio) return;
+      if (!retriedRaw) {
+        retriedRaw = true;
+        audio.src = track.src;
+        audio.load();
+        audio.play().then(() => {
+          if (this.currentAudio === audio) this.fadeTo(audio, this.volume, 1400);
+        }).catch(() => {});
+        return;
       }
+      this.startAmbientFallback(track.fallbackMood);
     };
+    audio.onerror = handleFailure;
 
     const startPlay = () => {
       audio
@@ -445,8 +466,9 @@ class AudioManager {
         .then(() => {
           if (this.currentAudio === audio) this.fadeTo(audio, this.volume, 1400);
         })
-        .catch(() => {
-          // 等待首次点击解锁
+        .catch((err) => {
+          if (err?.name === 'NotAllowedError') return; // 等待首次点击 unlock 重试
+          if (!retriedRaw && this.currentAudio === audio) handleFailure();
         });
     };
     startPlay();
@@ -541,16 +563,45 @@ class AudioManager {
   stopSFX() {
     this.activeCue?.pause();
     this.activeCue = null;
+    for (const c of this.layeredCues) {
+      try { c.pause(); } catch { /* ignore */ }
+    }
+    this.layeredCues.clear();
   }
 
-  playSFX(type) {
+  playSFX(type, options = {}) {
     const cue = recordedCues[type];
-    if (!cue || this.effectsMuted || !this.userUnlocked) return;
-    this.stopSFX();
-    const audio = new Audio(cue.src);
+    if (!cue || this.effectsMuted) return;
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    const layered = Boolean(options.layer);
+    if (!layered) {
+      this.activeCue?.pause();
+      this.activeCue = null;
+    }
+    const resolvedSrc = this.resolveSrc(cue.src);
+    const audio = new Audio(resolvedSrc);
+    audio.preload = 'auto';
     audio.volume = cue.volume;
-    this.activeCue = audio;
-    audio.play().catch(() => {});
+    let retriedRaw = resolvedSrc === cue.src;
+    const cleanup = () => {
+      this.layeredCues.delete(audio);
+      if (this.activeCue === audio) this.activeCue = null;
+    };
+    const retryRaw = () => {
+      if (retriedRaw) { cleanup(); return; }
+      retriedRaw = true;
+      audio.src = cue.src;
+      audio.load();
+      audio.play().catch(cleanup);
+    };
+    audio.addEventListener('ended', cleanup, { once: true });
+    audio.addEventListener('error', retryRaw, { once: true });
+    if (layered) this.layeredCues.add(audio);
+    else this.activeCue = audio;
+    audio.play().catch((err) => {
+      if (err?.name === 'NotAllowedError') { cleanup(); return; }
+      retryRaw();
+    });
   }
 }
 

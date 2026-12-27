@@ -339,14 +339,15 @@ class VoiceManager {
     const staticMap = await this.loadStaticManifest(chapterId);
     const dbRecords = await this.getChapterRecords(chapterId);
     const byKey = new Map(dbRecords.map((r) => [r.key, r]));
+    const audioMgr = window.vnEngine?.audio;
+    const staticQueue = [];
 
     let loaded = 0;
     for (const node of dialogueNodes) {
       const slot = this.nodeSlotKey(chapterId, node.offset);
       const staticUrl = staticMap?.get(String(node.offset));
       if (staticUrl) {
-        this.chapterClipUrls.set(slot, { url: staticUrl, source: 'static' });
-        loaded++;
+        staticQueue.push({ slot, staticUrl });
         continue;
       }
       if (this.config.mode !== 'elevenlabs' && this.config.mode !== 'custom') continue;
@@ -360,6 +361,19 @@ class VoiceManager {
         }
         loaded++;
       }
+    }
+    if (staticQueue.length) {
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(6, staticQueue.length) }, async () => {
+        while (cursor < staticQueue.length) {
+          const { slot, staticUrl } = staticQueue[cursor++];
+          if (audioMgr?.preloadAsset) await audioMgr.preloadAsset(staticUrl);
+          const resolved = audioMgr?.resolveSrc ? audioMgr.resolveSrc(staticUrl) : staticUrl;
+          this.chapterClipUrls.set(slot, { url: resolved, fallbackUrl: staticUrl, source: 'static' });
+          loaded++;
+        }
+      });
+      await Promise.all(workers);
     }
     return { total: dialogueNodes.length, loaded };
   }
@@ -649,7 +663,7 @@ class VoiceManager {
     // 1. 非类人角色（伊斯锥体、飞天水螅、古老者、蛇人、旧日支配者等）直接播放专属交流音效
     const creatureSfx = window.VOICE_CAST?.resolveNonHumanSfx?.(node);
     if (creatureSfx) {
-      window.vnEngine?.audio?.playSFX?.(creatureSfx);
+      window.vnEngine?.audio?.playSFX?.(creatureSfx, { layer: true });
       return;
     }
 
@@ -662,7 +676,7 @@ class VoiceManager {
     const slot = this.nodeSlotKey(node.chapterId, node.offset);
     const bound = this.chapterClipUrls.get(slot);
     if (bound?.url) {
-      return this.playAudioUrl(bound.url);
+      return this.playAudioUrl(bound.url, bound.fallbackUrl);
     }
 
     // 仅播放静态绑定包时不再回退外部 API
@@ -758,12 +772,13 @@ class VoiceManager {
     });
   }
 
-  playAudioUrl(url) {
+  playAudioUrl(url, fallbackUrl = null) {
     return new Promise((resolve) => {
       const audio = new Audio(url);
       audio.preload = 'auto';
       audio.volume = Math.max(0, Math.min(1, Number(this.config.volume ?? 0.9)));
       this.currentAudio = audio;
+      let retried = !fallbackUrl || fallbackUrl === url;
 
       const done = () => {
         if (this.finishPlayback !== done) return;
@@ -779,6 +794,18 @@ class VoiceManager {
         resolve();
       };
 
+      const retryOrDone = () => {
+        if (this.finishPlayback !== done) return;
+        if (!retried) {
+          retried = true;
+          audio.src = fallbackUrl;
+          audio.load();
+          audio.play().catch(done);
+          return;
+        }
+        done();
+      };
+
       audio.onplay = () => {
         if (this.finishPlayback !== done) return;
         this.isSpeaking = true;
@@ -787,8 +814,11 @@ class VoiceManager {
 
       this.finishPlayback = done;
       audio.onended = done;
-      audio.onerror = done;
-      audio.play().catch(done);
+      audio.onerror = retryOrDone;
+      audio.play().catch((err) => {
+        if (err?.name === 'NotAllowedError') { done(); return; }
+        retryOrDone();
+      });
     });
   }
 }

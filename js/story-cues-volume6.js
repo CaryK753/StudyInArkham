@@ -57,7 +57,7 @@ window.STORY_CHAPTERS_VOL6 = [
     cues: [
       ['“门口…”', { bgm: 'ghost_processional', effect: 'omen', sfx: 'knock' }],
       ['把前后门堵了个严严实实', { bgm: 'noir_investigation', sfx: 'door', effect: null }],
-      ['“邵杨…邵杨！”', { bgm: 'unseen_horrors', effect: 'shock', sfx: 'chimes' }],
+      ['听到了后方传来的声音，邵杨转过头去', { bgm: 'unseen_horrors', effect: 'shock', sfx: 'chimes' }],
       ['“我不可能对同学下手。”', { bgm: 'gymnopedie_no1', effect: null }],
       ['“仪式的地点可以通过地脉和公式推导', { bgm: 'echoes_of_time', effect: 'omen' }],
       ['（开始吧，十三人仪式。）', { bgm: 'ancient_rite', effect: 'omen', sfx: 'wind' }],
