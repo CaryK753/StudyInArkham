@@ -4,7 +4,6 @@ window.STORY_CHAPTERS_VOL6 = [
     id: '6.1', name: '猫与南极', title: '6.1 · 猫与南极',
     stage: { bg: 'road_town', bgm: 'cafe_autumn', sfx: 'train', location: '阿卡姆车站 · 阴凉处', cast: ['shao_yang'] },
     cues: [
-      ['猫歪着头看着邵杨，叫了一声喵', { sfx: 'cat' }],
       ['“阿卡姆，我回来了。”', { bg: 'campus_summer', bgm: 'mystery_campus', location: '密大 · 初秋校园', sfx: 'birds', cast: ['shao_yang'] }],
       ['图书馆前的巡逻犬还是一如既往地好脾气', { bg: 'campus', bgm: 'field_notes', location: '奥恩图书馆 · 前坪草地', cast: ['shao_yang'] }],
       ['敲响了门。', { bg: 'geology', bgm: 'warm_dorm', sfx: 'knock', location: '地质学系 · 戴尔办公室', transition: true, cast: ['shao_yang', 'dyer'] }],
@@ -23,7 +22,7 @@ window.STORY_CHAPTERS_VOL6 = [
     key: 'gate', serial: 91,
   },
   {
-    id: '6.2', name: '变成猫了', title: '6.2 · 变成猫了',
+    id: '6.2', name: '新变形记', title: '6.2 · 新变形记',
     stage: { bg: 'dorm', bgm: 'prelude_in_c', location: '密大 · 男生宿舍', cast: ['shao_yang'] },
     cues: [
       ['已经跑到了哈尔西广场', { bg: 'campus', bgm: 'mystery_campus', location: '哈尔西广场 · 草坪', cast: ['shao_yang', 'annie', 'joshua'] }],

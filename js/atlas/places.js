@@ -901,7 +901,7 @@ export const sixthVolume = {
       ],
     },
     {
-      id: '6.2', title: '变成猫了', date: '2026.09',
+      id: '6.2', title: '新变形记', date: '2026.09',
       summary: '顶开盥洗室门、在哈尔西广场狂奔，却在记忆的裂隙里跌回江海中学的高二教室。',
       stops: [
         { key: 'room', label: '密大 · 男生宿舍', cast: [[scholar, -0.5, 0.5, 'cat']] },

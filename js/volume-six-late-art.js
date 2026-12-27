@@ -90,6 +90,32 @@
         p.shot=null;
       }
     }
+    const meowAt=pages.findIndex(p=>p.chapterId==='6.1' && (p.text||'').includes('猫歪着头看着邵杨，叫了一声喵'));
+    if (meowAt>=0 && !pages.some(p=>p.id==='6.1:stray-meow')) {
+      const ref=pages[meowAt];
+      pages.splice(meowAt,0,{
+        ...ref,
+        id:'6.1:stray-meow',
+        offset:Math.max(0,(ref.offset||0)-1),
+        text:'“喵呜～”',
+        dialogue:true,
+        thought:false,
+        speaker:'ulthar_cat',
+        speakerLabel:'流浪猫',
+        avatarSpeaker:'ulthar_cat',
+        avatarForm:'default',
+        speakerForm:'default',
+        emotion:'neutral',
+        sfx:'cat',
+        cue:null,
+        prop:null,
+        cutaway:null,
+        cinema:null,
+        shot:null,
+        transition:false,
+        actors:[{id:'shao_yang',form:'default',x:0,active:false,emotion:'neutral'}],
+      });
+    }
     return pages;
   };
   const artVolume=window.artResourceVolume;
