@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
   <link rel="stylesheet" href="css/interface.css?v=20261229z" />
   <link rel="stylesheet" href="css/panels.css?v=20261230p" />
-  <link rel="stylesheet" href="css/book.css?v=20261227s" />
+  <link rel="stylesheet" href="css/book.css?v=20261231v5u" />
   <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
-  <link rel="stylesheet" href="css/atlas.css?v=20261230g" />
+  <link rel="stylesheet" href="css/atlas.css?v=20261231v5n" />
   <link rel="stylesheet" href="css/opening.css?v=20261226b" />
 </head>
 <body>
@@ -191,7 +191,7 @@
           <img src="assets/volume-four.webp" alt="第四卷封面">
           <strong>第四卷 · 他来自白垩纪</strong>
         </button>
-        <button class="book-card coming-soon" type="button" data-upcoming="第五卷 · 清凉一夏" aria-label="第五卷 · 清凉一夏（筹备中）">
+        <button class="book-card" type="button" id="volume-5" data-volume="vol5" aria-label="进入第五卷地图">
           <img src="assets/volume-five.webp?v=20261228p" alt="第五卷封面">
           <strong>第五卷 · 清凉一夏</strong>
         </button>
@@ -208,13 +208,14 @@
       <div class="title-sheet">
         <p class="title-series">ARKHAM　 /　 密大藏书</p>
         <h1 class="title-main"><span>我在阿卡姆</span><span>读大学</span></h1>
-        <p class="title-sub">原著第一至四卷 · 3D 沙盘与全文演出</p>
+        <p class="title-sub">原著第一至五卷 · 3D 沙盘与全文演出</p>
         <div class="title-actions">
           <button class="btn-primary" id="btn-start" disabled>开始演绎</button>
           <button class="btn-ghost" id="btn-continue-title" style="display:none;">继续进度</button>
           <button class="btn-ghost" id="archive-load">读取存档</button>
           <button class="btn-ghost" id="archive-art">美术资源</button>
           <button class="btn-ghost" id="btn-title-voice">配音设置</button>
+          <button class="btn-ghost" id="btn-title-about">关于</button>
         </div>
         <p id="story-load-error" hidden>原文加载失败，请刷新页面重试。</p>
         <div class="title-credit">配乐 Kevin MacLeod · <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener">CC BY 4.0</a> · 音效 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener">CC0 公开录音</a></div>
@@ -235,6 +236,7 @@
       <div id="atlas-viewport">
         <canvas id="atlas-canvas" aria-label="低精度三维场景与静态角色棋子"></canvas>
         <div id="atlas-fog-veil" aria-hidden="true"></div>
+        <div id="atlas-colour-veil" aria-hidden="true"></div>
         <div id="atlas-fx" aria-hidden="true" hidden>
           <div class="fx-mist fx-mist-1"></div>
           <div class="fx-mist fx-mist-2"></div>
@@ -495,6 +497,41 @@
       </div>
     </div>
 
+    <!-- 关于本项目模态框 -->
+    <div class="modal-backdrop hidden" id="modal-about">
+      <div class="modal-card about-card" style="max-width:640px;max-height:90dvh;overflow-y:auto;padding:22px 26px;">
+        <div class="modal-header" style="margin-bottom:12px;">
+          <div class="modal-title">关于 · 我在阿卡姆读大学</div>
+          <button class="btn-ghost" data-close>关闭</button>
+        </div>
+        <div class="about-body" style="font-size:13px;line-height:1.68;color:#2b231c;display:flex;flex-direction:column;gap:11px;">
+          <section>
+            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">项目简介与版本</div>
+            <p style="margin:0;">本项目为《我在阿卡姆读大学》非商用互动视觉小说演绎网页版，融合 <strong>3D 章节沙盘</strong>、舞台立绘演出、事件 CG、动态特效与古典/环境声景。当前版本：<strong>v0.5.0（2026-12-27）</strong>，已开放原著<strong>第一至第五卷</strong>（第六卷筹备中）。</p>
+          </section>
+          <section>
+            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">原作来源与版权声明</div>
+            <p style="margin:0;">小说原文本来自晋江文学城：<a href="https://m.jjwxc.net/book2/4368558" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">https://m.jjwxc.net/book2/4368558</a></p>
+            <p style="margin:3px 0 0;color:#4f4032;font-size:12px;">原作文字及相关设定版权归原作者所有。本项目仅作个人学习、致敬与非商用阅读体验分享，严禁任何商业用途。代码仓库：<a href="https://github.com/CaryK753/StudyInArkham" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">github.com/CaryK753/StudyInArkham</a></p>
+          </section>
+          <section>
+            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">音乐与音效提示</div>
+            <p style="margin:0;">受浏览器自动播放策略限制，首次点击页面交互后方可解锁配乐与音效；阅读时可在右上角或「配音设置」随时独立开关配乐、音效与语音朗读。小章节开场时会预加载当前章所需素材以保障流畅体验。</p>
+          </section>
+          <section>
+            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">配乐与音效署名</div>
+            <ul style="margin:0;padding-left:18px;font-size:12px;color:#4f4032;display:flex;flex-direction:column;gap:3px;">
+              <li>配乐：<strong>Kevin MacLeod</strong>（incompetech.com）· <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC BY 4.0</a>，含巴赫 / 圣桑 / 萨蒂等公共领域古典乐曲改编演奏，及原创室内乐。详见 <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/bgm/ATTRIBUTION.md</a>。</li>
+              <li>音效：取自 Freesound / ESC-50 / Wikimedia Commons / BigSoundBank 中明确标注 <strong>CC0 1.0 / 公共领域</strong> 的公开录音，以及本仓库原创合成 CC0 1.0 音效。详见 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/sfx/ATTRIBUTION.md</a>。</li>
+            </ul>
+          </section>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn-primary" data-close>知道了</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 结尾总结模态框 -->
     <div class="modal-backdrop hidden" id="modal-ending">
       <div class="modal-card" style="text-align:center;">
@@ -509,53 +546,53 @@
     </div>
   </div>
 
-  <script src="js/characters.js?v=20261230r"></script>
+  <script src="js/characters.js?v=20261231v5f"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
-  <script src="js/audio.js?v=20261230p"></script>
+  <script src="js/audio.js?v=20261231v5t"></script>
   <script src="js/voice.js?v=20261226c"></script>
   <script src="js/live2d-pose.js?v=20261226c"></script>
   <script src="js/live2d.js?v=20261230i"></script>
-  <script src="js/dialogue-avatar.js?v=20261229w"></script>
-  <script src="js/data/volumes.js?v=20261230a"></script>
-  <script src="js/story-cues.js?v=20261227p"></script>
-  <script src="js/story-cues-volume1-tail.js?v=20261230r"></script>
-  <script src="js/story-cues-volume2.js?v=20261230t"></script>
+  <script src="js/dialogue-avatar.js?v=20261231v5p"></script>
+  <script src="js/data/volumes.js?v=20261231v5"></script>
+  <script src="js/story-cues.js?v=20261231v5r"></script>
+  <script src="js/story-cues-volume1-tail.js?v=20261231v5r"></script>
+  <script src="js/story-cues-volume2.js?v=20261231v5r"></script>
   <script src="js/volume-speakers.js?v=20261226c"></script>
   <script src="js/volume2-speakers.js?v=20261227r"></script>
   <script src="js/later-volumes.js?v=20261230j"></script>
-  <script src="js/story-cues-volume3.js?v=20261227p"></script>
+  <script src="js/story-cues-volume3.js?v=20261231v5r"></script>
   <script src="js/volume3-speakers.js?v=20261227n"></script>
   <script src="js/volume3-thoughts.js?v=20261227n"></script>
-  <script src="js/story-cues-volume4.js?v=20261230b"></script>
+  <script src="js/story-cues-volume4.js?v=20261231v5r"></script>
   <script src="js/volume4-speakers.js?v=20261231a"></script>
   <script src="js/volume4-thoughts.js?v=20261228h"></script>
-  <script src="js/story-cues-volume5.js?v=20261229w"></script>
-  <script src="js/volume5-speakers.js?v=20261226c"></script>
+  <script src="js/story-cues-volume5.js?v=20261231v5u"></script>
+  <script src="js/volume5-speakers.js?v=20261231v5r"></script>
   <script src="js/story-cues-volume6.js?v=20261226c"></script>
   <script src="js/volume6-speakers.js?v=20261226c"></script>
-  <script src="js/register-volumes.js?v=20261230a"></script>
+  <script src="js/register-volumes.js?v=20261231v5"></script>
   <script src="js/story-dialogue.js?v=20261228e"></script>
   <script src="js/story-direction.js?v=20261228d"></script>
   <script src="js/data/repertoire.js?v=20261230r"></script>
   <script src="js/performance.js?v=20261231a"></script>
-  <script src="js/stage-cues.js?v=20261228f"></script>
+  <script src="js/stage-cues.js?v=20261231v5s"></script>
   <script src="js/volume-two-scenes.js?v=20261230s"></script>
   <script src="js/volume-three-scenes.js?v=20261230l"></script>
-  <script src="js/script.js?v=20261231a"></script>
+  <script src="js/script.js?v=20261231v5r"></script>
   <script src="js/scene-transition.js?v=20261230p"></script>
   <script src="js/scene-effects.js?v=20261230s"></script>
   <script src="js/story-visuals.js?v=20261230m"></script>
   <script src="js/volume-four-art.js?v=20261230r"></script>
   <script src="js/art-expansion.js?v=20261231c"></script>
-  <script src="js/art-refinement.js?v=20261231b"></script>
-  <script src="js/knyan-epilogue-art.js?v=20261231c"></script>
+  <script src="js/art-refinement.js?v=20261231v5i"></script>
+  <script src="js/knyan-epilogue-art.js?v=20261231v5"></script>
   <script src="js/battle-object-art.js?v=20261231c"></script>
   <script src="js/early-inserts.js?v=20261230s"></script>
-  <script src="js/volume-opening.js?v=20261227v"></script>
-  <script type="module" src="js/atlas/atlas.js?v=20261230n"></script>
+  <script src="js/volume-opening.js?v=20261231v5"></script>
+  <script type="module" src="js/atlas/atlas.js?v=20261231v5q"></script>
   <script src="js/archive.js?v=20261231b"></script>
   <script src="js/router.js?v=20261230j"></script>
-  <script src="js/engine.js?v=20261230q"></script>
+  <script src="js/engine.js?v=20261231v5u"></script>
   <script>
     if (location.protocol.startsWith('http') && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
       const s = document.createElement('script');

@@ -139,6 +139,13 @@ export const LIGHTING_MOODS = {
     rimColor: 0x8ec2cc, rimInt: 0.72,
     season: 'summer', weather: 'none',
   },
+  colour_storm: {
+    bg: 0x05090a, fog: 0x081314,
+    hemiSky: 0x2c8c84, hemiGround: 0x0b1614, hemiInt: 0.56,
+    keyColor: 0x86c8ff, keyInt: 1.02, keyPos: [14, 48, 12],
+    rimColor: 0xd058ff, rimInt: 1.05,
+    season: 'summer', weather: 'colour_ascent',
+  },
 };
 
 export const REGIONS = {
@@ -153,7 +160,7 @@ export const REGIONS = {
   australia1935: { id: 'australia1935', label: '1935 · 澳大利亚荒漠废墟', size: [68, 50], bounds: { minX: -30, maxX: 30, minZ: -21, maxZ: 21 } },
   ancientYan:    { id: 'ancientYan',    label: '古代炎国 · 苍州邵府与苍山', size: [64, 48], bounds: { minX: -28, maxX: 28, minZ: -20, maxZ: 20 } },
   meadowHill:    { id: 'meadowHill',    label: '阿卡姆北郊 · 草甸山（白石谷）', size: [68, 52], bounds: { minX: -30, maxX: 30, minZ: -22, maxZ: 22 } },
-  mountain:    { id: 'mountain',    label: '炎国 · 苍山古观全景', size: [68, 52], bounds: { minX: -30, maxX: 30, minZ: -22, maxZ: 22 } },
+  mountain:    { id: 'mountain',    label: '炎国 · 苍山镇村与群峰', size: [108, 84], bounds: { minX: -48, maxX: 48, minZ: -36, maxZ: 36 } },
   jianghaiUni: { id: 'jianghaiUni', label: '炎国 · 江海大学',     size: [48, 36], bounds: { minX: -21, maxX: 21, minZ: -15, maxZ: 15 } },
   salem:       { id: 'salem',       label: '1692 · 塞勒姆古镇与马瑟庄园', size: [64, 48], bounds: { minX: -28, maxX: 28, minZ: -20, maxZ: 20 } },
   wreck:       { id: 'wreck',       label: '深海 · 幽蓝沉船',     size: [48, 36], bounds: { minX: -21, maxX: 21, minZ: -15, maxZ: 15 } },

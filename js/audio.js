@@ -207,6 +207,26 @@ window.BGM_TRACKS = {
     src: 'assets/bgm/ghost_processional.mp3',
     fallbackMood: 'dread',
   },
+  colorless_aura: {
+    label: 'Colorless Aura · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/colorless_aura.mp3',
+    fallbackMood: 'dread',
+  },
+  cambodian_odyssey: {
+    label: 'Cambodian Odyssey · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/cambodian_odyssey.mp3',
+    fallbackMood: 'mystery',
+  },
+  gymnopedie_no2: {
+    label: 'Gymnopedie No 2 (Satie) · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/gymnopedie_no2.mp3',
+    fallbackMood: 'warm',
+  },
+  shadowlands_horizon: {
+    label: 'Shadowlands 1 - Horizon · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/shadowlands_horizon.mp3',
+    fallbackMood: 'dread',
+  },
 };
 
 const recordedCues = {
@@ -258,6 +278,10 @@ const recordedCues = {
   engine: { src: 'assets/sfx/engine.wav', volume: 0.20 },
   drone_rotor: { src: 'assets/sfx/drone_rotor.wav', volume: 0.22 },
   typing: { src: 'assets/sfx/typing.wav', volume: 0.18 },
+  colour_shimmer: { src: 'assets/sfx/colour_shimmer.wav', volume: 0.22 },
+  billiard_clack: { src: 'assets/sfx/billiard_clack.wav', volume: 0.25 },
+  dice_roll: { src: 'assets/sfx/dice_roll.wav', volume: 0.24 },
+  msg_ping: { src: 'assets/sfx/msg_ping.wav', volume: 0.20 },
   chuckle: { src: 'assets/sfx/chuckle.wav', volume: 0.20 },
 };
 

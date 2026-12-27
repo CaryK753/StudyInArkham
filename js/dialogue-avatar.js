@@ -29,6 +29,16 @@ window.DIALOGUE_PORTRAITS = {
   lucia: { name: '露希娅', src: silhouette, color: '#c496a6' },
   nurse: { name: '护士', src: silhouette, color: '#8ea8a2' },
   stalker: { name: '跟踪者', src: silhouette, color: '#6b6560' },
+  // 第五卷新增配角与幕间铭牌剪影
+  uncle: { name: '大伯', src: silhouette, color: '#9a8466' },
+  aunt: { name: '伯母', src: 'assets/portraits/aunt.webp', color: '#a88a76' },
+  village_chief: { name: '村长', src: 'assets/portraits/village-chief.webp', color: '#7e7668' },
+  villager: { name: '村民', src: silhouette, color: '#7d7a72' },
+  doctor: { name: '医生', src: silhouette, color: '#7e9d97' },
+  kp: { name: 'KP', src: silhouette, color: '#c4a66d' },
+  reporter: { name: '记者', src: silhouette, color: '#86959e' },
+  staff: { name: '工作人员', src: silhouette, color: '#828b92' },
+  girl: { name: '女孩', src: silhouette, color: '#b48a9c' },
 };
 
 /** 每个角色与表情只绘制一个静止的方形头像，复用同一张立绘的眉眼和口部参数。 */

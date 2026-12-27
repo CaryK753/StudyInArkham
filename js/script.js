@@ -130,6 +130,7 @@ function assembleChapter(chapter, source) {
     page.speakerForm = storyForm(page.speaker, page);
     for (const actor of page.actors) actor.form = storyForm(actor.id, page);
   }
+  if (chapter.id.startsWith('5.')) window.volumeFivePostProcess?.(readable);
   const directed = readable.map(window.directPage);
   if (!chapter.id.startsWith('1.')) {
     return window.finishBlocking(arrangeCast(directed, chapter.id));
@@ -179,7 +180,7 @@ function arrangeCast(pages, chapterId) {
       if (p.speaker && !isRemote && window.CHARACTERS?.[p.speaker]) {
         lastSpoken.set(p.speaker, i);
       }
-      if (p.cinema || p.stageOnly || p.cutaway || p.prop) {
+      if (p.cinema || p.stageOnly || p.cutaway || p.prop || p.remote || p.phoneCall) {
         p.actors = [];
         continue;
       }

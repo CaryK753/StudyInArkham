@@ -234,13 +234,90 @@ snowCapMat.visible = false;
 
 export function setFoliageSeason(season = 'autumn') {
   const pal = SEASON_PALETTES[season] || SEASON_PALETTES.autumn;
-  pal.deciduous.forEach((hex, i) => deciduousMats[i].color.setHex(hex));
-  pal.evergreen.forEach((hex, i) => evergreenMats[i].color.setHex(hex));
+  pal.deciduous.forEach((hex, i) => {
+    deciduousMats[i].color.setHex(hex);
+    deciduousMats[i].emissive.setHex(0x000000);
+    deciduousMats[i].emissiveIntensity = 0;
+  });
+  pal.evergreen.forEach((hex, i) => {
+    evergreenMats[i].color.setHex(hex);
+    evergreenMats[i].emissive.setHex(0x000000);
+    evergreenMats[i].emissiveIntensity = 0;
+  });
   snowCapMat.visible = season === 'winter';
+}
+
+// 星之彩局部异常生态控制（仅影响 center + radius 内的一小块树木，绝不污染其他区域或共享材质）
+const _tmpTreePos = new T.Vector3();
+const ANOMALY_OVERGROWTH_PAL = [
+  { color: 0x1d5e54, emissive: 0x104c48, inten: 0.42 }, // 深渊翡翠
+  { color: 0x3b326c, emissive: 0x2c1a64, inten: 0.48 }, // 幽暗紫外
+  { color: 0x1c4a6e, emissive: 0x10386e, inten: 0.44 }, // 靛蓝折射
+  { color: 0x2e5e3e, emissive: 0x184c28, inten: 0.40 }, // 荧光苔绿
+];
+
+function restoreTree(obj) {
+  if (obj.userData.baseScale !== undefined) {
+    obj.scale.setScalar(obj.userData.baseScale);
+  }
+  if (!obj.userData.origMats) return;
+  obj.userData.origMats.forEach(({ mesh, mat }) => {
+    if (mesh.material && mesh.material !== mat) mesh.material.dispose?.();
+    mesh.material = mat;
+  });
+  delete obj.userData.origMats;
+}
+
+export function setFoliageAnomaly(mode = 'none', group = null, center = null, radius = 12) {
+  if (!group) return;
+  group.updateMatrixWorld(true);
+  let idx = 0;
+  group.traverse((obj) => {
+    if (!obj.userData?.isTree) return;
+    restoreTree(obj);
+    if (mode === 'none' || !center) return;
+    obj.getWorldPosition(_tmpTreePos);
+    const dist = Math.hypot(_tmpTreePos.x - center.x, _tmpTreePos.z - center.z);
+    if (dist > radius) return; // 仅一小块受影响，远处树木保持正常
+
+    const falloff = Math.max(0.25, 1 - dist / Math.max(1, radius));
+    const base = obj.userData.baseScale || 1;
+    const pal = ANOMALY_OVERGROWTH_PAL[(idx++) % ANOMALY_OVERGROWTH_PAL.length];
+    const saved = [];
+    let layer = 0;
+    obj.traverse((child) => {
+      if (!child.isMesh) return;
+      const mat = child.material;
+      if (mat === snowCapMat || mat === beam) return;
+      saved.push({ mesh: child, mat });
+      const cloned = mat.clone();
+      if (mode === 'overgrowth') {
+        cloned.color.setHex(pal.color);
+        cloned.emissive.setHex(pal.emissive);
+        // 同一棵树使用统一异变色系，顶部略微泛出莹光渐变，避免彩虹积木感
+        cloned.emissiveIntensity = pal.inten * (0.45 + 0.35 * falloff + 0.14 * (layer++));
+      } else if (mode === 'withered') {
+        cloned.color.setHex(0x565250);
+        cloned.emissive.setHex(0x161220);
+        cloned.emissiveIntensity = 0.14 * falloff;
+      }
+      child.material = cloned;
+    });
+    obj.userData.origMats = saved;
+    if (mode === 'overgrowth') {
+      const sXZ = 1 + (0.28 + 0.18 * falloff);
+      const sY  = 1 + (0.42 + 0.28 * falloff);
+      obj.scale.set(base * sXZ, base * sY, base * sXZ);
+    } else if (mode === 'withered') {
+      obj.scale.set(base * 0.72, base * 0.76, base * 0.72);
+    }
+  });
 }
 
 export function tree(root, x, z, scale = 1, fall = false) {
   const g = cluster(root, x, z, 0, scale);
+  g.userData.isTree = true;
+  g.userData.baseScale = scale;
   drum(g, 0, 0.55, 0, 0.13, 0.07, 1.1, beam, 6);
   const sph = shape('sphere', () => new T.DodecahedronGeometry(1, 0));
   if (fall) {

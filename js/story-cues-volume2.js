@@ -129,6 +129,7 @@ window.STORY_CHAPTERS_VOL2 = [
       ['“邵杨。”', { cinema: null }],
       ['邵杨睁开了眼睛，日光灯的白色光芒', { bg: 'hospital', location: '圣玛丽医院 · 苏醒', bgm: 'hospital_quiet', effect: null, sfx: 'bells', cast: ['shao_yang', 'charlie'], cinema: null }],
       ['“中期考核是密大克系的一项特殊制度', { bgm: 'reading_room', sfx: 'page' }],
+      ['没错，那时候，在丹变成猎犬时', { bgm: 'cosmic_dread' }],
     ],
   },
   {

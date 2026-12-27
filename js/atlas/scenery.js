@@ -12,7 +12,7 @@ import {
   block, cluster, drum, orb, house, colonialHouse, townStorefront, tenementBlock, gothicChurch,
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
-} from './models.js?v=20261228h';
+} from './models.js?v=20261231v5q';
 import { ARKHAM_WORLD } from './world-blueprint.js?v=20261228i';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
@@ -1041,8 +1041,8 @@ function buildJianghai() {
   // —— 2. 东北：江海冬日老街（烧烤摊、茶餐厅与暖灯民居） (20, -14) ——
   const streetHouses = [
     [16, -18.5, 5.4, 3.4, 4.2, 0x7c6e62], [24, -18.5, 5.8, 4.0, 4.4, 0x6e6258],
-    [31, -18.0, 5.2, 3.2, 4.0, 0x75685e], [18, -8.0, 5.2, 2.8, 3.8, 0x826c58],
-    [26, -8.2, 6.2, 3.6, 4.2, 0x6a5e56],  [33, -8.0, 4.8, 3.0, 3.8, 0x7a6c60],
+    [31, -18.0, 5.2, 3.2, 4.0, 0x75685e], [16.4, -8.0, 5.2, 2.8, 3.8, 0x826c58],
+    [27.8, -8.2, 6.2, 3.6, 4.2, 0x6a5e56],  [34.2, -8.0, 4.8, 3.0, 3.8, 0x7a6c60],
   ];
   for (const [hx, hz, w, h, d, col] of streetHouses) {
     block(g, hx, h / 2, hz, w, h, d, col);
@@ -1279,82 +1279,253 @@ function buildCretaceous() {
 }
 
 function buildMountain() {
-  // 第四/五卷复用：炎国 · 苍山群峰全景（68×52，层峦苍峰、飞瀑幽潭、古观钟鼓楼、东崖夜星亭与西麓竹径）
+  // 第四/五卷复用：炎国 · 苍山镇村与群峰全景（108×84）
+  // 北：巍峨主峰群（围脖状山雾）、飞瀑幽潭、泥石流陡坡与悬崖古墓洞口 | 东崖：古观与夜星亭
+  // 中南：苍山河、石桥、大伯家河边农院、大片田地与苍山村 | 南：苍山镇（汽车站、小镇主街、镇小学、卫生院）
   const g = new T.Group();
   const rand = mulberry32(5051926);
-  slab(g, 68, 52, 0x4a6342);
+  slab(g, 108, 84, 0x4b6442);
 
-  // 层峦叠嶂的苍山峰脊与云海低雾团
-  hillMound(g, -24, -17, 14.5, 6.8, 10.5, 0x385035);
-  hillMound(g,  -4, -19, 15.8, 8.2, 11.2, 0x2f462d);
-  hillMound(g,  19, -17, 14.5, 7.2, 10.8, 0x364d33);
-  hillMound(g, -26,   8, 10.5, 3.8, 8.8, 0x425c3b);
-  hillMound(g,  26,  10, 11.0, 4.0, 9.2, 0x405939);
-  for (const [cx, cy, cz] of [[-16, 4.4, -14], [10, 5.2, -16], [24, 3.8, -11]]) {
-    orb(g, cx, cy, cz, 2.8, 0xd8e4e6).scale.set(2.2, 0.42, 1.1);
+  // —— 1. 北部巍峨苍山主峰群与山腰薄雾 ——
+  hillMound(g, -38, -28, 22.0, 13.8, 16.5, 0x2f4630);
+  hillMound(g, -14, -31, 25.0, 16.8, 18.0, 0x293f2a); // 苍山主峰
+  hillMound(g,  12, -30, 24.0, 15.2, 17.0, 0x2d432e);
+  hillMound(g,  37, -27, 21.0, 12.6, 15.5, 0x334b33);
+  // 东西翼群峰合抱成天然屏障
+  hillMound(g, -43,  -4, 15.5, 8.8, 16.0, 0x395238);
+  hillMound(g,  43,  -2, 16.0, 9.2, 16.5, 0x385037);
+  hillMound(g, -42,  16, 13.0, 5.2, 12.0, 0x415c3d);
+  hillMound(g,  42,  18, 13.5, 5.6, 12.5, 0x3f593b);
+  // 山峰高处淡色岩脊与柔和半透明“围脖”状薄雾带
+  hillMound(g, -12, -23, 14.5, 8.6, 10.5, 0x495348);
+  hillMound(g,  24, -18, 12.5, 6.2,  9.5, 0x3b5338);
+  const mistMat = new T.MeshBasicMaterial({
+    color: 0xd8e5e8, transparent: true, opacity: 0.32, depthWrite: false,
+  });
+  for (const [cx, cy, cz, sx, sz] of [
+    [-26, 9.6, -23, 4.4, 1.5],
+    [ -8, 11.2, -24, 5.2, 1.6],
+    [ 16, 10.0, -22, 4.8, 1.5],
+    [ 34, 8.4, -20, 3.6, 1.3],
+  ]) {
+    const mist = new T.Mesh(new T.SphereGeometry(2.5, 14, 10), mistMat);
+    mist.position.set(cx, cy, cz);
+    mist.scale.set(sx, 0.28, sz);
+    g.add(mist);
   }
 
-  // 山涧飞瀑、深潭与玉带溪流
-  block(g, -11.5, 2.6, -13.5, 2.6, 5.4, 0.6, 0x9cdbe6);
-  drum(g, -11.5, 0.08, -9.8, 3.8, 4.0, 0.14, 0x2d7d88, 14); // 幽潭
-  block(g, -11.5, 0.06, 5.5, 3.8, 0.08, 31.0, 0x2f7d86);
-
-  // 石阶山道、东西支径与两座木拱桥
-  roadStrip(g, 2.0, -7.0, 2.0, 20.0, 2.6, 0x9b9282);
-  roadStrip(g, -20.0, 6.5, 18.0, 6.5, 2.0, 0x9b9282);
-  roadStrip(g, 2.0, -2.0, 15.5, 2.0, 1.8, 0x968e7e); // 通向东崖夜星亭
-  for (const [bx, bz] of [[-11.5, 6.5], [-11.5, -2.0]]) {
-    block(g, bx, 0.36, bz, 5.0, 0.28, 2.4, 0x8a5134);
+  // —— 2. 高崖飞瀑、幽潭与平滑连续的苍山河 ——
+  block(g, -22.5, 5.6, -21.5, 3.2, 10.2, 1.0, 0x9cdce8);
+  drum(g, -22.5, 0.12, -16.2, 5.2, 5.6, 0.18, 0x266f7a, 16); // 深潭
+  // 连续弯曲河道（每段端点无缝连接，不再有断裂台阶）
+  const riverPts = [
+    [-22.5, -16.2], [-22.5, -3.5], [-19.5, 6.5], [-15.2, 15.0],
+    [-12.2, 23.0], [-10.4, 31.0], [-9.2, 41.0],
+  ];
+  const riverMat = new T.MeshStandardMaterial({ color: 0x2b7986, roughness: 0.38, metalness: 0.08 });
+  for (let i = 0; i < riverPts.length - 1; i++) {
+    const [x1, z1] = riverPts[i];
+    const [x2, z2] = riverPts[i + 1];
+    const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+    const len = Math.hypot(x2 - x1, z2 - z1) + 0.4;
+    const ang = Math.atan2(x2 - x1, z2 - z1);
+    const rw = 4.6 + i * 0.22;
+    const seg = new T.Mesh(new T.BoxGeometry(rw, 0.12, len), riverMat);
+    seg.position.set(mx, 0.08, mz);
+    seg.rotation.y = ang;
+    seg.receiveShadow = true;
+    g.add(seg);
+    const joint = new T.Mesh(new T.CylinderGeometry(rw * 0.5, rw * 0.5, 0.12, 16), riverMat);
+    joint.position.set(x2, 0.08, z2);
+    g.add(joint);
   }
 
-  // 山门牌坊（朱红柱 + 黛瓦飞檐 + 暖黄宫灯）
-  const arch = cluster(g, 2.0, 11.2, 0, 1.15);
-  for (const px of [-1.8, 1.8]) drum(arch, px, 1.45, 0, 0.18, 0.16, 2.9, 0x9e3428, 8);
-  block(arch, 0, 2.75, 0, 4.6, 0.38, 0.58, 0x9e3428);
-  block(arch, 0, 3.16, 0, 5.4, 0.30, 1.15, 0x2b3438);
-  orb(arch, -1.6, 2.15, 0.42, 0.18, 0xffbe6b);
-  orb(arch,  1.6, 2.15, 0.42, 0.18, 0xffbe6b);
+  // —— 3. 悬崖古墓洞口、保护线、残碑与泥石流痕迹 ——
+  const tomb = cluster(g, -5.5, -13.5, 0, 1.15);
+  hillMound(tomb, 0, -2.5, 7.2, 5.6, 5.2, 0x4b514a); // 冲塌封土后的陡峭山壁
+  // 黑黝黝的孤立洞口
+  block(tomb, 0, 1.45, 0.55, 2.8, 2.7, 2.2, 0x101416);
+  block(tomb, 0, 2.95, 0.72, 3.6, 0.48, 2.5, 0x616760);
+  // 古墓残碑（褪色红字感）与倒下的伊斯石像
+  block(tomb, -2.2, 0.95, 2.2, 0.78, 1.85, 0.30, 0x82847e);
+  block(tomb, -2.2, 1.05, 2.38, 0.46, 0.95, 0.05, 0x8f4c42);
+  const fallenStatue = block(tomb, 2.6, 0.42, 2.4, 1.9, 0.68, 0.78, 0x6e756d);
+  fallenStatue.rotation.set(0.12, 0.38, 0.25);
+  // 黄色保护线立桩与横线
+  for (const [px, pz] of [[-3.4, 3.6], [0.0, 4.0], [3.5, 3.5]]) {
+    drum(tomb, px, 0.55, pz, 0.06, 0.06, 1.1, 0xd8a832, 6);
+  }
+  block(tomb, -1.7, 0.88, 3.8, 3.4, 0.06, 0.06, 0xe8c448);
+  block(tomb,  1.75, 0.88, 3.75, 3.5, 0.06, 0.06, 0xe8c448);
 
-  // 苍山古观（正殿 + 院坪青铜香炉 + 左右钟鼓楼）
-  const hall = cluster(g, 2.0, -6.2, 0, 1.22);
-  block(hall, 0, 0.35, 0, 11.2, 0.7, 7.6, 0x8a8275);
-  block(hall, 0, 1.75, -0.6, 8.0, 2.1, 4.8, 0xd8cbb2);
-  for (const px of [-3.4, -1.1, 1.1, 3.4]) drum(hall, px, 1.7, 1.9, 0.16, 0.15, 2.1, 0x9e3428, 8);
-  block(hall, 0, 3.05, -0.4, 9.6, 0.44, 6.0, 0x2a3338);
-  block(hall, 0, 3.65, -0.4, 6.8, 0.56, 4.0, 0x242c30);
-  // 院坪香炉
-  drum(hall, 0, 0.95, 2.7, 0.42, 0.56, 0.65, brass, 8);
-  // 东西配殿（钟楼 / 鼓楼）
-  for (const sx of [-7.6, 7.6]) {
-    block(hall, sx, 1.5, 0.6, 2.8, 2.6, 2.8, 0xcabca4);
-    drum(hall, sx, 3.2, 0.6, 2.2, 0.25, 1.1, 0x2a3338, 4).rotation.y = Math.PI / 4;
-    orb(hall, sx, 2.0, 2.1, 0.18, 0xffbe6b);
+  // 泥石流冲沟（长长泥条 + 散落巨石 + 压折树干）
+  const mudTrace = [
+    [-4.8, -8.5, 5.2, 8.2, 0.22],
+    [-3.0, -2.0, 4.6, 8.4, 0.32],
+    [-0.4,  4.0, 3.8, 7.6, 0.28],
+  ];
+  for (const [mx, mz, mw, ml, rotY] of mudTrace) {
+    const strip = block(g, mx, 0.11, mz, mw, 0.10, ml, 0x6c5a44);
+    strip.rotation.y = rotY;
+  }
+  const boulders = [
+    [-8.6, -7.2, 1.4], [-2.8, -5.8, 1.8], [-5.2, -2.4, 1.2],
+    [-1.2, -1.2, 2.0], [ 0.6,  1.8, 1.6], [-2.6,  3.4, 1.2],
+    [ 1.4,  5.0, 1.4], [-9.2, -9.8, 1.1],
+  ];
+  for (const [bx, bz, br] of boulders) {
+    const rock = orb(g, bx, br * 0.42, bz, br, 0x6f726c);
+    rock.scale.set(1.15, 0.72, 0.96);
+  }
+  // 被巨石压折的横倒树干
+  for (const [lx, lz, ry] of [[-1.6, -4.2, 0.65], [-3.6, 1.6, -0.52], [0.8, 3.4, 0.88]]) {
+    const log = drum(g, lx, 0.32, lz, 0.20, 0.14, 3.8, beam, 6);
+    log.rotation.set(0, ry, Math.PI / 2 - 0.14);
   }
 
-  // 东崖八角夜星亭（与古代炎国苍山观星一脉相承）
-  const pav = cluster(g, 16.5, 2.2, 0, 1.1);
-  drum(pav, 0, 0.24, 0, 2.6, 2.3, 0.48, 0x8a8275, 8);
+  // —— 4. 东崖苍山古观与八角夜星亭 ——
+  const hall = cluster(g, 24.0, -13.0, 0, 1.15);
+  block(hall, 0, 0.35, 0, 10.6, 0.7, 7.2, 0x8a8275);
+  block(hall, 0, 1.75, -0.6, 7.6, 2.1, 4.6, 0xd8cbb2);
+  for (const px of [-3.2, -1.0, 1.0, 3.2]) drum(hall, px, 1.7, 1.8, 0.15, 0.14, 2.1, 0x9e3428, 8);
+  block(hall, 0, 3.05, -0.4, 9.2, 0.44, 5.8, 0x2a3338);
+  block(hall, 0, 3.62, -0.4, 6.4, 0.54, 3.8, 0x242c30);
+  drum(hall, 0, 0.92, 2.6, 0.4, 0.52, 0.62, brass, 8);
+  const pav = cluster(g, 35.5, -5.0, 0, 1.05);
+  drum(pav, 0, 0.24, 0, 2.4, 2.1, 0.48, 0x8a8275, 8);
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
-    drum(pav, Math.cos(a) * 1.6, 1.3, Math.sin(a) * 1.6, 0.12, 0.11, 1.9, 0x9e3428, 6);
+    drum(pav, Math.cos(a) * 1.5, 1.25, Math.sin(a) * 1.5, 0.11, 0.10, 1.85, 0x9e3428, 6);
   }
-  drum(pav, 0, 2.65, 0, 2.8, 0.24, 1.2, 0x2a3338, 8);
-  orb(pav, 0, 1.9, 0, 0.22, 0xdcf0ff);
+  drum(pav, 0, 2.55, 0, 2.6, 0.24, 1.15, 0x2a3338, 8);
+  orb(pav, 0, 1.85, 0, 0.20, 0xdcf0ff);
 
-  // 西麓翠竹径与古碑亭
-  for (const [bx, bz] of [[-18.5, 1.2], [-20.0, 3.6], [-17.2, 4.4], [-21.2, 0.2], [-19.4, -2.2]]) {
-    drum(g, bx, 1.5, bz, 0.1, 0.08, 3.0, 0x4b7840, 6);
+  // —— 5. 山路、村道、镇道与三座过河桥 ——
+  // 镇道南北主干（苍山镇 → 苍山村 → 村口牌坊 → 山脚古道）
+  roadStrip(g, -2.0, 37.5, -2.0, 24.0, 3.0, 0x767b7c); // 镇上水泥路
+  roadStrip(g, -2.0, 24.0,  2.5, 11.0, 2.2, 0x9e9584); // 进村土石路
+  roadStrip(g, -28.0, 14.5, 30.0, 14.5, 1.9, 0x9a9080); // 苍山村东西村道
+  roadStrip(g, -30.0, 30.0, 32.0, 30.0, 2.8, 0x767b7c); // 苍山镇主街
+  roadStrip(g,  2.5, 11.0,  2.5,  1.0, 1.6, 0x8f826b); // 上山泥路
+  roadStrip(g,  2.5,  1.0, -4.5, -9.0, 1.4, 0x867860); // 陡坡小径通向古墓
+  roadStrip(g,  2.5,  1.0, 21.0, -8.5, 1.5, 0x948b7c); // 东崖石阶通往古观
+  // 两座正对道路的过河桥（村西木桥、镇西公路桥，精准压在河道与道路交点）
+  for (const [bx, bz, bw, bd, col] of [
+    [-15.4, 14.5, 7.6, 2.7, 0x8c5636],
+    [-10.6, 30.0, 8.2, 3.2, 0x8a9094],
+  ]) {
+    block(g, bx, 0.34, bz, bw, 0.30, bd, col);
   }
-  block(g, -17.0, 0.9, 8.8, 0.72, 1.8, 0.28, 0x7c8280); // 苍山古碑
 
-  // 苍山青松与红枫
-  for (let i = 0; i < 72; i++) {
-    const x = (rand() - 0.5) * 60;
-    const z = (rand() - 0.5) * 44;
-    if (Math.abs(x - 2) < 9.5 && z > -10 && z < 13) continue;
-    if (Math.abs(x + 11.5) < 3.2) continue;
-    if (Math.hypot(x - 16.5, z - 2.2) < 4.5) continue;
-    tree(g, x, z, 0.9 + rand() * 0.95, rand() < 0.22);
+  // —— 6. 苍山村：大伯家河边农院、大片田地与粉墙黛瓦民居 ——
+  const uncleHome = cluster(g, -5.2, 16.5, 0, 1.0);
+  block(uncleHome, 0, 0.08, 0, 9.6, 0.14, 7.2, 0x9b9282); // 水泥院坪
+  block(uncleHome, 0, 1.6, -1.6, 6.4, 3.0, 4.0, 0xe2dcd0); // 主屋粉墙
+  block(uncleHome, 0, 3.25, -1.6, 7.0, 0.42, 4.6, 0x353e44); // 黛瓦屋顶
+  block(uncleHome, -3.5, 1.15, 0.6, 2.2, 2.1, 2.8, 0xd8d0c2); // 灶房厢屋
+  block(uncleHome, -3.5, 2.35, 0.6, 2.5, 0.30, 3.1, 0x3c454a);
+  for (const wx of [-1.6, 1.6]) block(uncleHome, wx, 1.5, 0.44, 0.95, 0.95, 0.08, 0xffcc78); // 暖灯窗
+  // 院墙与木门
+  block(uncleHome, -4.6, 0.55, 0.8, 0.24, 1.1, 5.8, 0xcac2b4);
+  block(uncleHome,  4.6, 0.55, 0.8, 0.24, 1.1, 5.8, 0xcac2b4);
+  block(uncleHome, -2.6, 0.55, 3.5, 3.8, 1.1, 0.24, 0xcac2b4);
+  block(uncleHome,  2.6, 0.55, 3.5, 3.8, 1.1, 0.24, 0xcac2b4);
+
+  // 大伯家承包的成片麦苗/韭菜田地（紧挨河边与农院）
+  const fieldColors = [0x4c7c3e, 0x5c8c44, 0x3f6f36, 0x628f4a];
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      const fx = 5.0 + col * 3.8;
+      const fz = 11.2 + row * 2.9;
+      block(g, fx, 0.09, fz, 3.3, 0.14, 2.3, fieldColors[(row + col) % fieldColors.length]);
+    }
+  }
+  // 村中另外成片菜地与水田
+  for (let row = 0; row < 2; row++) {
+    for (let col = 0; col < 3; col++) {
+      block(g, -30.5 + col * 3.9, 0.09, 17.5 + row * 2.8, 3.4, 0.14, 2.3, fieldColors[(row * 2 + col) % fieldColors.length]);
+    }
+  }
+
+  // 苍山村口牌坊（衔接山脚与村庄）
+  const arch = cluster(g, 2.2, 8.8, 0, 1.05);
+  for (const px of [-1.8, 1.8]) drum(arch, px, 1.4, 0, 0.16, 0.14, 2.8, 0x9e3428, 8);
+  block(arch, 0, 2.7, 0, 4.4, 0.36, 0.55, 0x9e3428);
+  block(arch, 0, 3.08, 0, 5.2, 0.28, 1.1, 0x2b3438);
+  orb(arch, -1.5, 2.08, 0.38, 0.16, 0xffbe6b);
+  orb(arch,  1.5, 2.08, 0.38, 0.16, 0xffbe6b);
+
+  // 苍山村成排民居（白墙灰瓦，暖黄灯火）
+  const villageHouses = [
+    [-25.5, 11.5, 4.8, 2.6, 3.6], [-19.8, 10.6, 4.4, 2.4, 3.4], [-25.0, 21.5, 5.0, 2.5, 3.5],
+    [ -5.8,  9.8, 4.6, 2.6, 3.4], [ 11.5, 18.8, 4.8, 2.6, 3.6], [ 21.5, 12.0, 5.2, 2.7, 3.8],
+    [ 27.6, 12.2, 4.6, 2.5, 3.5], [ 22.8, 19.2, 5.0, 2.6, 3.6], [ 29.2, 19.0, 4.4, 2.4, 3.4],
+    [ 15.8, 10.2, 4.2, 2.4, 3.2],
+  ];
+  for (const [hx, hz, hw, hh, hd] of villageHouses) {
+    block(g, hx, hh / 2, hz, hw, hh, hd, 0xddd6c9);
+    block(g, hx, hh + 0.18, hz, hw + 0.45, 0.34, hd + 0.45, 0x3b444a);
+    block(g, hx, hh * 0.52, hz + hd / 2 + 0.05, 0.85, 0.85, 0.08, 0xf2c672);
+  }
+
+  // —— 7. 南部苍山镇：汽车站、小镇主街、镇卫生院与镇中心小学 ——
+  // 汽车站与停靠班车
+  const bus = cluster(g, -22.5, 29.8, 0, 1.0);
+  block(bus, 0, 0.1, 0, 11.8, 0.16, 7.6, 0x8f9290); // 站前水泥坪
+  block(bus, 0, 1.75, -1.8, 9.2, 3.2, 3.6, 0xc8ccd0);
+  block(bus, 0, 3.55, -1.8, 9.8, 0.42, 4.2, 0x3a5264);
+  block(bus, 0, 2.1, 0.75, 8.2, 0.22, 1.9, 0x4b6376); // 候车雨棚
+  for (const bx of [-2.4, 1.8]) {
+    block(bus, bx, 0.9, 2.4, 3.0, 1.35, 1.35, bx < 0 ? 0xd9a846 : 0x4d7e8a); // 苍山班车
+  }
+
+  // 苍山镇主街商铺（低矮青灰/米白镇楼）
+  const townBlocks = [
+    [-2.0, 26.2, 5.2, 3.4, 3.6, 0xcbc6bc], [ 4.2, 26.2, 4.8, 3.8, 3.6, 0xc2b8a8],
+    [10.2, 26.2, 5.0, 3.2, 3.6, 0xd0c9bc], [-3.2, 34.4, 5.4, 3.6, 3.8, 0xbec2c4],
+    [ 3.6, 34.4, 4.6, 3.2, 3.6, 0xc8c0b4], [10.0, 34.4, 5.2, 4.0, 3.8, 0xd2cbc0],
+    [-19.5, 36.2, 6.2, 3.6, 3.6, 0xd0d4d6], // 镇卫生院（邵杨/邵堂住院处）
+    [-28.5, 34.5, 5.0, 3.0, 3.6, 0xc8c2b8],
+  ];
+  for (const [tx, tz, tw, th, td, tcol] of townBlocks) {
+    block(g, tx, th / 2, tz, tw, th, td, tcol);
+    block(g, tx, th + 0.18, tz, tw + 0.35, 0.36, td + 0.35, 0x3b444c);
+    for (const wx of [-tw * 0.28, tw * 0.28]) {
+      block(g, tx + wx, th * 0.56, tz + td / 2 + 0.05, 0.85, 0.9, 0.08, 0xffd284);
+    }
+  }
+  // 卫生院屋顶红十字微标
+  block(g, -19.5, 3.9, 36.2, 1.3, 0.2, 0.36, 0xb83c32);
+  block(g, -19.5, 3.9, 36.2, 0.36, 0.2, 1.3, 0xb83c32);
+
+  // 镇中心小学（邵堂寄宿就读处，带操场与旗杆）
+  const school = cluster(g, 24.0, 31.0, 0, 1.0);
+  block(school, 0, 0.08, 2.0, 13.5, 0.12, 8.2, 0xb6a484); // 沙土操场
+  block(school, 0, 2.1, -2.2, 11.4, 3.8, 3.4, 0xdbd3c2); // 教学楼
+  block(school, 0, 4.18, -2.2, 12.0, 0.38, 3.9, 0x4b5c68);
+  block(school, -5.0, 1.5, 1.4, 2.8, 2.8, 4.8, 0xd4ccbc); // 宿舍侧楼
+  drum(school, 0, 2.4, 0.6, 0.05, 0.05, 4.6, 0xdce0e4, 6); // 旗杆
+  block(school, 0.55, 4.2, 0.6, 1.05, 0.65, 0.05, 0xc23832);
+
+  // —— 8. 西麓翠竹林与全山苍松/樟树 ——
+  for (let i = 0; i < 16; i++) {
+    const bx = -36 + rand() * 11;
+    const bz = -4 + rand() * 14;
+    drum(g, bx, 1.8, bz, 0.11, 0.08, 3.6, 0x4b7840, 6);
+  }
+  block(g, -30.0, 0.9, 7.6, 0.72, 1.8, 0.28, 0x7c8280); // 西坡古碑
+
+  for (let i = 0; i < 145; i++) {
+    const x = (rand() - 0.5) * 98;
+    const z = (rand() - 0.5) * 76;
+    if (z > 23) continue; // 避开苍山镇区
+    if (z > 8.5 && z < 23 && x > -34 && x < 34) continue; // 避开村庄与农田
+    if (Math.hypot(x + 5.5, z + 13.5) < 7.5) continue; // 避开古墓洞口
+    if (Math.hypot(x - 24.0, z + 13.0) < 9.0) continue; // 避开古观
+    if (Math.hypot(x + 22.5, z + 16.2) < 6.5) continue; // 避开深潭
+    if (Math.abs(x + 20) < 4.5 && z > -16 && z < 10) continue; // 避开溪流
+    if (Math.abs(x + 2.5) < 3.6 && z > -10 && z < 10) continue; // 避开泥石流冲沟
+    tree(g, x, z, 0.92 + rand() * 1.05, rand() < 0.16);
   }
   return g;
 }

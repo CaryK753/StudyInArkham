@@ -83,7 +83,6 @@
   );
   four('4.bonus').cues.push(['我啊，想要亲自去一趟苍山',{cutaway:'recordedFarewell',prop:null,bg:null}]);
   const five=id=>STORY_CHAPTERS_VOL5.find(c=>c.id===id);
-  Object.assign(five('5.4').stage,{bg:null,location:''});
   five('5.4').cues.push(
     ['把邵堂抱回了大伯家',{bg:'cangshan_farmhouse',location:'苍山 · 大伯家'}],
     ['然而，我看到了一尊石刻',{cutaway:'mountainTomb',location:'苍山 · 墓口石像'}],
@@ -91,7 +90,6 @@
   );
   five('5.5').stage.bg='cangshan_trail';
   five('5.5').cues.push(['我滑到了墓室中',{bg:'yith_yan_tomb',location:'苍山 · 伊斯陵墓'}]);
-  Object.assign(five('5.6').stage,{bg:null,location:''});
   five('5.6').cues.push(
     ['我把大部分的时间花在了对伊斯陵墓的调查上',{bg:'yith_yan_tomb',location:'苍山 · 陵墓调查'}],
     ['根据壁画上的指示',{cutaway:'ancientCannon',prop:null}],

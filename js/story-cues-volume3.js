@@ -55,7 +55,7 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'dream', bgm: 'cosmic_dread', location: '幽嘶废墟 · 银黑意识苏醒' },
     cues: [
       ['让醒了过来', { bg: 'train_wreck', bgm: 'dark_archive', location: '脱轨列车 · 昏暗车厢' }],
-      ['天空中只有极为黯淡的朦胧红光', { bg: 'yoth_wasteland', bgm: 'winter_river', location: '幽嘶荒原 · 蛇人岗哨外' }],
+      ['天空中只有极为黯淡的朦胧红光', { bg: 'yoth_wasteland', bgm: 'ossuary_rest', location: '幽嘶荒原 · 蛇人岗哨外' }],
     ],
     key: 'yothWasteland', serial: 35,
   },
@@ -76,6 +76,7 @@ window.STORY_CHAPTERS_VOL3 = [
       ['炎国，江海市。', { bg: 'jianghai_station', bgm: 'shanghai_afternoon', location: '炎国 · 冬雪江海火车站' }],
       ['撒托，一座让人欲望放大的城市。', { bg: 'knyan_tsath', bgm: 'threshold', location: '深地 · 撒托城' }],
       ['他在罗马式的圆形斗兽场里找到了吉因阿耿为他安排的观赏位置', { bg: 'tsath_arena', bgm: 'clash_defiant', location: '撒托 · 斗兽场' }],
+      ['因为那个少年已经成了伊莫比合了呀', { bgm: 'anguish' }],
     ],
     key: 'tsathArena', serial: 37,
   },
@@ -157,7 +158,7 @@ window.STORY_CHAPTERS_VOL3 = [
     stage: { bg: 'jianghai_ward', bgm: 'gymnopedie_no1', location: '江海医院 · 病房休养' },
     cues: [
       ['此时的病房里弥漫着莫名紧张的气氛', { bgm: 'threshold', location: '江海医院 · 精神分析' }],
-      ['深夜，住院部的天台上', { bg: 'jianghai_roof', bgm: 'dreamy_flashback', location: '江海医院 · 住院部天台' }],
+      ['深夜，住院部的天台上', { bg: 'jianghai_roof', bgm: 'moonlight_hall', location: '江海医院 · 住院部天台' }],
       ['黎明，还有很远很远。', { cinema: { style: 'epilogue', kicker: '第三卷 · 终' } }],
     ],
     key: 'jianghaiHospital', serial: 45,

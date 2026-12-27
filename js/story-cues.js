@@ -71,6 +71,7 @@ window.STORY_CHAPTERS = [
       ['亨利.亚历克斯.阿米蒂奇', { bg: 'library', bgm: 'reading_room', cast: [] }],
       ['回到车上时，戴尔和邵杨都松了一口气', { bg: 'car', bgm: 'mystery_campus', cast: ['shao_yang', 'dyer'] }],
       ['很快，车子来到了主校区的东宿舍楼', { bg: 'campus' }],
+      ['至少，在那之前', { bgm: 'hospital_quiet' }],
     ],
   },
   {

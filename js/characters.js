@@ -694,6 +694,24 @@ window.CHARACTERS = {
     tag: '第二卷 · 配角',
     forms: { default: { label: '西装正装' } },
   },
+  mother: {
+    id: 'mother',
+    name: '邵杨的母亲',
+    title: '炎国江海 · 邵杨母亲',
+    color: '#947257',
+    sprite: 'assets/sprites/cast-mother.webp',
+    face: { eyes: 0.195, mouth: 0.255 },
+    avatar: { x: 0.53, span: 0.34 },
+    scale: 0.92,
+    build: 0.95,
+    offsetY: 0.03,
+    live2d: { breathSpeed: 1.22, breathAmp: 0.0015, trackStrength: 7 },
+    voice: { providerVoiceId: '' },
+    bio: '温柔爱操心的江海母亲，暑期里热衷于给十九岁的儿子安排相亲。',
+    tag: '第五卷 · 家人',
+    artVolume: '第五卷',
+    forms: { default: { label: '居家常服' } },
+  },
 };
 
 window.BACKGROUNDS = {

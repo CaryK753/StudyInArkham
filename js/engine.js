@@ -403,6 +403,10 @@ class VNEngine {
       this.openVoiceModal();
     });
 
+    document.getElementById('btn-title-about')?.addEventListener('click', () => {
+      document.getElementById('modal-about')?.classList.remove('hidden');
+    });
+
     this.$dialogueBox.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       this.audio.unlock();

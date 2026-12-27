@@ -205,13 +205,80 @@ const VOL4_SVG = `
 `;
 
 const VOL5_SVG = `
-  <g class="op-ring-outer" fill="none" stroke="#8fd0ef" opacity="0.55">
-    <circle cx="600" cy="280" r="196" stroke-width="1"/>
-    <line x1="220" y1="300" x2="980" y2="300" stroke="#e5c88e" stroke-width="1.2" opacity="0.65"/>
+  <defs>
+    <radialGradient id="op-colour-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8fbff" stop-opacity="0.46"/>
+      <stop offset="32%" stop-color="#69d2e7" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#d28be8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#071117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="op-prism-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aef1ff"/>
+      <stop offset="50%" stop-color="#f2d298"/>
+      <stop offset="100%" stop-color="#e2a0ea"/>
+    </linearGradient>
+    <radialGradient id="op-summer-moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6d8a2" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#d26c52" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#1b2c36" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 中心星之彩晕光与仲夏血月微光 -->
+  <circle class="op-eclipse-glow" cx="600" cy="280" r="196" fill="url(#op-colour-halo)"/>
+  <circle cx="600" cy="252" r="66" fill="url(#op-summer-moon)" opacity="0.62"/>
+  <!-- 外环：夏日潮汐罗盘与星之彩折射圈 -->
+  <g class="op-ring-outer" fill="none" stroke="url(#op-prism-edge)" opacity="0.66">
+    <circle cx="600" cy="280" r="204" stroke-width="1.2" stroke-dasharray="10 7"/>
+    <circle cx="600" cy="280" r="172" stroke-width="0.95" stroke="#8fd0ef" opacity="0.72"/>
+    <ellipse cx="600" cy="280" rx="224" ry="86" transform="rotate(-14 600 280)" stroke-width="0.9" stroke="#e4a6ec" opacity="0.5"/>
+    <ellipse cx="600" cy="280" rx="224" ry="86" transform="rotate(14 600 280)" stroke-width="0.9" stroke="#85e2f0" opacity="0.5"/>
   </g>
-  <g class="op-elder" fill="none" stroke="#bce8fa" stroke-width="1.6">
-    <path d="M440 332 Q520 306 600 332 T760 332" opacity="0.85"/>
-    <path d="M480 362 Q540 342 600 362 T720 362" opacity="0.6"/>
+  <!-- 内环：蝴蝶与琉璃棱镜（呼应镇纸蝴蝶与星之彩） -->
+  <g class="op-ring-inner" fill="none" stroke="#dceff6" opacity="0.58">
+    <circle cx="600" cy="280" r="118" stroke-width="1.15" stroke-dasharray="4 6"/>
+    <polygon points="600,162 702,280 600,398 498,280" stroke="url(#op-prism-edge)" stroke-width="1.25" opacity="0.75"/>
+  </g>
+  <!-- 核心：星之彩几何菱晶与涟漪 -->
+  <g class="op-elder" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="600,192 634,280 600,368 566,280" stroke="#e8f9ff" stroke-width="1.7" fill="#7be0f0" fill-opacity="0.1"/>
+    <path d="M530 280 Q565 246 600 280 Q635 246 670 280 Q635 314 600 280 Q565 314 530 280 Z" stroke="#f0d39a" stroke-width="1.35" opacity="0.82"/>
+    <circle cx="600" cy="280" r="10" fill="#0d212b" stroke="url(#op-prism-edge)" stroke-width="2"/>
+    <circle cx="600" cy="280" r="3.5" fill="#d9f9ff"/>
+    <!-- 下方夏夜江面微漾 -->
+    <path d="M430 412 Q515 394 600 412 T770 412" stroke="#8ad8ec" stroke-width="1.35" opacity="0.72"/>
+    <path d="M472 436 Q536 422 600 436 T728 436" stroke="#d59be8" stroke-width="1.1" opacity="0.52"/>
+  </g>
+  <!-- 底部左右剪影：左侧苍山群峰与伊斯圆锥石碑，右侧江海江岸轮船与夏夜天际线 -->
+  <g class="op-spires">
+    <!-- 左侧：苍山层峦与倾倒石刻轮廓 -->
+    <g fill="#081318" stroke="#7fd8e6" stroke-opacity="0.34" stroke-width="1.15">
+      <path d="M60 640 L60 554 L148 486 L220 532 L292 466 L372 528 L434 562 L434 640 Z"/>
+      <polygon points="184,548 198,488 214,474 228,488 238,548" fill="#0c1c23" stroke="#d8b982" stroke-opacity="0.46"/>
+      <path d="M262 558 L278 524 L298 524 L314 558 Z" fill="#060f13" stroke="#70d0c6" stroke-opacity="0.4"/>
+      <circle cx="288" cy="542" r="4" fill="#7be8d8" stroke="none" opacity="0.65"/>
+    </g>
+    <!-- 右侧：江海港口钟楼与蒸气远轮 -->
+    <g fill="#081218" stroke="#e4c288" stroke-opacity="0.32" stroke-width="1.15">
+      <!-- 轮船剪影 -->
+      <path d="M776 588 L814 588 L826 566 L934 566 L948 588 L972 588 L958 612 L790 612 Z"/>
+      <rect x="852" y="544" width="16" height="22"/>
+      <rect x="880" y="540" width="16" height="26"/>
+      <path d="M860 544 Q868 520 894 514" fill="none" stroke="#c890de" stroke-opacity="0.45" stroke-width="2"/>
+      <!-- 江海钟楼与沿岸大厦 -->
+      <path d="M980 640 L980 518 L1002 518 L1002 478 L1018 446 L1034 478 L1034 518 L1056 518 L1056 640 Z"/>
+      <circle cx="1018" cy="500" r="6" fill="#f0d190" fill-opacity="0.72" stroke="none"/>
+      <path d="M1062 640 L1062 536 L1120 536 L1120 640 Z"/>
+      <g fill="#f2cf88" fill-opacity="0.48" stroke="none">
+        <rect x="840" y="576" width="6" height="6"/>
+        <rect x="860" y="576" width="6" height="6"/>
+        <rect x="880" y="576" width="6" height="6"/>
+        <rect x="900" y="576" width="6" height="6"/>
+        <rect x="1076" y="556" width="7" height="10"/>
+        <rect x="1098" y="556" width="7" height="10"/>
+        <rect x="1076" y="578" width="7" height="10"/>
+        <rect x="1098" y="578" width="7" height="10"/>
+      </g>
+    </g>
   </g>
 `;
 

@@ -1,5 +1,5 @@
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20261228h';
+import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20261231v5q';
 
 function animal(root,x,z,scale,canine) {
   const g=cluster(root,x,z,0,scale);

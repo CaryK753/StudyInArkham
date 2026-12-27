@@ -62,6 +62,7 @@ window.STORY_CHAPTERS.push(
       ['邵杨凭借自己的地质学知识', { cutaway: null, prop: 'testMinerals' }],
       ['随着威尔女士一次又一次分配魔力', { cutaway: null, prop: null, cast: ['shao_yang', 'joshua'] }],
       ['“唉，威尔女士也太严格了', { bg: 'dorm', bgm: 'warm_dorm', cast: ['shao_yang', 'charlie'] }],
+      ['简森.德雷克，上一个特殊入学的学生', { bgm: 'tense_horror' }],
     ],
   },
   {
@@ -77,7 +78,7 @@ window.STORY_CHAPTERS.push(
       ['“呃，我想没有…”邵杨尴尬地把笔交给威尔女士', { prop: null, effect: null }],
       ['森林里又是另一种感觉', { cast: ['shao_yang'] }],
       ['邵杨心里惊奇着，按物神指出的方向', { cutaway: 'forestPractice', bgm: 'field_notes', effect: 'arcane', sfx: 'steps' }],
-      ['从草丛后，走出了一位少年', { cutaway: null, effect: null, cast: ['shao_yang', 'joshua'] }],
+      ['从草丛后，走出了一位少年', { cutaway: null, effect: null, bgm: 'moonlight_hall', cast: ['shao_yang', 'joshua'] }],
     ],
   },
   {

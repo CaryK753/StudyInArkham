@@ -3,7 +3,7 @@
   position: absolute;
   inset: 0;
   z-index: 42;
-  background: #141918;
+  background: #050709;
   color: #efe5cf;
   overflow: hidden;
   transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -54,8 +54,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 44%, transparent 52%, rgba(9, 12, 11, 0.45) 100%),
-    linear-gradient(to top, rgba(10, 14, 13, 0.88) 0%, rgba(10, 14, 13, 0.36) 22%, transparent 42%);
+    radial-gradient(ellipse 76% 68% at 50% 46%, transparent 48%, rgba(5, 7, 9, 0.56) 82%, rgba(5, 7, 9, 0.94) 100%),
+    linear-gradient(to top, rgba(5, 7, 9, 0.92) 0%, rgba(5, 7, 9, 0.42) 20%, transparent 40%);
   pointer-events: none;
   z-index: 3;
 }
@@ -102,6 +102,36 @@
 
 #atlas-fog-veil.active {
   opacity: 1;
+}
+
+/* 星之彩 · 电影《湮灭》式微光折射氛围层（主体为3D GLSL折射光幕） */
+#atlas-colour-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 46% 58% at 44% 50%, rgba(44, 148, 255, 0.14) 0%, rgba(196, 52, 248, 0.10) 42%, transparent 78%),
+    conic-gradient(from 140deg at 44% 55%, rgba(44, 240, 232, 0.08), rgba(198, 56, 255, 0.10), rgba(76, 236, 128, 0.06), rgba(255, 134, 92, 0.06), rgba(44, 240, 232, 0.08));
+  filter: blur(26px) saturate(1.4);
+  transition: opacity 0.85s ease;
+}
+
+#atlas-colour-veil.subtle {
+  opacity: 0.18;
+}
+
+#atlas-colour-veil.active {
+  opacity: 0.36;
+  animation: atlasColourWarp 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes atlasColourWarp {
+  0% { transform: scale(1) translateY(2%) rotate(-2deg); filter: blur(16px) hue-rotate(0deg) saturate(1.35); }
+  50% { transform: scale(1.06) translateY(-2.5%) rotate(2.5deg); filter: blur(22px) hue-rotate(38deg) saturate(1.65); }
+  100% { transform: scale(1.1) translateY(-5%) rotate(-1.5deg); filter: blur(20px) hue-rotate(-32deg) saturate(1.55); }
 }
 
 .atlas-btn {

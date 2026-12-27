@@ -5,9 +5,9 @@ import { roomSlot } from './open-rooms.js?v=20261227o';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261230n';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261228m';
-import { buildCharacterPawn, setFoliageSeason } from './models.js?v=20261228h';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261231v5q';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261231v5q';
+import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20261231v5q';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
@@ -89,8 +89,8 @@ class VolumeAtlas {
       this.renderer.toneMappingExposure = 1.06;
 
       this.scene = new T.Scene();
-      this.scene.background = new T.Color(0x6f8b96);
-      this.scene.fog = new T.Fog(0x76919a, 82, 235);
+      this.scene.background = new T.Color(0x050709);
+      this.scene.fog = new T.Fog(0x161c22, 72, 195);
       this.camera = new T.PerspectiveCamera(36, 16 / 9, 0.2, 380);
 
       this.hemi = new T.HemisphereLight(0xf4f0e4, 0x5c5342, 1.05);
@@ -116,13 +116,399 @@ class VolumeAtlas {
 
       this.scene.add(this.pawnGroup);
       this.webglReady = true;
+      this.initVoidSkirt();
       this.initWeather();
+      this.initColourEffects();
       this.$fallback.hidden = true;
     } catch (err) {
       console.warn('[VolumeAtlas] WebGL fallback:', err);
       this.webglReady = false;
       this.$canvas.style.display = 'none';
       this.$fallback.hidden = false;
+    }
+  }
+
+  // 全局沙盘虚空边缘羽化裙边：所有卷统一过渡到深黑虚空 (#050709)，单张圆角矩形 SDF 贴图避免四角接缝与色偏
+  initVoidSkirt() {
+    this.voidSkirtGroup = new T.Group();
+    this.voidSolidMat = new T.MeshBasicMaterial({
+      color: 0x050709, side: T.DoubleSide, fog: false, toneMapped: false,
+    });
+    this.voidFadeTex = null;
+    this.voidSkirtMat = null;
+    this.scene.add(this.voidSkirtGroup);
+  }
+
+  updateVoidSkirt() {
+    if (!this.voidSkirtGroup) return;
+    while (this.voidSkirtGroup.children.length) {
+      const c = this.voidSkirtGroup.children[0];
+      c.geometry?.dispose?.();
+      this.voidSkirtGroup.remove(c);
+    }
+    if (this.voidFadeTex) { this.voidFadeTex.dispose(); this.voidFadeTex = null; }
+    if (this.voidSkirtMat) { this.voidSkirtMat.dispose(); this.voidSkirtMat = null; }
+
+    const sz = this.currentInterior ? [14, 10] : (REGIONS[this.currentRegion]?.size || [48, 36]);
+    const [w, d] = sz;
+    const feather = this.currentInterior ? 4.2 : Math.min(16, Math.max(8, Math.min(w, d) * 0.22));
+    const apron = 110;
+    const y = this.currentInterior ? 0.14 : 0.26;
+    const totalW = w + feather * 2;
+    const totalD = d + feather * 2;
+
+    // 单张无缝圆角矩形 SDF 羽化遮罩（sRGB + toneMapped:false 确保纯黑 #050709 无灰蓝偏色）
+    const texW = 256, texH = Math.max(128, Math.round(256 * (totalD / totalW)));
+    const canvas = document.createElement('canvas');
+    canvas.width = texW; canvas.height = texH;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(texW, texH);
+    const data = img.data;
+    const rx = (w * 0.5) / (totalW * 0.5);
+    const rz = (d * 0.5) / (totalD * 0.5);
+    const padX = feather / (totalW * 0.5);
+    const padZ = feather / (totalD * 0.5);
+    const innerX = Math.max(0.1, rx - padX * 0.28);
+    const innerZ = Math.max(0.1, rz - padZ * 0.28);
+    const edgeW = Math.max(0.08, 1.0 - innerX);
+    const edgeH = Math.max(0.08, 1.0 - innerZ);
+
+    for (let py = 0; py < texH; py++) {
+      const nz = Math.abs((py / (texH - 1)) * 2 - 1);
+      for (let px = 0; px < texW; px++) {
+        const nx = Math.abs((px / (texW - 1)) * 2 - 1);
+        const tx = Math.max(0, (nx - innerX) / edgeW);
+        const tz = Math.max(0, (nz - innerZ) / edgeH);
+        const dist = Math.min(1, Math.hypot(tx, tz));
+        // smoothstep 羽化
+        const s = dist * dist * (3 - 2 * dist);
+        const idx = (py * texW + px) * 4;
+        data[idx] = 5;
+        data[idx + 1] = 7;
+        data[idx + 2] = 9;
+        data[idx + 3] = Math.round(s * 255);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    this.voidFadeTex = new T.CanvasTexture(canvas);
+    this.voidFadeTex.colorSpace = T.SRGBColorSpace;
+    this.voidSkirtMat = new T.MeshBasicMaterial({
+      map: this.voidFadeTex, transparent: true, depthWrite: false,
+      side: T.DoubleSide, fog: false, toneMapped: false,
+    });
+    const frame = new T.Mesh(new T.PlaneGeometry(totalW, totalD), this.voidSkirtMat);
+    frame.rotation.x = -Math.PI / 2;
+    frame.position.y = y;
+    this.voidSkirtGroup.add(frame);
+
+    const addSolid = (px, pz, sw, sd) => {
+      const m = new T.Mesh(new T.PlaneGeometry(sw, sd), this.voidSolidMat);
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(px, y - 0.02, pz);
+      this.voidSkirtGroup.add(m);
+    };
+    const ow = totalW + apron * 2;
+    addSolid(0, totalD / 2 + apron / 2 - 0.5, ow, apron);
+    addSolid(0, -(totalD / 2 + apron / 2 - 0.5), ow, apron);
+    addSolid(totalW / 2 + apron / 2 - 0.5, 0, apron, totalD + 2);
+    addSolid(-(totalW / 2 + apron / 2 - 0.5), 0, apron, totalD + 2);
+  }
+
+  getCameraLimits() {
+    if (this.currentInterior) {
+      return { minX: -4.2, maxX: 4.2, minZ: -3.0, maxZ: 3.0, minDist: 7.5, maxDist: 22.0 };
+    }
+    const reg = REGIONS[this.currentRegion];
+    const [w, d] = reg?.size || [48, 36];
+    const b = reg?.bounds || { minX: -w * 0.4, maxX: w * 0.4, minZ: -d * 0.4, maxZ: d * 0.4 };
+    const ratio = 0.78;
+    const maxDist = Math.min(this.currentRegion === 'mountain' ? 98.0 : 76.0, Math.max(28.0, Math.max(w, d) * 0.92));
+    return {
+      minX: b.minX * ratio, maxX: b.maxX * ratio,
+      minZ: b.minZ * ratio, maxZ: b.maxZ * ratio,
+      minDist: 10.0, maxDist,
+    };
+  }
+
+  clampCameraTargets() {
+    const lim = this.getCameraLimits();
+    this.targetFocus.x = Math.max(lim.minX, Math.min(lim.maxX, this.targetFocus.x));
+    this.targetFocus.z = Math.max(lim.minZ, Math.min(lim.maxZ, this.targetFocus.z));
+    this.targetDist = Math.max(lim.minDist, Math.min(lim.maxDist, this.targetDist));
+  }
+
+  // 第五卷星之彩专属：电影《湮灭》式油膜混沌折射光幕（GLSL）+ 局部渐浓孢子云
+  initColourEffects() {
+    this.anomalyCenter = new T.Vector3(0, 0, 0);
+    this.anomalyRadius = 11.0;
+    this.sporeLevel = 0.0;
+
+    // 柔光圆形孢子精灵贴图
+    const spCanvas = document.createElement('canvas');
+    spCanvas.width = 64; spCanvas.height = 64;
+    const spCtx = spCanvas.getContext('2d');
+    const rg = spCtx.createRadialGradient(32, 32, 1, 32, 32, 30);
+    rg.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+    rg.addColorStop(0.32, 'rgba(255,255,255,0.68)');
+    rg.addColorStop(0.72, 'rgba(255,255,255,0.16)');
+    rg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+    spCtx.fillStyle = rg;
+    spCtx.fillRect(0, 0, 64, 64);
+    const sporeTex = new T.CanvasTexture(spCanvas);
+    sporeTex.colorSpace = T.SRGBColorSpace;
+
+    // 高上限局部孢子池（用 setDrawRange 按 sporeLevel 控制随时间递增的浓度）
+    this.maxSpores = 560;
+    const pos = new Float32Array(this.maxSpores * 3);
+    const col = new Float32Array(this.maxSpores * 3);
+    const seed = new Float32Array(this.maxSpores);
+    const palette = [
+      new T.Color(0x2890ff), // 钴蓝
+      new T.Color(0x32f6f0), // 虹青
+      new T.Color(0xd23cff), // 紫外洋红
+      new T.Color(0x52f284), // 酸绿
+      new T.Color(0xff8a62), // 珊瑚橙
+      new T.Color(0xeef2ff), // 珠光白紫
+    ];
+    for (let i = 0; i < this.maxSpores; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.6 + Math.pow(Math.random(), 0.72) * 10.5;
+      pos[i * 3]     = Math.cos(a) * r;
+      pos[i * 3 + 1] = 0.3 + Math.random() * 20;
+      pos[i * 3 + 2] = Math.sin(a) * r;
+      const c = palette[i % palette.length];
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      seed[i] = Math.random() * Math.PI * 2;
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new T.BufferAttribute(col, 3));
+    geo.setDrawRange(0, 0);
+    const mat = new T.PointsMaterial({
+      size: 0.9, map: sporeTex, vertexColors: true, transparent: true, opacity: 0.75,
+      blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false,
+    });
+    this.colourPoints = new T.Points(geo, mat);
+    this.colourPoints.visible = false;
+    this.colourSeed = seed;
+    this.colourClock = 0;
+    this.scene.add(this.colourPoints);
+
+    // GLSL 《湮灭》油膜混沌折射光幕（域扭曲流动 + 肥皂泡虹彩余弦色板）
+    this.shimmerUniforms = {
+      uTime: { value: 0 },
+      uIntensity: { value: 0 },
+    };
+    const shimmerVert = `
+      varying vec2 vUv;
+      varying vec3 vNormalView;
+      varying vec3 vViewDir;
+      void main() {
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormalView = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+    const shimmerFrag = `
+      uniform float uTime;
+      uniform float uIntensity;
+      varying vec2 vUv;
+      varying vec3 vNormalView;
+      varying vec3 vViewDir;
+
+      // 轻量化混沌域扭曲噪声，营造《湮灭》海报的油膜液态火焰感
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.03 + vec2(1.7, 9.2);
+          a *= 0.5;
+        }
+        return v;
+      }
+      // 《湮灭》色板：电光蓝、虹青、紫外洋红、酸绿与珠光白核心
+      vec3 annihilationPalette(float t) {
+        vec3 c1 = vec3(0.08, 0.45, 1.00);
+        vec3 c2 = vec3(0.18, 0.98, 0.92);
+        vec3 c3 = vec3(0.86, 0.22, 1.00);
+        vec3 c4 = vec3(0.32, 0.96, 0.52);
+        vec3 c5 = vec3(1.00, 0.52, 0.36);
+        float p = fract(t) * 5.0;
+        if (p < 1.0) return mix(c1, c2, p);
+        if (p < 2.0) return mix(c2, c3, p - 1.0);
+        if (p < 3.0) return mix(c3, c4, p - 2.0);
+        if (p < 4.0) return mix(c4, c5, p - 3.0);
+        return mix(c5, c1, p - 4.0);
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        float rise = uTime * 0.42;
+        vec2 st = vec2(uv.x * 5.0, uv.y * 2.6 - rise);
+        vec2 q = vec2(fbm(st + vec2(0.0, 0.0)), fbm(st + vec2(3.2, 1.4 - rise * 0.4)));
+        vec2 r = vec2(
+          fbm(st + 2.4 * q + vec2(1.7, 9.2 - rise * 0.5)),
+          fbm(st + 2.4 * q + vec2(8.3, 2.8 - rise * 0.7))
+        );
+        float chaos = fbm(st + 2.1 * r);
+
+        // 竖向升腾火焰状丝缕，保留鲜明油膜色阶避免叠加过曝发白
+        float strands = pow(max(0.0, chaos), 1.48) * 1.35;
+        float xFade = pow(sin(clamp(uv.x, 0.0, 1.0) * 3.14159265), 1.55);
+        float yFade = smoothstep(0.0, 0.16, uv.y) * smoothstep(1.0, 0.22, uv.y);
+
+        // 中心保留电光蓝-紫外洋红-虹青混沌脉络，仅极小核心微泛珠光
+        float core = exp(-pow((uv.x - 0.5) * 3.8, 2.0)) * smoothstep(0.92, 0.12, uv.y);
+        float hueShift = chaos * 2.5 + q.x * 1.6 - r.y * 1.2 + uv.y * 0.9 + uTime * 0.18;
+        vec3 col = annihilationPalette(hueShift);
+        col = mix(col, vec3(0.76, 0.88, 1.0), clamp(core * pow(chaos, 2.2) * 0.42, 0.0, 0.46));
+
+        // 边缘视角羽化，彻底消除圆柱外轮廓硬边
+        float facing = abs(dot(normalize(vNormalView), normalize(vViewDir)));
+        float edgeSoft = smoothstep(0.04, 0.58, facing);
+        float alpha = (strands * 0.52 + core * 0.16) * xFade * yFade * edgeSoft;
+        alpha *= uIntensity * 0.82;
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(col * (0.72 + core * 0.35), clamp(alpha, 0.0, 0.72));
+      }
+    `;
+    const shimmerMat = new T.ShaderMaterial({
+      uniforms: this.shimmerUniforms,
+      vertexShader: shimmerVert,
+      fragmentShader: shimmerFrag,
+      transparent: true,
+      depthWrite: false,
+      blending: T.NormalBlending,
+      side: T.DoubleSide,
+    });
+
+    this.colourVortex = new T.Group();
+    // 3 张交错折射光幕（类似《湮灭》海报林间升腾的混乱色彩裂口，NormalBlending 保留高饱和色阶）
+    [0, Math.PI / 3, -Math.PI / 3].forEach((rotY) => {
+      const plane = new T.Mesh(new T.PlaneGeometry(16, 25, 1, 1), shimmerMat);
+      plane.position.y = 11.4;
+      plane.rotation.y = rotY;
+      this.colourVortex.add(plane);
+    });
+    // 外层羽化折射光柱壳体
+    const shell = new T.Mesh(new T.CylinderGeometry(3.6, 6.8, 24, 36, 1, true), shimmerMat);
+    shell.position.y = 11.2;
+    this.colourVortex.add(shell);
+    this.colourVortex.visible = false;
+    this.scene.add(this.colourVortex);
+
+    // 地面油膜虹彩污染圆池（仅覆盖受影响的一小块区域）
+    const poolFrag = `
+      uniform float uTime;
+      uniform float uIntensity;
+      varying vec2 vUv;
+      void main() {
+        vec2 p = vUv * 2.0 - 1.0;
+        float dist = length(p);
+        if (dist > 1.0) discard;
+        float ang = atan(p.y, p.x);
+        float swirl = sin(dist * 9.0 - uTime * 1.4 + ang * 3.0) * 0.5 + 0.5;
+        float ripple = cos(dist * 15.0 - uTime * 2.1 - ang * 2.0) * 0.5 + 0.5;
+        float h = fract(dist * 1.6 + swirl * 0.55 + ripple * 0.35 + uTime * 0.14);
+        vec3 col = 0.55 + 0.45 * cos(6.28318 * (h + vec3(0.02, 0.34, 0.68)));
+        float mask = pow(1.0 - dist, 1.85) * (0.45 + 0.55 * swirl);
+        float alpha = mask * uIntensity * 0.58;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+    const poolMat = new T.ShaderMaterial({
+      uniforms: this.shimmerUniforms,
+      vertexShader: shimmerVert,
+      fragmentShader: poolFrag,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+      side: T.DoubleSide,
+    });
+    this.colourPool = new T.Mesh(new T.PlaneGeometry(1, 1), poolMat);
+    this.colourPool.rotation.x = -Math.PI / 2;
+    this.colourPool.position.y = 0.14;
+    this.colourPool.visible = false;
+    this.scene.add(this.colourPool);
+  }
+
+  updateColourEffects() {
+    const mode = this.weatherType;
+    if (!this.colourPoints || !this.colourVortex || !this.shimmerUniforms) return;
+    if (mode !== 'colour_spores' && mode !== 'colour_ascent') return;
+    this.colourClock += 0.016;
+    const t = this.colourClock;
+    const ascent = mode === 'colour_ascent';
+    const lvl = Math.max(0.08, Math.min(1.0, this.sporeLevel || 0.25));
+    const maxR = Math.max(5.5, this.anomalyRadius * 0.88);
+
+    // 严格锚定在受影响的那一小块区域，不再随镜头拖动满地图漂移
+    this.colourPoints.position.set(this.anomalyCenter.x, 0, this.anomalyCenter.z);
+    const activeCount = Math.max(18, Math.round(this.maxSpores * lvl));
+    this.colourPoints.geometry.setDrawRange(0, activeCount);
+
+    const attr = this.colourPoints.geometry.getAttribute('position');
+    const arr = attr.array;
+    const seed = this.colourSeed;
+    for (let i = 0; i < activeCount; i++) {
+      const i3 = i * 3;
+      let x = arr[i3], y = arr[i3 + 1], z = arr[i3 + 2];
+      if (ascent) {
+        const ang = Math.atan2(z, x) + 0.032 + 0.014 * Math.sin(t * 2.2 + seed[i]);
+        const rad = Math.max(0.6, Math.hypot(x, z) * 0.994);
+        x = Math.cos(ang) * rad;
+        z = Math.sin(ang) * rad;
+        y += 0.15 + 0.08 * Math.sin(t * 3.1 + seed[i]);
+        if (y > 26 || rad < 0.7) {
+          const na = Math.random() * Math.PI * 2;
+          const nr = 1.0 + Math.random() * maxR;
+          x = Math.cos(na) * nr; z = Math.sin(na) * nr; y = 0.25;
+        }
+      } else {
+        y += 0.018 + 0.025 * lvl + 0.01 * Math.sin(t * 1.4 + seed[i]);
+        x += Math.sin(t * 0.8 + seed[i]) * 0.026;
+        z += Math.cos(t * 0.7 + seed[i]) * 0.024;
+        const r = Math.hypot(x, z);
+        if (y > 14 + 8 * lvl || r > maxR * 1.08) {
+          const na = Math.random() * Math.PI * 2;
+          const nr = 0.5 + Math.random() * maxR;
+          x = Math.cos(na) * nr; z = Math.sin(na) * nr; y = 0.3;
+        }
+      }
+      arr[i3] = x; arr[i3 + 1] = y; arr[i3 + 2] = z;
+    }
+    attr.needsUpdate = true;
+    this.colourPoints.material.size = ascent ? 1.05 : (0.50 + 0.48 * lvl);
+    this.colourPoints.material.opacity = ascent ? 0.92 : (0.34 + 0.52 * lvl);
+
+    // GLSL 《湮灭》光幕与地面折射池
+    this.shimmerUniforms.uTime.value = t;
+    this.shimmerUniforms.uIntensity.value = ascent ? 1.0 : Math.min(0.45, 0.12 + lvl * 0.35);
+
+    this.colourPool.position.set(this.anomalyCenter.x, 0.14, this.anomalyCenter.z);
+    const poolSize = this.anomalyRadius * 1.95;
+    this.colourPool.scale.set(poolSize, poolSize, 1);
+
+    if (ascent) {
+      this.colourVortex.position.set(this.anomalyCenter.x, 0, this.anomalyCenter.z);
+      this.colourVortex.rotation.y = Math.sin(t * 0.25) * 0.22;
     }
   }
 
@@ -159,9 +545,20 @@ class VolumeAtlas {
     const hasFog = this.weatherType === 'fog' || this.weatherType === 'snow_fog';
     if (fogVeil) fogVeil.classList.toggle('active', hasFog);
 
+    const colourVeil = document.getElementById('atlas-colour-veil');
+    const isSpores = this.weatherType === 'colour_spores';
+    const isAscent = this.weatherType === 'colour_ascent';
+    if (colourVeil) {
+      colourVeil.classList.toggle('subtle', isSpores);
+      colourVeil.classList.toggle('active', isAscent);
+    }
+    if (this.colourPoints) this.colourPoints.visible = isSpores || isAscent;
+    if (this.colourVortex) this.colourVortex.visible = isAscent;
+    if (this.colourPool) this.colourPool.visible = isSpores || isAscent;
+
     if (!this.weatherPoints) return;
-    // 纯雾天气仅使用灰白雾蒙蒙滤镜与远景雾效，不显示粒子点
-    if (this.weatherType === 'none' || this.weatherType === 'fog') {
+    // 纯雾或星之彩天气使用各自专属通道，关闭普通单色天气粒子
+    if (this.weatherType === 'none' || this.weatherType === 'fog' || isSpores || isAscent) {
       this.weatherPoints.visible = false;
       return;
     }
@@ -237,7 +634,8 @@ class VolumeAtlas {
   applyLighting(modeKey, weatherOverride = null, isInterior = false, seasonOverride = null) {
     if (!this.webglReady) return;
     const m = LIGHTING_MOODS[modeKey] || LIGHTING_MOODS.day;
-    this.scene.background.setHex(m.bg);
+    // 沙盘外围虚空统一保持深黑，与羽化边缘自然融合
+    this.scene.background.setHex(0x050709);
     this.scene.fog.color.setHex(m.fog);
     this.hemi.color.setHex(m.hemiSky);
     this.hemi.groundColor.setHex(m.hemiGround);
@@ -354,11 +752,9 @@ class VolumeAtlas {
         const cos = Math.cos(this.yaw), sin = Math.sin(this.yaw);
         const moveX = (-dx * cos - dy * sin) * panSpeed;
         const moveZ = (dx * sin - dy * cos) * panSpeed;
-        const bounds = this.currentInterior
-          ? { minX: -4.5, maxX: 4.5, minZ: -3.2, maxZ: 3.2 }
-          : (REGIONS[this.currentRegion]?.bounds || { minX: -14, maxX: 14, minZ: -8, maxZ: 8 });
-        this.targetFocus.x = Math.max(bounds.minX, Math.min(bounds.maxX, this.targetFocus.x + moveX));
-        this.targetFocus.z = Math.max(bounds.minZ, Math.min(bounds.maxZ, this.targetFocus.z + moveZ));
+        this.targetFocus.x += moveX;
+        this.targetFocus.z += moveZ;
+        this.clampCameraTargets();
       }
     });
 
@@ -376,8 +772,8 @@ class VolumeAtlas {
     this.$viewport.addEventListener('wheel', (e) => {
       if (!this.isOpen) return;
       e.preventDefault();
-      // 允许平滑拉远至全城鸟瞰，一览整个 124×92 阿卡姆市环抱密大校区
-      this.targetDist = Math.max(10.0, Math.min(112.0, this.targetDist + e.deltaY * 0.028));
+      this.targetDist += e.deltaY * 0.028;
+      this.clampCameraTargets();
     }, { passive: false });
   }
 
@@ -437,7 +833,7 @@ class VolumeAtlas {
       this.targetFocus.set(-4, 0.6, -4);
       this.targetYaw = 0.06;
       this.targetPitch = 0.84;
-      this.targetDist = 92;
+      this.targetDist = 76;
     } else if (this.currentRegion === 'depths') {
       this.targetFocus.set(0, 0.8, 0);
       this.targetYaw = 0.05;
@@ -463,7 +859,12 @@ class VolumeAtlas {
       this.targetYaw = 0.06;
       this.targetPitch = 0.76;
       this.targetDist = 58;
-    } else if (['mountain', 'meadowHill'].includes(this.currentRegion)) {
+    } else if (this.currentRegion === 'mountain') {
+      this.targetFocus.set(0, 1.5, 8);
+      this.targetYaw = 0.05;
+      this.targetPitch = 0.72;
+      this.targetDist = 92;
+    } else if (this.currentRegion === 'meadowHill') {
       this.targetFocus.set(0, 0.8, -1);
       this.targetYaw = 0.06;
       this.targetPitch = 0.76;
@@ -577,11 +978,21 @@ class VolumeAtlas {
 
       this.currentRegion = nextRegion;
       this.currentInterior = nextInterior;
+      this.updateVoidSkirt();
+      this.anomalyCenter.set(anchor.cx || 0, 0, anchor.cz || 0);
+      this.anomalyRadius = stop.anomalyRadius || 11.0;
+      this.sporeLevel = stop.sporeLevel ?? (stop.weather === 'colour_ascent' ? 1.0 : stop.weather === 'colour_spores' ? 0.45 : 0.0);
       this.applyLighting(
         stop.lighting || anchor.lighting,
         stop.weather ?? anchor.weather ?? null,
         Boolean(nextInterior),
         stop.season || anchor.season || null,
+      );
+      setFoliageAnomaly(
+        nextInterior ? 'none' : (stop.anomaly || 'none'),
+        this.activeGroup,
+        nextInterior ? null : this.anomalyCenter,
+        this.anomalyRadius,
       );
 
       while (this.pawnGroup.children.length) this.pawnGroup.remove(this.pawnGroup.children[0]);
@@ -605,6 +1016,11 @@ class VolumeAtlas {
       });
 
       this.recenterCamera(snapCamera);
+      this.clampCameraTargets();
+      if (snapCamera) {
+        this.focus.copy(this.targetFocus);
+        this.dist = this.targetDist;
+      }
       this.updateCamera();
       this.renderer.render(this.scene, this.camera);
     };
@@ -674,6 +1090,7 @@ class VolumeAtlas {
     if (!this.isOpen) { this.rafId = null; return; }
     this.updateCamera();
     this.updateWeather();
+    this.updateColourEffects();
     this.renderer.render(this.scene, this.camera);
     this.rafId = requestAnimationFrame(() => this.loop());
   }

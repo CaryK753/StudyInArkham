@@ -91,8 +91,17 @@ window.NOVEL_VOLUMES = [
     title: '清凉一夏',
     displayTitle: '第五卷 · 清凉一夏',
     cover: 'assets/volume-five.webp?v=20261228p',
+    openingKey: 'vol5',
     mapBgm: 'shanghai_afternoon',
-    status: 'upcoming',
+    firstChapterId: '5.1',
+    subtitle: '原著第五卷 · 5.1–5.12、幕间与休幕演出',
+    status: 'playable',
+    ending: {
+      title: '第五卷 · 清凉一夏',
+      subtitle: '《我在阿卡姆读大学[克苏鲁]》',
+      note: '已读完原著第五卷（含幕间与休幕，共 14 篇）。',
+    },
+    chaptersSource: () => window.STORY_CHAPTERS_VOL5 || [],
   },
   {
     id: 'vol6',

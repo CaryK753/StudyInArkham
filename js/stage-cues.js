@@ -45,7 +45,7 @@ const venues = {
   '2.11': [[0,'corridor','tense_horror'],[874,'brokenLobby','carter_dread'],[5043,'corridor','tense_horror']],
   '2.12': [[0,'corridor','tense_horror'],[560,'corridor','cosmic_dread'],[1864,'dream','threshold'],
     [1957,'corridor','carter_dread'],[3256,'chalkRoom','dark_archive'],[6172,'chalkRoom','cosmic_dread']],
-  '2.13': [[0,'yog_cosmos','threshold'],[384,'hospital','hospital_quiet'],[3600,'hospital','reading_room']],
+  '2.13': [[0,'yog_cosmos','threshold'],[384,'hospital','hospital_quiet'],[3600,'hospital','reading_room'],[12669,'hospital','cosmic_dread']],
   '2.14': [[0,'hospital'],[901,'consulting','hospital_quiet'],[6781,'wardHall','dark_archive']],
   '2.15': [[0,'hospital'],[1052,'miskatonic_winter','warm_dorm'],[2044,'library','reading_room'],[4198,'rowing','winter_river'],[8396,'winterQuay']],
   '2.16': [[0,'winterQuay','winter_river'],[258,'winterQuay','noir_investigation'],

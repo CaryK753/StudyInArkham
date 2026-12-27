@@ -77,3 +77,15 @@
 | `frozen_star.mp3` | [Frozen Star](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3) | 南极古老者之城（`4.13`） |
 | `lost_frontier.mp3` | [Lost Frontier](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lost%20Frontier.mp3) | 1935 澳大利亚荒漠废墟（`4.27`） |
 | `ghost_processional.mp3` | [Ghost Processional](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ghost%20Processional.mp3) | 1692 塞勒姆审巫夜（`4.16`） |
+
+
+## 第五卷新增配乐（Kevin MacLeod · CC BY 4.0 / 公共领域古典曲目）
+
+下载自官方 `incompetech.com/music/royalty-free/mp3-royaltyfree/`：
+
+| 本地文件 | 曲名 / 来源 | 用途 |
+| --- | --- | --- |
+| `colorless_aura.mp3` | [Colorless Aura](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Colorless%20Aura.mp3) | 第五卷 · 星之彩异变草丛与升空巅峰（`5.7` / `5.8` / `5.10` / `5.12`） |
+| `cambodian_odyssey.mp3` | [Cambodian Odyssey](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cambodian%20Odyssey.mp3) | 第五卷 · 苍山群峰、泥石流古道与东方神秘感（`5.4` / `5.5`） |
+| `gymnopedie_no2.mp3` | [Gymnopedie No 2](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%202.mp3)（E. Satie 公共领域曲目） | 第五卷 · 深夜日志与休幕复盘古典钢琴（`5.interlude86` / `5.break`） |
+| `shadowlands_horizon.mp3` | [Shadowlands 1 - Horizon](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%201%20-%20Horizon.mp3) | 第五卷 · 苍山废墟余烬与星之彩升空后的荒芜（`5.6` / `5.12`） |

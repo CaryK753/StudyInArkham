@@ -3,7 +3,7 @@ import { connectRooms } from './district-rooms.js?v=20261227o';
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261230n';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20261231v5p';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -78,7 +78,11 @@ export const STOP_ANCHORS = {
   exhibitionHall: { region: 'arkham',      cx: 0, cz: 0.0, dist: 14.0, lighting: 'indoor_dim',        weather: 'none', interior: true },
   salem:          { region: 'salem',       cx: -4.0, cz: 0.5, dist: 35.0, lighting: 'salem_night',       interior: false },
   salemManor:     { region: 'salem',       cx: 16.5, cz: -2.0, dist: 25.0, lighting: 'salem_night',      interior: false },
-  mountain:    { region: 'mountain',    cx: 1.0, cz: -1.0, dist: 40.0, lighting: 'alpine_mist',       interior: false },
+  mountain:         { region: 'mountain',    cx: -1.0, cz: 4.0,   dist: 62.0, lighting: 'alpine_mist', interior: false },
+  cangshanTown:     { region: 'mountain',    cx: -2.0, cz: 29.5,  dist: 34.0, lighting: 'alpine_mist', interior: false },
+  cangshanVillage:  { region: 'mountain',    cx: -3.5, cz: 16.5,  dist: 28.0, lighting: 'alpine_mist', interior: false },
+  cangshanSlope:    { region: 'mountain',    cx: -2.0, cz: -1.5,  dist: 26.0, lighting: 'alpine_mist', interior: false },
+  cangshanTomb:     { region: 'mountain',    cx: -5.5, cz: -11.5, dist: 24.0, lighting: 'alpine_mist', interior: false },
   jianghaiUni: { region: 'jianghaiUni', cx: 0, cz: 0.5, dist: 23.5, lighting: 'summer_sun',        interior: false },
   wreck:       { region: 'wreck',       cx: 0, cz: 0.5, dist: 23.0, lighting: 'abyss_indigo',      interior: false },
   // —— 炎国 · 江海连续大地图（六月盛夏） ——
@@ -570,7 +574,7 @@ export const fourthVolume = {
       stops: [{ key: 'cretaceous', label: '纳克特大图书馆', cast: [[scholar, -0.490, 2.308, 'yith'], ['伊斯1096', 1.489, 1.989, 'yith']] }],
     },
     {
-      id: '4.interlude51', title: '幕间 · 连接记录', date: '跨时空链路',
+      id: '4.interlude51', title: '幕间 · 连接记录', date: '████.██.██',
       summary: '“已与伊斯 1219 成功建立连接。”数据在跨越亿万年的静默中流转，留下数段冷峻而诡谲的观测日志。',
       stops: [{ key: 'yithChamber', label: '伊斯 1219 · 数据链路', cast: [['“伊斯1219”', 0.0, 1.8, 'yith']] }],
     },
@@ -605,7 +609,7 @@ export const fourthVolume = {
       stops: [{ key: 'cretaceous', label: '纳克特 · 跨时空联络', cast: [[scholar, -0.600, 2.350, 'yith'], [friend, 1.389, 1.989], [grace, 2.608, 2.010]] }],
     },
     {
-      id: '4.interlude58', title: '幕间 · 简森档案', date: '2026.03 · 录音',
+      id: '4.interlude58', title: '幕间 · 简森档案', date: '2026.03',
       summary: '来自简森·德雷克的实习录音档案，意外披露了吉尔曼、古老者与凯夏·梅森之间错综的旧痕。',
       stops: [
         { key: 'archive', label: '录音档案 · 简森', cast: [['简森', 0.0, 0.3]] },
@@ -640,7 +644,7 @@ export const fourthVolume = {
       stops: [{ key: 'cretaceous', label: '纳克特 · 03.20', cast: [['“伊斯1219”', -0.511, 2.189, 'yith'], [friend, 1.716, 2.021], [grace, 2.408, 2.010]] }],
     },
     {
-      id: '4.16', title: '束缚与审讯', date: '1692 · 塞勒姆',
+      id: '4.16', title: '束缚与审讯', date: '1692',
       summary: '清醒时麻绳反缚，昏黄的火光映照出十七世纪塞勒姆石牢，隔墙传来怯生生的少女低语。',
       stops: [
         { key: 'salemPrison', label: '1692 · 塞勒姆石牢', cast: [[friend, -1.2, 1.6], ['小柯顿·马瑟', 0.350, 1.600], ['凯夏·梅森', 2.4, 1.4]] },
@@ -684,7 +688,7 @@ export const fourthVolume = {
       ],
     },
     {
-      id: '4.23', title: '1692 塞勒姆', date: '1692 · 塞勒姆',
+      id: '4.23', title: '1692 塞勒姆', date: '1692',
       summary: '夜幕下的森林庇护着逃亡者，马瑟庄园地窖中的残破笔记第一次揭开了“西蒙·道尔”与十三人仪式的真相。',
       stops: [
         { key: 'salemManor', label: '1692 · 马瑟庄园与秘密地窖', cast: [[friend, -1.6, 4.4]] },
@@ -713,7 +717,7 @@ export const fourthVolume = {
       stops: [{ key: 'yithChamber', label: '纳克特 · 医疗点', cast: [[scholar, -0.6, 1.8, 'yith'], ['伊斯1925', 1.0, 1.7, 'yith']] }],
     },
     {
-      id: '4.27', title: '1935 澳洲手记', date: '1935 · 澳大利亚',
+      id: '4.27', title: '风吹澳洲', date: '1935',
       summary: '1935 年的澳洲废墟中，神秘男子翻开了跨越亿年的中文手记，读到了来自伊斯管理者的致信与警告。',
       stops: [
         { key: 'australia1935', label: '澳大利亚 · 1935 营地与废墟', lighting: 'outback_moon', cast: [['神秘男子', 0.8, 2.2]] },
@@ -721,7 +725,7 @@ export const fourthVolume = {
       ],
     },
     {
-      id: '4.28', title: '约定与归来', date: '往昔 · 归来',
+      id: '4.28', title: '约定与归来', date: '████–2026.06',
       summary: '从苍州邵家到苍山夜星，那句“我会回来的，这是约定”跨越千年与亿年，最终化作一声久违的问候。',
       stops: [
         { key: 'yithChamber', label: '白垩纪 · 审讯与派遣', cast: [['伊斯1925', 0.0, 1.8, 'yith']] },
@@ -730,7 +734,7 @@ export const fourthVolume = {
       ],
     },
     {
-      id: '4.bonus', title: '番外 · 1925的录音', date: '跨时空录音',
+      id: '4.bonus', title: '番外 · 1925的录音', date: '████.██.██',
       summary: '“喂，听得见吗？你好，邵杨，这里是伊斯 1925……”一段迟到了约一亿年的轻松问候。',
       stops: [{ key: 'cretaceous', label: '纳克特 · 告别录音', cast: [['伊斯1925', -0.508, 2.010, 'yith']] }],
     },
@@ -749,11 +753,107 @@ function route(volume) {
   return {id:volume.id, title:volume.title, prefix:volume.prefix, chapters};
 }
 
+const fifthVolume = {
+  id: 'vol5',
+  title: '清凉一夏',
+  prefix: '5',
+  chapters: [
+    {
+      id: '5.1', title: '归乡与求救', date: '2026.06–07',
+      summary: '出院归乡的盛夏本该轻松惬意，直到苍山河畔夜色里，堂弟颤抖着哭诉——“大家……都变成了怪物！”',
+      stops: [
+        { key: 'fair', label: '江海 · 盛夏街道', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.4, 2.0]] },
+        { key: 'home', label: '江海 · 邵杨家中', cast: [[scholar, 0.2, 0.6]] },
+      ],
+    },
+    {
+      id: '5.2', title: '苍山少年', date: '2026.07',
+      summary: '十岁的邵堂独自记下那个夏天的异变：方正石块、幽暗山洞，以及逐渐变得陌生的全村人。',
+      stops: [
+        { key: 'cangshanVillage', label: '苍山村与大伯家', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [['邵堂', 1.2, 2.5]] },
+        { key: 'cangshanTomb', label: '苍山 · 墓口昏迷', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [['邵堂', 0.2, 2.6, 'fallen']] },
+      ],
+    },
+    {
+      id: '5.3', title: '墓穴鳞影', date: '2026.07',
+      summary: '农家灯火与山腹黑暗交错，冰冷鳞甲与利爪在墓穴深处猛然显形。',
+      stops: [
+        { key: 'cangshanVillage', label: '苍山 · 河边农院', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [['邵堂', -0.9, 4.4], [scholar, 0.9, 4.4]] },
+        { key: 'cangshanTomb', label: '苍山 · 古墓洞口', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 2.8]] },
+      ],
+    },
+    {
+      id: '5.4', title: '苍山之行', date: '2026.07.04',
+      summary: '安抚受惊的邵堂后，邵杨沿着陡峭山径重返祖先遗迹，身后却伸来大伯僵硬的双臂。',
+      stops: [{ key: 'cangshanSlope', label: '苍山 · 泥石流陡坡', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [[scholar, -0.8, 1.8], ['邵堂', 0.9, 1.9]] }],
+    },
+    {
+      id: '5.5', title: '罗伊格尔', date: '2026.07.05',
+      summary: '旧印逼退失控的大伯，尘封古碑终于揭示苍山异变背后的名字——罗伊格尔。',
+      stops: [{ key: 'cangshanTomb', label: '苍山 · 悬崖与古墓入口', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [[scholar, -0.2, 2.8]] }],
+    },
+    {
+      id: '5.6', title: '祖先的陵墓', date: '2026.07.05',
+      summary: '大夏龙印、停滞块棺椁与相机式电击炮尘封于此；一声“抱歉，祖先”，山腹轰然塌落。',
+      stops: [
+        { key: 'ancientYan', label: '苍山 · 伊斯陵墓', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 2.1], ['邵堂', 1.0, 2.0]] },
+        { key: 'cangshanTomb', label: '苍山 · 废墟脱力', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 2.8, 'fallen'], ['邵堂', 1.0, 2.8]] },
+      ],
+    },
+    {
+      id: '5.7', title: '蒙布雕塑', date: '2026.07',
+      summary: '江海市郊废厂内白布覆盖的雕塑之间，沈山取出了玻璃镇纸中的蝴蝶与塞埃格袖珍蜡像。',
+      stops: [{ key: 'jianghaiStreet', label: '江海郊外 · 沈山工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.18, anomalyRadius: 8.5, cast: [[scholar, -0.8, 0.2], ['沈山', 0.8, 0.3]] }],
+    },
+    {
+      id: '5.8', title: '江海暗调查', date: '2026.07',
+      summary: '重返江海大学林荫道与市井街角，沈山的过去与失踪的闫良逐渐交织出新的阴影。',
+      stops: [{ key: 'jianghaiUni', label: '江海大学 · 夏日校园', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.34, anomalyRadius: 10.0, cast: [[scholar, -0.8, 1.9], ['齐颜', 0.9, 1.8]] }],
+    },
+    {
+      id: '5.9', title: '齐颜的告别', date: '2026.07',
+      summary: '车窗掠过盛夏晴空，她将那个难以言明的梦境折进记忆，拖着行李箱走入熙攘站台。',
+      stops: [{ key: 'jianghaiStation', label: '江海火车站 · 盛夏午后', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -1.0, 1.8], ['齐颜', 1.0, 1.8]] }],
+    },
+    {
+      id: '5.interlude86', title: '幕间 · 泥石流报道', date: '2026.07.05–07.12',
+      summary: '新闻通报写着“无人伤亡”，唯有内部卷宗与李华凌晨两点半的日记记下山中暗涌。',
+      stops: [
+        { key: 'cangshanTown', label: '苍山镇 · 汽车站与村道', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [[scholar, 0.2, -1.2]] },
+        { key: 'mountain', label: '苍山 · 泥石流报道与卷宗', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [['李华', 0.0, 2.0]] },
+      ],
+    },
+    {
+      id: '5.10', title: '七十二小时', date: '2026.07',
+      summary: '“否则，光彩将顺流而下。”匿名帖将整个江海市拖入七十二小时的倒计时。',
+      stops: [{ key: 'jianghaiHospital', label: '江海 · 特别组办公室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.54, anomalyRadius: 11.0, cast: [[scholar, -0.8, 1.9], ['李华', 0.9, 1.9]] }],
+    },
+    {
+      id: '5.11', title: '江海人民公园', date: '2026.07',
+      summary: '蝉鸣与阳光下的江大草坪，异变虎尾草与桌球馆的重逢，直到那个熟悉却意外的背影转身。',
+      stops: [{ key: 'jianghaiUni', label: '江海大学 · 草坪与桌球馆', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.74, anomalyRadius: 12.5, cast: [[scholar, -0.9, 2.0], ['闫良', 0.8, 1.9]] }],
+    },
+    {
+      id: '5.12', title: '群星之色彩', date: '2026.07',
+      summary: '倒计时六小时。火场中的背负、星之彩逆流升空、废墟沉入漆黑——以及李组腹部渗出的鲜血。',
+      stops: [
+        { key: 'jianghaiStreet', label: '江海 · 沈山仓库火场', lighting: 'yoth_crimson', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.88, anomalyRadius: 11.5, cast: [[scholar, -1.2, 0.4], ['沈山', 0.5, 0.4, 'fallen']] },
+        { key: 'jianghaiUni', label: '江海 · 星之彩升空', lighting: 'colour_storm', season: 'summer', weather: 'colour_ascent', anomaly: 'withered', sporeLevel: 1.0, anomalyRadius: 12.5, cast: [[scholar, -0.8, 1.9], ['李华', 0.9, 1.9, 'fallen']] },
+      ],
+    },
+    {
+      id: '5.break', title: '休幕 · 第二幕前夜', date: '████.██.██',
+      summary: '嬉笑与复盘声里，KP 轻咳一声：“各位都到齐了，战役《我在阿卡姆读大学》的第二幕，即将拉开……”',
+      stops: [{ key: 'home', label: '江海 · 幕后圆桌', cast: [[scholar, -1.2, 0.7], ['李华', 0.0, 0.7], ['林娴', 1.2, 0.7]] }],
+    },
+  ],
+};
+
 export const VOLUMES_ATLAS = {
   ...Object.fromEntries(
     window.NOVEL_VOLUMES.slice(2)
       .filter((v) => v.status === 'playable' && typeof v.chaptersSource === 'function')
-      .map((v) => [v.id, v.id === 'vol3' ? thirdVolume : v.id === 'vol4' ? fourthVolume : route(v)])
+      .map((v) => [v.id, v.id === 'vol3' ? thirdVolume : v.id === 'vol4' ? fourthVolume : v.id === 'vol5' ? fifthVolume : route(v)])
   ),
   vol1: firstVolume,
   vol2: secondVolume,

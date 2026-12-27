@@ -36,7 +36,7 @@ window.STORY_CHAPTERS_VOL4 = [
     stage: { bg: 'yith_chamber', bgm: 'echoes_of_time', sfx: 'yith_swap', location: '白垩纪 · 纳克特交换室' },
     cues: [
       ['—纳克特，白垩纪—', { bg: 'pnakotus_library', bgm: 'echoes_of_time', cutaway: 'yithConclave', location: '白垩纪 · 纳克特', transition: true }],
-      ['—阿卡姆，3月10日—', { bg: 'dorm', bgm: 'mystery_campus', cutaway: null, location: '阿卡姆 · 3月10日', transition: true }],
+      ['—阿卡姆，3月10日—', { bg: 'dorm', bgm: 'dark_archive', cutaway: null, location: '阿卡姆 · 3月10日', transition: true }],
     ],
     key: 'cretaceous', serial: 49,
   },
@@ -162,7 +162,7 @@ window.STORY_CHAPTERS_VOL4 = [
       ['默默地来到了楼外', { bg: 'miskatonic_winter', bgm: 'mystery_campus', location: '密大 · 宿舍楼外' }],
       ['“查理，物品鉴识课的论文', { bg: 'dorm', bgm: 'noir_investigation', location: '密大 · 男生宿舍' }],
       ['远远地就见到了一个身影站在洗漱台前', { bgm: 'tense_horror', effect: 'omen', location: '密大 · 深夜洗漱间' }],
-      ['“这倒底是怎么回事？', { bg: 'miskatonic_winter', bgm: 'mystery_campus', location: '密大 · 次日清晨', transition: true }],
+      ['“这倒底是怎么回事？', { bg: 'miskatonic_winter', bgm: 'noir_investigation', location: '密大 · 次日清晨', transition: true }],
     ],
     key: 'cretaceous', serial: 62,
   },
@@ -207,7 +207,7 @@ window.STORY_CHAPTERS_VOL4 = [
     cues: [
       ['“你不是1219。”', { bgm: 'tense_horror', effect: 'shock', sfx: 'tick' }],
       ['“为我做担保的伊斯', { bgm: 'noir_investigation', effect: 'omen' }],
-      ['“1925的时间，已经走到了尽头。”', { bgm: 'gymnopedie_no1', location: '密大 · 余烬之约' }],
+      ['“1925的时间，已经走到了尽头。”', { bgm: 'noir_investigation', location: '密大 · 余烬之约' }],
     ],
     key: 'cretaceous', serial: 66,
   },
@@ -284,12 +284,12 @@ window.STORY_CHAPTERS_VOL4 = [
     key: 'cretaceous', serial: 73,
   },
   {
-    id: '4.27', name: '1935 澳洲手记', title: '4.27 · 1935 澳洲手记',
+    id: '4.27', name: '风吹澳洲', title: '4.27 · 风吹澳洲',
     stage: { bg: 'yith_chamber', bgm: 'cosmic_dread', location: '白垩纪 · 医院' },
     cues: [
       ['—澳大利亚，1935—', { bg: 'australia_1935', bgm: 'lost_frontier', location: '澳大利亚 · 1935', transition: true }],
       ['“外来者，你现在正在阅读这段文字。”', { bgm: 'dark_archive', sfx: 'page', prop: 'yithTablet' }],
-      ['—纳克特，白垩纪—', { prop: null, bg: 'yith_chamber', bgm: 'gymnopedie_no1', sfx: 'chimes', location: '白垩纪 · 新生水箱', transition: true }],
+      ['—纳克特，白垩纪—', { prop: null, bg: 'yith_chamber', bgm: 'echoes_of_time', sfx: 'chimes', location: '白垩纪 · 新生水箱', transition: true }],
     ],
     key: 'cretaceous', serial: 74,
   },

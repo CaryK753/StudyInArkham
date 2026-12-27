@@ -102,9 +102,33 @@ window.expandedArtForm=(id,key,n)=>{
     if(key==='2.9' && n>=7965 || key==='2.10' && n<2784) return 'guard';
   }
   if(key.startsWith('5.')) {
-    if(id==='shao_yang') return 'summer';
+    if(id==='shao_yang') {
+      if(key==='5.1') return n<1804 ? 'ward' : (n<2473 ? 'default' : 'summer');
+      if(key==='5.3' && n>=4600) return 'heart';
+      if(key==='5.10') return n<1706 ? 'ward' : 'summer';
+      if(key==='5.11') return (n<2149 || n>=6090) ? 'tired' : 'summer';
+      if(key==='5.12') return n>=2247 ? 'tired' : 'summer';
+      return 'summer';
+    }
+    if(id==='shao_tang') {
+      if(key==='5.2') return n<2368 ? 'default' : 'worried';
+      return 'worried';
+    }
+    if(id==='shen_shan') {
+      if(key==='5.7') return (n>=3268 && n<3990) ? 'default' : 'weary';
+      if(key==='5.8') return ((n>=8257 && n<9305) || n>=10375) ? 'default' : 'weary';
+      if(key==='5.9' || key==='5.10') return 'default';
+      if(key==='5.12') return (n<2999 || (n>=4058 && n<5816)) ? 'default' : 'weary';
+      return 'weary';
+    }
     if(id==='yan_liang') return 'summer';
-    if(id==='shen_shan') return 'weary';
+    if(id==='li_hua') {
+      if(key==='5.12') return n>=12440 ? 'field_injury' : (n>=11315 ? 'worn' : 'default');
+      return 'default';
+    }
+    if(id==='zhong_chen' && key==='5.12') {
+      return ((n>=9796 && n<9874) || (n>=10446 && n<11008)) ? 'reverence' : 'default';
+    }
   }
 };
 const priorArtPage=window.expandedArtPage;
@@ -129,6 +153,15 @@ const priorArtBlocking=window.expandedArtBlocking;
 window.expandedArtBlocking=pages=>{
   priorArtBlocking?.(pages);
   for(const p of pages) {
+    if(p.chapterId==='5.8' && p.offset>=11180) {
+      p.actors=p.actors.filter(a=>a.id!=='shen_shan');
+    }
+    if(p.chapterId==='5.10' && p.offset>=980 && p.offset<1700) {
+      p.actors=p.actors.filter(a=>a.id!=='li_hua');
+    }
+    if(p.chapterId==='5.12' && p.offset>=12390) {
+      p.actors=p.actors.filter(a=>a.id!=='zhong_chen');
+    }
     if(!['4.20','4.21','4.22','4.24','4.25'].includes(p.chapterId)) continue;
     const form=window.expandedArtForm('shao_yang',p.chapterId,p.offset);
     if(!form) continue;

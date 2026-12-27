@@ -83,3 +83,15 @@
 | `drone_rotor.wav` | 约书亚改装无人机 | [senorstudy #172649](https://freesound.org/s/172649/) | [1-172649-A-40.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-172649-A-40.wav) |
 | `typing.wav` | 跨时空终端/记录输入 | [bsumusictech #62594](https://freesound.org/s/62594/) | [1-62594-A-32.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-62594-A-32.wav) |
 | `chuckle.wav` | 轻笑声效 | [sagetyrtle #33658](https://freesound.org/s/33658/) | [1-33658-A-26.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-33658-A-26.wav) |
+
+
+## 第五卷程序化合成音效（原创 CC0 1.0）
+
+由仓库内纯数学波形脚本合成的 44.1 kHz / 16-bit 单声道 WAV，献入 CC0 1.0：
+
+| 文件 | 用途 |
+| --- | --- |
+| `colour_shimmer.wav` | 星之彩异界泛音与升空光流嗡鸣（`5.7` / `5.10` / `5.11` / `5.12`） |
+| `billiard_clack.wav` | 桌球馆清脆碰撞声（`5.11`） |
+| `dice_roll.wav` | 终章桌游店跑团骰子滚动声（`5.break`） |
+| `msg_ping.wav` | 邮件/聊天记录/论坛回复/短信提示音（`5.5` / `5.9` / `5.10` / `5.11`） |
