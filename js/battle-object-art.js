@@ -69,6 +69,8 @@
   );
   four('4.25').cues.push(['他停止了修复，大量银黑色的液体从心口涌出',
     {cutaway:'nightHaunterArrival',prop:null}]);
+  four('4.25').cues.push(['无人机忠实而机械地持续放射电光',
+    {location:'草甸山 · 银黑物质的修补'}]);
   const five=id=>STORY_CHAPTERS_VOL5.find(c=>c.id===id);
   five('5.6').cues.push(
     ['把他放进棺椁里',{cutaway:'coffinShelter',prop:null}],
@@ -81,8 +83,8 @@ const battlePriorForm=window.expandedArtForm;
 window.expandedArtForm=(id,key,n)=>{
   if(id==='oberon' && (key==='4.24' || key==='4.25' || key==='4.22' && n>=5000)) return 'casting';
   if(id==='shao_yang') {
-    if(key==='4.22' && n>=8887 || key==='4.24' && n>=4170 || key==='4.25' && n<2405) return 'yith_combat';
-    if(key==='4.25' && n>=2405) return 'seed_repair';
+    if(key==='4.22' && n>=8887 || key==='4.24' && n>=4170 || key==='4.25' && n<3278) return 'yith_combat';
+    if(key==='4.25' && n>=3278) return 'seed_repair';
   }
   return battlePriorForm?.(id,key,n);
 };
@@ -114,8 +116,12 @@ window.expandedArtBlocking=pages=>{
     for(const a of p.actors) {
       const f=window.expandedArtForm(a.id,p.chapterId,p.offset);
       if(f) a.form=f;
+      // 施法手势向外伸展，双人镜头稍向内站，保留完整手掌。
+      if(a.id==='oberon' && a.form==='casting' && p.actors.length>1) {
+        a.x=Math.max(-.42,Math.min(.42,a.x));
+      }
     }
-    if(p.chapterId==='4.25' && p.offset>=3369 && p.offset<4022 && !p.cutaway && !p.prop) {
+    if(p.chapterId==='4.25' && p.offset>=3278 && p.offset<4022 && !p.cutaway && !p.prop) {
       p.actors=[{id:'shao_yang',form:'seed_repair',x:0,active:p.speaker==='shao_yang',emotion:'neutral'}];
       p.shot=null;
     }

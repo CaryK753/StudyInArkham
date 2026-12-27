@@ -1,0 +1,65 @@
+{
+  "tool": "built-in imagegen",
+  "assets": [
+    {
+      "asset": "assets/bg/bg-jianghai-station-summer.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-15c02017-80f2-46a5-bda0-cac394cbe785.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/bg-campus-early-spring.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-f183fee1-ca31-4847-809e-f760425cac65.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/bg-campus-early-summer.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c9778f21-5a96-4b25-a8da-aa83045e24e7.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/bg-road-spring.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-6dc21d5d-564c-4c0b-8a9b-ffbce772571c.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/bg-road-night.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-02e0daa7-ffdb-41bc-8afb-cd014831cf2a.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/bg-road-golden-fields.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c884ad10-f024-47c5-ace3-0da54b2b1694.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/bg-road-town.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-707c845e-2151-406d-95ba-9196c0a3ac06.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/interior-sedan-alpha.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-230e2150-bd98-46c6-8717-2ca6880cd655.png",
+      "alpha": true
+    },
+    {
+      "asset": "assets/bg/interior-bus-alpha.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8658c0cf-cc25-4d15-be36-bb3adfe737fc.png",
+      "alpha": true
+    },
+    {
+      "asset": "assets/bg/interior-train-alpha.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8cca4bb4-679e-455f-8b5e-9ad29da0bbd5.png",
+      "alpha": true
+    },
+    {
+      "asset": "assets/bg/bg-road-winter.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-36d3c972-f3d3-43a8-8f99-2543e3ea3c9d.png",
+      "alpha": false
+    },
+    {
+      "asset": "assets/bg/interior-rail-alpha.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-478ad143-2ef5-46a8-97f4-3308916b1c59.png",
+      "alpha": true
+    }
+  ]
+}

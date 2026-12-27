@@ -1,0 +1,359 @@
+{
+  "chapterId": "4.28",
+  "title": "第四卷终章（25/25 人类躯壳台词完整配音 · 白垩纪伊斯锥体保持咔哒音效）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "古代炎国苍州/苍山中顾大侠、女孩以及寄宿人类躯壳的伊斯1925（Muye）/伊斯1096（Anzhao）均为中文人声；六月草甸山邵杨归来为英文；白垩纪锥体躯壳内的伊斯对话继续由 yith_click 音效演绎。",
+  "clips": {
+    "3044": {
+      "file": "3044_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "把不稳定的因素清楚，我才能更好地完成任务。",
+      "spokenText": "[calm, matter-of-fact] 把不稳定的因素清除，我才能更好地完成任务。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "3631": {
+      "file": "3631_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "不过是星之眷族而已。",
+      "spokenText": "[cool, dismissive] 不过是星之眷族而已。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "3717": {
+      "file": "3717_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "喂，你是这里的调查员吧？接下来的事，就不是我该干的了，揭露真相就交给你吧。",
+      "spokenText": "[casual, detached] 喂，你是这里的调查员吧？接下来的事，就不是我该干的了，揭露真相就交给你吧。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "3939": {
+      "file": "3939_gu_daxia_zh.mp3",
+      "speaker": "gu_daxia",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "原来是他。",
+      "spokenText": "[realizing quietly] 原来是他。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "4039": {
+      "file": "4039_gu_daxia_zh.mp3",
+      "speaker": "gu_daxia",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.88,
+      "stability": 0.4,
+      "subtitle": "总不能看着炎的百姓就这么成为祭品吧！",
+      "spokenText": "[determined, heroic] 总不能看着炎的百姓，就这么成为祭品吧！",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "4975": {
+      "file": "4975_yith_1096_zh.mp3",
+      "speaker": "yith_1096",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.85,
+      "stability": 0.6,
+      "subtitle": "我来接你回去，1925。",
+      "spokenText": "[calm, steady] 我来接你回去，1925。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5050": {
+      "file": "5050_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "除了回收我，你还有什么别的目的。",
+      "spokenText": "[guarded, flat] 除了回收我，你还有什么别的目的？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5086": {
+      "file": "5086_yith_1096_zh.mp3",
+      "speaker": "yith_1096",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.85,
+      "stability": 0.54,
+      "subtitle": "自然是调查，另外——你我都是伊斯人，而你被欺负了，所以管理者派我来了。",
+      "spokenText": "[composed, wryly protective] 自然是调查，另外——你我都是伊斯人，而你被欺负了，所以管理者派我来了。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5125": {
+      "file": "5125_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "我没有。",
+      "spokenText": "[quietly defensive] 我没有。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5141": {
+      "file": "5141_yith_1096_zh.mp3",
+      "speaker": "yith_1096",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "我不会做太过的。",
+      "spokenText": "[reassuring, calm] 我不会做太过的。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5171": {
+      "file": "5171_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "我大概什么时候离开。",
+      "spokenText": "[subdued, calm] 我大概什么时候离开？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5185": {
+      "file": "5185_yith_1096_zh.mp3",
+      "speaker": "yith_1096",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "就这两天，1925，回去之后，你需要接受审判，因为你…",
+      "spokenText": "[serious, apologetic] 就这两天，1925。回去之后，你需要接受审判，因为你……",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5216": {
+      "file": "5216_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "好了好了，我知道。",
+      "spokenText": "[resigned, waving it off] 好了好了，我知道。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5292": {
+      "file": "5292_ancient_girl_zh.mp3",
+      "speaker": "ancient_girl",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "邵先生，你要去哪儿？",
+      "spokenText": "[curious, soft] 邵先生，你要去哪儿？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5358": {
+      "file": "5358_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "快回家去。",
+      "spokenText": "[soft, gentle] 快回家去。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5406": {
+      "file": "5406_ancient_girl_zh.mp3",
+      "speaker": "ancient_girl",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.85,
+      "stability": 0.52,
+      "subtitle": "邵先生，这么晚了，你要去哪里呀。",
+      "spokenText": "邵先生，这么晚了，你要去哪里呀。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5441": {
+      "file": "5441_ancient_girl_zh.mp3",
+      "speaker": "ancient_girl",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.84,
+      "stability": 0.46,
+      "subtitle": "邵先生，你是要走了吗？",
+      "spokenText": "[soft, slightly sad] 邵先生……你是要走了吗？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5477": {
+      "file": "5477_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "stability": 0.52,
+      "subtitle": "嗯，我要走了。",
+      "spokenText": "[quiet, hesitant] 嗯，我要走了。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5497": {
+      "file": "5497_ancient_girl_zh.mp3",
+      "speaker": "ancient_girl",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.82,
+      "stability": 0.52,
+      "subtitle": "哦。",
+      "spokenText": "[quiet, disappointed] 哦……",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5521": {
+      "file": "5521_ancient_girl_zh.mp3",
+      "speaker": "ancient_girl",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "那邵先生快点回来啊，晚上很危险的。",
+      "spokenText": "[earnest, caring] 那邵先生快点回来啊，晚上很危险的。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5619": {
+      "file": "5619_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "stability": 0.48,
+      "subtitle": "我会回来的，这是约定。",
+      "spokenText": "[warm, sincere, slight smile] 我会回来的，这是约定。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5634": {
+      "file": "5634_ancient_girl_zh.mp3",
+      "speaker": "ancient_girl",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.85,
+      "stability": 0.46,
+      "subtitle": "邵先生，你笑了。",
+      "spokenText": "[surprised, smiling softly] 邵先生，你笑了！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5681": {
+      "file": "5681_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.54,
+      "subtitle": "好了。",
+      "spokenText": "[gentle, softly amused] 好了。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "5700": {
+      "file": "5700_yith_1925_zh.mp3",
+      "speaker": "yith_1925",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "快回家去，你爹娘是怎么管你的，还让你溜出来…",
+      "spokenText": "[warmly scolding, affectionate] 快回家去，你爹娘是怎么管你的，还让你溜出来……",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "7061": {
+      "file": "7061_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "我回来了。",
+      "spokenText": "[relieved, warm whisper] I'm back.",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    }
+  }
+}

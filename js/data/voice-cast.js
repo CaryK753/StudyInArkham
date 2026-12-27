@@ -8,7 +8,7 @@
  *
  * 注意：绝不在此文件写入任何 API Key。
  */
-window.VOICE_MANIFEST_CHAPTERS = ['5.1', '3.1', '1.1', '5.2', '1.2', '5.3'];
+window.VOICE_MANIFEST_CHAPTERS = ['5.1', '3.1', '1.1', '5.2', '1.2', '5.3', '4.28', '1.13', '5.12', '3.14', '4.1', '2.1'];
 
 window.VOICE_CAST = {
   // 当前账号可用并核实的默认绑定音色（按年龄/性别/口音/人物气质匹配）
@@ -193,10 +193,14 @@ window.VOICE_CAST = {
     const sp = node.speaker;
     const ch = String(node.chapterId || '');
     const loc = String(node.location || '');
-    if (sp === 'yith_1925') {
-      // 伊斯1925 在阿卡姆/密大人类身体中（4.14–4.25）使用人声；白垩纪/锥体躯壳使用伊斯咔哒音效
-      const inHumanBody = /阿卡姆|密大|草甸山|圣玛丽|塞勒姆/.test(loc)
-        || ['4.14','4.15','4.17','4.18','4.19','4.20','4.21','4.22','4.23','4.24','4.25'].includes(ch);
+    // 伊斯意识寄宿于人类躯壳时使用人声配音；白垩纪/锥体躯壳使用伊斯咔哒音效
+    if (sp === 'yith_1925' || sp === 'yith_1096' || sp === 'yith_1219') {
+      const inCretaceous = /白垩纪|纳克特|古老者|冈瓦纳|澳洲/.test(loc);
+      const inHumanBody = !inCretaceous && (
+        /古代炎国|苍州|苍山|阿卡姆|密大|草甸山|圣玛丽|塞勒姆|跨时空通讯|3月/.test(loc)
+        || (sp === 'yith_1925' && ['4.14','4.15','4.17','4.18','4.19','4.20','4.21','4.22','4.23','4.24','4.25'].includes(ch))
+        || (sp === 'yith_1219' && ['4.4','4.11','4.12','4.15'].includes(ch))
+      );
       if (inHumanBody) return null;
     }
     return this.nonHumanSfx[sp] || null;

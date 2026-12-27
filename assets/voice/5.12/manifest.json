@@ -1,0 +1,2277 @@
+{
+  "chapterId": "5.12",
+  "title": "群星之色彩（第五卷终章完整中文 native 配音）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "沈山工作室（small_room）、星之彩荒地与升空巅峰（valley）、街边对话（street）免费空间混响。",
+  "clips": {
+    "1030": {
+      "file": "1030_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "你就是邵杨吧？",
+      "spokenText": "你就是邵杨吧？",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1212": {
+      "file": "1212_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山学长，我还没自我介绍，我是…",
+      "spokenText": "沈山学长，我还没自我介绍，我是……",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1232": {
+      "file": "1232_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这家T恤我也有买哦。",
+      "spokenText": "这家T恤我也有买哦。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1246": {
+      "file": "1246_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "…欸？",
+      "spokenText": "……欸？",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1300": {
+      "file": "1300_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "料子太薄了啊，所以随便压一压就会留下印子，所以穿一件丢一件，作为消耗品有些不划算呢。",
+      "spokenText": "料子太薄了啊，所以随便压一压就会留下印子，所以穿一件丢一件，作为消耗品有些不划算呢。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1346": {
+      "file": "1346_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "哈哈，那是学长没有按说明去洗吧。",
+      "spokenText": "哈哈，那是学长没有按说明去洗吧。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1390": {
+      "file": "1390_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "邵杨…",
+      "spokenText": "邵杨……",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1412": {
+      "file": "1412_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "你特意把旧印带在外面了吧，所以还没留下痕迹。",
+      "spokenText": "你特意把旧印带在外面了吧，所以还没留下痕迹。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1443": {
+      "file": "1443_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "旧印的作用之一是巫师间传递警告…嗯，好像这旧印的材质和样式比较特别，该不会是某种施法的道具吧，调查员？",
+      "spokenText": "旧印的作用之一是巫师间传递警告……嗯，好像这旧印的材质和样式比较特别，该不会是某种施法的道具吧，调查员？",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1538": {
+      "file": "1538_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山学长，您误会了，这只是个普通的项链而已。",
+      "spokenText": "沈山学长，您误会了，这只是个普通的项链而已。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1564": {
+      "file": "1564_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "假惺惺的客套话就不用说了，你也不是我的学弟，没必要叫我学长。你叫邵杨是吧，看起来很年轻啊，真的只有十九岁？",
+      "spokenText": "假惺惺的客套话就不用说了，你也不是我的学弟，没必要叫我学长。你叫邵杨是吧，看起来很年轻啊，真的只有十九岁？",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1621": {
+      "file": "1621_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "是的。",
+      "spokenText": "是的。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1644": {
+      "file": "1644_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "我们互相直称姓名就行，怎么样，邵杨？",
+      "spokenText": "我们互相直称姓名就行，怎么样，邵杨？",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1666": {
+      "file": "1666_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "不，您比我年长，沈山先生。",
+      "spokenText": "不，您比我年长，沈山先生。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1683": {
+      "file": "1683_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "没想到我也有被这么说的一天，我们进屋说吧，外面怪热的。",
+      "spokenText": "没想到我也有被这么说的一天，我们进屋说吧，外面怪热的。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1757": {
+      "file": "1757_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这个法术很神奇吧。",
+      "spokenText": "这个法术很神奇吧。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1783": {
+      "file": "1783_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "没有我的许可，没人可以找上来，啊，不过带了一次路之后就会失效。",
+      "spokenText": "没有我的许可，没人可以找上来，啊，不过带了一次路之后就会失效。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "1880": {
+      "file": "1880_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "请吧。",
+      "spokenText": "请吧。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "2155": {
+      "file": "2155_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "抱歉，有点乱，坐吧，邵杨。",
+      "spokenText": "抱歉，有点乱，坐吧，邵杨。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2217": {
+      "file": "2217_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "要不要喝蜂蜜酒？",
+      "spokenText": "要不要喝蜂蜜酒？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2229": {
+      "file": "2229_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "蜂蜜酒，是说黄金蜂蜜酒吗？",
+      "spokenText": "蜂蜜酒，是说黄金蜂蜜酒吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2246": {
+      "file": "2246_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "嗯，你看起来很疲倦。",
+      "spokenText": "嗯，你看起来很疲倦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2363": {
+      "file": "2363_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，我还是算了吧。",
+      "spokenText": "沈山先生，我还是算了吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2379": {
+      "file": "2379_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "担心的话可以换杯子。",
+      "spokenText": "担心的话可以换杯子。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2393": {
+      "file": "2393_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "不是，呃…",
+      "spokenText": "不是，呃……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2444": {
+      "file": "2444_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，您发过一篇帖子吧，说什么72小时不找到您，您就会做什么什么的。",
+      "spokenText": "沈山先生，您发过一篇帖子吧，说什么72小时不找到您，您就会做什么什么的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2484": {
+      "file": "2484_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "蠃鱼怎么样？",
+      "spokenText": "蠃鱼怎么样？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2511": {
+      "file": "2511_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "欸？",
+      "spokenText": "欸？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2531": {
+      "file": "2531_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "走过来的时候，你看了好几眼吧，可别说你什么都没注意到哦，我会失望的。",
+      "spokenText": "走过来的时候，你看了好几眼吧，可别说你什么都没注意到哦，我会失望的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2643": {
+      "file": "2643_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "就是说那个啦，我用星之彩来进行艺术创作。",
+      "spokenText": "就是说那个啦，我用星之彩来进行艺术创作。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2731": {
+      "file": "2731_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，您知道星之彩意味着什么吗？",
+      "spokenText": "沈山先生，您知道星之彩意味着什么吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2753": {
+      "file": "2753_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "知道啊，要不然我怎么会发帖呢？",
+      "spokenText": "知道啊，要不然我怎么会发帖呢？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2796": {
+      "file": "2796_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "沈山先生，既然您知道星之彩的危险性，就不应该继续持有它们！",
+      "spokenText": "沈山先生，既然您知道星之彩的危险性，就不应该继续持有它们！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2829": {
+      "file": "2829_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "你在说什么啊？",
+      "spokenText": "你在说什么啊？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2849": {
+      "file": "2849_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "星之彩都已经钻进土地里了哦，放心吧，这一片很少人来，不会出什么乱子。",
+      "spokenText": "星之彩都已经钻进土地里了哦，放心吧，这一片很少人来，不会出什么乱子。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2887": {
+      "file": "2887_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "不…不是，您才是在说什么？继续呆在星之彩旁边，你会有危险的！",
+      "spokenText": "不……不是，您才是在说什么？继续呆在星之彩旁边，你会有危险的！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2921": {
+      "file": "2921_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "已经有了哦。",
+      "spokenText": "已经有了哦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2936": {
+      "file": "2936_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "我已经无法离开这片地区了，调查员，你应该知道吧，星之彩的力量会困住它的猎物。",
+      "spokenText": "我已经无法离开这片地区了，调查员，你应该知道吧，星之彩的力量会困住它的猎物。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2999": {
+      "file": "2999_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "方便的话，帮我把作品运出去吧，一个正直的调查员，应该不会拒绝一个行将就木的小艺术家，临终前的小小要求吧？",
+      "spokenText": "方便的话，帮我把作品运出去吧，一个正直的调查员，应该不会拒绝一个行将就木的小艺术家，临终前的小小要求吧？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3136": {
+      "file": "3136_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，虽然我不大明白，但一个人的生命是无价的，您不该为了您所谓的创作而浪费自己的生命。",
+      "spokenText": "沈山先生，虽然我不大明白，但一个人的生命是无价的，您不该为了您所谓的创作而浪费自己的生命。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3203": {
+      "file": "3203_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "你还真是孩子气啊，邵杨，但不是什么都会如你所愿的。",
+      "spokenText": "你还真是孩子气啊，邵杨，但不是什么都会如你所愿的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3232": {
+      "file": "3232_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "您这是什么意思…喂！",
+      "spokenText": "您这是什么意思……喂！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3355": {
+      "file": "3355_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "沈山先生，那些是什么？",
+      "spokenText": "沈山先生，那些是什么？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3370": {
+      "file": "3370_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "内脏吧，具体是肺还是胃还是心脏什么的我也搞不清楚，反正都混在一起了，嘛，现在你应该明白了吧？",
+      "spokenText": "内脏吧，具体是肺还是胃还是心脏什么的我也搞不清楚，反正都混在一起了，嘛，现在你应该明白了吧？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3472": {
+      "file": "3472_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这就是星之彩的作用啦，无论身体内部被搞成了什么样，托它的福，在它的影响范围里，我似乎有无限的生命力呢。可一旦离开这里，我会立刻成为奇怪的都市传说吧…变异的人类尸体之类的？所以，邵杨，你现在，还希望我离开星之彩吗？",
+      "spokenText": "这就是星之彩的作用啦，无论身体内部被搞成了什么样，托它的福，在它的影响范围里，我似乎有无限的生命力呢。可一旦离开这里，我会立刻成为奇怪的都市传说吧……变异的人类尸体之类的？所以，邵杨，你现在，还希望我离开星之彩吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3582": {
+      "file": "3582_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "不，但是…也许还有希望…沈山先生，既然都有星之彩这种生物了，那么修复你的身体也不是不可能。",
+      "spokenText": "不，但是……也许还有希望……沈山先生，既然都有星之彩这种生物了，那么修复你的身体也不是不可能。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3681": {
+      "file": "3681_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这可不是合格的调查员，我理解你的心情，但现在应该去注意那些自己能做到的事吧，就不要在我身上浪费时间了。",
+      "spokenText": "这可不是合格的调查员，我理解你的心情，但现在应该去注意那些自己能做到的事吧，就不要在我身上浪费时间了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4057": {
+      "file": "4057_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "…所以，你怎么说？邵杨。我承认瞎发帖子是我不对啦，但现在星之彩的活动只局限于这个区域内，等它们吃饱喝足，自然离开了就好吧？你们调查员应该有能力把这块圈起来，不让外人进入吧？至于星之彩跑了土地会变得贫瘠之类的，那也不是我能控制的啦。",
+      "spokenText": "……所以，你怎么说？邵杨。我承认瞎发帖子是我不对啦，但现在星之彩的活动只局限于这个区域内，等它们吃饱喝足，自然离开了就好吧？你们调查员应该有能力把这块圈起来，不让外人进入吧？至于星之彩跑了土地会变得贫瘠之类的，那也不是我能控制的啦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4268": {
+      "file": "4268_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "那么，邵杨，你的回答如何呢？",
+      "spokenText": "那么，邵杨，你的回答如何呢？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4387": {
+      "file": "4387_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "齐颜学姐现在还在SPECIES公司工作吧。",
+      "spokenText": "齐颜学姐现在还在SPECIES公司工作吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4526": {
+      "file": "4526_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "你不是还有工作吗？",
+      "spokenText": "你不是还有工作吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4561": {
+      "file": "4561_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，你其实，想让我们调查员帮助齐颜学姐吧？”\n\n———",
+      "spokenText": "沈山先生，你其实，想让我们调查员帮助齐颜学姐吧？\n\n———",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4594": {
+      "file": "4594_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生和齐颜学姐是男女朋友的关系吧，即便如此，能发现齐颜学姐的秘密，也很了不起，我不知道您了解到了什么程度，但…",
+      "spokenText": "沈山先生和齐颜学姐是男女朋友的关系吧，即便如此，能发现齐颜学姐的秘密，也很了不起，我不知道您了解到了什么程度，但……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4655": {
+      "file": "4655_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "当然是都了解了啊，系统啊，天选者什么的…你看我法术用的不是很开心吗？话说回来，有什么了不起的，都是情侣了，什么都发现不是笨蛋吗？",
+      "spokenText": "当然是都了解了啊，系统啊，天选者什么的……你看我法术用的不是很开心吗？话说回来，有什么了不起的，都是情侣了，什么都发现不是笨蛋吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4723": {
+      "file": "4723_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "…哇，不要这么开AOE啊…不对扯远了，我相信两位之后经历了一段时间，直到齐颜学姐经历了某个副本…",
+      "spokenText": "……哇，不要这么开AOE啊……不对扯远了，我相信两位之后经历了一段时间，直到齐颜学姐经历了某个副本……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4775": {
+      "file": "4775_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "邵杨，你为什么要突然停顿，期待我做捧哏吗？",
+      "spokenText": "邵杨，你为什么要突然停顿，期待我做捧哏吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4800": {
+      "file": "4800_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "呃，不是…那个，这个副本大概是失败了吧，所以齐颜学姐的精神受到了损伤，她无法想起自己的身份。同时作为失败的代价，星之彩的胚芽留在了世间。此时沈山先生，不知道您是出于什么考虑，将它们收集了起来。",
+      "spokenText": "呃，不是……那个，这个副本大概是失败了吧，所以齐颜学姐的精神受到了损伤，她无法想起自己的身份。同时作为失败的代价，星之彩的胚芽留在了世间。此时沈山先生，不知道您是出于什么考虑，将它们收集了起来。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4900": {
+      "file": "4900_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "说了呀，为了艺术创作。",
+      "spokenText": "说了呀，为了艺术创作。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4915": {
+      "file": "4915_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "我认为这不是原因，沈山先生将自己的住所以特殊的法术保护了起来，连同星之彩一起。我想，大概是因为SPECIES公司吧。",
+      "spokenText": "我认为这不是原因，沈山先生将自己的住所以特殊的法术保护了起来，连同星之彩一起。我想，大概是因为SPECIES公司吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4982": {
+      "file": "4982_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "因为法术的作用，外人无法来到此地，因为星之彩的原因，沈山先生也无法离开此地。这个仓库，成为了牢笼。",
+      "spokenText": "因为法术的作用，外人无法来到此地，因为星之彩的原因，沈山先生也无法离开此地。这个仓库，成为了牢笼。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5035": {
+      "file": "5035_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这比喻好逊。",
+      "spokenText": "这比喻好逊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5045": {
+      "file": "5045_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生您不要总是吐槽啊…咳咳…我斗胆猜测，从一开始，您的法术就为齐颜学姐留出了后面吧。也许是某个约定，您一直在等齐颜学姐出现是吗？",
+      "spokenText": "沈山先生您不要总是吐槽啊……咳咳……我斗胆猜测，从一开始，您的法术就为齐颜学姐留出了后面吧。也许是某个约定，您一直在等齐颜学姐出现是吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5115": {
+      "file": "5115_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "…是，又或者不是。有个粗略的计划，如何脱离系统，如何躲藏起来，如何远离公司。但计划赶不上变化，副本失败后…他们告知了我后果，带走了齐颜，完全没把我放在心上，你不觉得有些瞧不起人吗？",
+      "spokenText": "……是，又或者不是。有个粗略的计划，如何脱离系统，如何躲藏起来，如何远离公司。但计划赶不上变化，副本失败后……他们告知了我后果，带走了齐颜，完全没把我放在心上，你不觉得有些瞧不起人吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5209": {
+      "file": "5209_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "所以您才选择发帖子，一方面是通过公开渠道向SPECIES公司施压，毕竟他们致力于将克系事件的影响减轻。知道内情的他们看到帖子后，大概会想办法让齐颜过来，也算是安抚你。这可以做的很自然，也许只要稍微提及陨石降落在仓库附近，便能引起齐颜的注意——在潜意识里，齐颜学姐还是在意沈山的吧。",
+      "spokenText": "所以您才选择发帖子，一方面是通过公开渠道向SPECIES公司施压，毕竟他们致力于将克系事件的影响减轻。知道内情的他们看到帖子后，大概会想办法让齐颜过来，也算是安抚你。这可以做的很自然，也许只要稍微提及陨石降落在仓库附近，便能引起齐颜的注意——在潜意识里，齐颜学姐还是在意沈山的吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5350": {
+      "file": "5350_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "而另一方面，帖子会引起调查员的注意。",
+      "spokenText": "而另一方面，帖子会引起调查员的注意。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5371": {
+      "file": "5371_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "一开始我还以为你们是SPECUES里专门负责善后的呢，不留个电话什么的很难找到你们啊。",
+      "spokenText": "一开始我还以为你们是SPECUES里专门负责善后的呢，不留个电话什么的很难找到你们啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5418": {
+      "file": "5418_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生希望借助我们的力量帮齐颜学姐做什么呢？",
+      "spokenText": "沈山先生希望借助我们的力量帮齐颜学姐做什么呢？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5445": {
+      "file": "5445_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这要看你们能做到什么地步。",
+      "spokenText": "这要看你们能做到什么地步。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5462": {
+      "file": "5462_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "如果做到了，我们能得到什么？",
+      "spokenText": "如果做到了，我们能得到什么？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5480": {
+      "file": "5480_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "一个秘密。",
+      "spokenText": "一个秘密。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5505": {
+      "file": "5505_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "关于钟辰的秘密。",
+      "spokenText": "关于钟辰的秘密。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5517": {
+      "file": "5517_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "您是指SPECIES集团的董事长钟辰吗，关于他，我们已经掌握了一些…",
+      "spokenText": "您是指SPECIES集团的董事长钟辰吗，关于他，我们已经掌握了一些……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5565": {
+      "file": "5565_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "一定要用谈判的方式聊天吗，邵杨，我对你没有敌意。放心吧，为了表达诚意，我会告诉你们很多情报，比如系统的架构，天选者的行为。身边人不是天选者的你们，是无法像我一样拥有第一手资料的。但钟辰的秘密是我最后，也是最重要的筹码，这关乎他建立集团的真正目的，也是某个巨大阴谋的开端。",
+      "spokenText": "一定要用谈判的方式聊天吗，邵杨，我对你没有敌意。放心吧，为了表达诚意，我会告诉你们很多情报，比如系统的架构，天选者的行为。身边人不是天选者的你们，是无法像我一样拥有第一手资料的。但钟辰的秘密是我最后，也是最重要的筹码，这关乎他建立集团的真正目的，也是某个巨大阴谋的开端。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5701": {
+      "file": "5701_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "唔，我想他们还没反应过来我已经知道了…嘛，不过也快了，不然我也不至于闲得没事用法术把自己困在这里。",
+      "spokenText": "唔，我想他们还没反应过来我已经知道了……嘛，不过也快了，不然我也不至于闲得没事用法术把自己困在这里。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5753": {
+      "file": "5753_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "抱歉，沈山先生。",
+      "spokenText": "抱歉，沈山先生。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5816": {
+      "file": "5816_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "那么，说回我的目的，我希望你们能照顾齐颜，她的状况你们也知道。我不了解你们，但我了解SPECIES，我了解他们绅士周全的行为下，掩藏的冷酷与恶意。所以，齐颜由你们负责，多少会好一些吧。你会辜负我的期待吗，邵杨？",
+      "spokenText": "那么，说回我的目的，我希望你们能照顾齐颜，她的状况你们也知道。我不了解你们，但我了解SPECIES，我了解他们绅士周全的行为下，掩藏的冷酷与恶意。所以，齐颜由你们负责，多少会好一些吧。你会辜负我的期待吗，邵杨？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5925": {
+      "file": "5925_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，我向你保证，我会照顾好齐颜学姐。",
+      "spokenText": "沈山先生，我向你保证，我会照顾好齐颜学姐。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5950": {
+      "file": "5950_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "只是你个人，你代表不了你所属的组织？",
+      "spokenText": "只是你个人，你代表不了你所属的组织？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5972": {
+      "file": "5972_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "我不愿欺骗您，是的，我并没有那样的权利。",
+      "spokenText": "我不愿欺骗您，是的，我并没有那样的权利。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5996": {
+      "file": "5996_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "唔…十九吗…算了，我十九的时候也能做到很多事了。",
+      "spokenText": "唔……十九吗……算了，我十九的时候也能做到很多事了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6024": {
+      "file": "6024_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "呃…这倒也…",
+      "spokenText": "呃……这倒也……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6034": {
+      "file": "6034_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "那么，约定成立了？",
+      "spokenText": "那么，约定成立了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6047": {
+      "file": "6047_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "是的，沈山先生，我，也许会是我们，将保证齐颜学姐的安全和生活。而沈山先生会向我们提供SPECIES的情报，以及…钟辰的秘密。",
+      "spokenText": "是的，沈山先生，我，也许会是我们，将保证齐颜学姐的安全和生活。而沈山先生会向我们提供SPECIES的情报，以及……钟辰的秘密。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6113": {
+      "file": "6113_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "嗯嗯，拉个钩？",
+      "spokenText": "嗯嗯，拉个钩？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6124": {
+      "file": "6124_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "啊？这个就…",
+      "spokenText": "啊？这个就……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6134": {
+      "file": "6134_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "哈哈，我开玩笑的啦。",
+      "spokenText": "哈哈，我开玩笑的啦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6148": {
+      "file": "6148_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "但是，沈山先生，我认为由您来是最好的，您不想继续和齐颜学姐在一起吗？",
+      "spokenText": "但是，沈山先生，我认为由您来是最好的，您不想继续和齐颜学姐在一起吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6197": {
+      "file": "6197_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "还没放弃吗，调查员？",
+      "spokenText": "还没放弃吗，调查员？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6236": {
+      "file": "6236_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈山先生，还没到结局，我认为什么都可能发生，所以请您…",
+      "spokenText": "沈山先生，还没到结局，我认为什么都可能发生，所以请您……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6313": {
+      "file": "6313_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "邵杨，不要随便让别人期待，对你，对别人都是艰难的负担。好了，不必多言，我们聊的也够久了，我送你离开。”\n\n———",
+      "spokenText": "邵杨，不要随便让别人期待，对你，对别人都是艰难的负担。好了，不必多言，我们聊的也够久了，我送你离开。\n\n———",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6372": {
+      "file": "6372_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.89,
+      "stability": 0.4,
+      "subtitle": "邵杨，邵杨！你听我说。",
+      "spokenText": "邵杨，邵杨！你听我说。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6408": {
+      "file": "6408_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "你的反应很及时，齐颜也没有问题。",
+      "spokenText": "你的反应很及时，齐颜也没有问题。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6453": {
+      "file": "6453_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "电脑屏幕上的旧印或许唤起了她的一部分记忆，对她造成了刺激，使用极乐术让其暂时失去意识是很稳妥的办法。后续的记忆恢复什么的，有我在，你也不用担心。",
+      "spokenText": "电脑屏幕上的旧印或许唤起了她的一部分记忆，对她造成了刺激，使用极乐术让其暂时失去意识是很稳妥的办法。后续的记忆恢复什么的，有我在，你也不用担心。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6529": {
+      "file": "6529_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "谢谢李组…",
+      "spokenText": "谢谢李组……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6538": {
+      "file": "6538_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "邵杨，你看着我。",
+      "spokenText": "邵杨，你看着我。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6572": {
+      "file": "6572_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "喜欢自责不是好习惯，你这样不仅给自己压力，也是给我压力。",
+      "spokenText": "喜欢自责不是好习惯，你这样不仅给自己压力，也是给我压力。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6604": {
+      "file": "6604_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "对不起，我以为我能做的更好。",
+      "spokenText": "对不起，我以为我能做的更好。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6622": {
+      "file": "6622_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "…你有多久没好好睡觉了，还是先去休息一会吧。",
+      "spokenText": "……你有多久没好好睡觉了，还是先去休息一会吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6800": {
+      "file": "6800_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "李组…",
+      "spokenText": "李组……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6845": {
+      "file": "6845_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "邵杨，林娴那边有情况，我出去一趟，你就在这里休息。",
+      "spokenText": "邵杨，林娴那边有情况，我出去一趟，你就在这里休息。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6899": {
+      "file": "6899_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "对不起，李组，我打算再去一趟沈山那里，我认为他有危险。",
+      "spokenText": "对不起，李组，我打算再去一趟沈山那里，我认为他有危险。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7023": {
+      "file": "7023_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "带着这个，放心，我还有。你就去调查你想调查的吧，但是，邵杨，一定要安全啊。",
+      "spokenText": "带着这个，放心，我还有。你就去调查你想调查的吧，但是，邵杨，一定要安全啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "8171": {
+      "file": "8171_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "沈山！",
+      "spokenText": "沈山！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8309": {
+      "file": "8309_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "…是你啊…调查员，不用担心…我已经设定好了邮件，情报会发出去的…",
+      "spokenText": "……是你啊……调查员，不用担心……我已经设定好了邮件，情报会发出去的……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8345": {
+      "file": "8345_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "我没有在担心这种事，沈山先生，我们…离开这里！",
+      "spokenText": "我没有在担心这种事，沈山先生，我们……离开这里！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8423": {
+      "file": "8423_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "都说了…没有用的啊…",
+      "spokenText": "都说了……没有用的啊……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8533": {
+      "file": "8533_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "谢谢你，邵杨…",
+      "spokenText": "谢谢你，邵杨……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8544": {
+      "file": "8544_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "欸？",
+      "spokenText": "欸？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8566": {
+      "file": "8566_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "没想到在生命的最后关头，仍然会有奇迹发生啊…对我来说足够…齐颜也是，闫馆长也是，你也是，邵杨…在我孤独的时候，还有人不想放弃我…这是奇迹吧…",
+      "spokenText": "没想到在生命的最后关头，仍然会有奇迹发生啊……对我来说足够……齐颜也是，闫馆长也是，你也是，邵杨……在我孤独的时候，还有人不想放弃我……这是奇迹吧……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8640": {
+      "file": "8640_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "这远远算不上奇迹！",
+      "spokenText": "这远远算不上奇迹！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8755": {
+      "file": "8755_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "…齐颜…",
+      "spokenText": "……齐颜……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8763": {
+      "file": "8763_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "我们已经找到她了！",
+      "spokenText": "我们已经找到她了！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8776": {
+      "file": "8776_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "那就好…我相信你，那么，我该履行我的约定了…",
+      "spokenText": "那就好……我相信你，那么，我该履行我的约定了……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8802": {
+      "file": "8802_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "沈…",
+      "spokenText": "沈……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8808": {
+      "file": "8808_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "不必…反驳很累的…就不要让我白费力气了嘛…",
+      "spokenText": "不必……反驳很累的……就不要让我白费力气了嘛……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8838": {
+      "file": "8838_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "钟辰的秘密…他骗了天选者…是某个神祇的眷属，系统也是借由那个神祇的力量建造的…灵感现象…你应该比我更清楚…咳咳…钟辰自己被神祇的…分体寄生着，或者他就是分体…我不清楚，但那是某种黑乎乎的胶体哈克龙…居住在他的心脏里…他想利用天选者…实现他主人的愿望…表面上是拯救世界…实际上…我不知道…",
+      "spokenText": "钟辰的秘密……他骗了天选者……是某个神祇的眷属，系统也是借由那个神祇的力量建造的……灵感现象……你应该比我更清楚……咳咳……钟辰自己被神祇的……分体寄生着，或者他就是分体……我不清楚，但那是某种黑乎乎的胶体哈克龙……居住在他的心脏里……他想利用天选者……实现他主人的愿望……表面上是拯救世界……实际上……我不知道……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "8985": {
+      "file": "8985_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "哈哈，对不起，我诈了你…这就是我的筹码…很没价值对吧…但这是我唯一的…唔…",
+      "spokenText": "哈哈，对不起，我诈了你……这就是我的筹码……很没价值对吧……但这是我唯一的……唔……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "9026": {
+      "file": "9026_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "没有的事！沈山先生，您的情报非常有价值！",
+      "spokenText": "没有的事！沈山先生，您的情报非常有价值！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "9050": {
+      "file": "9050_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "哈哈…那么，要牢牢记住啊…剩下的事，就拜托你了，调查员邵…",
+      "spokenText": "哈哈……那么，要牢牢记住啊……剩下的事，就拜托你了，调查员邵……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "9731": {
+      "file": "9731_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "恶…！",
+      "spokenText": "恶……！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "9913": {
+      "file": "9913_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "吾主，您的衣服脏了。",
+      "spokenText": "吾主，您的衣服脏了。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "9972": {
+      "file": "9972_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "抱歉，因为终于能再次见到吾主，我过于激动了。",
+      "spokenText": "抱歉，因为终于能再次见到吾主，我过于激动了。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10015": {
+      "file": "10015_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "我是钟辰，您的眷属。",
+      "spokenText": "我是钟辰，您的眷属。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10128": {
+      "file": "10128_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.48000000000000004,
+      "subtitle": "沈山没来得及告诉您吗？",
+      "spokenText": "沈山没来得及告诉您吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10147": {
+      "file": "10147_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "按计划，他应该已经说出来了才对。",
+      "spokenText": "按计划，他应该已经说出来了才对。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10205": {
+      "file": "10205_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "吾主，请不要误会，沈山并不知情。他不属于我们，也未曾参与过我们的谋划。",
+      "spokenText": "吾主，请不要误会，沈山并不知情。他不属于我们，也未曾参与过我们的谋划。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10255": {
+      "file": "10255_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "我们只是想通过他向您传达信息。",
+      "spokenText": "我们只是想通过他向您传达信息。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10274": {
+      "file": "10274_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "你利用了他。",
+      "spokenText": "你利用了他。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10325": {
+      "file": "10325_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "是的，吾主。沈山是名出色的人才，我很遗憾。但为了实现您的愿望…",
+      "spokenText": "是的，吾主。沈山是名出色的人才，我很遗憾。但为了实现您的愿望……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10360": {
+      "file": "10360_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "去他的愿望！",
+      "spokenText": "去他的愿望！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10406": {
+      "file": "10406_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "您还没有完全醒来吗？那么，这的确是我的过错。吾主，请责罚我吧。",
+      "spokenText": "您还没有完全醒来吗？那么，这的确是我的过错。吾主，请责罚我吧。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10746": {
+      "file": "10746_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "责罚，你说的什么玩意？沈山已经…无法活过来了，如果你真的把我当什么卤煮的话，干脆以命偿命好了！",
+      "spokenText": "责罚，你说的什么玩意？沈山已经……无法活过来了，如果你真的把我当什么卤煮的话，干脆以命偿命好了！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10809": {
+      "file": "10809_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "我的生命本就属于您，吾主，如果您需要，请将它收回吧。",
+      "spokenText": "我的生命本就属于您，吾主，如果您需要，请将它收回吧。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10839": {
+      "file": "10839_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.39999999999999997,
+      "subtitle": "卧…？",
+      "spokenText": "卧……？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10956": {
+      "file": "10956_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "吾主是不愿伤害祂的眷属吗，还是——",
+      "spokenText": "吾主是不愿伤害祂的眷属吗，还是——",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "10977": {
+      "file": "10977_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "还是…您不仅没有完全的苏醒，反而陷入了更深的沉眠中？",
+      "spokenText": "还是……您不仅没有完全的苏醒，反而陷入了更深的沉眠中？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11067": {
+      "file": "11067_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "邵杨。",
+      "spokenText": "邵杨。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11084": {
+      "file": "11084_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "我很抱歉，这是为了让您更快地醒来。",
+      "spokenText": "我很抱歉，这是为了让您更快地醒来。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11315": {
+      "file": "11315_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.89,
+      "stability": 0.4,
+      "subtitle": "你他妈的离邵杨远点！",
+      "spokenText": "你他妈的离邵杨远点！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11329": {
+      "file": "11329_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "李组！",
+      "spokenText": "李组！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11336": {
+      "file": "11336_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "总算赶上了…你怎么样，邵杨？",
+      "spokenText": "总算赶上了……你怎么样，邵杨？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11387": {
+      "file": "11387_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "我没事，李组，只是沈山，我没能救下他，另外，还有…这个人…",
+      "spokenText": "我没事，李组，只是沈山，我没能救下他，另外，还有……这个人……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11504": {
+      "file": "11504_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "看来埃霍特的幼虫已经被解决了。",
+      "spokenText": "看来埃霍特的幼虫已经被解决了。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11536": {
+      "file": "11536_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "是啊，只需要几包杀虫药而已，又不是什么难事。",
+      "spokenText": "是啊，只需要几包杀虫药而已，又不是什么难事。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11583": {
+      "file": "11583_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "做的不错，调查员。",
+      "spokenText": "做的不错，调查员。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11611": {
+      "file": "11611_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "钟总要不咱把钱结一下，我们的工作可不是当保姆。",
+      "spokenText": "钟总要不咱把钱结一下，我们的工作可不是当保姆。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11665": {
+      "file": "11665_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "当然，SPECIES集团已经决定在江海发展，我们将来有很多合作机会。",
+      "spokenText": "当然，SPECIES集团已经决定在江海发展，我们将来有很多合作机会。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11703": {
+      "file": "11703_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "哦，那钟总可要好好经营了，可别哪天被人揪住小辫子，彻底破产什么的。",
+      "spokenText": "哦，那钟总可要好好经营了，可别哪天被人揪住小辫子，彻底破产什么的。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11787": {
+      "file": "11787_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "邵杨。",
+      "spokenText": "邵杨。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11801": {
+      "file": "11801_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "你有没有想过，你为什么会在密大读书，为什么会接触克系的世界。",
+      "spokenText": "你有没有想过，你为什么会在密大读书，为什么会接触克系的世界。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11844": {
+      "file": "11844_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.89,
+      "stability": 0.4,
+      "subtitle": "不用去思考他的问题，邵杨！",
+      "spokenText": "不用去思考他的问题，邵杨！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11869": {
+      "file": "11869_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "他不值得信任。",
+      "spokenText": "他不值得信任。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11899": {
+      "file": "11899_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "邵杨，李华和密大就值得信任吗？你所经历的一切，你觉得都只是巧合，都只是你自己的选择吗？",
+      "spokenText": "邵杨，李华和密大就值得信任吗？你所经历的一切，你觉得都只是巧合，都只是你自己的选择吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "11959": {
+      "file": "11959_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "他们有所图谋，邵杨。请相信我，我是为了实现您的愿望而存在的。来吧，我会帮助您，让您重新取回属于您的荣光。",
+      "spokenText": "他们有所图谋，邵杨。请相信我，我是为了实现您的愿望而存在的。来吧，我会帮助您，让您重新取回属于您的荣光。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12040": {
+      "file": "12040_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "但是我拒绝，我邵杨最喜欢…啊，有点不合时宜。",
+      "spokenText": "但是我拒绝，我邵杨最喜欢……啊，有点不合时宜。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12086": {
+      "file": "12086_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "这位…钟先生，我完全不明白您在说什么？即便是诓人也要把起因经过结果说明白吧，想要笼络我？先写个万字的小论文出来啊？我是不懂你们这些怪人在想什么，反正都是些乱七八糟，没头没脑的事吧。钟先生，请您不要白费功夫，尽早放弃吧。我邵杨就算是以后吃方便面都没调料包，也不会答应你奇怪的要求的。",
+      "spokenText": "这位……钟先生，我完全不明白您在说什么？即便是诓人也要把起因经过结果说明白吧，想要笼络我？先写个万字的小论文出来啊？我是不懂你们这些怪人在想什么，反正都是些乱七八糟，没头没脑的事吧。钟先生，请您不要白费功夫，尽早放弃吧。我邵杨就算是以后吃方便面都没调料包，也不会答应你奇怪的要求的。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12298": {
+      "file": "12298_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "您只是忘了一些事情。",
+      "spokenText": "您只是忘了一些事情。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12330": {
+      "file": "12330_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.89,
+      "stability": 0.4,
+      "subtitle": "如果您能想起来的话，一定会回心转意的！",
+      "spokenText": "如果您能想起来的话，一定会回心转意的！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12365": {
+      "file": "12365_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "那么，我就先行告退。",
+      "spokenText": "那么，我就先行告退。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12440": {
+      "file": "12440_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "李组…",
+      "spokenText": "李组……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12447": {
+      "file": "12447_li_hua_zh.mp3",
+      "speaker": "li_hua",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "我知道，邵杨，可是不能追，我打不过他，而且…邵杨，麻烦你扶下我…",
+      "spokenText": "我知道，邵杨，可是不能追，我打不过他，而且……邵杨，麻烦你扶下我……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "12570": {
+      "file": "12570_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.31999999999999995,
+      "subtitle": "李组！",
+      "spokenText": "李组！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    }
+  }
+}

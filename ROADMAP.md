@@ -195,7 +195,7 @@
 | **第三卷《寒假生活》**<br>（`3.1`–`3.14` + `3.interlude40`，共 15 篇，已开放游玩） | • ✅ `yan-liang-profile.webp` **闫良**（已接入）<br>• ✅ 邵杨第三卷已接入剧情态换装（`heart` 银黑同化、`tired`、`ward` 病号服）<br>• ✅ `li-hua-profile.webp` **李华**、`jean-profile.webp` **让·雅布**、`lin-xian-profile.webp` **林娴**（均已登记进 `CHARACTERS`）<br>• ✅ 角色头像 7 张：`gien-agen.webp` 吉因阿耿、`nelson-pickman.webp` 纳尔逊·皮克曼、`pickman-butler.webp` 管家、`benniu.webp` 奔牛、`serpent-man.webp` 蛇人、`gu-xuanhan.webp` 顾玄寒、`system.webp` 天选者系统（替换原 SVG 占位）<br>• ✅ 特殊服设：`shao-winter.webp` / `charlie-winter.webp` / `grace-winter.webp`（冬装大衣态）、`ann-knyan.webp`（昆扬礼服）/ `ann-explorer.webp`（探险装）、`yan-liang-cultist.webp`（兰·提戈斯信徒异化态）、`ann-winter.webp`（安·冬装）、`lin-xian-home.webp`（林娴·居家便装）、`li-hua-worn.webp`（李华·火场战损）、`jean-resonance.webp`（让·柱神余晖），作为 `forms` 登记，并已接入第三卷演出（冬装用于 3.1/3.9，安在 3.2 用探险装、3.3/3.7/3.8 用昆扬礼服，闫良信徒异化态用于 3.11–3.13） | • ✅ `bg-knyan-tsath.webp` 昆扬撒托城地下荧光大街与神殿<br>• ✅ `bg-miskatonic-winter.webp` 冬雪夜密大钟楼庭院<br>• ✅ `bg-art-gallery.webp` 深夜江海艺术馆展厅<br>• ✅ `bg-pickman-manor.webp` 皮克曼庄园会客室（留声机与肖像画）、`bg-jianghai-station.webp` 冬雪江海火车站、`bg-jianghai-winter.webp` 冬夜江海老街烧烤摊<br>• ✅ `bg-pickman-hall.webp` 皮克曼庄园正厅、`bg-yoth-wasteland.webp` 幽嘶红光荒原（坠毁列车）、`bg-nkai-temple.webp` 恩凯黑玄武岩神庙、`bg-tsath-arena.webp` 撒托斗兽场、`bg-tsath-palace.webp` 撒托王城客房、`bg-tsath-council.webp` 最高议会厅、`bg-jianghai-roof.webp` 江海医院星空天台、`bg-binger-town.webp` 宾格镇红土小街、`bg-knyan-train.webp` 昆扬地下蒸汽列车包厢、`bg-gallery-clock.webp` 江海艺术馆时间展厅（3.11–3.13）、`bg-train-wreck.webp` 脱轨列车车厢、`bg-train-washroom.webp` 列车盥洗室、`bg-jianghai-teahouse.webp` 江海茶餐厅、`bg-jianghai-ward.webp` 江海医院病房（3.4/3.5/3.9/3.14）、`bg-gallery-dark.webp` 断电正厅（3.10）、`bg-security-room.webp` 午夜监控室（间章）、`bg-surface-night.webp` 归途星夜荒原（3.8） | • ✅ `cg-3-gallery-anomaly.webp` 深夜艺术馆座钟与液态金属异变（已用于 3.13 结尾）、`cg-3-lang-tergos.webp` 象牙王座上的兰·提戈斯（3.11）、`cg-3-nyarlathotep.webp` 火场黑袍人（3.13）<br>• ✅ `cg-3-tsath-vista.webp` 深入地底初见撒托城全景、`cg-3-nkai-rift.webp` 恩凯祭坛时空裂隙（均已登记进 `storyIllustrations`） | • ✅ `prop-knyan-coin.webp` 昆扬青铜古币（章鱼头铸币）<br>• ✅ `prop-nyarlathotep-knife.webp` 奈亚拉托提普折刀<br>• ✅ `prop-talisman.webp` 玄君护身符箓、`prop-knyan-pass.webp` 昆扬青铜通行证（均已登记进 `storyProps`） |
 | **第四卷《他来自白垩纪》**<br>（`4.1`–`4.28` + 3 篇番外/间章，共 31 篇） | 复用格蕾（含已就绪的 `grace-yith.webp` 伊斯共鸣态）、查理、戴尔、约书亚、史都华；按需评估补齐 **白垩纪学者/伊斯实验袍形态** | • ✅ `bg-pnakotus-library.webp` 白垩纪纳克特大图书馆宏景<br>• `bg-pnakotus-citadel.webp` 白垩纪纳克特砂岩巨城<br>• ✅ `bg-yith-chamber.webp` 伊斯精神交换仪室<br>• ✅ `bg-salem-1692.webp` 1692 年塞勒姆木屋夜雨古镇（已接入 4.23） | • `cg-4-pnakotus-sunset.webp` 白垩纪巨蕨荒原与纳克特大图书馆落日<br>• ✅ `cg-4-yith-conclave.webp` 伊斯伟大种族圆锥体群像与时间光环<br>• `cg-4-salem-trial.webp` 1692 塞勒姆火把夜影回溯 | • ✅ `prop-yith-tablet.webp` 伊斯金属时间刻板<br>• `prop-pnakotic-manuscript.webp` 《纳克特抄本》残页 |
 | **第五卷《清凉一夏》**<br>（`5.1`–`5.12` + `5.interlude86` + `5.break`，共 14 篇） | **炎国篇全新立绘（替换 `extra.svg` 占位）**：<br>• ✅ `shao-tang-profile.webp` **邵堂**<br>• ✅ `shen-shan-profile.webp` **沈山**<br>• `yan-liang-profile.webp` **闫良**<br>• `leader-li-profile.webp` **李组（李华）** | • ✅ `bg-cangshan-temple.webp` 苍山云雾山门、古观与瀑布<br>• `bg-jianghai-summer.webp` 炎国夏日江海街景与梧桐蝉鸣<br>• `bg-jianghai-uni.webp` 江海大学夏日林荫道/实验室 | • ✅ `cg-5-cangshan-mist.webp` 苍山云雾瀑布与古观遇险<br>• `cg-5-jianghai-incident.webp` 江海大学暑夜异变现场 | • ✅ `prop-cangshan-talisman.webp` 苍山旧木符/调查徽记<br>• `prop-summer-dossier.webp` 炎国特别调查档案袋 |
-| **第六卷《猫与死灵之书》**<br>（`6.1`–`6.16.alt` + 3 篇番外/NE1，共 20 篇） | 复用核心主角团（邵杨、查理、戴尔、格蕾、约书亚）；规划 **终章梦境态/黑猫同行特写立绘** | • ✅ `bg-abyss-wreck-deck.webp` 幽蓝海底沉船残骸与船长室<br>• `bg-abyss-captain-cabin.webp` 沉船船长室与幽紫法阵<br>• `bg-sea-cavern.webp` 深海荧光洞窟<br>• ✅ `bg-dreamlands-moon.webp` 幻梦境残月石阶与猫群荒原 | • ✅ `cg-6-necronomicon-wreck.webp` 海底船长室初见《死灵之书》幽紫裂隙<br>• `cg-6-dreamlands-cats.webp` 幻梦境残月下的猫群与归途<br>• `cg-6-finale-choice.webp` 终章双结局（正篇 / NE1）关键定格 | • ✅ `prop-necronomicon.webp` 铁扣皮面《死灵之书》<br>• ✅ `prop-abyss-compass.webp` 深海锈蚀黄铜罗盘 |
+| **第六卷《猫与死灵之书》**<br>（共20篇，仍在筹备） | ✅ 邵杨狸花猫、乌撒黑猫、夏塔克鸟；邵杨青灰短袖/丝绸袍/防风斗篷与猫挎兜；约书亚神甫袍、奥萝拉·阿斯平沃尔 | ✅ 虚空大理石台阶、江海中学记忆教室、奥拉索尔白色废墟/避风神庙、雪原黑帆商船/厨房/客舱、圣玛丽心理咨询室、夕阳公路后排<br>待补：夜魇围堵、水流通道、夕阳之城、后期律所与车站等 | ✅ 狸花猫照镜、神庙取暖、夏塔克飞行训练<br>待补：记忆中仪式、后期冲突与结尾关键画面。旧“海底船长室发现死灵书”不符合6.7，撤下登记，保留原文件 | ✅ 月亮果、夏塔克鸟蛋、黑檀黄金漩涡纹章、原初之水<br>继续对照原著补具体线索，避免无依据的深海罗盘等道具 |
 
 > **制作批次建议**：
 > 1. **第一批（结构优先）**：第五卷 4 位无立绘新角色（`shao_tang`、`shen_shan`、`yan_liang`、`leader_li`）→ 消除后续卷人物占位剪影；
@@ -280,6 +280,27 @@
   - 全面接入 `js/story-cues-volume5.js` 全部 14 章（同步盘活 `plane` / `train` / `rain` / `thunder` / `crickets` / `frogs` / `lightning_gun` / `pour` / `engine` / `fire` / `typing` 等既有音效）。
 - [x] **已生成并接入第五卷新头像**：`assets/portraits/aunt.webp`（伯母）、`assets/portraits/village-chief.webp`（村长），已注册进 `js/dialogue-avatar.js`（邵杨父母 `mother.webp` / `shao-father.webp` 已复用现有资源）。
 - [ ] **第五卷后续美术与打磨**：
-  - 待生图配额恢复（HTTP 429，约 7h37m 后重置）补绘：`uncle.webp`（大伯）、`kp.webp`（鸟嘴面具斗篷 KP）、`bg-boardgame-shop.webp`（终章烛光圆桌/骰子/纸笔桌游店房间背景）；
+  - 已补：大伯独立立绘、鸟嘴面具KP立绘、桌游店烛光圆桌背景及人物卡/纸笔/骰子物品图。
   - 实机逐章通读抽查立绘站位、情绪与节奏；
   - 决定是否随下次推送开放线上 `vol5`（或仅推送代码而在生产保持锁定）。
+
+### 1925与詹金、角色形象及物品专项（本批）
+
+- [x] **11项人物/形态美术**：安·雅布的常服、冬装、昆扬披肩礼装、探险装统一面容；优化道格拉斯探长与安妮·毕夏普；升级奥伯伦·詹金常态、补充黑纹赤印施法立绘；补1925脱去风衣的战斗形态、重伤后银黑修补状态，以及西蒙·道尔的银黑蛇形龙。
+- [x] **4项CG**：1925与星之种维持身体的对詹金战斗、重伤后夜魔的蝠翼/猩红眼轮廓、德克斯特与蛇形龙的交易（替换旧图）、苍山陵墓内将邵堂护入停滞块棺中。夜魔登场图中的无人机曾与其他图不一致，已重绘统一。
+- [x] **7项物品美术**：旧印重绘为原著的扭曲五角星与中央焰眼；新增灰底红字停滞块、相机式古代电击炮、星之彩三枚条纹胚芽、塞埃格眼球触手蜡像、电浆无人机、苍山黑色碑文碎片。均已登记鉴赏馆并绑定正文物品展示落点。
+- [x] **第五卷环境**：新增江海西区异变虎尾草夜景，绑定5.8与5.11；本批合计23项生产美术。
+- [x] **显示校准**：詹金施法双人镜头向内站以保留手掌；银黑修补状态延后到4.25实际修补开始；心口低语保留为画外意识，避免提前显示蛇形龙；不对人物突然缩放。
+- 验证：当前第一至第五卷导出正文、偏移、对白归属与资源引用校验通过；Chrome/SwiftShader成功解码415项图片引用，复查21个针对性剧情画面及詹金/安/西蒙的鉴赏馆形态切换。第五卷已由并行工作开放，本批保持其现有开放状态；此记录只验收上述新增美术，未宣称第五卷全部制作事项结束。
+- 旧印形态考证与原著章节依据：`assets/props/ELDER_SIGN_REFERENCE.md`；原始PNG与生产文件映射见`.codex/tasks/vol45-battle-objects.md`。
+
+
+### 第五、六卷美术接续（28项）
+
+- [x] **第五卷缺口4项**：大伯、鸟嘴面具KP独立立绘，桌游店烛光圆桌背景，人物卡/纸笔/骰子物品图；全部接入正文与鉴赏馆。
+- [x] **第六卷人物与形态8项**：灰毛黑纹狸花猫邵杨、乌撒小黑猫、带鞍夏塔克鸟；邵杨青灰短袖、商船丝绸袍、防风斗篷与猫挎兜；约书亚黑色神甫袍、奥萝拉银藤蔓西装。
+- [x] **第六卷场景9项**：虚空大理石台阶、江海中学记忆教室、奥拉索尔白色废墟、避风神庙、雪原黑帆商船、厨房、黄金螺旋床柱客舱、圣玛丽心理咨询室、夕阳公路后排座位。
+- [x] **第六卷物品4项与CG3项**：月亮果、夏塔克蛋、黑檀黄金漩涡纹章、原初之水；狸花猫照镜、神庙取暖、夏塔克飞行训练。原著未明确的果实/蛋壳外形标注为改编设计。
+- [x] **原著纠偏与目视复查**：6.7沉船位于雪原广场，非海底；撤下旧深海背景/罗盘/船长室发现死灵书CG登记，保留文件。狸花猫耳尖裁切与过大的客舱神像已重绘；使用后排车内视角避免仪表盘穿插，区分室内神庙与室外雪原，调整KP坐姿与夏塔克落地高度。
+- 验证：第一至第五卷导出正文、偏移、对白归属与资源引用检查通过；第六卷20篇草稿编排正文拼接一致，6.1至6.14与原著main正文逐字核对一致。Chrome全量图片解码、18个针对性画面、终轮角色显示和鉴赏馆检索通过。
+- **第六卷保持筹备/锁定**：只补录本批覆盖片段的人工对白归属；其余未核定项、后期CG、全卷沙盘与演出验收继续保留为待办。

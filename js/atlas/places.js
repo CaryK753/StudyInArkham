@@ -537,7 +537,7 @@ export const fourthVolume = {
       id: '4.1', title: '返校与交换', date: '2026.02.28',
       summary: '经塞勒姆返校的出租车窗外掠过白色石块。档案馆里，史都华抛出一纸令人难以置信的交换生邀请——目的地是一亿年前的白垩纪。',
       stops: [
-        { key: 'winterCampus', label: '冬日密大校园', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.579, 3.216], [friend, 0.8, 2.0], [grace, 1.711, 1.411]] },
+        { key: 'winterCampus', label: '初春密大校园', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.579, 3.216], [friend, 0.8, 2.0], [grace, 1.711, 1.411]] },
         { key: 'ward', label: '圣玛丽医院 · 探望让', cast: [[scholar, -0.5, 0.4], [ann, 0.9, -0.2], [dan, 1.5, 0.6]] },
         { key: 'archive', label: '档案馆 · 交换邀请', cast: [[scholar, -0.7, 0.4], [mentor, 0.6, 0.2], ['史都华', 1.4, -0.4]] },
       ],
@@ -546,16 +546,16 @@ export const fourthVolume = {
       id: '4.2', title: '纳克特的邀请', date: '2026.03.01',
       summary: '戴尔在夜色车中吐露担忧，花园咖啡里的讨论却难以打消疑虑；直到街角撞见约书亚，一幅名为《邵杨在纳克特》的预言画悄然展开。',
       stops: [
-        { key: 'winterCampus', label: '夜色校园 · 戴尔送行', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.800, 3.100], [mentor, 1.0, 1.8]] },
-        { key: 'winterGarden', label: '花园咖啡 · 商议', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -1.1, 2.1], [friend, 0.5, 1.9], [grace, 1.9, 1.8]] },
-        { key: 'winterCampus', label: '街角 · 预言画', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[scholar, 0.400, 2.000], [seer, 1.450, 1.900]] },
+        { key: 'winterCampus', label: '夜色校园 · 戴尔送行', lighting: 'night', season: 'spring', weather: 'none', cast: [[scholar, -0.800, 3.100], [mentor, 1.0, 1.8]] },
+        { key: 'winterGarden', label: '花园咖啡 · 商议', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -1.1, 2.1], [friend, 0.5, 1.9], [grace, 1.9, 1.8]] },
+        { key: 'winterCampus', label: '街角 · 预言画', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, 0.400, 2.000], [seer, 1.450, 1.900]] },
       ],
     },
     {
       id: '4.3', title: '邵杨在纳克特', date: '2026.03.03',
       summary: '超越者的启示将白垩纪与五朔节强行系于一条因果线。加密记忆、留下字条——出发前夜，邵杨在自习室郑重托付了两位同伴。',
       stops: [
-        { key: 'winterCampus', label: '密大街角 · 问答', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[scholar, -0.800, 3.100], [seer, 0.9, 1.9]] },
+        { key: 'winterCampus', label: '密大街角 · 问答', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, -0.800, 3.100], [seer, 0.9, 1.9]] },
         { key: 'library', label: '奥恩图书馆 · 自习室', cast: [[scholar, -0.9, 0.3], [friend, 1.150, 0.200], [grace, 2.150, 0.100]] },
       ],
     },
@@ -565,7 +565,7 @@ export const fourthVolume = {
       stops: [
         { key: 'cretaceous', label: '白垩纪 · 纳克特城', cast: [[scholar, -0.961, 2.739, 'yith'], ['伊斯1096', 1.489, 2.089, 'yith']] },
         { key: 'yithChamber', label: '伊斯精神交换仪室', cast: [[scholar, -0.5, 1.8, 'yith'], ['伊斯1096', 1.0, 1.6, 'yith']] },
-        { key: 'winterDorm', label: '阿卡姆 · 2026.03.10', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [['“伊斯1219”', -0.778, 1.022]] },
+        { key: 'winterDorm', label: '阿卡姆 · 2026.03.10', lighting: 'night', season: 'spring', weather: 'none', cast: [['“伊斯1219”', -0.778, 1.022]] },
       ],
     },
     {
@@ -620,8 +620,8 @@ export const fourthVolume = {
       id: '4.12', title: '阿卡姆暗查', date: '2026.03.13–03.17',
       summary: '宝石红光芒散去后，查理与格蕾在阿卡姆循着超维几何与魔女旧案的线索，一步步逼近潜伏的真相。',
       stops: [
-        { key: 'winterCampus', label: '阿卡姆 · 暗查', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[friend, -0.900, 3.100], [grace, 0.9, 1.9]] },
-        { key: 'witchHouse', label: '市区 · 魔女之屋', lighting: 'winter_dusk', season: 'winter', weather: 'snow', cast: [[friend, -1.0, 2.6], [grace, 0.9, 2.6]] },
+        { key: 'winterCampus', label: '阿卡姆 · 暗查', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[friend, -0.900, 3.100], [grace, 0.9, 1.9]] },
+        { key: 'witchHouse', label: '市区 · 魔女之屋', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[friend, -1.0, 2.6], [grace, 0.9, 2.6]] },
         { key: 'witchHouseInterior', label: '吉尔曼阁楼 · 非欧夹角', cast: [[friend, -0.9, 1.2], [grace, 1.0, 1.2]] },
       ],
     },
@@ -654,13 +654,13 @@ export const fourthVolume = {
     {
       id: '4.17', title: '睡眠与梦痕', date: '2026.03.10–03.11',
       summary: '人类的躯体终究需要沉眠。而在梦与清醒的缝隙间，另一个时代的意识正小心翼翼地观察着这个世界。',
-      stops: [{ key: 'winterDorm', label: '阿卡姆 · 03.10', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [['“伊斯1219”', -1.178, 1.022]] }],
+      stops: [{ key: 'winterDorm', label: '阿卡姆 · 03.10', lighting: 'night', season: 'spring', weather: 'none', cast: [['“伊斯1219”', -1.178, 1.022]] }],
     },
     {
       id: '4.18', title: '江海与暗流', date: '2026.03.12–04.10',
       summary: '江海办公桌上的档案越堆越高，草甸山的异常也在春意渐浓时逼近临界点；通讯室里，格蕾发现了一个不该存在的记录。',
       stops: [
-        { key: 'jianghaiStreet', label: '炎国江海 · 03.12', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [['李华', -0.9, 2.0], ['林娴', 0.611, 2.289]] },
+        { key: 'jianghaiStreet', label: '炎国江海 · 03.12', lighting: 'night', season: 'spring', weather: 'none', cast: [['李华', -0.9, 2.0], ['林娴', 0.611, 2.289]] },
         { key: 'meadowHill', label: '草甸山 · 04.04', lighting: 'dusk', season: 'spring', weather: 'none', cast: [['“伊斯1219”', -0.8, 2.0], ['艾莉', 0.8, 1.9]] },
       ],
     },
@@ -730,7 +730,7 @@ export const fourthVolume = {
       stops: [
         { key: 'yithChamber', label: '白垩纪 · 审讯与派遣', cast: [['伊斯1925', 0.0, 1.8, 'yith']] },
         { key: 'ancientYan', label: '古代炎国 · 苍州邵家与苍山夜星', cast: [['伊斯1925', -0.479, 3.416], ['苍山女孩', 1.321, 3.416]] },
-        { key: 'square', label: '阿卡姆 · 归来', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.8, 2.0], [friend, 0.8, 2.0], [grace, 2.1, 1.9]] },
+        { key: 'meadowHill', label: '草甸山 · 六月归来', lighting: 'day', season: 'summer', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
       ],
     },
     {

@@ -1,0 +1,345 @@
+{
+  "chapterId": "2.1",
+  "title": "第二卷开篇 · 精选开场（24 句 native 双语 · 戴尔与阿米蒂奇升级旧印）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "覆盖 2.1 开篇邵杨内心独白及办公室升级旧印全段对手戏（受当月额度限制先行精选，其余待次月补齐）。",
+  "clips": {
+    "63": {
+      "file": "63_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.44,
+      "subtitle": "邵杨啊邵杨，你清醒一点，不久前你不是还觉得平静的校园生活很棒吗？",
+      "spokenText": "邵杨啊邵杨，你清醒一点，不久前你不是还觉得平静的校园生活很棒吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "404": {
+      "file": "404_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "教授突然叫我来是有什么事情吗…这个时间点，难道是和中期考核有关？",
+      "spokenText": "教授突然叫我来是有什么事情吗……难道是和中期考核有关？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "466": {
+      "file": "466_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.6,
+      "subtitle": "请进",
+      "spokenText": "Come in.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "648": {
+      "file": "648_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.52,
+      "subtitle": "戴尔教授，还有阿米蒂奇教授，你们好。",
+      "spokenText": "Good afternoon, Professor Dyer, Professor Armitage.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "706": {
+      "file": "706_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.85,
+      "stability": 0.52,
+      "subtitle": "又见面啦，邵杨！",
+      "spokenText": "Good to see you again, Shao Yang!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "785": {
+      "file": "785_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "啊…嗯…",
+      "spokenText": "Ah... yeah...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "928": {
+      "file": "928_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.6,
+      "subtitle": "阿米蒂奇，我还是那个观点，学生，尤其是一年级的学生不该独自阅读魔法书。",
+      "spokenText": "Armitage, I still say first-years shouldn't read grimoires alone.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1035": {
+      "file": "1035_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "嗯，我有机会会去看的。",
+      "spokenText": "Sure, I'll check it out sometime.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1057": {
+      "file": "1057_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.6,
+      "subtitle": "阿米蒂奇，我今天找你来是有正事的，而且我的书没有秘密二字。",
+      "spokenText": "We have business today—and my journal isn't called 'Secret'.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1106": {
+      "file": "1106_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "哦哦，你之前和我商量的事情啊。",
+      "spokenText": "Oh, right! What you asked me about.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1143": {
+      "file": "1143_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "但我看你的学生状态不错啊，你的担心完全是多余的。",
+      "spokenText": "He looks just fine to me. You worry too much.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1171": {
+      "file": "1171_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.62,
+      "subtitle": "你已经答应过我了。",
+      "spokenText": "You already gave me your word.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1192": {
+      "file": "1192_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.6,
+      "subtitle": "邵杨，旧印带来了吧。",
+      "spokenText": "Shao Yang, you brought your Elder Sign?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1206": {
+      "file": "1206_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.54,
+      "subtitle": "嗯，带了。",
+      "spokenText": "Yes, right here.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1317": {
+      "file": "1317_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "保养得很好。",
+      "spokenText": "Well kept, I see.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1335": {
+      "file": "1335_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.86,
+      "stability": 0.56,
+      "subtitle": "你每天都戴着旧印吗？",
+      "spokenText": "Do you wear it every day?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1349": {
+      "file": "1349_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.54,
+      "subtitle": "是的，每天都戴。",
+      "spokenText": "Yes, every day.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1366": {
+      "file": "1366_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.87,
+      "stability": 0.5,
+      "subtitle": "哦哦，这不是很好嘛！",
+      "spokenText": "Well, isn't that wonderful!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1387": {
+      "file": "1387_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "戴尔，我都说了你不用担心，你的学生很警惕嘛！",
+      "spokenText": "Told you there's nothing to fret about, Dyer—sharp lad!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1413": {
+      "file": "1413_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "阿米蒂奇…",
+      "spokenText": "Armitage...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1433": {
+      "file": "1433_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "好了好了，我答应过你，又不会反悔。",
+      "spokenText": "Alright, alright, a promise is a promise.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1520": {
+      "file": "1520_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.62,
+      "subtitle": "要我说，时间宝贵，阿米蒂奇你可以开始干活了。",
+      "spokenText": "Time is short, Armitage. Get to work.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1553": {
+      "file": "1553_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.86,
+      "stability": 0.5,
+      "subtitle": "好好好，顺便一提，戴尔是用他珍藏的黄金蜂蜜酒来换的，平时我向他买他都不舍得。",
+      "spokenText": "Fine! By the way, he traded his prized golden mead for this!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1605": {
+      "file": "1605_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "那是因为你自己不愿意学酿造术，日常的配给又很快被你喝掉，黄金蜂蜜酒落你手里简直是暴殄天物。",
+      "spokenText": "Because you refuse to learn brewing and drain your rations in a day!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    }
+  }
+}

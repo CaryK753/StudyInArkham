@@ -64,7 +64,7 @@ const soundMarks = {
 };
 
 function assembleChapter(chapter, source) {
-  const initialStage = { cast: [], prop: null, cutaway: null, stageOnly: false, cinema: null, flashback: null, effectSpan: null, ...chapter.stage };
+  const initialStage = { cast: [], prop: null, cutaway: null, stageOnly: false, cinema: null, flashback: null, effectSpan: null, musicIntent: chapter.stage.bgm !== undefined ? 'plot' : 'scene', ...chapter.stage };
   const boundaries = new Map([[0, {}]]);
   for (const [anchor, patch] of chapter.cues) {
     const position = source.indexOf(anchor);
@@ -93,7 +93,7 @@ function assembleChapter(chapter, source) {
     const { transition, sfx, effect: cueEffect, ...style } = boundaries.get(start);
     const keepEffect = cueEffect && !ONE_SHOT_CUE_EFFECTS.has(cueEffect) ? { effect: cueEffect } : {};
     const clearEffect = cueEffect === null ? { effect: null } : {};
-    stage = { ...stage, ...style, ...keepEffect, ...clearEffect };
+    stage = { ...stage, ...window.sceneAudioPatch?.(stage,style), ...style, ...keepEffect, ...clearEffect };
     const line = dialogue.find(span => span.start <= start && start < span.end);
     const speaker = line?.speaker;
     const emotion = line?.emotion || stage.emotion || 'neutral';

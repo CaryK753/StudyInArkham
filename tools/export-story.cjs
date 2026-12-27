@@ -27,7 +27,9 @@ async function exportStory() {
   const assets = {recordedCues, bgm:sandbox.BGM_TRACKS, props:storyProps,
     illustrations:storyIllustrations, backgrounds:sandbox.BACKGROUNDS, portraits:sandbox.DIALOGUE_PORTRAITS};
   for (const item of Object.values(assets)) {
-    for (const {src} of Object.values(item)) if (src) assert(fs.existsSync(path.join(root,src.split('?')[0])), src);
+    for (const {src,interior} of Object.values(item)) {
+      for (const file of [src,interior].filter(Boolean)) assert(fs.existsSync(path.join(root,file.split('?')[0])), file);
+    }
   }
   for (const page of script) {
     assert(!ids.has(page.id),page.id);

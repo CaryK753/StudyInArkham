@@ -711,6 +711,7 @@ class VNEngine {
       if (node.bg) {
         const bg = window.BACKGROUNDS?.[node.bg];
         if (bg?.src) images.add(bg.src);
+        if (bg?.interior) images.add(bg.interior);
       }
       if (node.cutaway) {
         const cg = window.storyIllustrations?.[node.cutaway];
@@ -1049,6 +1050,7 @@ class VNEngine {
 
   presentNode(idx, restoring, options = {}) {
     const node = this.script[idx];
+    window.SceneAcoustics?.apply(node,this.audio);
     this.state.idx = idx;
     this.currentNode = node;
     const displayNode = node.phoneCall && !node.prop && !node.cutaway
@@ -1144,7 +1146,7 @@ class VNEngine {
     this.state.bg = key;
     const src = await this.visuals.background(bg);
     if (this.state.bg !== key) return;
-    this.$bg.style.backgroundImage = src ? `url('${src}')` : '';
+    this.$bg.style.backgroundImage = window.sceneBackgroundStyle?.(bg,src) ?? (src ? `url('${src}')` : '');
 
     this.particles.setMode(bg.particle || 'dust');
   }

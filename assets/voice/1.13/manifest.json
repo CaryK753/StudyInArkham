@@ -1,0 +1,933 @@
+{
+  "chapterId": "1.13",
+  "title": "第一卷终章（66/66 完整 native 双语配音 · 内心独白中文/阿卡姆对白英文）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "密林与课堂阿卡姆对外台词为英文（forest/hall 混响），邵杨内心独白为中文（亲密轻混响），并修正 2049 归属约书亚。",
+  "clips": {
+    "89": {
+      "file": "89_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "好巧啊…你也走这边？",
+      "spokenText": "Oh, hey—fancy running into you out here too?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "202": {
+      "file": "202_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "那…我去那边看看…",
+      "spokenText": "Right, well... I'll go check over there...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "231": {
+      "file": "231_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.62,
+      "subtitle": "邵杨。",
+      "spokenText": "Shao Yang.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "273": {
+      "file": "273_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.44,
+      "subtitle": "老哥你到底搞啥子嘞…",
+      "spokenText": "[thinking awkwardly] 老哥你到底搞啥子嘞……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "304": {
+      "file": "304_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.48,
+      "subtitle": "怎么了，沃特雷，有什么事情吗？呃，如果是要找矿物…你可以先走的，我再找找…",
+      "spokenText": "What's up, Whateley? Need something? If you're looking for the mineral... go ahead without me, I'll keep searching...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "345": {
+      "file": "345_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.83,
+      "stability": 0.64,
+      "subtitle": "你是奈亚拉托提普的信徒吗？",
+      "spokenText": "Are you a follower of Nyarlathotep?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "397": {
+      "file": "397_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.36,
+      "subtitle": "他怎么知道我和奈亚有过接触？",
+      "spokenText": "[startled thought] 他怎么知道我和奈亚有过接触？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "427": {
+      "file": "427_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.46,
+      "subtitle": "是因为神系入门课上的神力测试吧？",
+      "spokenText": "是因为神系入门课上的神力测试吧？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "447": {
+      "file": "447_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.46,
+      "subtitle": "哦，不是，你是不是因为神力测试的结果才这么问的？皮洛森教授不是说过，那测试不准的吗？",
+      "spokenText": "No, no—are you asking because of the divinity test? Didn't Professor Piloson say it isn't accurate?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "498": {
+      "file": "498_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.46,
+      "subtitle": "照你这么说，咱们班上都是信徒啦，这怎么可能呢？我是说…你总不会是犹格索托斯的信徒吧？",
+      "spokenText": "By that logic, our whole class would be cultists! I mean... it's not like you worship Yog-Sothoth, right?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "544": {
+      "file": "544_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.82,
+      "stability": 0.66,
+      "subtitle": "我是。",
+      "spokenText": "I do.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "559": {
+      "file": "559_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.34,
+      "subtitle": "咦？我就随便问问的…戴尔教授不是说不接纳教团的人吗？…不对…教团之外也有人信仰我倒是不意外…不过那可是邪神啊…真的会有人信吗…？",
+      "spokenText": "[shocked, rambling] 咦？我就随便问问的……戴尔教授不是说不接纳教团的人吗？不对，教团之外也有人信仰我倒是不意外……不过那可是邪神啊，真的会有人信吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "627": {
+      "file": "627_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.46,
+      "subtitle": "呃…对不起…我不是特意问的，呃，信仰自由嘛，我理解…",
+      "spokenText": "Uh... sorry! I didn't mean to pry. Freedom of belief and all, I totally get it...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "670": {
+      "file": "670_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.83,
+      "stability": 0.62,
+      "subtitle": "但又不是，我和超越者的联系，要更加的…抱歉，这个还不能对你说。",
+      "spokenText": "And yet not quite. My connection to the Beyond One is far more... forgive me. I cannot tell you yet.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "729": {
+      "file": "729_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.5,
+      "subtitle": "这…这样啊…",
+      "spokenText": "Oh... I see...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "755": {
+      "file": "755_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.4,
+      "subtitle": "沃特雷家和犹格有关系？乖乖，为什么他们的来头一个比一个大？",
+      "spokenText": "[stunned] 沃特雷家和犹格有关系？乖乖，为什么他们的来头一个比一个大？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "795": {
+      "file": "795_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.44,
+      "subtitle": "那没什么事情的话，我就…先走一步，我是说我还没找到石头呢，哈哈，再不找就没成绩啦，所以…下次再见…",
+      "spokenText": "Well, if that's everything, I'll... head off! Still haven't found my stone—no stone, no grade, haha! See you around!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "952": {
+      "file": "952_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "这个，是你的物神吧？",
+      "spokenText": "This is your fetish, isn't it?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "966": {
+      "file": "966_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "啊…忘拿了，谢谢。",
+      "spokenText": "Ah... dropped it. Thanks.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "991": {
+      "file": "991_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.62,
+      "subtitle": "不过，如果你施展的寻龙法是正确的，那么你恐怕无法找到正确的矿石。",
+      "spokenText": "However, if your dowsing spell is working properly, I'm afraid you won't find the right mineral.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1027": {
+      "file": "1027_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.48,
+      "subtitle": "为什么？",
+      "spokenText": "Why?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1058": {
+      "file": "1058_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.62,
+      "subtitle": "我已经找到了魔力最强的矿物。",
+      "spokenText": "Because I've already found the strongest mineral.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1076": {
+      "file": "1076_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "原来是这样，我说呢…",
+      "spokenText": "Oh... that explains it...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1114": {
+      "file": "1114_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "那我可以找第二强的…",
+      "spokenText": "Then I can just find the second strongest...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1138": {
+      "file": "1138_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.62,
+      "subtitle": "物神无法理解那么复杂的指令，威尔女士设计考核时，是希望每个学生找到矿物后迅速离开森林，以免对其他人的考核产生影响。",
+      "spokenText": "A fetish cannot parse such complex intent. Ms. Will designed this test expecting each student to leave immediately after finding theirs.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1199": {
+      "file": "1199_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.46,
+      "subtitle": "那你怎么还在森林里？",
+      "spokenText": "那你怎么还在森林里？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "1224": {
+      "file": "1224_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.83,
+      "stability": 0.62,
+      "subtitle": "所以…现在要想顺利地通过考核，只能单纯地凭借对魔力的感知。",
+      "spokenText": "So... to pass now, you'll have to rely purely on sensing the magic itself.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1263": {
+      "file": "1263_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "邵杨，我可以帮你。",
+      "spokenText": "Shao Yang... I can help you.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1288": {
+      "file": "1288_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "他说要帮我？但我和他不熟吧，还是拒绝比较好…",
+      "spokenText": "他说要帮我？但我和他不熟吧，还是拒绝比较好……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "1324": {
+      "file": "1324_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.48,
+      "subtitle": "谢谢你啦，但是不用了，我想还是自己来比较好，总之…谢谢你告诉我这些…我想我还是快点行动比较好…走了啊…",
+      "spokenText": "Thanks, really, but I'll manage on my own! Still, thanks for telling me all that—I better hurry. Bye!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1425": {
+      "file": "1425_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.44,
+      "subtitle": "老哥你这是什么意思，想找茬吗？",
+      "spokenText": "老哥你这是什么意思，想找茬吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "1442": {
+      "file": "1442_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.82,
+      "stability": 0.56,
+      "subtitle": "…我迷路了…",
+      "spokenText": "[embarrassed, soft] ...I'm lost.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1470": {
+      "file": "1470_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "stability": 0.36,
+      "subtitle": "欸？迷路！？",
+      "spokenText": "[astonished, cracking up] Wait—lost?!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1480": {
+      "file": "1480_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.58,
+      "subtitle": "是的，以前都是靠安妮…但这次威尔女士把魔力最强的水晶放在了森林深处，等我找到的时候已经忘了来的路了，寻龙法也无法做到真正的指路，好在我遇见了你。",
+      "spokenText": "Yes. I usually rely on Annie... but Ms. Will placed the strongest crystal deep in the woods. By the time I found it, I'd forgotten the way back. Thankfully, I ran into you.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1556": {
+      "file": "1556_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "…我可以理解为你需要帮忙带路吗？",
+      "spokenText": "...So you're saying you need me to lead you out?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1576": {
+      "file": "1576_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "我可以帮你找到矿物，在我的感知里，还有一些…",
+      "spokenText": "I can help you locate the mineral. I can still sense a few...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1602": {
+      "file": "1602_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.42,
+      "subtitle": "嗨…我以为什么呢！要帮忙的话直说就可以了呀！",
+      "spokenText": "[relieved, laughing] Oh, is that all! Just say you need a hand next time!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1647": {
+      "file": "1647_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.82,
+      "stability": 0.58,
+      "subtitle": "抱歉…",
+      "spokenText": "Sorry...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1660": {
+      "file": "1660_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.83,
+      "stability": 0.58,
+      "subtitle": "我以为你不会帮忙。",
+      "spokenText": "I thought you wouldn't help.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1673": {
+      "file": "1673_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.46,
+      "subtitle": "我们都是同学啊。你放心好了，我做了一些记号…话说回来，原来是因为你我才走这么远的啊。",
+      "spokenText": "We're classmates! Don't worry, I left trail markers. Though... no wonder I wandered so far out—it was following yours!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1726": {
+      "file": "1726_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.83,
+      "stability": 0.6,
+      "subtitle": "抱歉。",
+      "spokenText": "My apologies.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1745": {
+      "file": "1745_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.5,
+      "subtitle": "不不，这没什么关系的…",
+      "spokenText": "No, no, it's really fine!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1762": {
+      "file": "1762_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.46,
+      "subtitle": "那我们出发吧！",
+      "spokenText": "Well then, let's head back!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1822": {
+      "file": "1822_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "因为我的原因拖累了你，所以…",
+      "spokenText": "I slowed you down because of my own mistake, so...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "1851": {
+      "file": "1851_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.5,
+      "subtitle": "呃，不了吧，本来就是你快，而且这块儿也挺好的",
+      "spokenText": "Uh, no need—you found it fair and square, and this one's great too!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "2049": {
+      "file": "2049_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.6,
+      "subtitle": "邵杨，谢谢你。",
+      "spokenText": "Shao Yang... thank you.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "2066": {
+      "file": "2066_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.5,
+      "subtitle": "都说了是小意思了。",
+      "spokenText": "Told you—no big deal at all.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "2085": {
+      "file": "2085_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.82,
+      "stability": 0.64,
+      "subtitle": "邵杨，如果你不是奈亚的信徒，请务必小心。",
+      "spokenText": "[grave, earnest] Shao Yang... if you truly aren't Nyarlathotep's follower, please be careful.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "2125": {
+      "file": "2125_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.48,
+      "subtitle": "…什么…怎么突然说这个…",
+      "spokenText": "Wait—what? Why bring that up all of a sudden?",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "2201": {
+      "file": "2201_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.81,
+      "stability": 0.64,
+      "subtitle": "你身上有奈亚留下的力量，虽然很淡，可如果被他们注意到，会有性命之忧，你最好不要离开密大的校区，邵杨。",
+      "spokenText": "[solemn warning] You carry a trace of Nyarlathotep's power. It is faint, yet if *they* notice it, your life will be in danger. Stay within Miskatonic's grounds, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "2255": {
+      "file": "2255_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.34,
+      "subtitle": "什么？奈亚留下的力量？他们又是谁？还有性命之忧，真的假的啊，老哥这可不能随便开玩笑啊！",
+      "spokenText": "[alarmed] 什么？奈亚留下的力量？他们又是谁？还有性命之忧，真的假的啊，老哥这可不能随便开玩笑啊！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "2408": {
+      "file": "2408_annie_en.mp3",
+      "speaker": "annie",
+      "lang": "en",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "speed": 0.94,
+      "stability": 0.3,
+      "subtitle": "你怎么突然跑掉了，不知道自己是路痴吗！？",
+      "spokenText": "[exasperated, scolding] Why did you wander off again?! Don't you know you have zero sense of direction?!",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "2430": {
+      "file": "2430_joshua_en.mp3",
+      "speaker": "joshua",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "安妮，我很抱歉…",
+      "spokenText": "Annie, I'm truly sorry...",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.14
+      }
+    },
+    "2453": {
+      "file": "2453_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "算了，以后有机会一定要问清楚。",
+      "spokenText": "算了，以后有机会一定要问清楚。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "2519": {
+      "file": "2519_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.46,
+      "subtitle": "要不直接当着安妮的面问好了，老约啊上次你那话啥意思啊…不，光是想想就觉得太尴尬了啊，等下次吧…",
+      "spokenText": "要不直接当着安妮的面问好了，老约啊上次你那话啥意思啊……不，光是想想就觉得太尴尬了啊，等下次吧……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "2774": {
+      "file": "2774_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.38,
+      "subtitle": "奈亚这么闲的吗？开着么多马甲，甚至还有个马甲曾是某个国度的领导者——呃，我是说黑法老啦！他算是古埃及的领导者吧…啊，祂还参与了原子弹的研究…这不就是安布罗斯德克斯特嘛！那个诓我的家伙…哦哦哦！总算有个外貌不错的化身了，上节课那个血舌真的是…不过旗袍会不会太俗套了…啥？旗袍下面是这样的？…",
+      "spokenText": "[amused, shocked, mumbling] 奈亚这么闲的吗？开这么多马甲，甚至还有个马甲曾是古埃及的黑法老……啊，祂还参与了原子弹的研究？这不就是安布罗斯·德克斯特嘛！那个诓我的家伙……哦哦哦！总算有个外貌不错的化身了，上节课那个血舌真的是……不过旗袍会不会太俗套了……啥？旗袍下面是这样的？！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "3020": {
+      "file": "3020_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.46,
+      "subtitle": "分辨空鬼和妖鬼的方法…首先它们的名字不同，然后…分辨星之眷族无形眷族的方法…呃，他们的名字也不同…分辨钻地魔虫和巨噬蠕虫…灵体猎手和恐怖猎手…活尸和僵尸…好了，我知道有点应付，但只要先把这一条名字不同写上，然后再凑点字数…",
+      "spokenText": "分辨空鬼和妖鬼的方法……首先，它们的名字不同。然后……分辨星之眷族和无形眷族的方法……呃，它们的名字也不同。分辨钻地魔虫和巨噬蠕虫……灵体猎手和恐怖猎手……活尸和僵尸……好了，我知道有点应付，但只要先把这一条写上，再凑点字数……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "3253": {
+      "file": "3253_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.86,
+      "stability": 0.6,
+      "subtitle": "首先，要画一个圆…不要笑，这恐怕是所有法阵的基础…",
+      "spokenText": "First, you draw a circle. Do not laugh—it is the foundation of nearly every ritual circle.",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "3483": {
+      "file": "3483_stewart_en.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.84,
+      "stability": 0.64,
+      "subtitle": "请确保你们对搭档施展的极乐术和蔽目术准确无误，否则，会发生令人遗憾的后果。",
+      "spokenText": "Ensure that your Euphoria and Veil charms are cast accurately upon your partner. Otherwise... unfortunate consequences will follow.",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "3647": {
+      "file": "3647_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.44,
+      "subtitle": "乖乖，史都华先生是不是闲着没事干就看恐怖电影啊…还好有查理的蔽目术，不然肯定会被吓晕的…咦，好像有尖叫声…嚯，还真有人晕过去了…",
+      "spokenText": "乖乖，史都华先生是不是闲着没事干就看恐怖电影啊……还好有查理的蔽目术，不然肯定会被吓晕的。咦，好像有尖叫声……嚯，还真有人晕过去了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "3884": {
+      "file": "3884_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.42,
+      "subtitle": "啊…干脆套公式好了嘛！没错…不是我不想理解…但这真的是人类可以想像出来的东西吗？不过格蕾好像很拿手…对了她根本不是人类…",
+      "spokenText": "[exasperated] 啊……干脆套公式好了嘛！没错，不是我不想理解，但这真的是人类可以想象出来的东西吗？不过格蕾好像很拿手……对了，她根本不是人类。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "4128": {
+      "file": "4128_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.34,
+      "subtitle": "这是奈亚的补偿？可是…邪神对金钱没有概念的吗？这些钱可以给全世界人一人买辆超跑了吧！",
+      "spokenText": "[astonished] 这是奈亚的补偿？可是……邪神对金钱没有概念的吗？这些钱可以给全世界人一人买辆超跑了吧！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "4187": {
+      "file": "4187_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.38,
+      "subtitle": "开玩笑，这是邪神的钱啊！",
+      "spokenText": "[incredulous] 开玩笑，这是邪神的钱啊！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "4476": {
+      "file": "4476_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "如果能这样到毕业似乎也不错啊…",
+      "spokenText": "[relaxed, wistful] 如果能这样到毕业，似乎也不错啊……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "4649": {
+      "file": "4649_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.5,
+      "subtitle": "时间是两周后…这回怎么这么久…？",
+      "spokenText": "Two weeks from now...? Why is it so far off this time?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4727": {
+      "file": "4727_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.52,
+      "subtitle": "为什么要强调旧印？",
+      "spokenText": "[curious, unsettled] 为什么要强调旧印？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    }
+  }
+}

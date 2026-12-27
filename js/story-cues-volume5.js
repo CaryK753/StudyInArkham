@@ -6,7 +6,7 @@ window.STORY_CHAPTERS_VOL5 = [
     stage: { bg: 'hospital', bgm: 'hospital_quiet', location: '密大 · 圣玛丽医院' },
     cues: [
       ['出院后，我终于回到了寝室', { bg: 'dorm', bgm: 'warm_dorm', location: '密大 · 宿舍' }],
-      ['最常去的就是图书馆前的草地', { bg: 'campus', bgm: 'mystery_campus', location: '密大 · 图书馆前草坪' }],
+      ['最常去的就是图书馆前的草地', { bg: 'campus_summer', bgm: 'mystery_campus', location: '密大 · 图书馆前草坪' }],
       ['“谢谢你，伊斯。”', { cinema: { style: 'whisper', kicker: 'ARKHAM · SUMMER' }, bgm: 'gymnopedie_no1' }],
       ['一下飞机，李组就给了我一个熊抱', { cinema: null, bg: 'jianghai_summer', bgm: 'shanghai_afternoon', sfx: 'plane', location: '炎国江海 · 盛夏归乡', transition: true }],
       ['一直回到家中的时候', { bg: 'home', bgm: 'warm_dorm', location: '江海 · 邵杨家中' }],

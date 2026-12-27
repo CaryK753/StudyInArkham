@@ -1,0 +1,159 @@
+// 第五卷缺口与第六卷原著美术；不改变第六卷开放状态。
+(() => {
+  const add=(id,name,file,volume,scale,eyes,x,bio,creature=false)=>{
+    const sprite='assets/sprites/'+file+'.webp';
+    const form={sprite,label:creature?'非人形态':'常态',creature,
+      face:{eyes,mouth:eyes+.06},avatar:{x,span:creature ? .65 : .34}};
+    CHARACTERS[id]={id,name,title:name,color:'#788d96',sprite,
+      scale,build:1,offsetY:.03,creature,face:form.face,avatar:form.avatar,
+      live2d:{breathSpeed:1.1,breathAmp:creature ? .0006 : .0015,trackStrength:3},
+      voice:{providerVoiceId:''},artVolume:volume,tag:volume+' · 原著美术',bio,
+      forms:{default:form}};
+    DIALOGUE_PORTRAITS[id]={name,color:'#788d96',src:sprite};
+  };
+  add('uncle','大伯','cangshan-uncle','第五卷',1,.15,.50,
+    '邵堂的父亲，因孩子在苍山遇险而担忧。具体五官、蓝色工作衬衫为改编设计。');
+  add('kp','KP','kp-masked','第五卷',.94,.145,.49,
+    '全身笼罩在斗篷下、鸟嘴面具遮面的守秘人，端坐仿佛雕像。不设定其真实面孔。',true);
+  add('ulthar_cat','乌撒的猫','ulthar-black-cat','第六卷',.30,.26,.78,
+    '乌撒的小黑猫，同行、吐槽、怕冷；与邵杨变成的灰毛黑纹狸花猫为不同个体。',true);
+  add('shantak','夏塔克鸟','shantak-saddled','第六卷',.80,.40,.08,
+    '小象大小的幼年夏塔克鸟：黑灰细鳞、似马似蜥蜴的头与膜翼。此形态为6.9加装鞍具后。',true);
+  add('aurora','奥萝拉·阿斯平沃尔','aurora-aspinwall','第六卷',.98,.16,.50,
+    '二十几岁，茶色披肩长发，西装前襟绣银色藤蔓。具体五官为改编设计。');
+  CHARACTERS.kp.forms.default.label='鸟嘴面具 · 端坐';
+  CHARACTERS.kp.scale=.82;
+  CHARACTERS.kp.forms.default.alignBaseline=true;
+  CHARACTERS.shantak.forms.default.label='飞行训练 · 鞍具';
+  CHARACTERS.shantak.forms.default.alignBaseline=true;
+  CHARACTERS.shantak.offsetY=-.15;
+  const forms=[
+    ['shao_yang','tabby','shao-tabby','第六卷 · 狸花猫',.38,.19,.68,true],
+    ['shao_yang','memory_shirt','shao-memory-shirt','第六卷 · 青灰短袖与牛仔裤',1,.15,.50,false],
+    ['shao_yang','dream_robe','shao-dream-robe','第六卷 · 商船丝绸袍',1,.15,.50,false],
+    ['shao_yang','dream_flight','shao-dream-flight','第六卷 · 防风斗篷与猫挎兜',1,.15,.50,false],
+    ['joshua','cassock','joshua-cassock','第六卷 · 咨询室神甫袍',1,.15,.50,false],
+  ];
+  for(const [id,key,file,label,scale,eyes,x,creature] of forms) {
+    CHARACTERS[id].forms ||= {default:{label:'日常'}};
+    CHARACTERS[id].forms[key]={sprite:'assets/sprites/'+file+'.webp',label,scale,
+      build:1,offsetY:creature?-.1:.03,creature,
+      face:{eyes,mouth:eyes+.06},avatar:{x,span:creature ? .75 : .34}};
+  }
+  for(const [key,file,label] of [
+    ['boardgame_shop','boardgame-shop','第五卷 · 桌游店烛光圆桌'],
+    ['dream_marble_steps','dream-marble-steps','第六卷 · 虚空中逐阶出现的大理石台阶'],
+    ['memory_classroom','jianghai-memory-classroom','第六卷 · 江海中学的记忆教室'],
+    ['olathoe_ruins','olathoe-snow-ruins','第六卷 · 奥拉索尔白色废墟'],
+    ['inganok_wreck','inganok-snow-wreck','第六卷 · 坠落雪原广场的黑帆商船'],
+    ['inganok_kitchen','inganok-kitchen','第六卷 · 商船厨房'],
+    ['inganok_cabin','inganok-guest-cabin','第六卷 · 黄金螺旋床柱的客舱'],
+    ['hospital_consultation','hospital-consultation','第六卷 · 圣玛丽心理咨询室'],
+    ['highway_rear_seat','highway-rear-seat','第六卷 · 夕阳公路的后排座位'],
+    ['olathoe_temple','olathoe-temple-interior','第六卷 · 避风神庙与活火焰'],
+  ]) BACKGROUNDS[key]={src:'assets/bg/bg-'+file+'.webp',label,particle:null};
+  for(const [key,file,label] of [
+    ['tabletopKit','tabletop-kit','人物卡、纸笔与骰子'],
+    ['moonFruits','moon-fruits','迷魅森林月亮果（外形为改编设计）'],
+    ['inganokEmblem','inganok-emblem','黑檀木上的黄金漩涡纹章'],
+    ['primalWater','primal-water','原初之水 · 蓝墨水般的液体'],
+    ['shantakEgg','shantak-egg','巨大的夏塔克鸟蛋（壳色为改编设计）'],
+  ]) storyProps[key]={src:'assets/props/prop-'+file+'.webp',label};
+  for(const [key,file,label] of [
+    ['tabbyMirror','cg-6-tabby-mirror','镜中发现 · 我变成猫了'],
+    ['templeWarmth','cg-6-temple-warmth','白色神庙 · 活火焰旁取暖'],
+    ['shantakFlight','cg-6-shantak-flight','奥拉索尔 · 夏塔克飞行训练'],
+  ]) storyIllustrations[key]={src:'assets/cg/'+file+'.webp',label};
+  // 未采用的旧概念图保留文件，撤下不符合6.7原著的“海底船长室发现死灵书”。
+  delete storyIllustrations.necronomiconWreck;
+  delete storyProps.abyssCompass;
+  delete BACKGROUNDS.abyss_wreck;
+  const five=STORY_CHAPTERS_VOL5.find(c=>c.id==='5.break');
+  five.stage.bg='boardgame_shop';
+  five.cues.find(c=>c[0]==='对话发生在桌游店的房间里')[1].bg='boardgame_shop';
+  const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
+  Object.assign(six('6.1').stage,{location:'新学期 · 密大'});
+  six('6.1').cues.push(['镜子里是一只圆脸',{cutaway:'tabbyMirror',prop:null}]);
+  Object.assign(six('6.2').stage,{bg:'dorm',location:'密大 · 宿舍'});
+  six('6.2').cues.push(
+    ['已经跑到了哈尔西广场',{bg:'campus',location:'哈尔西广场 · 草坪'}],
+    ['戴尔教授的办公室里',{bg:null,location:'戴尔教授的办公室'}],
+    ['留着粉笔印的黑板',{bg:'memory_classroom',location:'江海中学 · 记忆'}],
+  );
+  Object.assign(six('6.3').stage,{bg:'dream_marble_steps',location:'浅梦 · 大理石台阶'});
+  six('6.3').cues.push(['“你认为我们是在我的心城里？”',{bg:'memory_classroom',location:'江海中学 · 记忆'}]);
+  six('6.3').cues.push(['穿的衣服是高中时代的',{bg:'memory_classroom',location:'江海中学 · 记忆'}]);
+  six('6.5').cues.push(['他们站在无人的空地上',{bg:'olathoe_ruins',location:'幻梦境 · 奥拉索尔'}]);
+  for(const id of ['6.6','6.7']) Object.assign(six(id).stage,{bg:'olathoe_ruins',location:'奥拉索尔 · 白色废墟'});
+  Object.assign(six('6.6').stage,{bg:'olathoe_temple',location:'奥拉索尔 · 避风神庙'});
+  six('6.7').cues.push(
+    ['这是一艘小型的桨帆船',{bg:'inganok_wreck',location:'奥拉索尔 · 雪原商船'}],
+    ['这是个类似厨房的舱室',{bg:'inganok_kitchen',location:'因伽诺克商船 · 厨房'}],
+    ['走廊上最后一个可进入的舱室',{bg:'inganok_cabin',location:'因伽诺克商船 · 客舱'}],
+    ['刚到厨房，猫便闪电似的溜到了角落',{bg:'inganok_kitchen',location:'因伽诺克商船 · 厨房'}],
+  );
+  Object.assign(six('6.8').stage,{bg:'inganok_kitchen',location:'因伽诺克商船 · 厨房'});
+  six('6.8').cues.push(['向客舱走去',{bg:'inganok_cabin',location:'因伽诺克商船 · 客舱'}]);
+  Object.assign(six('6.9').stage,{bg:'inganok_wreck',location:'奥拉索尔 · 飞行训练'});
+  Object.assign(six('6.12').stage,{bg:'dorm',location:'密大 · 宿舍'});
+  six('6.12').cues.push(
+    ['穿过一条镶嵌蓝色玻璃的连廊后',{bg:'hospital_consultation',location:'圣玛丽 · 心理咨询室'}],
+    ['带着邵杨走出房间',{bg:'hospital',location:'圣玛丽 · 走廊'}],
+  );
+  Object.assign(six('6.13').stage,{bg:'highway_rear_seat',location:'夕阳公路 · 车内后排'});
+})();
+const vol56PriorForm=window.expandedArtForm;
+window.expandedArtForm=(id,key,n)=>{
+  if(id==='shao_yang') {
+    if(key==='6.1' && n>=4953 || key==='6.2' && n<6908 || key==='6.9' && n>=8712 && n<10056) return 'tabby';
+    if(['6.3','6.6','6.7'].includes(key) || key==='6.2' && n>=6908 || key==='6.8' && n<855) return 'memory_shirt';
+    if(key==='6.8') return n>=2601 && n<10488 ? 'memory_shirt' : 'dream_robe';
+    if(key==='6.9' && n<8712) return 'dream_flight';
+    if(key==='6.9' && n>=10056) return 'memory_shirt';
+  }
+  if(id==='joshua' && key==='6.12' && n<3347) return 'cassock';
+  return vol56PriorForm?.(id,key,n);
+};
+const vol56PriorPage=window.expandedArtPage;
+window.expandedArtPage=page=>{
+  vol56PriorPage?.(page);
+  const {chapterId:key,offset:n,text}=page;
+  const show=(field,id)=>{page.prop=page.cutaway=page.cinema=null;page[field]=id;};
+  if(key==='5.break' && text.includes('修改完自己的人物卡')) show('prop','tabletopKit');
+  if(key==='6.6' && n===0) show('cutaway','templeWarmth');
+  if(key==='6.7' && text.includes('这个是夏塔克鸟的蛋')) show('prop','shantakEgg');
+  if(key==='6.8' && text.includes('邵杨吃了点腌肉和月亮果')) show('prop','moonFruits');
+  if(key==='6.8' && n>=2601 && n<10488) {page.bg=null;page.location='梦中的往事';}
+  if(key==='6.9') {
+    if(n===0) show('cutaway','shantakFlight');
+    if(text.includes('夏塔克鸟打了个鼻息')) page.feature='shantak';
+    if(n===267) page.thought=true;
+    if(text.includes('镶刻在黑檀木上的')) show('prop','inganokEmblem');
+    if(n>=3600 && n<8712) {page.bg=null;page.location='幻梦境 · 夜航';}
+    if(n>=8712) {page.bg=null;page.location='现世 · 戴尔教授的办公室';}
+  }
+  if(key==='6.10' && text.includes('蓝墨水一般的液体')) show('prop','primalWater');
+};
+const vol56PriorBlocking=window.expandedArtBlocking;
+window.expandedArtBlocking=pages=>{
+  vol56PriorBlocking?.(pages);
+  for(const p of pages) {
+    if(!p.chapterId.startsWith('6.')) continue;
+    for(const a of p.actors) a.form=window.expandedArtForm(a.id,p.chapterId,p.offset)||a.form;
+    if(p.speaker==='shao_yang') p.speakerForm=window.expandedArtForm('shao_yang',p.chapterId,p.offset)||'default';
+    if(p.speaker==='ulthar_cat') p.speakerForm='default';
+    if(p.feature==='shantak' && !p.cutaway && !p.prop) {
+      p.actors=[{id:'shantak',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
+    }
+    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker)) {
+      p.actors=[{id:p.speaker,form:window.expandedArtForm(p.speaker,p.chapterId,p.offset)||'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
+    }
+  }
+  return pages;
+};
+const vol56PriorVolume=window.artResourceVolume;
+window.artResourceVolume=(key,src,label)=>{
+  if(/boardgame-shop|tabletop-kit|cangshan-uncle|kp-masked/.test(src||'')) return '第五卷';
+  if(/dream-marble|memory-classroom|olathoe|inganok|moon-fruits|primal-water|shantak|tabby-mirror|temple-warmth|hospital-consultation|highway-rear-seat/.test(src||'')) return '第六卷';
+  return vol56PriorVolume?.(key,src,label);
+};

@@ -1,0 +1,345 @@
+{
+  "chapterId": "4.1",
+  "title": "第四卷开篇 · 精选关键场次（24 句 native 双语 · 塞勒姆出租车/重聚/白垩纪揭秘）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "覆盖 4.1 塞勒姆出租车、返校重聚查理格蕾、以及结尾白垩纪澳大利亚交换生揭秘（受当月额度限制先行精选，其余待次月补齐）。",
+  "clips": {
+    "0": {
+      "file": "0_taxi_driver_en.mp3",
+      "speaker": "taxi_driver",
+      "lang": "en",
+      "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "小哥，你要去阿卡姆？",
+      "spokenText": "Heading to Arkham, kid?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.1
+      }
+    },
+    "58": {
+      "file": "58_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.54,
+      "subtitle": "嗯，是的。",
+      "spokenText": "Yeah, that's right.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.1
+      }
+    },
+    "319": {
+      "file": "319_taxi_driver_en.mp3",
+      "speaker": "taxi_driver",
+      "lang": "en",
+      "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "小哥，你知道那个不，那溪谷里的白色石头？",
+      "spokenText": "Hey, ever hear about that white stone out in the valley?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.1
+      }
+    },
+    "561": {
+      "file": "561_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.44,
+      "subtitle": "马瑟先生，您吓到我了。",
+      "spokenText": "Mr. Mather, you're creeping me out!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.1
+      }
+    },
+    "685": {
+      "file": "685_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "您牌子上写着呢。",
+      "spokenText": "Your license badge is right there.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.1
+      }
+    },
+    "749": {
+      "file": "749_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.5,
+      "subtitle": "凯夏.梅森么…",
+      "spokenText": "凯夏·梅森么……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "920": {
+      "file": "920_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.46,
+      "subtitle": "我看到的是过去的景象么？还是…未来？",
+      "spokenText": "我看到的是过去的景象么？还是……未来？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.08
+      }
+    },
+    "1051": {
+      "file": "1051_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.52,
+      "subtitle": "下午好，约书亚，安妮。",
+      "spokenText": "Afternoon, Joshua, Annie!",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "1086": {
+      "file": "1086_annie_en.mp3",
+      "speaker": "annie",
+      "lang": "en",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "speed": 0.9,
+      "stability": 0.54,
+      "subtitle": "你好，邵杨。",
+      "spokenText": "Hi, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "1702": {
+      "file": "1702_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.5,
+      "subtitle": "我回来了，查理，格蕾。",
+      "spokenText": "I'm back, Charlie, Grace!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1755": {
+      "file": "1755_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "stability": 0.5,
+      "subtitle": "邵杨，其实我们…",
+      "spokenText": "Shao Yang, actually we...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1830": {
+      "file": "1830_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "stability": 0.54,
+      "subtitle": "谢谢你，邵杨。",
+      "spokenText": "Thanks, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1947": {
+      "file": "1947_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "不过，邵杨。",
+      "spokenText": "Still, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2002": {
+      "file": "2002_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "不要以为这样就可以蒙混过关。",
+      "spokenText": "Don't think snacks will let you off the hook.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2097": {
+      "file": "2097_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "邵杨，你在寒假是不是遇到了什么为难的事情？",
+      "spokenText": "Did something rough happen over winter break?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2135": {
+      "file": "2135_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "stability": 0.56,
+      "subtitle": "你又捅什么篓子了？",
+      "spokenText": "What trouble did you get into this time?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "7241": {
+      "file": "7241_stewart_en.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.84,
+      "stability": 0.62,
+      "subtitle": "邵杨先生，鉴于您上学期的成绩，我们做出了一个决定。",
+      "spokenText": "Mr. Shao. Given your grades last term, we have reached a decision.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7280": {
+      "file": "7280_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.42,
+      "subtitle": "什么…我…我会被开除吗？",
+      "spokenText": "[panicking] Wait—am I being expelled?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7306": {
+      "file": "7306_stewart_en.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.84,
+      "stability": 0.64,
+      "subtitle": "当然不会。",
+      "spokenText": "Of course not.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7409": {
+      "file": "7409_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.46,
+      "subtitle": "…交换生？",
+      "spokenText": "...An exchange student?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7586": {
+      "file": "7586_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "但是…先生，我去哪里交换？我以为世界上研究克系知识的只有密大…？",
+      "spokenText": "Where to, sir? I thought Miskatonic was the only school studying this?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7646": {
+      "file": "7646_stewart_en.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.83,
+      "stability": 0.62,
+      "subtitle": "如果您同意，您将前往澳大利亚。",
+      "spokenText": "If you accept... you'll be heading to Australia.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7676": {
+      "file": "7676_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.46,
+      "subtitle": "澳大利亚？那里也有研究克系的学校吗？",
+      "spokenText": "Australia? There's a Mythos university down there too?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7735": {
+      "file": "7735_stewart_en.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.8,
+      "stability": 0.64,
+      "subtitle": "邵杨先生，您将前往的是澳大利亚不错，但不是现在的澳大利亚。而是约一亿年前，处于白垩纪的澳大利亚。",
+      "spokenText": "[solemn, dramatic] It is Australia, Mr. Shao—but not today's. One hundred million years ago. Cretaceous Australia.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    }
+  }
+}
