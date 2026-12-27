@@ -227,6 +227,11 @@ window.BGM_TRACKS = {
     src: 'assets/bgm/shadowlands_horizon.mp3',
     fallbackMood: 'dread',
   },
+  bossa_cafe: {
+    label: 'BossaBossa · Kevin MacLeod (CC-BY 4.0)',
+    src: 'assets/bgm/bossa_cafe.mp3',
+    fallbackMood: 'warm',
+  },
 };
 
 const recordedCues = {

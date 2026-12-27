@@ -89,3 +89,4 @@
 | `cambodian_odyssey.mp3` | [Cambodian Odyssey](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cambodian%20Odyssey.mp3) | 第五卷 · 苍山群峰、泥石流古道与东方神秘感（`5.4` / `5.5`） |
 | `gymnopedie_no2.mp3` | [Gymnopedie No 2](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%202.mp3)（E. Satie 公共领域曲目） | 第五卷 · 深夜日志与休幕复盘古典钢琴（`5.interlude86` / `5.break`） |
 | `shadowlands_horizon.mp3` | [Shadowlands 1 - Horizon](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%201%20-%20Horizon.mp3) | 第五卷 · 苍山废墟余烬与星之彩升空后的荒芜（`5.6` / `5.12`） |
+| `bossa_cafe.mp3` | [BossaBossa](https://incompetech.com/music/royalty-free/mp3-royaltyfree/BossaBossa.mp3) | 第三卷 · `3.1` 花园咖啡轻松活泼日常 |
