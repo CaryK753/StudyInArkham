@@ -108,8 +108,15 @@ window.expandedArtForm=(id,key,n)=>{
     if(key==='6.1' && n>=4953 || key==='6.2' && n<6908 || key==='6.9' && n>=8712 && n<10056) return 'tabby';
     if(['6.3','6.6','6.7'].includes(key) || key==='6.2' && n>=6908 || key==='6.8' && n<855) return 'memory_shirt';
     if(key==='6.8') return n>=2601 && n<10488 ? 'memory_shirt' : 'dream_robe';
-    if(key==='6.9' && n<8712) return 'dream_flight';
-    if(key==='6.9' && n>=10056) return 'memory_shirt';
+    if(key==='6.9') {
+      if(n<428) return 'dream_flight';
+      if(n<914) return 'simon_shoulder';
+      if(n<1201) return 'memory_shirt';
+      if(n<3203) return 'simon_shoulder';
+      if(n<8712) return 'dream_flight';
+      if(n<10056) return 'tabby';
+      return 'memory_shirt';
+    }
     if(key==='6.10' && n>=1400 && n<2800) return 'default';
     if(key==='6.11' && n<2200) return 'default';
     if(['6.13','6.interlude104'].includes(key)) return 'default';
@@ -125,17 +132,27 @@ window.expandedArtPage=page=>{
   if(key==='4.interlude51' && n===4070) page.remote=true;
   const show=(field,id)=>{page.prop=page.cutaway=page.cinema=null;page[field]=id;};
   if(key==='5.break' && text.includes('修改完自己的人物卡')) show('prop','tabletopKit');
+  if(key==='6.5' && text.includes('不断颤抖挣扎的小蛇')) page.feature='simon_small';
   if(key==='6.6' && n===0) show('cutaway','templeWarmth');
+  if(key==='6.6' && text.includes('小蛇突然仰起了脑袋')) page.feature='simon_small';
   if(key==='6.7' && text.includes('这个是夏塔克鸟的蛋')) show('prop','shantakEgg');
   if(key==='6.8' && text.includes('邵杨吃了点腌肉和月亮果')) show('prop','moonFruits');
+  if(key==='6.8' && (text.includes('小蛇似乎是听进去了') || text.includes('小蛇默默地在膝盖上盘好') || text.includes('用自己脑袋上的角去顶邵杨的脖子'))) page.feature='simon_buds';
   if(key==='6.8' && n>=2601 && n<9600) {page.bg='memory_classroom';page.location='梦中的往事 · 江海中学';}
   if(key==='6.8' && n>=9600 && n<10488) {page.bg='hospital';page.location='梦中的往事 · 医院病房';}
   if(key==='6.9') {
     if(n===0) show('cutaway','shantakFlight');
     if(text.includes('夏塔克鸟打了个鼻息')) page.feature='shantak';
+    if(text.includes('小蛇默默转头，趴下') || text.includes('小蛇似乎很讨厌被束缚') || text.includes('是小蛇！') || text.includes('它们想要抓哈克龙') || text.includes('大臂上的小蛇又动了一下')) page.feature='simon_buds';
     if(n===267) page.thought=true;
     if(text.includes('镶刻在黑檀木上的')) show('prop','inganokEmblem');
-    if(n>=3600 && n<8712) {page.bg='dreamlands_moon';page.location='幻梦境 · 残月夜航';}
+    if(n>=1201 && n<3027) {page.bg='inganok_cabin';page.location='因伽诺克商船 · 客舱';}
+    if(n>=3027 && n<3354) {page.bg='inganok_wreck';page.location='奥拉索尔 · 起飞准备';}
+    if(n>=3354 && n<3484) {show('cutaway','shantakFlight');page.bg='dreamlands_sky';page.location='幻梦境 · 高空云海';}
+    if(n>=3484 && n<4232) {page.bg='dreamlands_sky';page.location='幻梦境 · 高空云海';}
+    if(n>=4232 && n<6334) {page.bg='kadath_onyx_cliffs';page.location='卡达斯外围 · 缟玛瑙峭壁';}
+    if(n>=6334 && n<7534) {page.bg='dreamlands_sky';page.location='幻梦境 · 高空云海';}
+    if(n>=7534 && n<8040) {page.bg='dream_abyss_sea';page.location='西部海面 · 玄武岩柱';}
     if(text.includes('他们那儿的死灵书被盗走了')) show('prop','necronomicon');
     if(n>=8712) {page.bg='geology';page.location='现世 · 戴尔教授的办公室';}
   }
@@ -178,7 +195,43 @@ window.expandedArtBlocking=pages=>{
     if(p.feature==='shantak' && !p.cutaway && !p.prop) {
       p.actors=[{id:'shantak',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
-    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker)) {
+    if(p.feature==='simon_small' && !p.cutaway && !p.prop) {
+      p.actors=[{id:'simon_doyle',form:'small',x:0,active:true,emotion:'neutral'}];p.shot=null;
+    }
+    if(p.feature==='simon_buds' && !p.cutaway && !p.prop) {
+      p.actors=[{id:'simon_doyle',form:'buds',x:0,active:true,emotion:'neutral'}];p.shot=null;
+    }
+    if(p.chapterId==='6.9' && !p.cutaway && !p.prop && !p.cinema && p.feature!=='shantak' && p.feature!=='simon_buds') {
+      const n=p.offset;
+      const catInPouch=(n<428) || (n>=3203 && n<8712);
+      if(n>=914 && n<1201) {
+        // 与小哈（角芽小蛇）对话段落：显示西蒙·道尔小蛇立绘，不放乌撒的猫
+        p.actors=[
+          {id:'shao_yang',form:'memory_shirt',x:-0.42,active:p.speaker==='shao_yang',emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
+          {id:'simon_doyle',form:'buds',x:0.42,active:false,emotion:'neutral'},
+        ];
+        p.shot=null;
+      } else if(catInPouch) {
+        // 邵杨防风斗篷立绘的挎兜里已经有黑猫：不再叠加独立的乌撒黑猫立绘（猫说话时走头像）
+        p.actors=p.actors.filter(a=>a.id!=='ulthar_cat');
+        if(p.speaker==='ulthar_cat') {
+          p.actors=[{id:'shao_yang',form:'dream_flight',x:0,active:false,emotion:'neutral'}];
+          p.shot=null;
+        }
+      } else if((n>=428 && n<914) || (n>=1201 && n<3203)) {
+        // 猫已离开挎兜且邵杨切换为无猫立绘（simon_shoulder）：可同屏显示乌撒的猫
+        if(p.speaker==='ulthar_cat' || p.actors.some(a=>a.id==='ulthar_cat')) {
+          p.actors=[
+            {id:'shao_yang',form:'simon_shoulder',x:-0.42,active:p.speaker==='shao_yang',emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
+            {id:'ulthar_cat',form:'default',x:0.42,active:p.speaker==='ulthar_cat',emotion:'neutral'},
+          ];
+          p.shot=null;
+        }
+      } else if(n>=9660 && n<10678) {
+        p.actors=p.actors.filter(a=>!['dyer','carter','armitage'].includes(a.id));
+      }
+    }
+    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker) && p.chapterId!=='6.9') {
       p.actors=[{id:p.speaker,form:window.expandedArtForm(p.speaker,p.chapterId,p.offset)||'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
     if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && p.speaker==='star_seed' && ['6.10','6.13','6.interlude104'].includes(p.chapterId)) {

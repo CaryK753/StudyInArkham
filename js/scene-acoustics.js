@@ -2,8 +2,10 @@
 (() => {
   const presets = {
     outdoor: { wet: 0, decay: .12 }, vehicle: { wet: .065, decay: .22 },
+    sky: { wet: .11, decay: .85 },
     room: { wet: .09, decay: .55 }, hall: { wet: .15, decay: 1.25 },
-    cave: { wet: .18, decay: 1.9 }, dry: { wet: 0, decay: .12 },
+    cave: { wet: .18, decay: 1.9 }, abyss: { wet: .28, decay: 2.8 },
+    dry: { wet: 0, decay: .12 },
     comms: { wet: .24, decay: .65, remote: true },
   };
   const groups = [
@@ -55,10 +57,17 @@
     ['shen_fire jianghai_infected_grass colour_departure','colorless_aura','outdoor'],
     ['boardgame_shop','prelude_in_c','room'],
     ['memory_classroom','shadowlands_horizon','room'],
-    ['dream_marble_steps dreamlands_moon','cosmic_dread','dry'],
+    ['dream_marble_steps','cosmic_dread','abyss'],
+    ['dreamlands_moon','cosmic_dread','hall'],
+    ['dreamlands_sky','echoes_of_time','sky'],
+    ['kadath_onyx_cliffs','cosmic_dread','sky'],
+    ['dream_abyss_sea','cosmic_dread','abyss'],
     ['olathoe_ruins inganok_wreck','frozen_star','outdoor'],
     ['olathoe_temple','lost_frontier','hall'],
     ['inganok_kitchen inganok_cabin','warm_dorm','room'],
+    ['highway_rear_seat','noir_investigation','vehicle'],
+    ['chicago_washroom derelict_ward harvard_vault aspinwall_lobby','dark_archive','hall'],
+    ['hospital_consultation','hospital_quiet','room'],
     ['sedan_night','noir_investigation','vehicle'],
     ['train_tsath knyan_train','echoes_of_time','vehicle'],
     ['train_wreck','ossuary_rest','vehicle'],
@@ -69,10 +78,12 @@
   }
   // 在新的地点回到地点默认；同一地点内剧情 cue 的情绪音乐持续，显式 null 保持静音。
   window.sceneAudioPatch=(stage,patch)=>{
-    if (patch.bgm !== undefined) return { musicIntent:'plot', sceneMusicBase:undefined };
+    const clearReverb=(patch.bg !== undefined && patch.bg !== stage.bg && patch.reverb === undefined)
+      ? { reverb: undefined } : {};
+    if (patch.bgm !== undefined) return { musicIntent:'plot', sceneMusicBase:undefined, ...clearReverb };
     if (patch.bg !== undefined && patch.bg !== stage.bg) {
       const bgm=BACKGROUNDS[patch.bg]?.audio?.bgm ?? null;
-      return { bgm, sceneMusicBase:bgm, musicIntent:'scene' };
+      return { bgm, sceneMusicBase:bgm, musicIntent:'scene', ...clearReverb };
     }
     return {};
   };

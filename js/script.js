@@ -88,7 +88,7 @@ function assembleChapter(chapter, source) {
   }
   const offsets = [...boundaries.keys(), source.length].sort((a, b) => a - b);
   let stage = initialStage;
-  const ONE_SHOT_CUE_EFFECTS = new Set(['quake', 'shock', 'flash', 'rift', 'chant', 'arcane', 'omen', 'echo', 'fire']);
+  const ONE_SHOT_CUE_EFFECTS = new Set(['quake', 'shake', 'shock', 'flash', 'rift', 'chant', 'arcane', 'omen', 'echo', 'fire']);
   const pages = offsets.slice(0, -1).flatMap((start, index) => {
     const { transition, sfx, effect: cueEffect, ...style } = boundaries.get(start);
     const keepEffect = cueEffect && !ONE_SHOT_CUE_EFFECTS.has(cueEffect) ? { effect: cueEffect } : {};

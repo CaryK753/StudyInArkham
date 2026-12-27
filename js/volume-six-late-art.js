@@ -10,6 +10,8 @@
   bg('harvard_conservation','bg-harvard-conservation-room','哈佛 · 地下修复工作室','noir_investigation','room');
   bg('aspinwall_lobby','bg-aspinwall-law-lobby','芝加哥 · 阿斯平沃尔律所大堂','noir_investigation','hall');
   bg('beihuang_dorm_night','bg-beihuang-dorm-night','北荒市 · 大学宿舍楼下','tense_horror','outdoor');
+  bg('dreamlands_sky','bg-dreamlands-sky','幻梦境 · 高空云海','echoes_of_time','outdoor');
+  bg('kadath_onyx_cliffs','bg-kadath-onyx-cliffs','卡达斯外围 · 缟玛瑙峭壁','cosmic_dread','outdoor');
   bg('dream_abyss_sea','bg-dreamlands-abyss-sea','幻梦境 · 玄武岩柱后的海上深渊','cosmic_dread','outdoor');
   const sprite='assets/sprites/juno-conservator.webp';
   const form={sprite,label:'书籍修复员',face:{eyes:.135,mouth:.195},avatar:{x:.56,span:.34}};
@@ -92,7 +94,7 @@
   };
   const artVolume=window.artResourceVolume;
   window.artResourceVolume=(key,src,label)=>{
-    if (/juno-conservator|chicago-spanish|chicago-restaurant|harvard-|widener-library|aspinwall-law|beihuang-dorm|dreamlands-abyss|bookbinding-tools|apples-empty-ward|nightgaunt-chase/.test(src||'')) return '第六卷';
+    if (/juno-conservator|chicago-spanish|chicago-restaurant|harvard-|widener-library|aspinwall-law|beihuang-dorm|dreamlands-abyss|dreamlands-sky|kadath-onyx-cliffs|bookbinding-tools|apples-empty-ward|nightgaunt-chase/.test(src||'')) return '第六卷';
     return artVolume?.(key,src,label);
   };
 })();

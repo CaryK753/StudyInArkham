@@ -14,7 +14,7 @@
   Object.assign(simon.forms,{
     small: {sprite:sprite('simon-small-serpent'),label:'第六卷 · 无角小蛇',scale:.22,build:1,offsetY:0,creature:true,
       face:{eyes:.24,mouth:.28},avatar:{x:.65,span:.36}},
-    buds: {sprite:sprite('simon-serpent-buds'),label:'第六卷 · 成长与角芽',scale:.28,build:1,offsetY:0,creature:true,
+    buds: {sprite:sprite('simon-serpent-buds'),label:'第六卷 · 成长与角芽',scale:.38,build:1,offsetY:-.04,creature:true,
       face:{eyes:.24,mouth:.28},avatar:{x:.65,span:.36}},
     human:human('simon-human-teen','第六卷末 · 人形少年',.94),
     human_sign:human('simon-human-oldsign','第六卷末 · 戴旧印的少年',.94),
