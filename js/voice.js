@@ -10,8 +10,8 @@
  */
 class VoiceManager {
   constructor() {
-    this.STORAGE_KEY = 'vividnovel_voice_cfg_v2';
-    this.OLD_STORAGE_KEY = 'vividnovel_voice_cfg_v1';
+    this.STORAGE_KEY = 'vividnovel_voice_cfg_v3';
+    this.OLD_STORAGE_KEY = 'vividnovel_voice_cfg_v2';
     this.DB_NAME = 'VividNovelVoiceCache';
     this.DB_STORE = 'clips';
     this.config = this.loadConfig();
@@ -42,7 +42,7 @@ class VoiceManager {
       if (!(id in voiceMap) && !nonHuman[id] && id !== 'unassigned') voiceMap[id] = '';
     });
     return {
-      mode: 'off', // 'off' | 'elevenlabs' | 'custom' | 'web-speech'
+      mode: 'bound', // 'off' | 'bound' | 'elevenlabs' | 'custom' | 'web-speech'
       languagePolicy: 'native', // 'native' | 'auto' | 'zh' | 'en'
       volume: 0.9,
       fallbackWebSpeech: false,
@@ -73,14 +73,30 @@ class VoiceManager {
   loadConfig() {
     const base = this.defaultConfig();
     try {
-      const raw = localStorage.getItem(this.STORAGE_KEY) || localStorage.getItem(this.OLD_STORAGE_KEY);
-      if (!raw) return base;
-      const parsed = JSON.parse(raw);
-      return {
-        ...base,
-        ...parsed,
-        voiceMap: { ...base.voiceMap, ...(parsed.voiceMap || {}) },
-      };
+      const currentRaw = localStorage.getItem(this.STORAGE_KEY);
+      if (currentRaw) {
+        const parsed = JSON.parse(currentRaw);
+        return {
+          ...base,
+          ...parsed,
+          voiceMap: { ...base.voiceMap, ...(parsed.voiceMap || {}) },
+        };
+      }
+      // 从旧版 v2 迁移：若用户未填 API Key 且仍停留在旧默认 'off'，自动升级为 'bound'（零 API 消耗播放内置语音包）
+      const oldRaw = localStorage.getItem(this.OLD_STORAGE_KEY);
+      if (oldRaw) {
+        const parsed = JSON.parse(oldRaw);
+        const migratedMode = parsed.mode === 'off' && !parsed.elevenApiKey && !parsed.customApiKey
+          ? 'bound'
+          : (parsed.mode || 'bound');
+        return {
+          ...base,
+          ...parsed,
+          mode: migratedMode,
+          voiceMap: { ...base.voiceMap, ...(parsed.voiceMap || {}) },
+        };
+      }
+      return base;
     } catch {
       return base;
     }
@@ -725,28 +741,9 @@ class VoiceManager {
   playAudioUrl(url) {
     return new Promise((resolve) => {
       const audio = new Audio(url);
-      audio.crossOrigin = 'anonymous';
-      audio.volume = this.config.volume;
+      audio.preload = 'auto';
+      audio.volume = Math.max(0, Math.min(1, Number(this.config.volume ?? 0.9)));
       this.currentAudio = audio;
-
-      try {
-        if (!this.audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.audioCtx = new AC();
-        }
-        if (this.audioCtx) {
-          if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
-          const source = this.audioCtx.createMediaElementSource(audio);
-          const analyser = this.audioCtx.createAnalyser();
-          analyser.fftSize = 64;
-          source.connect(analyser);
-          analyser.connect(this.audioCtx.destination);
-          this.analyser = analyser;
-          this.analyserData = new Uint8Array(analyser.frequencyBinCount);
-        }
-      } catch {
-        this.analyser = null;
-      }
 
       const done = () => {
         if (this.finishPlayback !== done) return;
@@ -765,17 +762,7 @@ class VoiceManager {
       audio.onplay = () => {
         if (this.finishPlayback !== done) return;
         this.isSpeaking = true;
-        this.synthPulseTimer = setInterval(() => {
-          if (this.analyser && this.analyserData) {
-            this.analyser.getByteFrequencyData(this.analyserData);
-            let sum = 0;
-            for (let i = 0; i < this.analyserData.length; i++) sum += this.analyserData[i];
-            this.speakingLevel = Math.min(1, sum / (this.analyserData.length * 140));
-          } else {
-            this.speakingLevel = 0.2 + Math.random() * 0.6;
-          }
-          if (this.onSpeakingChange) this.onSpeakingChange(true, this.speakingLevel);
-        }, 50);
+        if (this.onSpeakingChange) this.onSpeakingChange(true, 0.5);
       };
 
       this.finishPlayback = done;
