@@ -389,7 +389,20 @@
           </div>
           <div class="settings-slider-row">
             <label for="bgm-volume" class="settings-hint">配乐音量</label>
-            <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.42" />
+            <input type="range" id="bgm-volume" min="0" max="1" step="0.01" value="0.42" />
+            <span class="settings-hint" id="bgm-volume-val" style="min-width:34px;text-align:right;font-variant-numeric:tabular-nums;">42%</span>
+          </div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">角色配音</div>
+              <div class="settings-hint">开关预生成语音并精细调节音量</div>
+            </div>
+            <button type="button" class="inspector-chip active" id="btn-voice-toggle" aria-pressed="true">配音：开</button>
+          </div>
+          <div class="settings-slider-row">
+            <label for="voice-volume" class="settings-hint">配音音量</label>
+            <input type="range" id="voice-volume" min="0" max="1" step="0.01" value="0.90" />
+            <span class="settings-hint" id="voice-volume-val" style="min-width:34px;text-align:right;font-variant-numeric:tabular-nums;">90%</span>
           </div>
           <div class="settings-row">
             <div>
@@ -689,9 +702,9 @@
 
   <script src="js/characters.js?v=20270101t"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
-  <script src="js/audio.js?v=20261231v6n"></script>
+  <script src="js/audio.js?v=20270102d"></script>
   <script src="js/data/voice-cast.js?v=20270101e"></script>
-  <script src="js/voice.js?v=20261231v6g"></script>
+  <script src="js/voice.js?v=20270102d"></script>
   <script src="js/live2d-pose.js?v=20261231v6e"></script>
   <script src="js/live2d.js?v=20270101h"></script>
   <script src="js/dialogue-avatar.js?v=20261231v5p"></script>
@@ -710,7 +723,7 @@
   <script src="js/volume4-thoughts.js?v=20261228h"></script>
   <script src="js/story-cues-volume5.js?v=20270101h"></script>
   <script src="js/volume5-speakers.js?v=20261231v5r"></script>
-  <script src="js/story-cues-volume6.js?v=20270101q"></script>
+  <script src="js/story-cues-volume6.js?v=20270102e"></script>
   <script src="js/volume6-speakers.js?v=20270101m"></script>
   <script src="js/register-volumes.js?v=20270101i"></script>
   <script src="js/story-dialogue.js?v=20261228e"></script>
@@ -729,16 +742,16 @@
   <script src="js/art-refinement.js?v=20261231v5i"></script>
   <script src="js/knyan-epilogue-art.js?v=20270101h"></script>
   <script src="js/battle-object-art.js?v=20261231d"></script>
-  <script src="js/volume56-art.js?v=20270101o"></script>
-  <script src="js/volume-six-art-voices.js?v=20261231b"></script>
+  <script src="js/volume56-art.js?v=20270102f"></script>
+  <script src="js/volume-six-art-voices.js?v=20270102f"></script>
   <script src="js/season-vehicle-scenes.js?v=20270101b"></script>
   <script src="js/scene-acoustics.js?v=20270101g"></script>
   <script src="js/early-inserts.js?v=20261230s"></script>
   <script src="js/volume-opening.js?v=20261231v5"></script>
-  <script type="module" src="js/atlas/atlas.js?v=20270101y"></script>
+  <script type="module" src="js/atlas/atlas.js?v=20270102d"></script>
   <script src="js/archive.js?v=20261231b"></script>
   <script src="js/router.js?v=20270101d"></script>
-  <script src="js/engine.js?v=20270101p"></script>
+  <script src="js/engine.js?v=20270102d"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {

@@ -320,8 +320,15 @@ const recordedCues = {
 
 class AudioManager {
   constructor() {
-    this.volume = 0.42;
-    this.muted = false;
+    let savedVol = 0.42;
+    let savedMuted = false;
+    try {
+      const sv = localStorage.getItem('vividnovel_bgm_volume');
+      if (sv !== null && Number.isFinite(Number(sv))) savedVol = Math.max(0, Math.min(1, Number(sv)));
+      savedMuted = localStorage.getItem('vividnovel_bgm_muted') === '1';
+    } catch { /* ignore */ }
+    this.volume = savedVol;
+    this.muted = savedMuted;
     this.effectsMuted = false;
     this.activeCue = null;
     this.currentKey = null;
@@ -378,10 +385,23 @@ class AudioManager {
   }
 
   setVolume(val) {
-    this.volume = Math.max(0, Math.min(1, Number(val)));
-    if (this.currentAudio && !this.muted) {
-      this.currentAudio.volume = this.volume;
+    const next = Math.max(0, Math.min(1, Number(val)));
+    if (!Number.isFinite(next)) return this.volume;
+    this.volume = next;
+    // 立即终止正在进行的淡入定时器，防止拖动滑块时被旧定时器覆盖
+    if (this.fadeTimer) {
+      clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
     }
+    if (this.currentAudio) {
+      this.currentAudio.volume = this.volume;
+      this.currentAudio.muted = this.muted;
+    }
+    for (const { master } of this.ambientNodes) {
+      try { master.gain.value = 0.03 * this.volume; } catch { /* ignore */ }
+    }
+    try { localStorage.setItem('vividnovel_bgm_volume', String(this.volume)); } catch { /* ignore */ }
+    return this.volume;
   }
 
   toggleMute() {
@@ -389,6 +409,7 @@ class AudioManager {
     if (this.currentAudio) this.currentAudio.muted = this.muted;
     for (const audio of this.fading) audio.muted = this.muted;
     if (this.muted) this.stopAmbientFallback();
+    try { localStorage.setItem('vividnovel_bgm_muted', this.muted ? '1' : '0'); } catch { /* ignore */ }
     return this.muted;
   }
 
@@ -460,11 +481,16 @@ class AudioManager {
     this.fadeTimer = setInterval(() => {
       if (this.currentAudio !== audio) {
         clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
         return;
       }
       i++;
-      audio.volume = Math.max(0, Math.min(1, start + (target - start) * (i / steps)));
-      if (i >= steps) clearInterval(this.fadeTimer);
+      const dest = this.volume;
+      audio.volume = Math.max(0, Math.min(1, start + (dest - start) * (i / steps)));
+      if (i >= steps) {
+        clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
+      }
     }, 50);
   }
 

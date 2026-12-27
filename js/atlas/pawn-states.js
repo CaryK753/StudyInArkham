@@ -1,5 +1,5 @@
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20261231v5q';
+import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20270101z';
 
 function animal(root,x,z,scale,canine) {
   const g=cluster(root,x,z,0,scale);
@@ -44,9 +44,73 @@ function yithCone(root,x,z,scale) {
   return g;
 }
 
+// 第六卷专属：灰毛黑纹狸花猫形态邵杨（'cat'）与乌撒小黑猫（'blackCat'）
+function ellip(root, x, y, z, r, sx, sy, sz, color) {
+  const m = orb(root, x, y, z, r, color);
+  m.scale.set(r * sx, r * sy, r * sz);
+  return m;
+}
+
+function catPawn(root, x, z, scale, isBlack = false) {
+  // 体型精致小巧（约合人类棋子身高 ~62% 狸花 / ~50% 小黑猫）
+  const g = cluster(root, x, z, 0, scale * (isBlack ? 0.68 : 0.80));
+  const fur = isBlack ? 0x1b1f26 : 0x8d9398;       // 乌撒黑猫 vs 灰毛狸花猫
+  const stripe = isBlack ? 0x101318 : 0x383d44;    // 狸花黑纹
+  const belly = isBlack ? 0x262b34 : 0xdad4c8;     // 胸腹浅毛
+  const earInner = isBlack ? 0x5c424b : 0xc99392;  // 耳廓淡粉
+  const eyeCol = isBlack ? 0x76e0a8 : 0xf2bc48;    // 黑猫碧眸 vs 狸花琥珀眸
+
+  // 经典小号西洋棋底座（暗墨 + 黄铜/银圈）
+  drum(g, 0, 0.045, 0, 0.34, 0.32, 0.09, ink, 20);
+  drum(g, 0, 0.105, 0, 0.31, 0.27, 0.045, isBlack ? 0x8c96a4 : brass, 20);
+
+  // 蹲坐/轻伏的猫躯（前胸浅毛 + 背部三道狸花条纹）
+  ellip(g, 0, 0.34, -0.02, 0.22, 0.92, 1.15, 1.24, fur);
+  ellip(g, 0, 0.35, 0.16, 0.14, 0.88, 0.96, 0.62, belly);
+  if (!isBlack) {
+    for (const tz of [-0.12, 0.0, 0.12]) {
+      block(g, 0, 0.52, tz, 0.30, 0.042, 0.055, stripe);
+    }
+  }
+  // 前爪与后腿
+  for (const s of [-1, 1]) {
+    drum(g, s * 0.11, 0.21, 0.18, 0.055, 0.065, 0.20, fur, 8);
+    ellip(g, s * 0.11, 0.135, 0.22, 0.058, 1.0, 0.65, 1.2, belly);
+    ellip(g, s * 0.16, 0.23, -0.12, 0.10, 0.72, 1.0, 1.2, fur);
+  }
+  // 圆润猫首、额纹、尖耳、亮眸与鼻吻
+  ellip(g, 0, 0.68, 0.14, 0.19, 1.08, 0.94, 0.96, fur);
+  if (!isBlack) {
+    block(g, 0, 0.84, 0.23, 0.11, 0.045, 0.075, stripe);
+  }
+  for (const s of [-1, 1]) {
+    const ear = drum(g, s * 0.13, 0.89, 0.12, 0.078, 0.014, 0.18, fur, 4);
+    ear.rotation.z = -s * 0.22;
+    ear.rotation.y = Math.PI / 4;
+    const inner = drum(g, s * 0.13, 0.87, 0.155, 0.042, 0.01, 0.11, earInner, 4);
+    inner.rotation.z = -s * 0.22;
+    orb(g, s * 0.078, 0.69, 0.31, 0.032, eyeCol); // 猫眼
+  }
+  orb(g, 0, 0.64, 0.33, 0.024, 0xd89aa0); // 小粉鼻
+  // 若是乌撒黑猫，颈间带一枚暗红项圈与铜铃
+  if (isBlack) {
+    drum(g, 0, 0.53, 0.11, 0.15, 0.15, 0.038, 0x8a3430, 14);
+    orb(g, 0, 0.50, 0.25, 0.038, brass);
+  }
+  // 上翘弯曲的条纹猫尾
+  const tail1 = drum(g, 0, 0.40, -0.31, 0.038, 0.034, 0.32, stripe, 8);
+  tail1.rotation.x = -0.58;
+  const tail2 = drum(g, 0, 0.62, -0.40, 0.033, 0.027, 0.26, fur, 8);
+  tail2.rotation.x = 0.25;
+  orb(g, 0, 0.75, -0.36, 0.032, stripe);
+  return g;
+}
+
 export function storyPawn(root,name,x,z,scale,pose) {
   if (pose==='hound' || pose==='downDog') return animal(root,x,z,scale,pose==='hound');
   if (pose==='yith') return yithCone(root,x,z,scale);
+  if (pose==='cat') return catPawn(root,x,z,scale,false);
+  if (pose==='blackCat') return catPawn(root,x,z,scale,true);
   const g=buildCharacterPawn(root,name,x,z,scale);
   if (pose==='bound') {
     for(const y of [.44,.56,.68]) drum(g,0,y,0,.31,.31,.066,0xc09859,16);

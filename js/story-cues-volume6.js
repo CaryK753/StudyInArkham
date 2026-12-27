@@ -176,7 +176,7 @@ window.STORY_CHAPTERS_VOL6 = [
     cues: [
       ['穿过一条镶嵌蓝色玻璃的连廊后', { bg: 'hospital_consultation', bgm: 'hospital_quiet', location: '圣玛丽 · 心理咨询室', transition: true, cast: ['shao_yang', 'joshua'] }],
       ['“去奥恩图书馆看看吧，那里有你需要的真相。”', { bgm: 'echoes_of_time', effect: 'omen' }],
-      ['带着邵杨走出房间', { bg: 'hospital', bgm: 'dark_archive', effect: null, location: '圣玛丽 · 副楼走廊', transition: true, cast: ['shao_yang'] }],
+      ['带着邵杨走出房间', { bg: 'wardHall', bgm: 'dark_archive', effect: null, location: '圣玛丽 · 副楼走廊', transition: true, cast: ['shao_yang'] }],
       ['“约书亚，约书亚？”', { bg: 'hospital_consultation', bgm: 'gymnopedie_no1', location: '圣玛丽 · 咨询室黄昏', transition: true, cast: ['joshua', 'annie'] }],
       ['“这里这里，密大的调查员。”', { bg: 'library', bgm: 'noir_investigation', location: '哈佛大学 · 死灵书修复室', transition: true, cast: ['charlie', 'grace'] }],
       ['“格蕾，你怎么想？”', { bg: 'campus', bgm: 'cafe_autumn', location: '哈佛 · 午后校园', transition: true, cast: ['charlie', 'grace'] }],
@@ -203,7 +203,7 @@ window.STORY_CHAPTERS_VOL6 = [
       ['—芝加哥某西班牙餐厅，男洗手间—', { bg: 'archive', bgm: 'tense_horror', location: '西班牙餐厅 · 男洗手间', transition: true, cast: [] }],
       ['—芝加哥某西班牙餐厅，二楼—', { bg: 'garden_cafe', bgm: 'jazz_speakeasy', location: '芝加哥 · 西班牙餐厅二楼', transition: true, cast: ['aurora'] }],
       ['“别发呆，风紧扯呼！”', { bgm: 'clash_defiant', sfx: 'glass', effect: 'shake' }],
-      ['—芝加哥，某小巷—', { bg: 'tunnel', bgm: 'danse_macabre', effect: null, location: '芝加哥 · 夜色小巷', transition: true, cast: ['aurora'] }],
+      ['—芝加哥，某小巷—', { bg: 'southAlley', bgm: 'danse_macabre', effect: null, location: '芝加哥 · 夜色小巷', transition: true, cast: ['aurora'] }],
       ['—芝加哥，某星种邵借来的车上—', { bg: 'car', bgm: 'gymnopedie_no1', location: '芝加哥 · 借来的轿车', transition: true, cast: ['aurora'] }],
       ['—阿斯平沃尔律所附近，查理的车上—', { bg: 'car', bgm: 'noir_investigation', location: '律所外 · 查理的车内', transition: true, cast: ['charlie', 'grace'] }],
       ['—密斯卡托尼克大学，威廉.阿蒙森.戴尔的办公室—', { bg: 'geology', bgm: 'threshold', location: '密大 · 戴尔办公室', transition: true, cast: ['dyer'] }],

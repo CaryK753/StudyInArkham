@@ -12,8 +12,8 @@ import {
   block, cluster, drum, orb, house, colonialHouse, townStorefront, tenementBlock, gothicChurch,
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
-} from './models.js?v=20270101w';
-import { ARKHAM_WORLD } from './world-blueprint.js?v=20270101w';
+} from './models.js?v=20270101z';
+import { ARKHAM_WORLD } from './world-blueprint.js?v=20270102d';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
 
@@ -2972,11 +2972,82 @@ function buildJianghaiAlt() {
   return g;
 }
 
+// 7) 5.break 未知 · 悬浮虚空中的桌游店密室剖面（无大地底座，直浮星空虚空）
+function buildBoardGameShop() {
+  const g = new T.Group();
+  const rand = mulberry32(5090);
+
+  // 悬浮木质底盘（无 slab 草地/地图底座，四周留空融入虚空）
+  drum(g, 0, -0.18, 0, 8.2, 8.6, 0.36, 0x261d17, 16);
+  addGlowRing(g, 0, -0.34, 0, 8.65, 0.08, brass, 0x6e4b1c, 0.72);
+  addGlowRing(g, 0, -0.42, 0, 10.6, 0.04, 0x86a8cc, 0x284068, 0.35);
+
+  // 开放式木质圆弧/方形包间剖面（背墙 + 左右侧墙，无天花板、无朝向读者的 +z 正面墙）
+  block(g, 0, 0.12, 0, 11.4, 0.24, 9.2, 0x4b3425);
+  block(g, 0, 2.05, -4.4, 11.4, 3.8, 0.36, 0x24302c); // 墨绿墙纸背墙
+  block(g, -5.52, 2.05, 0, 0.36, 3.8, 9.0, 0x202b28); // 左侧墙
+  block(g,  5.52, 2.05, 0, 0.36, 3.8, 9.0, 0x202b28); // 右侧墙
+  // 护墙板与暖黄铜腰线
+  block(g, 0, 0.65, -4.18, 11.0, 0.85, 0.1, 0x3b261b);
+  block(g, 0, 1.10, -4.16, 11.0, 0.08, 0.12, brass);
+
+  // 后墙两侧 TRPG 跑团书架（彩色规则书与桌游盒）
+  const boxCols = [0x9e3b35, 0x2e646e, 0xd8a64e, 0x5c3e68, 0x3e6e4a, 0xc87442];
+  for (const sx of [-3.4, 3.4]) {
+    block(g, sx, 1.95, -3.9, 2.8, 3.2, 0.65, 0x3a251a);
+    for (const sy of [1.1, 1.9, 2.7]) {
+      for (let k = -2; k <= 2; k++) {
+        block(g, sx + k * 0.46, sy, -3.72, 0.38, 0.56, 0.48, boxCols[(Math.abs(k) + Math.floor(sy * 3)) % boxCols.length]);
+      }
+    }
+  }
+  // 背墙居中挂钟与微光壁灯
+  drum(g, 0, 2.85, -4.16, 0.52, 0.52, 0.12, 0xf2ead6, 16).rotation.x = Math.PI / 2;
+  addEmissiveOrb(g, -1.65, 2.75, -4.05, 0.18, 0xffd282, 0xd98428, 1.25);
+  addEmissiveOrb(g,  1.65, 2.75, -4.05, 0.18, 0xffd282, 0xd98428, 1.25);
+
+  // 居中大圆桌（深胡桃木 + 墨绿绒面 + 烛光 + 人物卡纸 + 发光二十面骰 d20）
+  drum(g, 0, 0.56, -0.2, 0.46, 0.62, 0.72, 0x362318, 10);
+  drum(g, 0, 0.96, -0.2, 2.35, 2.42, 0.16, 0x5c3c28, 24);
+  drum(g, 0, 1.05, -0.2, 1.98, 1.98, 0.04, 0x204b3e, 24);
+  // 四支暖光烛火
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.4;
+    const cx = Math.cos(a) * 1.15, cz = -0.2 + Math.sin(a) * 1.15;
+    drum(g, cx, 1.18, cz, 0.07, 0.065, 0.22, 0xf2ead8, 8);
+    addEmissiveOrb(g, cx, 1.34, cz, 0.08, 0xffc662, 0xe87820, 1.4);
+  }
+  // 居中 KP 骰盘与发光 d20 + 角色卡
+  block(g, 0, 1.09, -0.2, 0.85, 0.06, 0.85, 0x4b2a22);
+  addEmissiveOrb(g, 0, 1.22, -0.2, 0.18, 0xffe49c, 0xd89632, 1.15);
+  for (const [px, pz, rot] of [[-1.25, 0.85, 0.3], [1.25, 0.85, -0.3], [0, -1.65, 0]]) {
+    block(g, px, 1.08, pz, 0.56, 0.03, 0.72, chalk).rotation.y = rot;
+  }
+  // KP 高背扶手椅（北侧居中）+ 三张圆凳
+  block(g, 0, 0.58, -2.95, 0.96, 0.68, 0.92, 0x5c2428);
+  block(g, 0, 1.35, -3.32, 0.96, 1.18, 0.2, 0x4a1d20);
+  for (const [sx, sz] of [[-2.9, 0.2], [2.9, 0.2], [0, 2.5]]) {
+    drum(g, sx, 0.52, sz, 0.34, 0.38, 0.56, 0x4b3124, 12);
+  }
+
+  // 虚空中零星漂浮的微光星尘
+  for (let i = 0; i < 26; i++) {
+    const a = rand() * Math.PI * 2;
+    const r = 9.5 + rand() * 8.5;
+    addEmissiveOrb(g, Math.cos(a) * r, -1.5 + rand() * 6.5, Math.sin(a) * r * 0.75, 0.08 + rand() * 0.1, i % 2 === 0 ? 0xffe2a8 : 0x9ec8f0, 0xc89844, 1.0);
+  }
+  const tableGlow = new T.PointLight(0xffcb82, 3.8, 26);
+  tableGlow.position.set(0, 3.8, 1.2);
+  g.add(tableGlow);
+  return g;
+}
+
 export function buildRegionMap(regionId) {
   if (regionId === 'depths') return buildDepths();
   if (regionId === 'jianghai') return buildJianghai();
   if (regionId === 'jianghaiSchool') return buildJianghaiSchool();
   if (regionId === 'jianghaiAlt') return buildJianghaiAlt();
+  if (regionId === 'boardGameShop') return buildBoardGameShop();
   if (regionId === 'shallowDream') return buildShallowDream();
   if (regionId === 'dreamlands') return buildDreamlands();
   if (regionId === 'chicago') return buildChicago();

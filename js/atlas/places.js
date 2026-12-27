@@ -3,7 +3,7 @@ import { connectRooms } from './district-rooms.js?v=20261227o';
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270101w';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270102d';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -55,6 +55,8 @@ export const STOP_ANCHORS = {
   jianghaiStreet:   { region: 'jianghai', cx: 22,  cz: -12.5, dist: 25.0, lighting: 'winter_night',      weather: 'snow',   interior: false },
   jianghaiGallery:  { region: 'jianghai', cx: 12,  cz: 20.2,  dist: 27.5, lighting: 'rainy_night',       weather: 'rain',   interior: false },
   jianghaiHospital: { region: 'jianghai', cx: -22, cz: 19.2,  dist: 26.5, lighting: 'starry_night',      weather: 'none',   interior: false },
+  jianghaiRooftop:  { region: 'jianghai', cx: -22, cz: 14.5,  dist: 22.5, fy: 6.8, floorY: 6.32, pitch: 0.46, lighting: 'starry_night', weather: 'none', interior: false },
+  boardGameShop:    { region: 'boardGameShop', cx: 0, cz: 0,  dist: 19.5, fy: 1.4, floorY: 0.24, pitch: 0.56, lighting: 'indoor_warm',  weather: 'none', interior: false },
   galleryHall:      { region: 'jianghai', cx: 12,  cz: 15,   dist: 13.5, lighting: 'indoor_dim',        weather: 'none',   interior: true  },
 
   winterCampus:     ark('gate',         { lighting: 'winter_dusk',  weather: 'snow', dist: 19.0 }),
@@ -542,7 +544,7 @@ export const thirdVolume = {
       summary: '住院两周后的江海医院晴夜天台，李华的复盘与精神分析让邵杨在深夜群星下重拾调查员前行的决意。',
       stops: [
         { key: 'jianghaiHospital', label: '江海医院 · 病房', lighting: 'winter_day', weather: 'snow', cast: [[scholar, -0.9, 2.0], ['李华', 1.0, 2.2]] },
-        { key: 'jianghaiHospital', label: '江海医院 · 天台', lighting: 'starry_night', weather: 'none', cast: [[scholar, -0.9, 2.0], ['李华', 1.0, 2.2]] },
+        { key: 'jianghaiRooftop', label: '江海医院 · 天台', lighting: 'starry_night', weather: 'none', cast: [[scholar, -0.8, 0.8], ['李华', 1.1, 0.8]] },
       ],
     },
   ],
@@ -871,7 +873,7 @@ const fifthVolume = {
     {
       id: '5.break', title: '休幕 · 第二幕前夜', date: '████.██.██',
       summary: '嬉笑与复盘声里，KP 轻咳一声：“各位都到齐了，战役《我在阿卡姆读大学》的第二幕，即将拉开……”',
-      stops: [{ key: 'home', label: '江海 · 桌游店', cast: [[scholar, -1.2, 0.7], ['李华', 0.0, 0.7], ['林娴', 1.2, 0.7]] }],
+      stops: [{ key: 'boardGameShop', label: '未知', cast: [[scholar, -2.1, 1.4], ['李华', 0.0, 3.0], ['林娴', 2.1, 1.4]] }],
     },
   ],
 };
@@ -888,56 +890,56 @@ export const sixthVolume = {
       stops: [
         { key: 'square', label: '密斯卡托尼克大学 · 校园', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
         { key: 'office', label: '地质学系 · 办公室', cast: [[scholar, -0.7, 0.4], [mentor, 0.8, 0.3]] },
-        { key: 'room', label: '密大 · 男生宿舍', cast: [[friend, -0.6, 0.5]] },
+        { key: 'room', label: '密大 · 男生宿舍', cast: [[scholar, -0.5, 0.5, 'cat'], [friend, 1.1, 0.5]] },
       ],
     },
     {
       id: '6.2', title: '变成猫了', date: '2026.09',
       summary: '顶开盥洗室门、在哈尔西广场狂奔，却在记忆的裂隙里跌回江海中学的高二教室。',
       stops: [
-        { key: 'room', label: '密大 · 男生宿舍', cast: [[scholar, -0.6, 0.5]] },
-        { key: 'square', label: '哈尔西广场 · 草坪', cast: [[scholar, -0.8, 2.0]] },
+        { key: 'room', label: '密大 · 男生宿舍', cast: [[scholar, -0.5, 0.5, 'cat']] },
+        { key: 'square', label: '哈尔西广场 · 草坪', cast: [[scholar, -0.8, 2.0, 'cat'], [friend, 0.7, 2.0], [grace, 1.8, 1.9]] },
       ],
     },
     {
       id: '6.3', title: '心城与记忆教室', date: '████.██.██',
       summary: '虚空中逐阶浮现的大理石石板，乌撒小黑猫依偎脚边，记忆中的粉笔黑板悄然重现。',
       stops: [
-        { key: 'dreamSteps', label: '浅梦 · 虚空台阶', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', cast: [[scholar, -0.6, -2.5]] },
+        { key: 'dreamSteps', label: '浅梦 · 虚空台阶', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.4, 2.1, 'blackCat']] },
+        { key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', cast: [[scholar, -0.6, -2.5], ['乌撒黑猫', 0.6, -2.2, 'blackCat']] },
       ],
     },
     {
       id: '6.4', title: '十三人仪式', date: '████.██.██',
       summary: '闪烁灯管下的旧教室与十二名黑袍人，邵杨踏入队列，迎接未知的十三人仪式。',
-      stops: [{ key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', cast: [[scholar, -0.6, -2.5]] }],
+      stops: [{ key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', cast: [[scholar, -0.6, -2.5], ['乌撒黑猫', 0.6, -2.2, 'blackCat']] }],
     },
     {
       id: '6.5', title: '误入奥拉索尔', date: '████.██.██',
       summary: '幽暗湿热的洞穴尽头并非火焰洞穴，而是风雪覆盖的洛玛人之城——奥拉索尔。',
       stops: [
-        { key: 'tunnel', label: '幻梦境 · 通道尽头', cast: [[scholar, -0.6, 0.5]] },
-        { key: 'olathoeWreck', label: '奥拉索尔 · 白色废墟', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8]] },
+        { key: 'tunnel', label: '幻梦境 · 通道尽头', cast: [[scholar, -0.6, 0.5], ['乌撒黑猫', 0.4, 0.7, 'blackCat']] },
+        { key: 'olathoeWreck', label: '奥拉索尔 · 白色废墟', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.6, 2.1, 'blackCat']] },
       ],
     },
     {
       id: '6.6', title: '避风神庙', date: '████.██.██',
       summary: '指尖第一次燃起的橘色火焰，避风白色神庙中的活火焰，以及与乌撒黑猫的拌嘴取暖。',
-      stops: [{ key: 'olathoeTemple', label: '奥拉索尔 · 白色神庙', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -1.6, 1.4]] }],
+      stops: [{ key: 'olathoeTemple', label: '奥拉索尔 · 白色神庙', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -1.6, 1.4], ['乌撒黑猫', 1.4, 1.4, 'blackCat']] }],
     },
     {
       id: '6.7', title: '雪原黑帆商船', date: '████.██.██',
       summary: '白色废墟广场上坠落着因伽诺克的黑帆桨帆船，阴影中隐藏着沉眠的夏塔克鸟与巨蛋。',
       stops: [
-        { key: 'olathoeWreck', label: '奥拉索尔 · 商船残骸', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.7, 3.8]] },
-        { key: 'galleyCabin', label: '因伽诺克商船 · 客舱与厨房', lighting: 'indoor_warm', cast: [[scholar, 0.2, 0.8]] },
+        { key: 'olathoeWreck', label: '奥拉索尔 · 商船残骸', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.7, 3.8], ['乌撒黑猫', 0.6, 4.1, 'blackCat']] },
+        { key: 'galleyCabin', label: '因伽诺克商船 · 客舱与厨房', lighting: 'indoor_warm', cast: [[scholar, 0.2, 0.8], ['乌撒黑猫', -1.2, 1.1, 'blackCat']] },
       ],
     },
     {
       id: '6.8', title: '月亮果与往事', date: '████.██.██',
       summary: '商船厨房里的月亮果与黄金螺旋床柱的客舱，梦境与往事的边界逐渐松动。',
       stops: [
-        { key: 'galleyCabin', label: '因伽诺克商船 · 客舱与厨房', cast: [[scholar, 0.2, 0.8]] },
+        { key: 'galleyCabin', label: '因伽诺克商船 · 客舱与厨房', cast: [[scholar, 0.2, 0.8], ['乌撒黑猫', -1.2, 1.1, 'blackCat']] },
         { key: 'jhSchool', label: '江海中学 · 校园', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
       ],
     },
@@ -945,8 +947,8 @@ export const sixthVolume = {
       id: '6.9', title: '飞越奥拉索尔', date: '████.██.██',
       summary: '装上鞍具的幼年夏塔克鸟夜航遭夜魇追逐，冲入玄武岩海洞后切回现世——阿米蒂奇闯入戴尔办公室，哈佛死灵书失窃。',
       stops: [
-        { key: 'dreamSky', label: '幻梦境 · 高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'basaltAbyss', label: '西部海面 · 玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
+        { key: 'dreamSky', label: '幻梦境 · 高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.4, 2.0, 'blackCat']] },
+        { key: 'basaltAbyss', label: '西部海面 · 玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.5, 2.0, 'blackCat']] },
         { key: 'office', label: '地质学系 · 办公室', cast: [[mentor, -0.7, 0.4], [friend, 0.6, 0.3], [grace, 1.4, 0.3]] },
       ],
     },
@@ -1000,7 +1002,7 @@ export const sixthVolume = {
       stops: [
         { key: 'ward', label: '圣玛丽 · 副楼空病房', cast: [[scholar, -0.6, 0.4]] },
         { key: 'library', label: '奥恩图书馆 · 古籍区', cast: [[scholar, -0.6, 0.5]] },
-        { key: 'ryStation', label: '阿卡姆 · 火车站', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
+        { key: 'ryStation', label: '阿卡姆 · 火车站', lighting: 'dusk', season: 'autumn', weather: 'none', floorY: 0.43, cast: [[scholar, -0.6, 1.6], ['乌撒黑猫', 0.5, 1.6, 'blackCat']] },
       ],
     },
     {

@@ -115,6 +115,26 @@ class VoiceManager {
     }
   }
 
+  setVolume(val) {
+    const next = Math.max(0, Math.min(1, Number(val)));
+    if (!Number.isFinite(next)) return this.config.volume;
+    this.saveConfig({ volume: next });
+    if (this.currentAudio) this.currentAudio.volume = next;
+    return next;
+  }
+
+  toggleEnabled() {
+    if (this.config.mode === 'off') {
+      const restore = this.lastActiveMode && this.lastActiveMode !== 'off' ? this.lastActiveMode : 'bound';
+      this.saveConfig({ mode: restore });
+      return true;
+    }
+    this.lastActiveMode = this.config.mode;
+    this.stop();
+    this.saveConfig({ mode: 'off' });
+    return false;
+  }
+
   openDB() {
     return new Promise((resolve) => {
       if (!window.indexedDB) {

@@ -512,7 +512,10 @@ class VNEngine {
     });
 
     document.getElementById('btn-backlog').addEventListener('click', () => this.openBacklog());
-    document.getElementById('btn-settings').addEventListener('click', () => this.openModal('modal-settings'));
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      this.syncSettingsUI?.();
+      this.openModal('modal-settings');
+    });
 
     // 设置弹窗内的全部设置与工具项
     document.getElementById('btn-bgm').addEventListener('click', (e) => {
@@ -523,10 +526,58 @@ class VNEngine {
       e.currentTarget.classList.toggle('active', !muted);
     });
 
-    document.getElementById('bgm-volume').addEventListener('input', (e) => {
+    const bgmSlider = document.getElementById('bgm-volume');
+    const bgmVal = document.getElementById('bgm-volume-val');
+    const onBgmInput = (e) => {
       this.audio.unlock();
-      this.audio.setVolume(e.target.value);
+      const v = this.audio.setVolume(e.target.value);
+      if (bgmVal) bgmVal.textContent = `${Math.round(v * 100)}%`;
+    };
+    bgmSlider?.addEventListener('input', onBgmInput);
+    bgmSlider?.addEventListener('change', onBgmInput);
+
+    const voiceBtn = document.getElementById('btn-voice-toggle');
+    const voiceSlider = document.getElementById('voice-volume');
+    const voiceVal = document.getElementById('voice-volume-val');
+    voiceBtn?.addEventListener('click', (e) => {
+      const enabled = this.voice.toggleEnabled();
+      e.currentTarget.textContent = enabled ? '配音：开' : '配音：关';
+      e.currentTarget.classList.toggle('active', enabled);
+      e.currentTarget.setAttribute('aria-pressed', String(enabled));
     });
+    const onVoiceInput = (e) => {
+      const v = this.voice.setVolume(e.target.value);
+      if (voiceVal) voiceVal.textContent = `${Math.round(v * 100)}%`;
+    };
+    voiceSlider?.addEventListener('input', onVoiceInput);
+    voiceSlider?.addEventListener('change', onVoiceInput);
+
+    this.syncSettingsUI = () => {
+      const btnBgm = document.getElementById('btn-bgm');
+      if (btnBgm) {
+        const on = !this.audio.muted;
+        btnBgm.textContent = on ? '配乐：开' : '配乐：关';
+        btnBgm.classList.toggle('active', on);
+        btnBgm.setAttribute('aria-pressed', String(on));
+      }
+      if (bgmSlider) bgmSlider.value = String(this.audio.volume);
+      if (bgmVal) bgmVal.textContent = `${Math.round(this.audio.volume * 100)}%`;
+      if (voiceBtn) {
+        const on = this.voice.config.mode !== 'off';
+        voiceBtn.textContent = on ? '配音：开' : '配音：关';
+        voiceBtn.classList.toggle('active', on);
+        voiceBtn.setAttribute('aria-pressed', String(on));
+      }
+      const vVol = Number(this.voice.config.volume ?? 0.9);
+      if (voiceSlider) voiceSlider.value = String(vVol);
+      if (voiceVal) voiceVal.textContent = `${Math.round(vVol * 100)}%`;
+      const btnHide = document.getElementById('btn-hide-ui');
+      if (btnHide) {
+        const hidden = this.$dialogueShell.classList.contains('hidden');
+        btnHide.textContent = hidden ? '显示对话框' : '隐去对话框';
+      }
+    };
+    this.syncSettingsUI();
 
     document.getElementById('btn-sfx').addEventListener('click', (e) => {
       this.audio.unlock();
@@ -559,9 +610,10 @@ class VNEngine {
     document.getElementById('btn-inspector').addEventListener('click', () => this.openModal('modal-inspector'));
     document.getElementById('btn-voice').addEventListener('click', () => this.openVoiceModal());
     document.getElementById('btn-save').addEventListener('click', () => openArchive(this, true));
-    document.getElementById('btn-hide-ui').addEventListener('click', () => {
+    document.getElementById('btn-hide-ui').addEventListener('click', (e) => {
+      const hidden = this.$dialogueShell.classList.toggle('hidden');
+      e.currentTarget.textContent = hidden ? '显示对话框' : '隐去对话框';
       this.closeAllModals();
-      this.$dialogueShell.classList.add('hidden');
     });
 
     document.getElementById('btn-home').addEventListener('click', () => {

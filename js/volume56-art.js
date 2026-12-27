@@ -110,6 +110,9 @@ window.expandedArtForm=(id,key,n)=>{
     if(key==='6.8') return n>=2601 && n<10488 ? 'memory_shirt' : 'dream_robe';
     if(key==='6.9' && n<8712) return 'dream_flight';
     if(key==='6.9' && n>=10056) return 'memory_shirt';
+    if(key==='6.10' && n>=1400 && n<2800) return 'seed_repair';
+    if(key==='6.11' && n<2200) return 'seed_repair';
+    if(['6.13','6.interlude104'].includes(key)) return 'seed_repair';
   }
   if(id==='joshua' && key==='6.12' && n<3347) return 'cassock';
   return vol56PriorForm?.(id,key,n);
@@ -132,13 +135,24 @@ window.expandedArtPage=page=>{
     if(text.includes('夏塔克鸟打了个鼻息')) page.feature='shantak';
     if(n===267) page.thought=true;
     if(text.includes('镶刻在黑檀木上的')) show('prop','inganokEmblem');
-    if(n>=3600 && n<8712) {page.bg='dream';page.location='幻梦境 · 夜航';}
+    if(n>=3600 && n<8712) {page.bg='dreamlands_moon';page.location='幻梦境 · 残月夜航';}
+    if(text.includes('他们那儿的死灵书被盗走了')) show('prop','necronomicon');
     if(n>=8712) {page.bg='geology';page.location='现世 · 戴尔教授的办公室';}
   }
+  if(key==='6.3' && text.includes('走到第三十五阶时')) {page.bg='dreamlands_moon';page.location='浅梦 · 残月石阶';}
+  if(key==='6.12') {
+    if(text.includes('带着邵杨走出房间')) {page.bg='wardHall';page.location='圣玛丽 · 副楼走廊';}
+    if(text.includes('奥萝拉.阿斯平沃尔交还的死灵书就放在那里')) show('prop','necronomicon');
+  }
+  if(key==='6.13' && text.includes('一边阿斯平沃尔小姐的手里出现了死灵书')) show('prop','necronomicon');
+  if(key==='6.interlude104' && text.includes('—芝加哥，某小巷—')) {page.bg='southAlley';page.location='芝加哥 · 夜色小巷';}
+  if(key==='6.14' && text.includes('他的余光扫到了一本厚厚的书——《怪物之锤》')) show('prop','bestiary');
+  if(key==='6.16.alt' && text.includes('拿起旧印戴上')) show('prop','elderSign');
   // 6.11 / 6.13 电话通讯段标记 remote，确保走头像与远程失真混响
   if(key==='6.11' && n>=882 && n<=1741 && page.speaker==='star_seed') page.remote=true;
   if(key==='6.11' && n>=6795 && n<=8290 && page.speaker==='gu_xuanhan') page.remote=true;
   if(key==='6.13' && n<=370 && page.speaker==='charlie') page.remote=true;
+  if(key==='6.10' && n===368) page.speaker='star_seed';
   if(key==='6.10' && text.includes('蓝墨水一般的液体')) show('prop','primalWater');
 };
 const vol56PriorBlocking=window.expandedArtBlocking;
@@ -154,6 +168,9 @@ window.expandedArtBlocking=pages=>{
     }
     if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker)) {
       p.actors=[{id:p.speaker,form:window.expandedArtForm(p.speaker,p.chapterId,p.offset)||'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
+    }
+    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && p.speaker==='star_seed' && ['6.10','6.13','6.interlude104'].includes(p.chapterId)) {
+      p.actors=[{id:'shao_yang',form:'seed_repair',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
   }
   return pages;

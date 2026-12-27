@@ -1,13 +1,13 @@
-import { storyPawn, settlePawn } from './pawn-states.js?v=20261227w';
+import { storyPawn, settlePawn } from './pawn-states.js?v=20270102a';
 import { districtSlot } from './district-rooms.js?v=20261227o';
 import { roomSlot } from './open-rooms.js?v=20261227o';
 /**
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270101y';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270101w';
-import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270101w';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270102d';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270102d';
+import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270101z';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
@@ -911,6 +911,11 @@ class VolumeAtlas {
       this.targetYaw = 0.06;
       this.targetPitch = 0.76;
       this.targetDist = 62;
+    } else if (this.currentRegion === 'boardGameShop') {
+      this.targetFocus.set(0, 1.2, 0);
+      this.targetYaw = 0.06;
+      this.targetPitch = 0.56;
+      this.targetDist = 22;
     } else if (['jianghaiUni', 'wreck', 'quail'].includes(this.currentRegion)) {
       this.targetFocus.set(0, 0.8, 0);
       this.targetYaw = 0.06;
@@ -1050,7 +1055,7 @@ class VolumeAtlas {
       stop.cast.forEach(([name, dx, dz, state = 'standing']) => {
         const [x,z,height,pose] = anchor.openRoom
           ? anchor.layout ? districtSlot(anchor.layout,dx,dz,state) : roomSlot(dx,dz,state)
-          : [dx,dz,anchor.floorY ?? 0,state];
+          : [dx,dz,stop.floorY ?? anchor.floorY ?? 0,state];
         const pawn = storyPawn(this.pawnGroup,name,baseX+x,baseZ+z,pawnScale,pose);
         pawn.name = name;
         pawn.userData.pose = pose;
