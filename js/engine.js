@@ -464,7 +464,15 @@ class VNEngine {
       }
     });
 
-    // 右上角 5 个图标按钮：暂停 / 自动 / 回顾 / 设置 / 退出
+    // 右上角控制按钮：上一句 / 暂停 / 下一句 / 自动 / 回顾 / 设置 / 退出
+    document.getElementById('btn-prev')?.addEventListener('click', () => {
+      this.audio.unlock();
+      this.stepBack();
+    });
+    document.getElementById('btn-next')?.addEventListener('click', () => {
+      this.audio.unlock();
+      this.advance();
+    });
     document.getElementById('btn-pause').addEventListener('click', () => {
       this.setPaused(!this.paused);
     });
@@ -809,7 +817,10 @@ class VNEngine {
       }
     });
     await Promise.all(workers);
-    const summary = { total, loaded, failed, failedUrls };
+    // 章节开场同步加载本章已绑定/已缓存的「对话」预生成语音资源
+    const chapterNodes = this.script.filter((n) => n && n.chapterId === chapterId && !n.chapterEnd && !n.volumeEnd);
+    const voiceStats = await this.voice.preloadChapter?.(chapterId, chapterNodes);
+    const summary = { total, loaded, failed, failedUrls, voice: voiceStats || { total: 0, loaded: 0 } };
     if (failed === 0) this.preloadedChapters.set(chapterId, summary);
     else console.warn(`[Preload] ${chapterId}: ${failed}/${total} asset(s) failed`, failedUrls);
     return summary;
@@ -1033,7 +1044,7 @@ class VNEngine {
     }
     this.startTypewriter(dialogueText(node));
     if (!restoring && node.sfx) this.audio.playSFX(node.sfx);
-    this.voiceDone = this.voice.speak(dialogueText(node), node.speaker);
+    this.voiceDone = this.voice.speakNode ? this.voice.speakNode(node) : Promise.resolve();
   }
 
   presentNode(idx, restoring, options = {}) {
@@ -1507,29 +1518,141 @@ class VNEngine {
   openVoiceModal() {
     const cfg = this.voice.config;
     document.getElementById('voice-mode').value = cfg.mode;
+    document.getElementById('voice-lang-policy').value = cfg.languagePolicy || 'native';
+    document.getElementById('voice-emotion-aware').checked = cfg.emotionAware !== false;
+    document.getElementById('voice-fallback-webspeech').checked = !!cfg.fallbackWebSpeech;
+
     document.getElementById('eleven-api-key').value = cfg.elevenApiKey || '';
-    document.getElementById('eleven-model').value = cfg.elevenModelId || 'eleven_multilingual_v2';
+    document.getElementById('eleven-model').value = cfg.elevenModelId || 'eleven_v4';
+    document.getElementById('eleven-format').value = cfg.elevenOutputFormat || 'mp3_44100_128';
+    document.getElementById('eleven-speed').value = cfg.elevenSpeed ?? 1.0;
     document.getElementById('eleven-stability').value = cfg.elevenStability ?? 0.48;
     document.getElementById('eleven-similarity').value = cfg.elevenSimilarity ?? 0.78;
-    document.getElementById('custom-endpoint').value = cfg.customEndpoint || '';
+    document.getElementById('eleven-style').value = cfg.elevenStyle ?? 0.22;
+    document.getElementById('eleven-speaker-boost').checked = cfg.elevenSpeakerBoost !== false;
+
+    document.getElementById('custom-endpoint').value = cfg.customEndpoint || 'https://api.openai.com/v1/audio/speech';
     document.getElementById('custom-key').value = cfg.customApiKey || '';
-    document.getElementById('custom-model').value = cfg.customModel || 'tts-1';
-    document.getElementById('narrator-enabled').checked = !!cfg.narratorEnabled;
+    document.getElementById('custom-model').value = cfg.customModel || 'gpt-4o-mini-tts';
+    document.getElementById('custom-format').value = cfg.customResponseFormat || 'mp3';
+    document.getElementById('custom-speed').value = cfg.customSpeed ?? 1.0;
+    document.getElementById('custom-instructions').value = cfg.customInstructions || '';
+
+    // 填充可预生成章节下拉框（仅列出已开放章节）
+    const chSelect = document.getElementById('voice-pregen-chapter');
+    const statusEl = document.getElementById('voice-pregen-status');
+    const barEl = document.getElementById('voice-pregen-bar');
+    const btnPregen = document.getElementById('btn-pregen-chapter');
+    const btnCancel = document.getElementById('btn-pregen-cancel');
+    const btnExport = document.getElementById('btn-export-voice-manifest');
+    const btnClear = document.getElementById('btn-clear-chapter-voice');
+
+    const chList = [];
+    const seen = new Set();
+    for (const n of this.script) {
+      if (n?.chapterId && !n.chapterEnd && !n.volumeEnd && !seen.has(n.chapterId)) {
+        seen.add(n.chapterId);
+        chList.push({ id: n.chapterId, name: n.chapterName || n.chapterId });
+      }
+    }
+    chSelect.innerHTML = chList.map((c) => `<option value="${c.id}">${c.id} · ${c.name}</option>`).join('');
+    if (this.currentNode?.chapterId && seen.has(this.currentNode.chapterId)) {
+      chSelect.value = this.currentNode.chapterId;
+    }
+
+    const getChapterNodes = (chId) => this.script.filter((n) => n && n.chapterId === chId && !n.chapterEnd && !n.volumeEnd);
+    const refreshStats = async () => {
+      const chId = chSelect.value;
+      if (!chId) return;
+      const st = await this.voice.getChapterCacheStats(chId, getChapterNodes(chId));
+      const mb = (st.totalBytes / 1048576).toFixed(2);
+      const pct = st.total ? Math.round((st.cached / st.total) * 100) : 0;
+      statusEl.textContent = `${chId}：共 ${st.total} 句对话，已绑定/缓存 ${st.cached} 句（${pct}%，本地约 ${mb} MB）。`;
+      barEl.style.width = `${pct}%`;
+    };
+    chSelect.onchange = () => { this.saveVoiceFromForm(); refreshStats(); };
+    refreshStats();
+
+    btnPregen.onclick = async () => {
+      this.saveVoiceFromForm();
+      const chId = chSelect.value;
+      btnPregen.disabled = true;
+      btnCancel.hidden = false;
+      try {
+        const res = await this.voice.pregenerateChapter(chId, getChapterNodes(chId), (p) => {
+          const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
+          barEl.style.width = `${pct}%`;
+          const errHint = p.lastError ? ` · 最近错误：${p.lastError}` : '';
+          statusEl.textContent = `预生成中 ${p.done}/${p.total}（新增 ${p.generated} · 跳过 ${p.skipped} · 失败 ${p.failed}）${errHint}`;
+        });
+        statusEl.textContent = res.cancelled
+          ? `已取消预生成：新增 ${res.generated}，跳过 ${res.skipped}，失败 ${res.failed}。`
+          : `完成！新增 ${res.generated}，已存在跳过 ${res.skipped}，失败 ${res.failed}。`;
+      } catch (err) {
+        statusEl.textContent = `预生成失败：${err.message || err}`;
+      } finally {
+        btnPregen.disabled = false;
+        btnCancel.hidden = true;
+      }
+    };
+
+    btnCancel.onclick = () => this.voice.cancelBatch();
+
+    btnExport.onclick = async () => {
+      this.saveVoiceFromForm();
+      const chId = chSelect.value;
+      const manifest = await this.voice.exportChapterManifest(chId, getChapterNodes(chId));
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `voice-manifest-${chId}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    };
+
+    btnClear.onclick = async () => {
+      const chId = chSelect.value;
+      const count = await this.voice.clearChapterCache(chId);
+      statusEl.textContent = `已清空 ${chId} 本地缓存（${count} 条）。`;
+      refreshStats();
+    };
 
     const grid = document.getElementById('voice-char-grid');
     grid.innerHTML = '';
-    Object.values(window.CHARACTERS).forEach((ch) => {
+    const nonHuman = window.VOICE_CAST?.nonHumanSfx || {};
+    const speakerEntries = [];
+    const seenIds = new Set();
+    Object.values(window.CHARACTERS || {}).forEach((ch) => {
+      if (!ch?.id || seenIds.has(ch.id) || nonHuman[ch.id]) return;
+      seenIds.add(ch.id);
+      speakerEntries.push({ id: ch.id, name: ch.name, color: ch.color, role: ch.role || '' });
+    });
+    Object.entries(window.DIALOGUE_PORTRAITS || {}).forEach(([id, pt]) => {
+      if (!id || seenIds.has(id) || nonHuman[id] || id === 'unassigned') return;
+      seenIds.add(id);
+      speakerEntries.push({ id, name: pt?.name || id, color: pt?.color || '#8b7a62', role: '头像角色' });
+    });
+    speakerEntries.forEach((ch) => {
+      const boundId = cfg.voiceMap[ch.id] || window.VOICE_CAST?.defaultVoices?.[ch.id] || '';
+      const langTend = window.VOICE_CAST?.characterLang?.[ch.id] || 'contextual';
+      const langTag = langTend === 'zh' ? 'ZH' : langTend === 'en' ? 'EN' : 'NATIVE';
+      const zhAlt = window.VOICE_CAST?.sharedZhAlternatives?.[ch.id];
       const card = document.createElement('div');
       card.className = 'voice-char-card';
       card.innerHTML = `
-        <div style="font-weight:650;color:var(--oxide);margin-bottom:4px;">${ch.name}</div>
-        <input class="field-input" data-voice-char="${ch.id}" placeholder="ElevenLabs / TTS Voice ID" value="${cfg.voiceMap[ch.id] || ''}">
-        <div class="field-hint">${ch.voice.hint}</div>
-        <button class="inspector-chip" style="margin-top:6px;" data-test-char="${ch.id}">▶ 试听台词</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-weight:650;color:var(--oxide);">${ch.name}</span>
+          <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(139,61,38,0.12);color:var(--oxide);">${langTag}</span>
+        </div>
+        <input class="field-input" data-voice-char="${ch.id}" placeholder="ElevenLabs / OpenAI Voice ID" value="${boundId}">
+        <div class="field-hint">${ch.voice?.hint || ''}${zhAlt ? `<br>中文共享备选：<code>${zhAlt.id}</code>（${zhAlt.name}）` : ''}</div>
+        <button class="inspector-chip" style="margin-top:6px;" data-test-char="${ch.id}">▶ 单次试听</button>
       `;
       card.querySelector('[data-test-char]').addEventListener('click', () => {
         this.saveVoiceFromForm();
-        this.voice.speak(`你好，我是${ch.name}。欢迎来到密斯卡托尼克大学。`, ch.id);
+        this.voice.previewVoice(`你好，我是${ch.name}。欢迎来到密斯卡托尼克大学。`, ch.id).catch((err) => {
+          statusEl.textContent = `试听失败：${err.message || err}`;
+        });
       });
       grid.appendChild(card);
     });
@@ -1548,14 +1671,23 @@ class VNEngine {
     });
     this.voice.saveConfig({
       mode: document.getElementById('voice-mode').value,
+      languagePolicy: document.getElementById('voice-lang-policy').value || 'native',
+      emotionAware: document.getElementById('voice-emotion-aware').checked,
+      fallbackWebSpeech: document.getElementById('voice-fallback-webspeech').checked,
       elevenApiKey: document.getElementById('eleven-api-key').value.trim(),
-      elevenModelId: document.getElementById('eleven-model').value.trim() || 'eleven_multilingual_v2',
-      elevenStability: Number(document.getElementById('eleven-stability').value),
-      elevenSimilarity: Number(document.getElementById('eleven-similarity').value),
+      elevenModelId: document.getElementById('eleven-model').value || 'eleven_v4',
+      elevenOutputFormat: document.getElementById('eleven-format').value || 'mp3_44100_128',
+      elevenSpeed: Number(document.getElementById('eleven-speed').value || 1.0),
+      elevenStability: Number(document.getElementById('eleven-stability').value ?? 0.48),
+      elevenSimilarity: Number(document.getElementById('eleven-similarity').value ?? 0.78),
+      elevenStyle: Number(document.getElementById('eleven-style').value ?? 0.22),
+      elevenSpeakerBoost: document.getElementById('eleven-speaker-boost').checked,
       customEndpoint: document.getElementById('custom-endpoint').value.trim(),
       customApiKey: document.getElementById('custom-key').value.trim(),
-      customModel: document.getElementById('custom-model').value.trim() || 'tts-1',
-      narratorEnabled: document.getElementById('narrator-enabled').checked,
+      customModel: document.getElementById('custom-model').value.trim() || 'gpt-4o-mini-tts',
+      customResponseFormat: document.getElementById('custom-format').value || 'mp3',
+      customSpeed: Number(document.getElementById('custom-speed').value || 1.0),
+      customInstructions: document.getElementById('custom-instructions').value.trim(),
       voiceMap,
     });
   }

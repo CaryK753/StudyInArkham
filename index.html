@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>我在阿卡姆读大学 · 视觉小说体验版</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
-  <link rel="stylesheet" href="css/interface.css?v=20261229z" />
+  <link rel="stylesheet" href="css/interface.css?v=20261231v6c" />
   <link rel="stylesheet" href="css/panels.css?v=20261230p" />
   <link rel="stylesheet" href="css/book.css?v=20261231v5u" />
   <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
@@ -56,12 +57,21 @@
       </div>
 
       <nav id="hud-right" aria-label="演出控制">
-        <button class="hud-btn" id="btn-pause" aria-pressed="false" title="暂停">
+        <button class="hud-btn hud-btn-icon" id="btn-prev" title="上一句 (←)" aria-label="上一句">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="hud-btn hud-btn-icon" id="btn-pause" aria-pressed="false" aria-label="暂停" title="暂停">
           <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16" rx="1"></rect>
             <rect x="14" y="4" width="4" height="16" rx="1"></rect>
           </svg>
-          <span>暂停</span>
+        </button>
+        <button class="hud-btn hud-btn-icon" id="btn-next" title="下一句 (→)" aria-label="下一句">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
         </button>
         <button class="hud-btn" id="btn-auto" aria-pressed="false" title="自动播放">
           <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -422,51 +432,139 @@
           <button class="modal-close" aria-label="关闭" data-close>×</button>
         </div>
         <div class="field-group">
-          <label class="field-label">配音引擎模式</label>
-          <select class="field-select" id="voice-mode">
-            <option value="off">关闭配音</option>
-            <option value="web-speech">浏览器内置语音（免费即时试听）</option>
-            <option value="elevenlabs">ElevenLabs API（推荐 · 高拟真情感配音）</option>
-            <option value="custom">自定义 OpenAI 兼容 TTS 端点</option>
-          </select>
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-bottom:8px;">
+            <div>
+              <label class="field-label">配音引擎模式（仅合成「对话」节点，绝不边读边请求）</label>
+              <select class="field-select" id="voice-mode">
+                <option value="off">关闭配音</option>
+                <option value="bound">仅播放已绑定语音包（推荐 · 零 API 消耗）</option>
+                <option value="elevenlabs">ElevenLabs API（高拟真情感 · 预生成绑定）</option>
+                <option value="custom">OpenAI 兼容 TTS API（支持 instructions · 预生成绑定）</option>
+                <option value="web-speech">浏览器内置语音（仅对话零配置试听）</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">语种策略（默认 native 原生方案）</label>
+              <select class="field-select" id="voice-lang-policy">
+                <option value="native">native（按剧情地点与人物自动切中/英）</option>
+                <option value="auto">auto（交由多语模型自行判定）</option>
+                <option value="zh">强制中文（zh）</option>
+                <option value="en">强制英文（en）</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-hint">所有 API Key 仅保存于本地浏览器 <code>localStorage</code>。预生成音频缓存在浏览器 IndexedDB，并支持自动读取 <code>assets/voice/&lt;章ID&gt;/manifest.json</code> 静态绑定包；章节开场时统一预加载。</div>
         </div>
-        <div class="field-group">
-          <label class="field-label">ElevenLabs API Key（仅保存于本地浏览器 localStorage）</label>
-          <input class="field-input" type="password" id="eleven-api-key" placeholder="xi-api-key（sk_...）" />
-          <div class="field-hint">模型 ID 默认 <code>eleven_multilingual_v2</code>，支持中文自然配音。留空时可先切至浏览器内置语音试听。</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="voice-emotion-aware" /> 启用情绪自适应参数（根据台词情绪微调稳定性/语气指令）
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="voice-fallback-webspeech" /> 未预生成时回退浏览器语音
+          </label>
         </div>
-        <div class="voice-options">
-          <div class="field-group">
-            <label class="field-label">Model ID</label>
-            <input class="field-input" id="eleven-model" value="eleven_multilingual_v2" />
+
+        <fieldset style="border:1px solid rgba(110,85,55,0.28);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
+          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">ElevenLabs 特色参数</legend>
+          <div class="field-group" style="margin-bottom:8px;">
+            <label class="field-label">API Key</label>
+            <input class="field-input" type="password" id="eleven-api-key" placeholder="xi-api-key（sk_...）" />
+          </div>
+          <div class="voice-options" style="grid-template-columns:repeat(3,1fr);">
+            <div class="field-group">
+              <label class="field-label">Model ID</label>
+              <select class="field-select" id="eleven-model">
+                <option value="eleven_v4">eleven_v4（推荐 · 旗舰多语）</option>
+                <option value="eleven_v4_turbo">eleven_v4_turbo（低延迟多语）</option>
+                <option value="eleven_v3">eleven_v3（高表现力）</option>
+                <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
+                <option value="eleven_flash_v2_5">eleven_flash_v2_5</option>
+                <option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">输出格式</label>
+              <select class="field-select" id="eleven-format">
+                <option value="mp3_44100_128">mp3_44100_128</option>
+                <option value="mp3_44100_192">mp3_44100_192</option>
+                <option value="mp3_22050_32">mp3_22050_32（轻量）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Speed (0.7~1.2)</label>
+              <input class="field-input" type="number" step="0.05" min="0.7" max="1.2" id="eleven-speed" value="0.88" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Stability (0~1)</label>
+              <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-stability" value="0.55" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Similarity (0~1)</label>
+              <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-similarity" value="0.8" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Style (0~1)</label>
+              <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-style" value="0.12" />
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;margin-top:4px;">
+            <input type="checkbox" id="eleven-speaker-boost" /> 启用 Speaker Boost（强化角色音色辨识度）
+          </label>
+        </fieldset>
+
+        <fieldset style="border:1px solid rgba(110,85,55,0.28);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
+          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">OpenAI 兼容 TTS 特色参数</legend>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:8px;">
+            <div class="field-group">
+              <label class="field-label">Endpoint（/v1/audio/speech）</label>
+              <input class="field-input" id="custom-endpoint" placeholder="https://api.openai.com/v1/audio/speech" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Bearer Key</label>
+              <input class="field-input" type="password" id="custom-key" placeholder="可选" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:10px;margin-bottom:8px;">
+            <div class="field-group">
+              <label class="field-label">模型名（支持 gpt-4o-mini-tts / tts-1-hd 等）</label>
+              <input class="field-input" id="custom-model" value="gpt-4o-mini-tts" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">response_format</label>
+              <select class="field-select" id="custom-format">
+                <option value="mp3">mp3</option>
+                <option value="opus">opus</option>
+                <option value="wav">wav</option>
+                <option value="aac">aac</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">语速 (0.25~4)</label>
+              <input class="field-input" type="number" step="0.05" min="0.25" max="4" id="custom-speed" value="1.0" />
+            </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Stability (0~1)</label>
-            <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-stability" value="0.48" />
+            <label class="field-label">Instructions 演绎指令（gpt-4o-mini-tts 等模型原生支持）</label>
+            <input class="field-input" id="custom-instructions" placeholder="中文复古悬疑视觉小说角色演绎，吐字清晰，情绪自然克制。" />
           </div>
-          <div class="field-group">
-            <label class="field-label">Similarity (0~1)</label>
-            <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-similarity" value="0.78" />
+        </fieldset>
+
+        <fieldset style="border:1px solid rgba(139,61,38,0.35);border-radius:6px;padding:10px 12px;margin:0 0 12px;background:rgba(139,61,38,0.04);">
+          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">分章对话语音预生成与绑定</legend>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select class="field-select" id="voice-pregen-chapter" style="max-width:210px;"></select>
+            <button type="button" class="btn-primary" id="btn-pregen-chapter" style="padding:7px 14px;font-size:12.5px;">预生成本章对话</button>
+            <button type="button" class="btn-ghost" id="btn-pregen-cancel" style="padding:7px 12px;font-size:12.5px;" hidden>取消</button>
+            <button type="button" class="btn-ghost" id="btn-export-voice-manifest" style="padding:7px 12px;font-size:12.5px;">导出清单</button>
+            <button type="button" class="btn-ghost" id="btn-clear-chapter-voice" style="padding:7px 12px;font-size:12.5px;">清空本章缓存</button>
           </div>
-        </div>
-        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;">
-          <div class="field-group">
-            <label class="field-label">自定义兼容 TTS Endpoint（可选）</label>
-            <input class="field-input" id="custom-endpoint" placeholder="https://your-tts/v1/audio/speech" />
+          <div id="voice-pregen-status" style="font-size:12px;color:var(--text-muted);margin-top:8px;">请选择章节查看对话句数与缓存进度。</div>
+          <div style="height:6px;background:rgba(80,60,40,0.14);border-radius:999px;margin-top:6px;overflow:hidden;">
+            <div id="voice-pregen-bar" style="height:100%;width:0%;background:#8b3d26;transition:width 0.2s ease;"></div>
           </div>
-          <div class="field-group">
-            <label class="field-label">Bearer Key</label>
-            <input class="field-input" type="password" id="custom-key" placeholder="可选" />
-          </div>
-          <div class="field-group">
-            <label class="field-label">模型名</label>
-            <input class="field-input" id="custom-model" value="tts-1" />
-          </div>
-        </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:14px;cursor:pointer;">
-          <input type="checkbox" id="narrator-enabled" /> 启用旁白朗读
-        </label>
-        <div class="field-label">各主要角色 Voice ID 映射</div>
+        </fieldset>
+
+        <div class="field-label">各主要角色 Voice ID 映射（点击试听可单次验证）</div>
         <div class="voice-char-grid" id="voice-char-grid"></div>
         <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;">
           <button class="btn-ghost" data-close>取消</button>
@@ -513,8 +611,8 @@
             <p style="margin:3px 0 0;color:#4f4032;font-size:12px;">原作文字及相关设定版权归原作者所有。本项目仅作个人学习、致敬与非商用阅读体验分享，严禁任何商业用途。代码仓库：<a href="https://github.com/CaryK753/StudyInArkham" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">github.com/CaryK753/StudyInArkham</a></p>
           </section>
           <section>
-            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">美术资源说明</div>
-            <p style="margin:0;">本项目所使用的角色立绘、场景背景、事件 CG、道具图及分卷封面等<strong>美术资源均由 AI 生成</strong>，仅作非商用阅读演绎展示，并尽量贴合原著设定与统一复古手绘油画质感。</p>
+            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">美术资源与 AI 配音说明</div>
+            <p style="margin:0;">本项目所使用的角色立绘、场景背景、事件 CG、道具图及分卷封面等<strong>美术资源均由 AI 生成</strong>；角色预生成<strong>配音与部分合成音效同样由 AI 生成（ElevenLabs）</strong>，仅作非商用阅读演绎展示。</p>
           </section>
           <section>
             <div class="field-label" style="margin-bottom:2px;color:#5c442c;">音乐与音效提示</div>
@@ -525,7 +623,8 @@
             <p style="margin:0 0 4px;font-size:12px;color:#4f4032;">配乐 Kevin MacLeod · <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC BY 4.0</a> · 音效 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC0 公开录音</a></p>
             <ul style="margin:0;padding-left:18px;font-size:12px;color:#4f4032;display:flex;flex-direction:column;gap:3px;">
               <li>配乐：<strong>Kevin MacLeod</strong>（incompetech.com）· <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC BY 4.0</a>，含巴赫 / 圣桑 / 萨蒂等公共领域古典乐曲改编演奏，及原创室内乐。详见 <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/bgm/ATTRIBUTION.md</a>。</li>
-              <li>音效：取自 Freesound / ESC-50 / Wikimedia Commons / BigSoundBank 中明确标注 <strong>CC0 1.0 / 公共领域</strong> 的公开录音，以及本仓库原创合成 CC0 1.0 音效。详见 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/sfx/ATTRIBUTION.md</a>。</li>
+              <li>音效：部分取自 Freesound / ESC-50 / Wikimedia Commons / BigSoundBank 中明确标注 <strong>CC0 1.0 / 公共领域</strong> 的公开录音与本仓库原创合成 CC0 1.0 音效；另含 22 个通过 <strong>ElevenLabs</strong> AI 合成的剧情音效。详见 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/sfx/ATTRIBUTION.md</a>。</li>
+              <li>配音：已绑定章节的角色对话语音由 <strong>ElevenLabs</strong> AI 语音模型生成（仅合成对话节点，旁白不合成）。</li>
             </ul>
           </section>
         </div>
@@ -551,10 +650,11 @@
 
   <script src="js/characters.js?v=20261231v5f"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
-  <script src="js/audio.js?v=20261231v5t"></script>
-  <script src="js/voice.js?v=20261226c"></script>
-  <script src="js/live2d-pose.js?v=20261226c"></script>
-  <script src="js/live2d.js?v=20261230i"></script>
+  <script src="js/audio.js?v=20261231v6d"></script>
+  <script src="js/data/voice-cast.js?v=20261231v6f"></script>
+  <script src="js/voice.js?v=20261231v6c"></script>
+  <script src="js/live2d-pose.js?v=20261231v6e"></script>
+  <script src="js/live2d.js?v=20261231v6e"></script>
   <script src="js/dialogue-avatar.js?v=20261231v5p"></script>
   <script src="js/data/volumes.js?v=20261231v5"></script>
   <script src="js/story-cues.js?v=20261231v5r"></script>
@@ -563,13 +663,13 @@
   <script src="js/volume-speakers.js?v=20261226c"></script>
   <script src="js/volume2-speakers.js?v=20261227r"></script>
   <script src="js/later-volumes.js?v=20261230j"></script>
-  <script src="js/story-cues-volume3.js?v=20261231v5r"></script>
+  <script src="js/story-cues-volume3.js?v=20261231v6d"></script>
   <script src="js/volume3-speakers.js?v=20261227n"></script>
   <script src="js/volume3-thoughts.js?v=20261227n"></script>
   <script src="js/story-cues-volume4.js?v=20261231v5r"></script>
   <script src="js/volume4-speakers.js?v=20261231a"></script>
   <script src="js/volume4-thoughts.js?v=20261228h"></script>
-  <script src="js/story-cues-volume5.js?v=20261231v5u"></script>
+  <script src="js/story-cues-volume5.js?v=20261231v6c"></script>
   <script src="js/volume5-speakers.js?v=20261231v5r"></script>
   <script src="js/story-cues-volume6.js?v=20261226c"></script>
   <script src="js/volume6-speakers.js?v=20261226c"></script>
@@ -581,7 +681,7 @@
   <script src="js/stage-cues.js?v=20261231v5s"></script>
   <script src="js/volume-two-scenes.js?v=20261230s"></script>
   <script src="js/volume-three-scenes.js?v=20261230l"></script>
-  <script src="js/script.js?v=20261231v5r"></script>
+  <script src="js/script.js?v=20261231v6e"></script>
   <script src="js/scene-transition.js?v=20261230p"></script>
   <script src="js/scene-effects.js?v=20261230s"></script>
   <script src="js/story-visuals.js?v=20261230m"></script>
@@ -594,8 +694,8 @@
   <script src="js/volume-opening.js?v=20261231v5"></script>
   <script type="module" src="js/atlas/atlas.js?v=20261231v5q"></script>
   <script src="js/archive.js?v=20261231b"></script>
-  <script src="js/router.js?v=20261230j"></script>
-  <script src="js/engine.js?v=20261231v5v"></script>
+  <script src="js/router.js?v=20261231v6c"></script>
+  <script src="js/engine.js?v=20261231v6c"></script>
   <script>
     if (location.protocol.startsWith('http') && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
       const s = document.createElement('script');

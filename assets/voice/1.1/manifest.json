@@ -1,0 +1,919 @@
+{
+  "chapterId": "1.1",
+  "title": "特殊名额（70/70 完整 native 配音 · 含报告厅/家中空间混响）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "开篇第一章完整 70 句有声台词（跳过纯省略号静默页）：德克斯特叠加轻微 hall 空灵混响，咨询会叠加 big_room，家中争执叠加 small_room。",
+  "clips": {
+    "636": {
+      "file": "636_parent_zh.mp3",
+      "speaker": "parent",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.88,
+      "subtitle": "哎呀你孩子就是聪明，考得真好！",
+      "spokenText": "哎呀，你孩子就是聪明，考得真好！",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.16
+      }
+    },
+    "656": {
+      "file": "656_parent_zh.mp3",
+      "speaker": "parent",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.86,
+      "subtitle": "哪里哪里，他就是比较走运。",
+      "spokenText": "哪里哪里，他就是比较走运。",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.16
+      }
+    },
+    "674": {
+      "file": "674_parent_zh.mp3",
+      "speaker": "parent",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.85,
+      "subtitle": "我家的就不行，还不知道有没有一本要…",
+      "spokenText": "我家的就不行，还不知道有没有一本要……",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.16
+      }
+    },
+    "762": {
+      "file": "762_teacher_zh.mp3",
+      "speaker": "teacher",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.86,
+      "subtitle": "比起专业，还是学校的平台更加重要！",
+      "spokenText": "比起专业，还是学校的平台更加重要！",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "1186": {
+      "file": "1186_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "你好。",
+      "spokenText": "你好。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "1200": {
+      "file": "1200_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "您…您好。",
+      "spokenText": "您……您好。",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "1295": {
+      "file": "1295_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.86,
+      "subtitle": "对我们学校有兴趣吗？",
+      "spokenText": "对我们学校……有兴趣吗？",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "1393": {
+      "file": "1393_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "密斯卡托尼克大学，常春藤盟校之一，始建于1765年，位于美国马萨诸塞州阿卡姆镇，其古历史，考古学，神秘学，民俗学，心理学等学科都在世界上享有盛誉。",
+      "spokenText": "密斯卡托尼克大学，常春藤盟校之一，始建于1765年，位于美国马萨诸塞州阿卡姆镇。其古历史、考古学、神秘学、民俗学、心理学等学科，都在世界上享有盛誉。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "1479": {
+      "file": "1479_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "抱歉，我没有留学的意向。",
+      "spokenText": "抱歉，我没有留学的意向。",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "1612": {
+      "file": "1612_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "由于某些原因，密大在普通人中的知名度没有那么高，但对于阿卡姆，敦威治，还有金斯波特的老绅士们来说，密大是比起哈佛也不逊色的顶尖学府，尤其是一些特别的学科…邵杨同学，你对什么专业比较有兴趣？",
+      "spokenText": "由于某些原因，密大在普通人中的知名度没有那么高，但对于阿卡姆、敦威治，还有金斯波特的老绅士们来说，密大是比起哈佛也不逊色的顶尖学府，尤其是一些特别的学科……邵杨同学，你对什么专业比较有兴趣？",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "1710": {
+      "file": "1710_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "啊…我，我吗？",
+      "spokenText": "啊……我、我吗？",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "1755": {
+      "file": "1755_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "我比较喜欢理工科，比如地质学…",
+      "spokenText": "我比较喜欢理工科，比如地质学……",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "1775": {
+      "file": "1775_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.86,
+      "subtitle": "哦哦，地质学。",
+      "spokenText": "哦哦，地质学。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "1797": {
+      "file": "1797_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "密大的地质学也是世界前列，你可以把手册翻到二十七页…看到了吗，这是密大的南极科考队，他们会定期去南极进行地质考察。",
+      "spokenText": "密大的地质学也是世界前列，你可以把手册翻到二十七页……看到了吗？这是密大的南极科考队，他们会定期去南极进行地质考察。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "2030": {
+      "file": "2030_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.84,
+      "subtitle": "邵杨同学，你还在听吗？",
+      "spokenText": "邵杨同学……你还在听吗？",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.18
+      }
+    },
+    "2150": {
+      "file": "2150_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "抱歉，老师，但我真的不感兴趣，我得走了。",
+      "spokenText": "抱歉，老师，但我真的不感兴趣，我得走了！",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "2337": {
+      "file": "2337_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.83,
+      "subtitle": "邵杨同学。",
+      "spokenText": "邵杨同学。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.2
+      }
+    },
+    "2391": {
+      "file": "2391_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.84,
+      "subtitle": "邵杨，你有独特的天赋。",
+      "spokenText": "邵杨，你有独特的天赋。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.18
+      }
+    },
+    "2413": {
+      "file": "2413_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.84,
+      "subtitle": "就像荧光石一样，在白天，荧光石会被太阳掩盖光芒，只有在夜晚的黑暗中，它才会露出真正的，属于它自己的光辉。邵杨，你也是如此，普通人的幸福和平静并不适合你，只有在那一边，你的潜能才会得到发挥。",
+      "spokenText": "就像荧光石一样，在白天，荧光石会被太阳掩盖光芒，只有在夜晚的黑暗中，它才会露出真正的、属于它自己的光辉。邵杨，你也是如此。普通人的幸福和平静并不适合你，只有在那一边，你的潜能才会得到发挥。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.18
+      }
+    },
+    "2511": {
+      "file": "2511_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "老师，您说的那一边是指什么？",
+      "spokenText": "老师，您说的那一边……是指什么？",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "2539": {
+      "file": "2539_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.83,
+      "subtitle": "密斯卡托尼克大学，这所大学会为你打开通往那边的门路，你将会看到的，那是一个真实的，全新的世界，不过也许在那些凡夫俗子的眼里，那是一个疯狂的，渎神的世界。",
+      "spokenText": "密斯卡托尼克大学，这所大学会为你打开通往那边的门路。你将会看到的，那是一个真实的、全新的世界。不过也许，在那些凡夫俗子的眼里，那是一个疯狂的、渎神的世界。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.2
+      }
+    },
+    "2767": {
+      "file": "2767_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.86,
+      "subtitle": "有什么问题吗？",
+      "spokenText": "有什么问题吗？",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "2800": {
+      "file": "2800_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "呃，老师。",
+      "spokenText": "呃，老师……",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "2814": {
+      "file": "2814_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "留学需要托福或者雅思的成绩吧，其实我的英语不是特别好，而且我的成绩…还够不上这么顶尖的大学，所以还是算了吧。",
+      "spokenText": "留学需要托福或者雅思的成绩吧，其实我的英语不是特别好，而且我的成绩……还够不上这么顶尖的大学，所以还是算了吧。",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "2901": {
+      "file": "2901_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "不用担心，邵杨同学，我会为你写一封推荐信的，密大不是只看成绩的学校，它很欢迎像你这样有天赋的学生。",
+      "spokenText": "不用担心，邵杨同学，我会为你写一封推荐信的。密大不是只看成绩的学校，它很欢迎像你这样有天赋的学生。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "3005": {
+      "file": "3005_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "那么，记得报考密斯卡托尼克大学，那里会是你真正的归宿，有什么问题可以随时联系我，我的名字是安布罗斯德克斯特，核物理教授，联系方式你可以在宣传册或是密大的网站上找到。",
+      "spokenText": "那么，记得报考密斯卡托尼克大学，那里会是你真正的归宿。有什么问题可以随时联系我，我的名字是安布罗斯·德克斯特，核物理教授。联系方式你可以在宣传册，或是密大的网站上找到。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "3096": {
+      "file": "3096_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.85,
+      "subtitle": "现在，回到你父母身边去吧，他们应该已经发现你不见了。",
+      "spokenText": "现在，回到你父母身边去吧，他们应该已经发现你不见了。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "3127": {
+      "file": "3127_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "哦…",
+      "spokenText": "哦……",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "3158": {
+      "file": "3158_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.84,
+      "subtitle": "邵杨。",
+      "spokenText": "邵杨。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.18
+      }
+    },
+    "3166": {
+      "file": "3166_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "什么事？老师？",
+      "spokenText": "什么事，老师？",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "3177": {
+      "file": "3177_dexter_zh.mp3",
+      "speaker": "dexter",
+      "lang": "zh",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "speed": 0.82,
+      "subtitle": "祝你十八岁生日快乐。",
+      "spokenText": "祝你……十八岁生日快乐。",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.2
+      }
+    },
+    "3239": {
+      "file": "3239_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.87,
+      "subtitle": "你跑哪儿去了？",
+      "spokenText": "你跑哪儿去了？",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "3251": {
+      "file": "3251_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "去上厕所了啊。",
+      "spokenText": "去上厕所了啊。",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "3263": {
+      "file": "3263_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.87,
+      "subtitle": "怎么去那么久？",
+      "spokenText": "怎么去那么久？",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.14
+      }
+    },
+    "3702": {
+      "file": "3702_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "密斯卡托尼克…密斯卡托尼克…对了！对了！我要上的是密斯卡托尼克大学！！",
+      "spokenText": "密斯卡托尼克……密斯卡托尼克……对了！对了！我要上的是密斯卡托尼克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3792": {
+      "file": "3792_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "我要去密斯卡托尼克大学！",
+      "spokenText": "我要去密斯卡托尼克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3829": {
+      "file": "3829_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.86,
+      "subtitle": "你说什么大学？",
+      "spokenText": "你说什么大学？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3845": {
+      "file": "3845_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "密斯卡托尼克大学！",
+      "spokenText": "密斯卡托尼克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3868": {
+      "file": "3868_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.86,
+      "subtitle": "什么斯诺克大学？",
+      "spokenText": "什么斯诺克大学？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3885": {
+      "file": "3885_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "听不懂吗？是密斯卡托尼克大学！",
+      "spokenText": "听不懂吗？是密斯卡托尼克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3936": {
+      "file": "3936_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.89,
+      "subtitle": "怎么和你妈说话呢？",
+      "spokenText": "怎么和你妈说话呢？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3956": {
+      "file": "3956_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.84,
+      "subtitle": "娃啊，你是不是生病了？",
+      "spokenText": "娃啊，你是不是生病了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3991": {
+      "file": "3991_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "哎呀，不是。",
+      "spokenText": "哎呀，不是。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4012": {
+      "file": "4012_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "不是今天报志愿吗？我要去密斯卡托尼克大学读书！",
+      "spokenText": "不是今天报志愿吗？我要去密斯卡托尼克大学读书！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4040": {
+      "file": "4040_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.91,
+      "subtitle": "多大人了还胡闹！",
+      "spokenText": "多大人了还胡闹！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4056": {
+      "file": "4056_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.89,
+      "subtitle": "你的志愿已经定好了，不是什么托尼史塔克大学！",
+      "spokenText": "你的志愿已经定好了，不是什么托尼史塔克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4083": {
+      "file": "4083_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "是密斯卡托尼克大学！",
+      "spokenText": "是密斯卡托尼克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4105": {
+      "file": "4105_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.92,
+      "subtitle": "我不管是什么大学，你快回房间去，别在这里胡说八道。",
+      "spokenText": "我不管是什么大学，你快回房间去，别在这里胡说八道！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4162": {
+      "file": "4162_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.88,
+      "subtitle": "哎呀，你别这么大声。",
+      "spokenText": "哎呀，你别这么大声。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4188": {
+      "file": "4188_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.85,
+      "subtitle": "娃啊，你说的这个密斯卡了啥大学，是什么学校啊？",
+      "spokenText": "娃啊，你说的这个密斯卡了啥大学，是什么学校啊？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4216": {
+      "file": "4216_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "是密斯卡托…算了，",
+      "spokenText": "是密斯卡托……算了，",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4234": {
+      "file": "4234_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "是一所美国的大学，在马萨诸塞州阿卡姆镇，是常春藤盟校之一，很有名的！",
+      "spokenText": "是一所美国的大学，在马萨诸塞州阿卡姆镇，是常春藤盟校之一，很有名的！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4273": {
+      "file": "4273_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.91,
+      "subtitle": "放屁！常春藤里哪有这学校！",
+      "spokenText": "放屁！常春藤里哪有这学校！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4295": {
+      "file": "4295_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.89,
+      "subtitle": "是不是有谁对你说什么了？",
+      "spokenText": "是不是有谁对你说什么了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4312": {
+      "file": "4312_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.85,
+      "subtitle": "是啊，娃，而且你怎么突然想要留学了，时间上也来不及了吧。",
+      "spokenText": "是啊，娃，而且你怎么突然想要留学了，时间上也来不及了吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4353": {
+      "file": "4353_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "这个你们不用管。",
+      "spokenText": "这个你们不用管。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4381": {
+      "file": "4381_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "我只是来通知你们一声，密斯卡托尼克大学，我去定了！",
+      "spokenText": "我只是来通知你们一声，密斯卡托尼克大学，我去定了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4411": {
+      "file": "4411_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.92,
+      "subtitle": "反了你还！",
+      "spokenText": "反了你还！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4454": {
+      "file": "4454_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.85,
+      "subtitle": "娃啊，你听话点，别乱说话了，看把你爸气得…",
+      "spokenText": "娃啊，你听话点，别乱说话了，看把你爸气得……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4512": {
+      "file": "4512_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "他怎么样关我什么事？",
+      "spokenText": "他怎么样，关我什么事？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4526": {
+      "file": "4526_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.88,
+      "subtitle": "你！",
+      "spokenText": "你！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4593": {
+      "file": "4593_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "演啊，怎么不接着演了？猴戏我还没看够呢，从小到大就是这么一套三板斧，你们不嫌烦我都看腻味了。",
+      "spokenText": "演啊，怎么不接着演了？猴戏我还没看够呢。从小到大就是这么一套三板斧，你们不嫌烦，我都看腻味了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4644": {
+      "file": "4644_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.92,
+      "subtitle": "我看你是皮痒了！",
+      "spokenText": "我看你是皮痒了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4693": {
+      "file": "4693_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "subtitle": "你可以试试看，你以为你还能打过我吗？",
+      "spokenText": "你可以试试看……你以为你还能打过我吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4770": {
+      "file": "4770_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "从小到大我都一直很听你们的话，现在我已经成年了，应该自己做决定了吧。对了，你们不知道你们的儿子已经成年了吧，毕竟前几天他的生日，你们都不记得了。",
+      "spokenText": "从小到大我都一直很听你们的话，现在我已经成年了，应该自己做决定了吧。对了，你们不知道你们的儿子已经成年了吧——毕竟前几天他的生日，你们都不记得了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4857": {
+      "file": "4857_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.84,
+      "subtitle": "娃，你今天到底怎么了。",
+      "spokenText": "娃，你今天到底怎么了……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4880": {
+      "file": "4880_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.83,
+      "subtitle": "你的生日爸妈其实没忘，如果是因为这个，那爸妈和你说对不起，再给你补办生日，别生气了，好吗？",
+      "spokenText": "你的生日，爸妈其实没忘。如果是因为这个，那爸妈和你说对不起，再给你补办生日，别生气了，好吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5087": {
+      "file": "5087_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "反正…反正我就是想去密斯卡托尼克大学…对了，你们看看这个宣传册，密大真的很好。",
+      "spokenText": "反正……反正我就是想去密斯卡托尼克大学……对了，你们看看这个宣传册，密大真的很好。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5190": {
+      "file": "5190_shao_father_en.mp3",
+      "speaker": "shao_father",
+      "lang": "en",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.82,
+      "subtitle": "Miskatonic",
+      "spokenText": "Miskatonic...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5309": {
+      "file": "5309_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.84,
+      "subtitle": "儿子，就这么定了，我们就去密斯卡托尼克大学！",
+      "spokenText": "儿子，就这么定了！我们就去……密斯卡托尼克大学！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    }
+  }
+}

@@ -138,7 +138,7 @@ class Live2DSpriteActor {
     const lerp = (a, b, k) => a + (b - a) * Math.min(1, dt * k);
     this.currentX = lerp(this.currentX, this.targetX, 6.5);
     this.currentAlpha = lerp(this.currentAlpha, this.targetAlpha, 6.0);
-    if (this.currentAlpha >= 0.015) this.pose.update(dt, this.emotion, this.speaking ? this.speakingLevel : 0);
+    if (this.currentAlpha >= 0.015) this.pose.update(dt, this.emotion, 0);
     this.pointerX = pointer.x;
     this.pointerY = pointer.y;
     this.time = time;

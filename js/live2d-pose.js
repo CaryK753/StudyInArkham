@@ -39,7 +39,8 @@ class Live2DPose {
     }
     const weight = 1 - Math.exp(-dt * 12);
     for (const field of Object.keys(this.values)) {
-      const value = field === 'mouth' ? Math.min(1, target.mouth + voice * 0.68) : target[field];
+      // 禁用说话时嘴部网格扭曲变形，保持人物立绘面部自然
+      const value = field === 'mouth' ? 0 : target[field];
       this.values[field] += (value - this.values[field]) * weight;
     }
   }
@@ -48,10 +49,8 @@ class Live2DPose {
     const { eyes, mouth } = this.face;
     const aperture = this.values.eyes * (1 - this.blink) - this.blink * 0.92;
     const eye = y - eyes;
-    const lip = y - mouth;
     const brow = y - (eyes - 0.023);
     return eye * smoothFalloff(eye, 0.032) * aperture
-      + lip * smoothFalloff(lip, 0.034) * this.values.mouth
       - 0.013 * this.values.brows * smoothFalloff(brow, 0.023);
   }
 

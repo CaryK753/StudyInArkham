@@ -1,16 +1,45 @@
-/** 把原文切成可在对话框逐页阅读的连续区间，保留原始标点、字词与换行。 */
+/** 把原文切成可在对话框逐页阅读的连续区间，保留原始标点、字词与换行。
+ *  断句原则：除极长无标点段落外，绝不截断单个句子——旁白统一延伸至句号/问号/感叹号处收尾。 */
 function paginate(source, start, end) {
   const pages = [];
+  const SOFT_LIMIT = 155;
+  const HARD_LOOKAHEAD = 360;
+  const SENTENCE_END_RE = /[。！？][”’）】]?|……[”’）】]?/g;
   while (start < end) {
-    let stop = Math.min(end, start + 148);
-    if (stop < end) {
-      const excerpt = source.slice(start, stop);
-      const breaks = [...excerpt.matchAll(/[。！？…][”’）】]?|\n+/g)];
-      const boundary = breaks.at(-1);
-      if (boundary && boundary.index >= 65) stop = start + boundary.index + boundary[0].length;
-      // UTF-16 中的代理对不能拆在两页。
-      if (/[\uD800-\uDBFF]/.test(source[stop - 1])) stop--;
+    if (end - start <= SOFT_LIMIT) {
+      pages.push({ offset: start, text: source.slice(start, end) });
+      break;
     }
+    const lookEnd = Math.min(end, start + HARD_LOOKAHEAD);
+    const windowText = source.slice(start, lookEnd);
+    const sentenceBreaks = [...windowText.matchAll(SENTENCE_END_RE)];
+    let stop = 0;
+
+    // 1. 优先在软上限内取最后一个完整句末标点
+    const withinSoft = sentenceBreaks.filter(m => m.index + m[0].length <= SOFT_LIMIT);
+    if (withinSoft.length) {
+      const last = withinSoft.at(-1);
+      stop = start + last.index + last[0].length;
+    } else if (sentenceBreaks.length) {
+      // 2. 若软上限内尚无句末标点，向后延伸至首个完整句末标点，绝不拦腰截断句子
+      const first = sentenceBreaks[0];
+      stop = start + first.index + first[0].length;
+    } else if (lookEnd < end) {
+      // 3. 极长无句末标点段落兜底：优先按换行或逗号切分
+      const softText = source.slice(start, Math.min(end, start + SOFT_LIMIT + 40));
+      const nl = [...softText.matchAll(/\n+/g)].at(-1);
+      const comma = [...softText.matchAll(/[，；、…][”’）】]?/g)].at(-1);
+      const pick = nl && nl.index >= 40 ? nl : comma && comma.index >= 40 ? comma : null;
+      stop = pick ? start + pick.index + pick[0].length : Math.min(end, start + SOFT_LIMIT);
+    } else {
+      stop = end;
+    }
+
+    // 避免拆分连续的句末关闭引号/括号
+    while (stop < end && /^[”’）】。！？]/.test(source[stop])) stop++;
+    // UTF-16 中的代理对不能拆在两页。
+    if (stop < end && /[\uD800-\uDBFF]/.test(source[stop - 1])) stop--;
+    if (stop <= start) stop = Math.min(end, start + SOFT_LIMIT);
     pages.push({ offset: start, text: source.slice(start, stop) });
     start = stop;
   }

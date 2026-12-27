@@ -185,6 +185,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   flex: none;
 }
 
+.hud-btn-icon {
+  padding: 8px 9px;
+}
+
 .hud-btn:last-child { border-inline-end: 0; }
 .hud-btn:hover, .hud-btn.active { background: #3e5250; }
 .hud-btn.active { box-shadow: inset 0 -2px #d5b68c; color: #f7e4bc; }
@@ -300,6 +304,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   #hud-right::-webkit-scrollbar { display: none; }
   .hud-btn { padding: 6px 7px; min-height: 29px; font-size: 11px; white-space: nowrap; }
+  .hud-btn-icon { padding: 6px 6px; }
   #dialogue-shell { inset-inline: 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
   #dialogue-box { height: 148px; min-height: 148px; max-height: 148px; padding: 14px 16px 10px; }
   .keyboard-hint { display: none; }

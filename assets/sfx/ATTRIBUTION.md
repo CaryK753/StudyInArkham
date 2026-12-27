@@ -95,3 +95,34 @@
 | `billiard_clack.wav` | 桌球馆清脆碰撞声（`5.11`） |
 | `dice_roll.wav` | 终章桌游店跑团骰子滚动声（`5.break`） |
 | `msg_ping.wav` | 邮件/聊天记录/论坛回复/短信提示音（`5.5` / `5.9` / `5.10` / `5.11`） |
+| `yith_click.wav` | 非类人对话 · 伊斯人蟹钳咔哒交流声（替代人类 TTS） |
+| `elder_pipe.wav` | 非类人对话 · 古老者五管吹鸣音阶交流声（替代人类 TTS） |
+
+## ElevenLabs 合成剧情音效（非商用展示）
+
+以下 22 个 `mp3_44100_128` 音效通过本机已授权的 ElevenLabs CLI（`text-to-sound-effects` / `eleven_text_to_sound_v2`）生成，用于补齐洞穴、碎碗、蒸汽列车、留声机、冬雪脚步、复古电话、午夜钟声与空间裂隙等缺失声景：
+
+| 文件 | 用途 |
+| --- | --- |
+| `cave_rumble.mp3` | 苍山地下墓室与洞穴低沉隆鸣 |
+| `shimmer_swell.mp3` | 星之彩异界荧光低频涌动泛音 |
+| `porcelain_shatter.mp3` | 瓷碗摔碎与汤汁泼洒（`5.1` 邵堂打翻面碗） |
+| `elder_chant.mp3` | 远古石窟内低沉仪式吟唱回响 |
+| `steam_hiss.mp3` | 地下蒸汽列车泄气与金属制动（第三卷昆扬） |
+| `wooden_creak.mp3` | 老宅木地板/阁楼缓慢吱呀声 |
+| `heavy_breath_run.mp3` | 夜色逃离时急促喘息与碎石脚步 |
+| `portal_rift.mp3` | 空间裂隙开启与低频引力撕裂 |
+| `gramophone_static.mp3` | 1920s 留声机落针与老唱片底噪（`3.1` 皮克曼） |
+| `mud_slide.mp3` | 雨夜山坡泥石滚落与树枝折断 |
+| `paper_tear.mp3` | 撕开信封与展开旧羊皮纸 |
+| `clock_chime_midnight.mp3` | 古老座钟午夜大厅回响钟鸣 |
+| `footsteps_snow.mp3` | 冬雪夜晚踩雪缓步前行 |
+| `phone_ring_vintage.mp3` | 1920s 复古转盘电话铃声 |
+| `phone_hangup.mp3` | 复古电话听筒挂断咔嗒声 |
+| `camera_shutter_vintage.mp3` | 复古机械相机快门与过片声 |
+| `glass_clink_cafe.mp3` | 咖啡馆瓷杯与轻声氛围（花园咖啡） |
+| `fire_crackle_hearth.mp3` | 维多利亚书房壁炉柴火噼啪声 |
+| `horse_carriage.mp3` | 1692 塞勒姆木轮马车驶过石子路 |
+| `wax_crack.mp3` | 蜡像/石雕龟裂碎落（`3.10` 蜡像馆之夜） |
+| `whisper_void.mp3` | 虚空深处不可名状低沉耳语群 |
+| `monster_growl_deep.mp3` | 地底远古巨兽共鸣低吼 |

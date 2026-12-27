@@ -1,0 +1,308 @@
+{
+  "chapterId": "5.2",
+  "title": "苍山少年（23/23 完整中文 native 配音 · 含墓室/山谷混响）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "邵堂采用 Sunny 清亮少年音域；地下墓室叠加 tunnel、山村追逐叠加 street/valley 免费空间混响。",
+  "clips": {
+    "537": {
+      "file": "537_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.9,
+      "subtitle": "你给我搁家里做作业！",
+      "spokenText": "你给我搁家里做作业！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "675": {
+      "file": "675_aunt_zh.mp3",
+      "speaker": "aunt",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.85,
+      "subtitle": "不能跑得太远",
+      "spokenText": "不能跑得太远啊！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "922": {
+      "file": "922_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "小堂又长高了。",
+      "spokenText": "小堂又长高了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1244": {
+      "file": "1244_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.88,
+      "subtitle": "这什么啊？",
+      "spokenText": "咦……这什么啊？",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.24
+      }
+    },
+    "2077": {
+      "file": "2077_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.92,
+      "subtitle": "这是什么鬼东西啊！",
+      "spokenText": "这是什么鬼东西啊！",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.24
+      }
+    },
+    "2360": {
+      "file": "2360_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.94,
+      "subtitle": "啊啊啊！",
+      "spokenText": "啊啊啊——！",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.26
+      }
+    },
+    "2976": {
+      "file": "2976_aunt_zh.mp3",
+      "speaker": "aunt",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.86,
+      "subtitle": "娃，你终于醒了！",
+      "spokenText": "娃，你终于醒了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3165": {
+      "file": "3165_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "邵堂，你是从哪里拿来的这东西。",
+      "spokenText": "邵堂，你是从哪里……拿来的这东西？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4015": {
+      "file": "4015_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.9,
+      "subtitle": "邵堂！",
+      "spokenText": "邵堂！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4233": {
+      "file": "4233_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "呜…呃！",
+      "spokenText": "呜……呃！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4256": {
+      "file": "4256_aunt_zh.mp3",
+      "speaker": "aunt",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.9,
+      "subtitle": "娃啊，你怎么了！",
+      "spokenText": "娃啊，你怎么了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4347": {
+      "file": "4347_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.92,
+      "subtitle": "哇啊啊啊！",
+      "spokenText": "哇啊啊啊——！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.16
+      }
+    },
+    "4446": {
+      "file": "4446_village_chief_zh.mp3",
+      "speaker": "village_chief",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.84,
+      "subtitle": "小堂？",
+      "spokenText": "小堂？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "4503": {
+      "file": "4503_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.92,
+      "subtitle": "我的爸爸妈妈，突然，突然就变了！村长，您一定要救救他们！",
+      "spokenText": "我的爸爸妈妈，突然、突然就变了！村长，您一定要救救他们！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "4550": {
+      "file": "4550_village_chief_zh.mp3",
+      "speaker": "village_chief",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.82,
+      "subtitle": "别急，小堂，慢慢说，他们变成了什么样子呀？",
+      "spokenText": "别急，小堂……慢慢说。他们……变成了什么样子呀？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "4575": {
+      "file": "4575_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "就是…就是…",
+      "spokenText": "就是……就是……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "4627": {
+      "file": "4627_village_chief_zh.mp3",
+      "speaker": "village_chief",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.8,
+      "subtitle": "是不是这个样子啊？",
+      "spokenText": "……是不是，这个样子啊？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.16
+      }
+    },
+    "4662": {
+      "file": "4662_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.94,
+      "subtitle": "哇啊啊啊啊！",
+      "spokenText": "哇啊啊啊啊——！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.16
+      }
+    },
+    "4715": {
+      "file": "4715_villager_zh.mp3",
+      "speaker": "villager",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "小堂！",
+      "spokenText": "小堂……",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.2
+      }
+    },
+    "4722": {
+      "file": "4722_villager_zh.mp3",
+      "speaker": "villager",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.82,
+      "subtitle": "小堂！",
+      "spokenText": "小堂……",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.22
+      }
+    },
+    "4729": {
+      "file": "4729_villager_zh.mp3",
+      "speaker": "villager",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.82,
+      "subtitle": "小堂，不要跑…",
+      "spokenText": "小堂，不要跑……",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.22
+      }
+    },
+    "4740": {
+      "file": "4740_villager_zh.mp3",
+      "speaker": "villager",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.82,
+      "subtitle": "小堂，你要去哪？",
+      "spokenText": "小堂，你要去哪……",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.22
+      }
+    },
+    "6400": {
+      "file": "6400_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.88,
+      "subtitle": "邵杨哥，救救我！",
+      "spokenText": "邵杨哥……救救我！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    }
+  }
+}

@@ -1,0 +1,1370 @@
+{
+  "chapterId": "3.1",
+  "title": "皮克曼的邀约（100/100 完整英文 native 配音 · 含免费咖啡馆底噪与留声机滤波）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "完整覆盖 3.1 全部 100 句有声台词（跳过纯省略号静默页）：密大办公/格斗（small_room）、花园咖啡（small_room + cafe 免费环境底噪）、皮克曼庄园（big_room）、纳尔逊·皮克曼留声机（old_radio + small_room）、奥恩图书馆（hall）。原著中文字幕保持不变。",
+  "clips": {
+    "175": {
+      "file": "175_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "学长，要怎么样才能把别人一招掀翻啊。",
+      "spokenText": "Hey Dan, how do you actually flip someone over in one move?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "227": {
+      "file": "227_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.85,
+      "subtitle": "学弟，调查员并非样样都要精通，调查员团队中的每个人都有自己擅长的领域。你不是很擅长使用法术吗？不必过于追求格斗技巧。",
+      "spokenText": "Shao Yang, an investigator doesn't need to master everything. Every member of a team has a role. You're already gifted with spells—don't obsess over fistfights.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "289": {
+      "file": "289_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "可是学长，法师不都该把力量点满的吗？呃…我是说，如果在实战中没有一定自保能力，还没来得及施法就被制住了也不好吧？",
+      "spokenText": "Wait, shouldn't every mage max out their Strength stat? Uh... I mean, in a real fight, it'd be pretty bad if I got pinned down before I could even cast a spell.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "349": {
+      "file": "349_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.85,
+      "subtitle": "那我直说了吧，学弟，你的身体素质跟不上，如果一定要练，我建议你先从锻炼身体开始。你的体质，力量，速度都是普通人的水准，但如果只是普通水准，远远不够。",
+      "spokenText": "Then I'll be blunt. Your conditioning isn't there yet. If you really want to train, start with the basics—your stamina, strength, and speed are only average, and average won't keep you alive.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1000": {
+      "file": "1000_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.86,
+      "subtitle": "邵杨，你是不是担心期末考试？不必担心，我问过各位教授，他们都说你的表现很好。只要正常发挥，相信你会有不错的分数。",
+      "spokenText": "Shao Yang, are you worried about finals? Don't be. I spoke with the professors, and they're all pleased with your work. Keep steady, and you'll earn fine marks.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1378": {
+      "file": "1378_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "先生，是我的工作有什么失误吗？",
+      "spokenText": "Sir... did I make a mistake with my work?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1396": {
+      "file": "1396_walters_en.mp3",
+      "speaker": "walters",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.86,
+      "subtitle": "不，邵杨，你完成得都很出色。",
+      "spokenText": "No, Shao Yang. Everything you've turned in has been exemplary.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1413": {
+      "file": "1413_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "那就是薪水的问题？先生，这个好说的！",
+      "spokenText": "Then... is it the pay? Sir, we can always negotiate that!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1434": {
+      "file": "1434_walters_en.mp3",
+      "speaker": "walters",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.86,
+      "subtitle": "不，你的工作质量已经超出你的薪水了，我该给你加薪的。",
+      "spokenText": "Not at all. In fact, your work exceeds what we pay you. I owe you a raise.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1463": {
+      "file": "1463_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "先生，那为什么…我还可以继续工作的。",
+      "spokenText": "Then why, sir...? I can still keep working.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1484": {
+      "file": "1484_walters_en.mp3",
+      "speaker": "walters",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.86,
+      "subtitle": "邵杨同学，你已经把今年的档案都整理完了，可以休息了，况且，你们要考试了吧，正好省下时间去复习。",
+      "spokenText": "Mr. Shao, you've already sorted this year's entire archive. Take a rest. Besides, finals are here—use the extra time to study.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1534": {
+      "file": "1534_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "呃，先生…其实我复习…",
+      "spokenText": "Uh, sir... actually, about studying...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1548": {
+      "file": "1548_walters_en.mp3",
+      "speaker": "walters",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.86,
+      "subtitle": "邵杨同学，认真复习，没有一个好分数的话，我可能要重新考虑你的工作了。",
+      "spokenText": "Study seriously, Shao Yang. Without good grades, I may have to reconsider your position here.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1585": {
+      "file": "1585_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "先生，请您放心，我不会让您失望的。",
+      "spokenText": "Rest assured, sir. I won't let you down.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2260": {
+      "file": "2260_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "好不容易全考完了，我们开心点吧，而且你们为什么要这么看我…",
+      "spokenText": "Come on, finals are finally over! Let's cheer up—and why are you two looking at me like that?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2323": {
+      "file": "2323_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "邵杨，恕我直言，除了法术实践，超维几何可能是你所有课程中分数最高的。",
+      "spokenText": "Shao Yang, to be blunt... besides Practical Spellcraft, Hyperdimensional Geometry might be your highest grade this term.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2367": {
+      "file": "2367_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "别担心，邵杨，我听皮克曼先生说过，有补考的机会，他们不会轻易开除克系的学生的。",
+      "spokenText": "Don't worry, Shao Yang! Mr. Pickman told me there are makeup exams—they don't expel Mythos students easily.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2416": {
+      "file": "2416_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "好啦，你们啊…我知道比较正确的答案，只不过加了一点自己的理解，老师们应该不介意一点小小的自由发挥吧？",
+      "spokenText": "Alright, alright... I knew the textbook answers! I just added a little personal spin. Surely the professors won't mind a bit of creative freedom?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2475": {
+      "file": "2475_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "老师介不介意我不知道，我只知道你是拿不到下学期的奖学金了。",
+      "spokenText": "Whether the professors mind, I don't know. I just know you can kiss next semester's scholarship goodbye.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2515": {
+      "file": "2515_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "反正有格蕾你在，我是拿不到克系最高档的了吧，所以这边就算了，地质学系那边的倒是可以争取下。",
+      "spokenText": "With you around, Grace, I was never going to beat you for the top Mythos scholarship anyway. I'll shoot for the Geology one instead.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2568": {
+      "file": "2568_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "这么说，地质学的考试你认真答了？我该感谢你对我的期待之高吗？",
+      "spokenText": "So you actually tried on the Geology exam? Should I be flattered by how much faith you have in me?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2617": {
+      "file": "2617_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "哈哈，也不是，但这不过是一次考试，我们也只能在书面考试的时候皮一下了吧。",
+      "spokenText": "Haha, not really—it's just an exam. Written tests are the only chance we get to mess around a little.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2669": {
+      "file": "2669_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "而且，有比考试更重要的事。",
+      "spokenText": "Besides... there are more important things than exams.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2686": {
+      "file": "2686_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "什么事？",
+      "spokenText": "Like what?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2701": {
+      "file": "2701_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.85,
+      "subtitle": "又在想教团。邵杨，我不是说过了，当前我们的任务是好好学习，教团威胁不小，但现在密大已经反应过来了，有教师团队在，我们能帮的忙不多。",
+      "spokenText": "The cult again. Shao Yang, I told you—our job right now is to study. The threat is real, yes, but Miskatonic is already mobilized. With the faculty on it, there's little we can do.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "2777": {
+      "file": "2777_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "是啊，邵杨，我相信老师们，中期考核只是意外，在密大的保护下，我们应该不会再遇到什么危险了。",
+      "spokenText": "She's right, Shao Yang. I trust the professors. The midterm was just a fluke—under Miskatonic's protection, we should be safe now.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3613": {
+      "file": "3613_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "抱歉，谢谢你借我的笔记，但我不会跳舞。",
+      "spokenText": "Sorry—and thanks for lending me your notes—but I really can't dance.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3671": {
+      "file": "3671_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "嗯…邵杨，格蕾，你们假期有没有什么安排？",
+      "spokenText": "Uh... hey, Shao Yang, Grace... do you guys have any plans for the break?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3715": {
+      "file": "3715_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "匹斯里家要去波士顿度假，我也会去。",
+      "spokenText": "The Peaslees are heading to Boston for the holidays. I'll be going with them.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3743": {
+      "file": "3743_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "我要回炎国一趟，",
+      "spokenText": "I'm heading back to China for a bit...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3757": {
+      "file": "3757_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "不过我还没想好要怎么回去。",
+      "spokenText": "...though I still haven't figured out how to get there.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3774": {
+      "file": "3774_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "呃，不是坐飞机吗？",
+      "spokenText": "Uh... aren't you taking a plane?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "3791": {
+      "file": "3791_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "啊，我和你们说过吧，我来的时候飞机出事了嘛，戴尔教授说那叫什么灵感现象，反正…我想换个更安全的方式…",
+      "spokenText": "Well, I told you guys what happened on my flight here. Professor Dyer called it some kind of psychic sensitivity... anyway, I'd rather try a safer way home.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4037": {
+      "file": "4037_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "灵感现象？那不是只有聪明人才会感应到的吗？真看不出来啊，邵杨。",
+      "spokenText": "Sensitivity? Isn't that supposed to happen to sensitive, clever minds? I wouldn't have pegged you for the type, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4078": {
+      "file": "4078_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "除了聪明人，还有倒霉蛋…喂，你刚刚是不是又吐槽我了…",
+      "spokenText": "Clever minds... and unlucky idiots. Hey, were you just roasting me again?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4108": {
+      "file": "4108_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "所以你打算坐船？",
+      "spokenText": "So you're taking a ship instead?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4124": {
+      "file": "4124_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "不，我打算从地下走，丹学长不是给了我们昆扬的通行证吗？我查过了，昆扬地下世界的空洞一直延伸到炎国的内蒙地区，呃，我准备去问问安学姐，看看能不能从昆扬过去。",
+      "spokenText": "No—I'm thinking of going underground. Dan gave us passes to K'n-yan, remember? I checked the maps—the caverns stretch all the way to northern China. I'll ask Ann if I can travel through.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4268": {
+      "file": "4268_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.85,
+      "subtitle": "邵杨，如果我没记错，你刚才是不是说了，要换个更安全的方式？",
+      "spokenText": "Shao Yang... correct me if I'm wrong, but didn't you just say you wanted a safer way home?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4308": {
+      "file": "4308_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "不是说昆扬的科技要比地面更发达吗？而且他们对于魔法的研究也比我们深入，所以我想，应该还算安全吧？",
+      "spokenText": "Isn't K'n-yan's tech way ahead of the surface? And they understand magic deeper than we do. So I figured... it should be pretty safe, right?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4364": {
+      "file": "4364_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "有时候我真怀疑你是不是在装傻，邵杨。",
+      "spokenText": "Sometimes I honestly wonder if you're only pretending to be dense, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4391": {
+      "file": "4391_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.85,
+      "subtitle": "看来你已经查过不少资料了，那你应该知道，虽然外貌类似，但昆扬人和人类可不是一回事，在他们的神话传说里，他们是被图鲁，也就是人类所说的克苏鲁带到这颗星球上的，你知道这意味着什么吧？",
+      "spokenText": "You've clearly read up on them. Then you must know they aren't human, even if they look the part. Their myths claim they were brought here by Tulu—what we call Cthulhu. You know what that means, don't you?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4484": {
+      "file": "4484_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "啊，他们大都信仰图鲁对吧，还有一些零星的伊格信仰者，以及已被禁止的…对于那个外来神明的信仰。",
+      "spokenText": "Yeah... most of them worship Tulu, a few follow Yig, and then there's that forbidden cult to... the outer god.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4534": {
+      "file": "4534_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.85,
+      "subtitle": "哦，你果然知道，那你也该知道，虽然他们的科技和艺术都达到了极高的水准，但与之相对的，他们的道德滑落到了何种的深渊之中。不过，也许那种追求刺激的颓靡生活很适合你呢。",
+      "spokenText": "So you do know. Then you also know how far their morality has rotted beneath all that brilliant art and science. Still... maybe a decadent thrill-seeking life would suit you.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4619": {
+      "file": "4619_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "别那么说嘛，格蕾，我想昆扬人也在做出改变吧，安学姐不就是个例子？而且，我只是在考虑嘛。",
+      "spokenText": "Don't say that, Grace! I'm sure they're changing too—look at Ann! Besides, I'm only thinking about it.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4673": {
+      "file": "4673_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "我不认为安可以代表所有昆扬人。邵杨，我还是觉得你不该去昆扬。",
+      "spokenText": "I don't think Ann represents all of K'n-yan. Shao Yang, I still don't think you should go down there.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4714": {
+      "file": "4714_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "谢谢你，格蕾，我会好好考虑的啦。",
+      "spokenText": "Thanks, Grace. I'll really think it over.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4742": {
+      "file": "4742_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "嗯…邵杨，我没听说过昆扬的事情，但还是小心点好吧…",
+      "spokenText": "Uh... Shao Yang, I've never heard of K'n-yan before, but please be careful, okay?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4809": {
+      "file": "4809_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "查理，你假期打算去哪玩啊？",
+      "spokenText": "What about you, Charlie? Any fun plans for the holidays?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4826": {
+      "file": "4826_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "我会留在阿卡姆，皮克曼家的人每年圣诞节都会团聚。",
+      "spokenText": "I'll be staying in Arkham. The Pickmans always gather for Christmas.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4863": {
+      "file": "4863_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "呃，其实我这周末想邀请你们来我们家玩来着。",
+      "spokenText": "Um... actually, I was wondering if you two wanted to come over to my place this weekend.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4888": {
+      "file": "4888_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "抱歉，查理，这周末我在波士顿。",
+      "spokenText": "Sorry, Charlie. I'll be in Boston this weekend.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4911": {
+      "file": "4911_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "我有空，我有空！我是说，我很乐意去。",
+      "spokenText": "I'm free! I'm totally free! I mean... I'd love to come!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4940": {
+      "file": "4940_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "可是…",
+      "spokenText": "It's just...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4953": {
+      "file": "4953_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "皮克曼先生知道了这件事…",
+      "spokenText": "...Mr. Pickman found out about it...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4969": {
+      "file": "4969_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "他不同意吗？",
+      "spokenText": "Does he not approve?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "4999": {
+      "file": "4999_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "不，",
+      "spokenText": "No...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "5007": {
+      "file": "5007_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "他说很欢迎你们来，而且…他想找你们谈谈，所以我想要不还是算了吧…",
+      "spokenText": "...he said you're very welcome, and he wants to talk to you. So maybe we should just call it off...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "5043": {
+      "file": "5043_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "哦，那正好啊。",
+      "spokenText": "Oh! That's actually great.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "5060": {
+      "file": "5060_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "欸？邵杨你不介意吗？",
+      "spokenText": "Wait, really? You don't mind?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "5081": {
+      "file": "5081_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "呃，我为什么要介意？",
+      "spokenText": "Huh? Why would I mind?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "5103": {
+      "file": "5103_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "不过，有没有什么需要我注意的啊？你们家有没有什么规矩啥的？",
+      "spokenText": "Still, is there anything I should watch out for? Any strict house rules?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14,
+        "background_noise_id": "cafe"
+      }
+    },
+    "5791": {
+      "file": "5791_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "邵杨，皮克曼先生很好说话的。",
+      "spokenText": "Shao Yang... Mr. Pickman is actually really easy to talk to.",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "5831": {
+      "file": "5831_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "你放心吧。",
+      "spokenText": "Don't worry. I'll be fine.",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "5924": {
+      "file": "5924_pickman_butler_en.mp3",
+      "speaker": "pickman_butler",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "speed": 0.86,
+      "subtitle": "少爷。",
+      "spokenText": "Young master.",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "5939": {
+      "file": "5939_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "兄长。",
+      "spokenText": "Brother...",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "5968": {
+      "file": "5968_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "您好，我叫邵杨，是查理的朋友，谢谢您在中期考核时的帮助。",
+      "spokenText": "Hello! I'm Shao Yang, Charlie's friend. Thank you so much for your help during the midterm assessment.",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "6242": {
+      "file": "6242_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "欸？人呢？",
+      "spokenText": "Huh...? Nobody's here?",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.16
+      }
+    },
+    "6287": {
+      "file": "6287_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "你好，邵杨。",
+      "spokenText": "Good day, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "6349": {
+      "file": "6349_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "抱歉，现在纳尔逊.皮克曼只能以这种方式与你对话。",
+      "spokenText": "My apologies. For now, Nelson Pickman can only speak with you through this device.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "6436": {
+      "file": "6436_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "没关系的，先生。",
+      "spokenText": "That's quite alright, sir.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6540": {
+      "file": "6540_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "邵杨，你愿不愿意加入皮克曼基金会，成为我们的特派员？",
+      "spokenText": "Shao Yang... would you care to join the Pickman Foundation, as one of our field operatives?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "6636": {
+      "file": "6636_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "先生，抱歉…，那时候是沃尔特先生安排的…我不太清楚，这违反了什么基金会的规章制度吗？",
+      "spokenText": "I'm sorry, sir... Mr. Walters arranged that back then. Did I accidentally violate one of the Foundation's rules?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6682": {
+      "file": "6682_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "不，沃尔特的侦探社和我们有良好的合作关系，只是个暂时的身份而已，不是什么大事。邵杨，现在你有一个机会，可以成为基金会正式的成员。",
+      "spokenText": "No. Walters' agency works closely with us; that was merely a temporary credential. Now, Shao Yang, you have the chance to become a full member of the Foundation.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "6750": {
+      "file": "6750_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "先生，您是在开玩笑吧，我还只是个学生…能力还有所欠缺。",
+      "spokenText": "Sir, surely you're joking. I'm still just a student... nowhere near qualified.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6819": {
+      "file": "6819_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "前几日，基金会收到了一封感谢信，来自鹌鹑乡的道格拉斯探长，他表达了对基金会和你的感谢，邵杨，这次中期考核的事件，你完成得很漂亮。",
+      "spokenText": "A few days ago, the Foundation received a letter of thanks from Inspector Douglas in Quail Hollow. He praised both us and you. You handled the midterm affair splendidly, Shao Yang.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "6887": {
+      "file": "6887_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "…那只是比较走运而已…先生…",
+      "spokenText": "...I just got lucky, sir...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "6905": {
+      "file": "6905_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "除了固定的薪水，特派员的身份会给你带来很大便利，你应该已经体会过了吧，邵杨？",
+      "spokenText": "Beyond a steady stipend, an operative's badge opens many doors. You've already tasted that convenience, haven't you?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "6992": {
+      "file": "6992_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.83,
+      "subtitle": "身为奈亚的神眷者，教团已经盯上你了，有一些额外的助力也不是坏事。",
+      "spokenText": "As one touched by Nyarlathotep, the cult already has its eyes on you. Having extra backing can hardly hurt.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7028": {
+      "file": "7028_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "…！（他怎么会知道？）",
+      "spokenText": "…! Wait—how could he possibly know about that?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7064": {
+      "file": "7064_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "不必多虑，查理把你的秘密保护得很好，",
+      "spokenText": "Do not be alarmed. Charlie has kept your secret well.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7097": {
+      "file": "7097_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "如此重要的，可能会改变阿卡姆格局的事情，密大会主动和我们沟通。",
+      "spokenText": "When something might shift the balance of Arkham itself, Miskatonic naturally informs us.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7132": {
+      "file": "7132_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "…那么皮克曼先生，代价是什么呢？",
+      "spokenText": "...Then tell me, Mr. Pickman. What's the price?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7254": {
+      "file": "7254_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "我们不需要特派员的忠诚和时间，可以说，成为特派员之后，你将享有同以前一样的自由，只需要在一定时间内完成基金会指派的任务即可，放心，这些任务和密大接受的委托类似，合法且合理。",
+      "spokenText": "We do not demand your loyalty or your schedule. You keep your freedom, taking on occasional assignments much like Miskatonic's own—lawful, and reasonable.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7368": {
+      "file": "7368_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "皮克曼先生，…这究竟是为什么？我的能力我自己清楚我应该…还达不到特派员的水平吧？先生…您能否告诉我，你们对我究竟有什么期待？",
+      "spokenText": "Mr. Pickman... why me, really? I know my own limits—I'm not on an operative's level. Please, tell me what you actually expect from me.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7446": {
+      "file": "7446_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.83,
+      "subtitle": "就当是为了查理吧。",
+      "spokenText": "Think of it... as being for Charlie.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7459": {
+      "file": "7459_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "欸？",
+      "spokenText": "Huh?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7515": {
+      "file": "7515_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "你应该发现了，他太过天真，对于他人太过信任，而且，他还留恋人类的感觉，不愿承认自己的食尸鬼身份，这对他的发展不利，他是皮克曼家族真正遗产唯一的继承的人。你是他认可的朋友，所以我希望你能帮助他，帮助他...",
+      "spokenText": "Surely you've noticed. He is too naive, too trusting, clinging to humanity while denying his ghoul heritage. He is the sole heir to the Pickman family's true legacy. You are the friend he trusts—help him face what he is.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7636": {
+      "file": "7636_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "…先生，您说这话到底什么意思？",
+      "spokenText": "...Sir, what exactly do you mean by that?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7665": {
+      "file": "7665_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "我不觉得查理这样有什么不好，抱歉…先生，如果查理觉得自己更适合人类，那他做人类也没什么不好吧？",
+      "spokenText": "I don't see anything wrong with the way Charlie is. Forgive me, sir—if he feels more at home as a human, what's wrong with letting him be one?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "7732": {
+      "file": "7732_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.83,
+      "subtitle": "加入基金会后，你会慢慢明白的。",
+      "spokenText": "Once you join the Foundation, you will come to understand.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "7751": {
+      "file": "7751_nelson_pickman_en.mp3",
+      "speaker": "nelson_pickman",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.83,
+      "subtitle": "我要说的只有这些，那么，邵杨，你的决定如何？",
+      "spokenText": "That is all I have to say. So, Shao Yang... what is your decision?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.22,
+        "filter_preset_id": "old_radio"
+      }
+    },
+    "8101": {
+      "file": "8101_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "邵杨，皮克曼先生他…他没有…你…怎么样吧？",
+      "spokenText": "Shao Yang! Did Mr. Pickman—I mean, are you... okay?",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "8154": {
+      "file": "8154_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "啊，他问了我学校的生活…",
+      "spokenText": "Oh, yeah! He just asked about how school's been going...",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "8205": {
+      "file": "8205_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "对了，查理，你家老爷子怎么不在家啊，和我说话的是个机器啊。",
+      "spokenText": "By the way, Charlie, why wasn't he home? I spent the whole time talking to a machine.",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "8251": {
+      "file": "8251_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "什么？不应该啊，他圣诞一般会回来的，抱歉，邵杨…这种会面有些…我也许不该这么说，但失礼了…",
+      "spokenText": "What? That's strange—he usually comes back for Christmas. I'm so sorry, Shao Yang... I know I probably shouldn't say this, but that was really rude of him...",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "8309": {
+      "file": "8309_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "不，没什么啦…",
+      "spokenText": "No, really, it's fine...",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.18
+      }
+    },
+    "8807": {
+      "file": "8807_armitage_en.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "你们要到二年级才能学，孩子，先忍一忍吧。",
+      "spokenText": "You won't be permitted to study that until your second year, my boy. Patience.",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "8839": {
+      "file": "8839_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "原初之水…旧印…物神…要不要再带点书？唉，没有电子档真麻烦啊…",
+      "spokenText": "Primordial waters... the Elder Sign... fetishes... should I pack more books? Ugh, life without PDFs is so inconvenient.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "8983": {
+      "file": "8983_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "speed": 0.85,
+      "subtitle": "学弟，虽然你有了通行证，但大部分昆扬人，仍对外人十分抗拒。况且，虽然现在昆扬有了从撒托到达炎国的火车，但是昆扬留存有大量上古文明的痕迹，一些生物至今还在某些地区活动，这并不是条安全的线路，希望你能考虑清楚。",
+      "spokenText": "Even with a pass, most people of K'n-yan are deeply wary of outsiders. Yes, there's a rail line from Tsath to China now, but ancient ruins—and ancient creatures—still linger out there. It is not a safe route. Think carefully.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "9090": {
+      "file": "9090_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "我也知道昆扬没有地面安全啦，可是…",
+      "spokenText": "I know K'n-yan isn't as safe as the surface... but still...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    }
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "chapterId": "5.1",
+  "title": "归乡与求救（63/63 完整 native 双语配音 · 含免费混响空间效果）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "完整覆盖 5.1 全部 63 句类人对话（含头像绑定角色）。医院/屋舍叠加 small_room、村道叠加 street、夜林叠加 forest 免费空间混响。",
+  "clips": {
+    "1615": {
+      "file": "1615_doctor_en.mp3",
+      "speaker": "doctor",
+      "lang": "en",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "speed": 0.86,
+      "subtitle": "你看着块墨迹像什么？像不像黑色的高塔？",
+      "spokenText": "What does this inkblot look like to you? Perhaps... a black tower?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "1639": {
+      "file": "1639_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "不像，呃，这是竖线吧？",
+      "spokenText": "Not really... uh, isn't that just a vertical line?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "1654": {
+      "file": "1654_doctor_en.mp3",
+      "speaker": "doctor",
+      "lang": "en",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "speed": 0.86,
+      "subtitle": "你看这盘意大利面，有没有亲切的感觉？",
+      "spokenText": "Look at this plate of spaghetti. Does it feel... strangely familiar?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "1677": {
+      "file": "1677_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "没有，医生，我有点饿…",
+      "spokenText": "No, Doc... I'm actually just kinda hungry.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "1692": {
+      "file": "1692_doctor_en.mp3",
+      "speaker": "doctor",
+      "lang": "en",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "speed": 0.86,
+      "subtitle": "那你来看看伊斯的图片，有没有觉得很有食欲？",
+      "spokenText": "And what about this picture of a Yithian? Does it... whet your appetite?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "1718": {
+      "file": "1718_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "医生这是温盖特.匹斯里教授的照片吧？",
+      "spokenText": "Doctor... isn't that just a photo of Professor Wingate Peaslee?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "2457": {
+      "file": "2457_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "谢谢你，伊斯。",
+      "spokenText": "Thank you... Yithian."
+    },
+    "2698": {
+      "file": "2698_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.85,
+      "subtitle": "娃啊，你今年也二十了。",
+      "spokenText": "娃啊，你今年……也二十了。"
+    },
+    "2726": {
+      "file": "2726_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "妈，不要老说虚岁啦，我才十九。",
+      "spokenText": "妈，不要老说虚岁啦……我才十九。"
+    },
+    "2745": {
+      "file": "2745_shao_father_zh.mp3",
+      "speaker": "shao_father",
+      "lang": "zh",
+      "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
+      "speed": 0.85,
+      "subtitle": "我像你这么大的时候，已经…",
+      "spokenText": "我像你这么大的时候啊，已经……"
+    },
+    "2795": {
+      "file": "2795_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.86,
+      "subtitle": "隔壁邻居单位的同事的同学的老板有一个孙女，你要不要…",
+      "spokenText": "隔壁邻居单位的同事、的同学的老板，有一个孙女，你要不要……"
+    },
+    "2825": {
+      "file": "2825_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "不要！",
+      "spokenText": "不要！"
+    },
+    "2864": {
+      "file": "2864_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.84,
+      "subtitle": "可以先处着看嘛～",
+      "spokenText": "可以先处着看嘛～"
+    },
+    "2926": {
+      "file": "2926_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.88,
+      "subtitle": "这是我家儿子邵杨，二十岁，现在在密斯卡托尼克大学读书，密大你知道吧？是常春藤里的大学！",
+      "spokenText": "这是我家儿子邵杨，二十岁，现在在密斯卡托尼克大学读书。密大你知道吧？是常春藤里的大学！"
+    },
+    "3018": {
+      "file": "3018_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "我想回老家！",
+      "spokenText": "我想回老家！"
+    },
+    "3028": {
+      "file": "3028_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.86,
+      "subtitle": "回老家？现在？",
+      "spokenText": "回老家？……现在？"
+    },
+    "3039": {
+      "file": "3039_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "是啊，好久没回去啦，突然想回去看看，我…嗯，我已经买好票啦，今天的！",
+      "spokenText": "是啊，好久没回去啦，突然想回去看看……我、嗯，我已经买好票啦，今天的！"
+    },
+    "3077": {
+      "file": "3077_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.86,
+      "subtitle": "今天就走？你这孩子，怎么不早说！",
+      "spokenText": "今天就走？你这孩子，怎么不早说！"
+    },
+    "3097": {
+      "file": "3097_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "哈哈，对不起啊啊，要到时间了我还没收拾好行李呢，那我先去整整…走了啊，爸，妈！",
+      "spokenText": "哈哈，对不起啊，要到时间了，我还没收拾好行李呢，那我先去整整……走了啊，爸，妈！"
+    },
+    "3140": {
+      "file": "3140_mother_zh.mp3",
+      "speaker": "mother",
+      "lang": "zh",
+      "voiceId": "sWFjfLoPg7p07sMt2Cfl",
+      "speed": 0.84,
+      "subtitle": "嘿，你说这孩子…",
+      "spokenText": "嘿，你说这孩子……"
+    },
+    "3748": {
+      "file": "3748_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "谢谢大伯。",
+      "spokenText": "谢谢大伯。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.1
+      }
+    },
+    "4109": {
+      "file": "4109_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.88,
+      "subtitle": "邵杨！",
+      "spokenText": "邵杨！"
+    },
+    "4116": {
+      "file": "4116_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "我回来了。",
+      "spokenText": "我回来了！"
+    },
+    "4206": {
+      "file": "4206_villager_zh.mp3",
+      "speaker": "villager",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "subtitle": "这谁家孩子啊？",
+      "spokenText": "哎，这谁家孩子啊？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4218": {
+      "file": "4218_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.88,
+      "subtitle": "我三弟家的，邵杨，是大学生！",
+      "spokenText": "我三弟家的，邵杨，是大学生！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4237": {
+      "file": "4237_villager_zh.mp3",
+      "speaker": "villager",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.88,
+      "subtitle": "长这么高啦！我看看！",
+      "spokenText": "长这么高啦！我看看！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4405": {
+      "file": "4405_aunt_zh.mp3",
+      "speaker": "aunt",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.85,
+      "subtitle": "邵杨回来了，我先给你下个面，等晚上咱吃好吃的。",
+      "spokenText": "邵杨回来了，我先给你下个面，等晚上，咱吃好吃的。"
+    },
+    "4432": {
+      "file": "4432_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "不用啦，伯母。",
+      "spokenText": "不用啦，伯母。"
+    },
+    "4443": {
+      "file": "4443_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "subtitle": "嘿，邵杨，正好那鸡该拿去宰了。",
+      "spokenText": "嘿，邵杨，正好那鸡该拿去宰了。"
+    },
+    "4492": {
+      "file": "4492_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "大伯，我不喝酒的。",
+      "spokenText": "大伯，我不喝酒的。"
+    },
+    "4505": {
+      "file": "4505_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "subtitle": "大人了哪有不喝酒的！",
+      "spokenText": "大人了，哪有不喝酒的！"
+    },
+    "4561": {
+      "file": "4561_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "邵杨啊，还记得你刚出生的时候，只有这么点大…",
+      "spokenText": "邵杨啊，还记得你刚出生的时候，只有这么点大……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4587": {
+      "file": "4587_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "subtitle": "你小时候可淘啦，到处乱跑，还经常跑到山里头去，可把你爸妈急坏了…",
+      "spokenText": "你小时候可淘啦，到处乱跑，还经常跑到山里头去，可把你爸妈急坏了……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4623": {
+      "file": "4623_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "最后好不容易找到你，你居然直接在地上睡着了，我就把你背下山…",
+      "spokenText": "最后好不容易找到你，你居然直接在地上睡着了，我就把你背下山……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4683": {
+      "file": "4683_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "subtitle": "邵杨，你知不知道，最近咱们这有宝贝啦！",
+      "spokenText": "邵杨，你知不知道，最近咱们这……有宝贝啦！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4722": {
+      "file": "4722_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "啊？什么宝贝？",
+      "spokenText": "啊？什么宝贝？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4733": {
+      "file": "4733_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "subtitle": "前阵子不是下雨吗？好家伙，整出泥石流来了，然后流着流着流出了个洞口，大家都说那是个墓道的入口。已经去请市里的专家来看啦，我跟你说，邵杨，这绝对是大墓，要知道咱们邵家祖上，那可是…",
+      "spokenText": "前阵子不是下雨吗？好家伙，整出泥石流来了，然后流着流着，流出了个洞口，大家都说那是个墓道的入口。已经去请市里的专家来看啦，我跟你说，邵杨，这绝对是大墓！要知道咱们邵家祖上，那可是……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4880": {
+      "file": "4880_aunt_zh.mp3",
+      "speaker": "aunt",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.85,
+      "subtitle": "别唠啦，邵杨，快，饿了吧。",
+      "spokenText": "别唠啦，邵杨，快……饿了吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4926": {
+      "file": "4926_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "谢谢伯母！",
+      "spokenText": "谢谢伯母！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4946": {
+      "file": "4946_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "邵堂呢？他该放假了吧？",
+      "spokenText": "邵堂呢？他该放假了吧？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4989": {
+      "file": "4989_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "subtitle": "那臭小子，他…",
+      "spokenText": "那臭小子，他……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5081": {
+      "file": "5081_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "subtitle": "知道回来了？",
+      "spokenText": "知道回来了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5099": {
+      "file": "5099_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "subtitle": "你怎么不和你邵杨哥哥学学，快和哥哥打招呼。",
+      "spokenText": "你怎么不和你邵杨哥哥学学？快和哥哥打招呼。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5124": {
+      "file": "5124_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "不用了，大伯。",
+      "spokenText": "不用了，大伯。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5164": {
+      "file": "5164_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "小堂，还记得我吗，我是邵杨…！",
+      "spokenText": "小堂，还记得我吗？我是邵杨……！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5239": {
+      "file": "5239_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.92,
+      "subtitle": "小兔崽子你给我站住！",
+      "spokenText": "小兔崽子，你给我站住！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.16
+      }
+    },
+    "5291": {
+      "file": "5291_aunt_zh.mp3",
+      "speaker": "aunt",
+      "lang": "zh",
+      "voiceId": "upsDIwcLEC8zo0iyX5kE",
+      "speed": 0.85,
+      "subtitle": "邵杨，吓到你了吧，真不好意思，我等会给你重做一晚，欸，我来收拾就可以了。",
+      "spokenText": "邵杨，吓到你了吧，真不好意思，我等会给你重做一碗。哎，我来收拾就可以了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5331": {
+      "file": "5331_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "没事，伯母，小堂他这是怎么了？",
+      "spokenText": "没事，伯母……小堂他这是怎么了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5434": {
+      "file": "5434_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.9,
+      "subtitle": "这小兔崽子，我非打断他的腿。",
+      "spokenText": "这小兔崽子，我非打断他的腿！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5452": {
+      "file": "5452_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "大伯，小堂还没找到么？",
+      "spokenText": "大伯，小堂还没找到么？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5467": {
+      "file": "5467_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "啊，是邵杨啊。",
+      "spokenText": "啊，是邵杨啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5486": {
+      "file": "5486_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "subtitle": "这兔崽子最近不知道怎么搞的？跟中邪似的，不用管他，我们吃我们的，饿死他在外面。",
+      "spokenText": "这兔崽子最近不知道怎么搞的，跟中邪似的。不用管他，我们吃我们的，饿死他在外面。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5554": {
+      "file": "5554_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "大伯，我出去找一找吧，我很快回来。",
+      "spokenText": "大伯，我出去找一找吧，我很快回来。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5575": {
+      "file": "5575_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.88,
+      "subtitle": "欸，邵杨，你等等！",
+      "spokenText": "哎，邵杨，你等等！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "5588": {
+      "file": "5588_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "放心吧，大伯！",
+      "spokenText": "放心吧，大伯！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5705": {
+      "file": "5705_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "subtitle": "小堂，我是邵杨，还记得我吗？",
+      "spokenText": "小堂……我是邵杨，还记得我吗？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5752": {
+      "file": "5752_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "subtitle": "是出什么事了吗？你为什么故意打翻那碗面？不想让我吃？",
+      "spokenText": "是出什么事了吗？你为什么故意打翻那碗面……不想让我吃？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5810": {
+      "file": "5810_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.9,
+      "subtitle": "呜呜…邵杨哥！",
+      "spokenText": "呜呜……邵杨哥！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5844": {
+      "file": "5844_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.88,
+      "subtitle": "邵杨哥…救救我…邵杨哥…",
+      "spokenText": "邵杨哥……救救我……邵杨哥……",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5888": {
+      "file": "5888_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "不要怕，有我在，到底发生什么了？",
+      "spokenText": "不要怕，有我在……到底发生什么了？",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5908": {
+      "file": "5908_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.9,
+      "subtitle": "邵杨哥，你一定要相信我，都是我的错！",
+      "spokenText": "邵杨哥，你一定要相信我……都是我的错！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5930": {
+      "file": "5930_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.89,
+      "subtitle": "我发现了那个洞！大家去过之后，都…都变了！",
+      "spokenText": "我发现了那个洞！大家去过之后，都……都变了！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    },
+    "5955": {
+      "file": "5955_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.87,
+      "subtitle": "大家，我的爸爸妈妈，都变成了…怪物！",
+      "spokenText": "大家，我的爸爸妈妈……都变成了……怪物！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.18
+      }
+    }
+  }
+}
