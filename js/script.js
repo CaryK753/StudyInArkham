@@ -3,8 +3,8 @@
 function paginate(source, start, end) {
   const pages = [];
   const SOFT_LIMIT = 155;
-  const HARD_LOOKAHEAD = 360;
-  const SENTENCE_END_RE = /[。！？][”’）】]?|……[”’）】]?/g;
+  const HARD_LOOKAHEAD = 420;
+  const SENTENCE_END_RE = /[。！？?!][”’）】]?|(?:……|…|——|—)[”’）】]?/g;
   while (start < end) {
     if (end - start <= SOFT_LIMIT) {
       pages.push({ offset: start, text: source.slice(start, end) });

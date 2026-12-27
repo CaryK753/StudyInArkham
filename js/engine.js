@@ -1269,6 +1269,36 @@ class VNEngine {
     this.$dialogueShell?.classList.remove('tx-mode');
   }
 
+  fitDialogueBox(text) {
+    if (!this.$dialogueBox || !this.$text) return;
+    const isMobile = window.innerWidth <= 760;
+    const baseH = isMobile ? 148 : 176;
+    const maxH = Math.min(Math.round(window.innerHeight * 0.46), isMobile ? 340 : 380);
+    // 用完整文本离屏预估高度，避免打字机过程中对话框逐字抖动跳高
+    const boxCs = getComputedStyle(this.$dialogueBox);
+    const padY = (parseFloat(boxCs.paddingTop) || 0) + (parseFloat(boxCs.paddingBottom) || 0);
+    const borderY = (parseFloat(boxCs.borderTopWidth) || 0) + (parseFloat(boxCs.borderBottomWidth) || 0);
+    const textW = Math.max(120, this.$text.clientWidth || (this.$dialogueBox.clientWidth - 96));
+    if (!this._measureEl) {
+      const m = document.createElement('div');
+      m.setAttribute('aria-hidden', 'true');
+      m.style.cssText = 'position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;white-space:pre-line;overflow-wrap:anywhere;box-sizing:border-box;';
+      document.body.appendChild(m);
+      this._measureEl = m;
+    }
+    const textCs = getComputedStyle(this.$text);
+    const m = this._measureEl;
+    m.style.width = `${textW}px`;
+    m.style.font = textCs.font;
+    m.style.letterSpacing = textCs.letterSpacing;
+    m.style.lineHeight = textCs.lineHeight;
+    m.textContent = text;
+    const neededH = Math.ceil(m.getBoundingClientRect().height + padY + borderY + 20);
+    const targetH = Math.min(maxH, Math.max(baseH, neededH));
+    this.$dialogueBox.style.height = `${targetH}px`;
+    this.$text.style.maxHeight = `${Math.max(60, targetH - padY - borderY)}px`;
+  }
+
   startTypewriter(text) {
     clearInterval(this.typeTimer);
     clearTimeout(this.cinemaRevealTimer);
@@ -1330,6 +1360,7 @@ class VNEngine {
       return;
     }
 
+    this.fitDialogueBox(text);
     this.$text.textContent = '';
     this.$text.scrollTop = 0;
     let i = 0;

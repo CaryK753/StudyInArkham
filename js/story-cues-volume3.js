@@ -65,7 +65,6 @@ window.STORY_CHAPTERS_VOL3 = [
     cues: [
       ['盖艾幽嘶挡到了让的身前', { bg: 'nkai_temple', bgm: 'ritual', location: '恩凯神庙 · 撒托古亚祭坛' }],
       ['让依旧想靠近邵杨', { bg: 'dream', cutaway: 'nkaiRift', bgm: 'floating_cities', sfx: 'bells', cinema: { style: 'arcane', kicker: '柱神之力 · 时空裂隙' } }],
-      ['犹格.索托斯的力量，在此释放！', { cutaway: 'nkaiRift' }],
     ],
     key: 'nkaiTemple', serial: 36,
   },

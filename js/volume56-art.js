@@ -77,7 +77,7 @@
   Object.assign(six('6.2').stage,{bg:'dorm',location:'密大 · 宿舍'});
   six('6.2').cues.push(
     ['已经跑到了哈尔西广场',{bg:'campus',location:'哈尔西广场 · 草坪'}],
-    ['戴尔教授的办公室里',{bg:null,location:'戴尔教授的办公室'}],
+    ['戴尔教授的办公室里',{bg:'geology',location:'戴尔教授的办公室'}],
     ['留着粉笔印的黑板',{bg:'memory_classroom',location:'江海中学 · 记忆'}],
   );
   Object.assign(six('6.3').stage,{bg:'dream_marble_steps',location:'浅梦 · 大理石台阶'});
@@ -125,15 +125,20 @@ window.expandedArtPage=page=>{
   if(key==='6.6' && n===0) show('cutaway','templeWarmth');
   if(key==='6.7' && text.includes('这个是夏塔克鸟的蛋')) show('prop','shantakEgg');
   if(key==='6.8' && text.includes('邵杨吃了点腌肉和月亮果')) show('prop','moonFruits');
-  if(key==='6.8' && n>=2601 && n<10488) {page.bg=null;page.location='梦中的往事';}
+  if(key==='6.8' && n>=2601 && n<9600) {page.bg='memory_classroom';page.location='梦中的往事 · 江海中学';}
+  if(key==='6.8' && n>=9600 && n<10488) {page.bg='hospital';page.location='梦中的往事 · 医院病房';}
   if(key==='6.9') {
     if(n===0) show('cutaway','shantakFlight');
     if(text.includes('夏塔克鸟打了个鼻息')) page.feature='shantak';
     if(n===267) page.thought=true;
     if(text.includes('镶刻在黑檀木上的')) show('prop','inganokEmblem');
-    if(n>=3600 && n<8712) {page.bg=null;page.location='幻梦境 · 夜航';}
+    if(n>=3600 && n<8712) {page.bg='dream';page.location='幻梦境 · 夜航';}
     if(n>=8712) {page.bg='geology';page.location='现世 · 戴尔教授的办公室';}
   }
+  // 6.11 / 6.13 电话通讯段标记 remote，确保走头像与远程失真混响
+  if(key==='6.11' && n>=882 && n<=1741 && page.speaker==='star_seed') page.remote=true;
+  if(key==='6.11' && n>=6795 && n<=8290 && page.speaker==='gu_xuanhan') page.remote=true;
+  if(key==='6.13' && n<=370 && page.speaker==='charlie') page.remote=true;
   if(key==='6.10' && text.includes('蓝墨水一般的液体')) show('prop','primalWater');
 };
 const vol56PriorBlocking=window.expandedArtBlocking;

@@ -1,12 +1,11 @@
-/* 窗外/内饰使用同一 cover 尺寸；下沿位于人物前方，遮住应在座椅和仪表台后的身体。 */
+/* 图层顺序自上而下：人物立绘 (#live2d-canvas z:4) → 载具内饰 (#vehicle-interior z:2) → 场景背景 (#bg-layer z:auto)。 */
 #vehicle-interior {
   position: absolute;
   inset: -12px;
-  z-index: 5;
+  z-index: 2;
   pointer-events: none;
   background-size: cover;
   background-position: center;
-  mask-image: linear-gradient(transparent 56%, #000 60%);
   filter: brightness(var(--vehicle-light, 1));
 }
 #vehicle-interior[hidden] { display: none; }
