@@ -283,16 +283,147 @@ const VOL5_SVG = `
 `;
 
 const VOL6_SVG = `
-  <g class="op-ring-outer" fill="none" stroke="#d9a1eb" opacity="0.52">
-    <circle cx="600" cy="280" r="204" stroke-width="1.1" stroke-dasharray="8 6"/>
-    <circle cx="600" cy="280" r="158" stroke-width="0.9"/>
+  <defs>
+    <radialGradient id="op6-dream-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e3ebff" stop-opacity="0.32"/>
+      <stop offset="32%" stop-color="#6c7ec8" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#2a2248" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#05070e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="op6-moon-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8e8c6"/>
+      <stop offset="52%" stop-color="#d7b676"/>
+      <stop offset="100%" stop-color="#9cb0e8"/>
+    </linearGradient>
+    <radialGradient id="op6-moon-fill" cx="35%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#fff8e3" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#ccd8f5" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#5d69a8" stop-opacity="0.06"/>
+    </radialGradient>
+    <radialGradient id="op6-eye-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd978" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffd978" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 幻梦境星海晕光与北极星/毕宿五微芒 -->
+  <circle class="op-eclipse-glow" cx="600" cy="280" r="252" fill="url(#op6-dream-halo)"/>
+  <g class="op-eclipse-core" opacity="0.92">
+    <!-- 北极星（正上方） -->
+    <line x1="600" y1="30" x2="600" y2="82" stroke="#eef5ff" stroke-width="1.5" opacity="0.88"/>
+    <line x1="574" y1="56" x2="626" y2="56" stroke="#eef5ff" stroke-width="1.25" opacity="0.72"/>
+    <polygon points="600,44 603,53 612,56 603,59 600,68 597,59 588,56 597,53" fill="#ffffff" opacity="0.95"/>
+    <!-- 毕宿五（远山火红微星） -->
+    <circle cx="992" cy="222" r="3.6" fill="#ec7a52" opacity="0.9"/>
+    <circle cx="992" cy="222" r="12" fill="#ec7a52" opacity="0.18"/>
   </g>
-  <g class="op-elder" fill="none" stroke="#f2cf88" stroke-width="2">
-    <path d="M624 206 A74 74 0 1 0 624 354 A56 56 0 1 1 624 206 Z" fill="#f2cf8822"/>
-    <ellipse cx="576" cy="280" rx="14" ry="8" stroke="#f2cf88"/>
-    <ellipse cx="624" cy="280" rx="14" ry="8" stroke="#f2cf88"/>
-    <line x1="576" y1="273" x2="576" y2="287"/>
-    <line x1="624" y1="273" x2="624" y2="287"/>
+  <!-- 两侧星图连线 -->
+  <g class="op-eclipse-core" stroke="#b8cbef" stroke-opacity="0.3" stroke-width="0.9" fill="#eaf1ff">
+    <polyline points="122,158 178,128 228,168 278,136 322,154" fill="none"/>
+    <circle cx="122" cy="158" r="2.2"/><circle cx="178" cy="128" r="2.8"/><circle cx="228" cy="168" r="2"/><circle cx="278" cy="136" r="2.6"/><circle cx="322" cy="154" r="1.8"/>
+    <polyline points="880,152 932,122 986,158 1036,126 1084,146" fill="none"/>
+    <circle cx="880" cy="152" r="2.2"/><circle cx="932" cy="122" r="2.7"/><circle cx="986" cy="158" r="2.1"/><circle cx="1036" cy="126" r="2.5"/><circle cx="1084" cy="146" r="1.8"/>
+  </g>
+  <!-- 外环：银钥与死灵之书星盘刻度 -->
+  <g class="op-ring-outer" fill="none" stroke="url(#op6-moon-gold)">
+    <circle cx="600" cy="280" r="210" stroke-width="1.4" opacity="0.68"/>
+    <circle cx="600" cy="280" r="186" stroke-width="0.95" stroke-dasharray="10 7" opacity="0.54"/>
+    <g stroke="#e8cf96" stroke-width="1.4" opacity="0.72">
+      <line x1="600" y1="70" x2="600" y2="92"/><line x1="600" y1="468" x2="600" y2="490"/>
+      <line x1="390" y1="280" x2="412" y2="280"/><line x1="788" y1="280" x2="810" y2="280"/>
+      <line x1="705" y1="98" x2="694" y2="116"/><line x1="782" y1="175" x2="764" y2="186"/>
+      <line x1="782" y1="385" x2="764" y2="374"/><line x1="705" y1="462" x2="694" y2="444"/>
+      <line x1="495" y1="462" x2="506" y2="444"/><line x1="418" y1="385" x2="436" y2="374"/>
+      <line x1="418" y1="175" x2="436" y2="186"/><line x1="495" y1="98" x2="506" y2="116"/>
+    </g>
+    <polygon points="600,56 607,70 600,84 593,70" fill="#f3dca8" opacity="0.9"/>
+    <polygon points="600,476 607,490 600,504 593,490" fill="#9fb5f0" opacity="0.82"/>
+  </g>
+  <!-- 内环：斜置幻梦境双轨与因伽诺克星环 -->
+  <g class="op-ring-inner" fill="none">
+    <ellipse cx="600" cy="280" rx="164" ry="120" transform="rotate(-18 600 280)" stroke="#a9bdf2" stroke-width="1" stroke-dasharray="6 6" opacity="0.52"/>
+    <ellipse cx="600" cy="280" rx="146" ry="90" transform="rotate(18 600 280)" stroke="#d9b775" stroke-width="1.05" opacity="0.5"/>
+    <circle cx="600" cy="280" r="126" stroke="#d5a6e8" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.54"/>
+  </g>
+  <!-- 核心（完整淡入绘制，不被 stroke-dasharray 截断）：饱满残月、发光猫瞳、角芽小蛇与摊开的《死灵之书》 -->
+  <g class="op-eclipse-core" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 完整饱满的银月残钩 -->
+    <path d="M642 184 A106 106 0 1 0 642 376 A82 82 0 1 1 642 184 Z" fill="url(#op6-moon-fill)" stroke="#f6e3b8" stroke-width="1.8" opacity="0.94"/>
+    <!-- 盘绕残月外弧的角芽小蛇（西蒙·道尔） -->
+    <path d="M510 318 C488 274 494 222 528 192 C546 176 566 176 576 184" stroke="#8fb7f5" stroke-width="2.4" opacity="0.82"/>
+    <circle cx="577" cy="184" r="3" fill="#f5deb0"/>
+    <line x1="575" y1="181" x2="573" y2="177" stroke="#f5deb0" stroke-width="1.1"/>
+    <line x1="579" y1="181" x2="582" y2="177" stroke="#f5deb0" stroke-width="1.1"/>
+    <!-- 乌撒的猫金瞳与柔和光晕 -->
+    <g transform="translate(8 -18)">
+      <circle cx="575" cy="256" r="19" fill="url(#op6-eye-glow)" stroke="none"/>
+      <circle cx="625" cy="256" r="19" fill="url(#op6-eye-glow)" stroke="none"/>
+      <path d="M557 256 Q575 243 593 256 Q575 269 557 256 Z" fill="#0d1326" stroke="#f6d27e" stroke-width="1.65"/>
+      <path d="M607 256 Q625 243 643 256 Q625 269 607 256 Z" fill="#0d1326" stroke="#f6d27e" stroke-width="1.65"/>
+      <ellipse cx="575" cy="256" rx="3" ry="7.4" fill="#f7d580" stroke="none"/>
+      <ellipse cx="625" cy="256" rx="3" ry="7.4" fill="#f7d580" stroke="none"/>
+    </g>
+    <!-- 摊开的《死灵之书》与旧印星纹 -->
+    <g transform="translate(0 18)">
+      <path d="M528 308 Q566 290 600 304 Q634 290 672 308 L665 349 Q629 336 600 350 Q571 336 535 349 Z" fill="#141a2e" fill-opacity="0.88" stroke="#e9ca86" stroke-width="1.7"/>
+      <line x1="600" y1="304" x2="600" y2="350" stroke="#e9ca86" stroke-width="1.35"/>
+      <path d="M546 318 Q570 309 591 316 M545 329 Q570 320 591 327 M546 339 Q568 331 588 337" stroke="#c8d8fb" stroke-width="0.95" opacity="0.68"/>
+      <path d="M654 318 Q630 309 609 316 M655 329 Q630 320 609 327 M654 339 Q632 331 612 337" stroke="#c8d8fb" stroke-width="0.95" opacity="0.68"/>
+      <polygon points="600,287 604,294 611,296 604,298 600,305 596,298 589,296 596,294" fill="#f6dba0" stroke="none"/>
+    </g>
+  </g>
+  <!-- 底部左右叙事剪影（向两侧拉开留出中央卷题呼吸空间） -->
+  <g class="op-spires">
+    <!-- 左侧：卡迪波内克雪峰、奥拉索尔神庙拱廊、浮空大理石台阶与两只坐姿黑猫 -->
+    <g fill="#080e1c" stroke="#9fb6ea" stroke-opacity="0.34" stroke-width="1.15">
+      <!-- 远山雪脊 -->
+      <path d="M-20 640 L-20 538 L52 478 L112 522 L176 462 L248 526 L342 548 L342 640 Z" fill="#0b1224" stroke="#7d95c9" stroke-opacity="0.22"/>
+      <!-- 台基 -->
+      <path d="M18 640 L18 564 L298 564 L298 584 L344 584 L344 640 Z"/>
+      <!-- 古典三角山花神庙与多根石柱 -->
+      <polygon points="48,472 118,430 188,472" fill="#0b1328"/>
+      <rect x="56" y="472" width="124" height="8"/>
+      <rect x="64" y="480" width="12" height="84"/>
+      <rect x="94" y="480" width="12" height="84"/>
+      <rect x="130" y="480" width="12" height="84"/>
+      <rect x="160" y="480" width="12" height="84"/>
+      <!-- 断柱 -->
+      <path d="M204 564 L204 494 L218 486 L220 564 Z"/>
+      <!-- 浮升的大理石阶梯 -->
+      <path d="M244 560 L296 560 M254 542 L302 542 M268 524 L310 524 M284 508 L318 508" stroke="#dce8ff" stroke-opacity="0.48" stroke-width="2.2"/>
+      <!-- 栏杆上静坐的双猫剪影（带翘尾） -->
+      <g fill="#050812" stroke="#f0d18c" stroke-opacity="0.56" stroke-width="0.9">
+        <path d="M238 564 C238 552 243 547 248 547 L250 538 L254 545 L258 538 L260 547 C264 549 266 555 266 564 Z"/>
+        <path d="M265 562 C273 558 276 549 272 541" fill="none"/>
+        <path d="M306 584 C306 574 310 569 314 569 L316 561 L320 568 L323 561 L325 569 C329 571 330 577 330 584 Z"/>
+        <path d="M329 582 C336 578 338 571 335 564" fill="none"/>
+      </g>
+    </g>
+    <!-- 右侧：因伽诺克黑帆商船（破帆、拉索、黄金花朵桅顶、船首螺旋）与翱翔夏塔克鸟 -->
+    <g fill="#080c19" stroke="#dab874" stroke-opacity="0.34" stroke-width="1.15">
+      <!-- 远方雪岸线 -->
+      <path d="M846 640 L846 574 L956 548 L1082 528 L1210 560 L1210 640 Z" fill="#0b1224" stroke="#7d95c9" stroke-opacity="0.18"/>
+      <!-- 船体 -->
+      <path d="M862 588 Q928 622 1018 614 Q1090 608 1146 554 L1132 544 L1102 570 L908 570 L876 552 Z"/>
+      <path d="M1116 572 Q1132 566 1134 550" fill="none" stroke="#f2d28a" stroke-opacity="0.72" stroke-width="1.5"/>
+      <!-- 船侧木桨 -->
+      <line x1="936" y1="590" x2="914" y2="626" stroke="#c8ab72" stroke-opacity="0.45" stroke-width="1.6"/>
+      <line x1="964" y1="596" x2="946" y2="630" stroke="#c8ab72" stroke-opacity="0.45" stroke-width="1.6"/>
+      <line x1="992" y1="598" x2="978" y2="632" stroke="#c8ab72" stroke-opacity="0.45" stroke-width="1.6"/>
+      <!-- 桅杆与拉索 -->
+      <line x1="996" y1="570" x2="996" y2="434" stroke="#e4c482" stroke-width="2.3"/>
+      <line x1="996" y1="438" x2="884" y2="556" stroke="#9aaed6" stroke-opacity="0.28" stroke-width="0.9"/>
+      <line x1="996" y1="438" x2="1126" y2="552" stroke="#9aaed6" stroke-opacity="0.28" stroke-width="0.9"/>
+      <!-- 破损黑帆 -->
+      <path d="M996 456 Q940 470 916 528 Q946 516 962 528 Q976 512 996 522 Z" fill="#0d1326" stroke="#b0c2ea" stroke-opacity="0.42"/>
+      <path d="M996 462 Q1050 476 1072 526 Q1042 518 1022 528 Q1010 516 996 524 Z" fill="#0d1326" stroke="#b0c2ea" stroke-opacity="0.42"/>
+      <!-- 黄金花朵桅顶装饰 -->
+      <circle cx="996" cy="426" r="5.5" fill="#f5d588" stroke="none" opacity="0.92"/>
+      <circle cx="988" cy="428" r="3.2" fill="#f5d588" stroke="none" opacity="0.72"/>
+      <circle cx="1004" cy="428" r="3.2" fill="#f5d588" stroke="none" opacity="0.72"/>
+      <circle cx="996" cy="419" r="2.8" fill="#f5d588" stroke="none" opacity="0.75"/>
+      <!-- 翱翔于右上方夜空的夏塔克鸟展翼剪影（长颈、龙尾、膜翼） -->
+      <path d="M902 362 L926 350 L934 358 C954 342 978 320 996 312 C986 334 978 352 968 364 L992 368 C1018 352 1044 334 1068 330 C1050 350 1034 366 1018 378 C992 378 968 380 946 382 C924 390 894 404 868 414 C886 396 908 382 924 374 C914 370 908 366 902 362 Z" fill="#090f22" stroke="#c8dafd" stroke-opacity="0.52" stroke-width="1"/>
+    </g>
   </g>
 `;
 
@@ -354,12 +485,12 @@ const OPENING_THEMES = {
   },
   vol6: {
     key: 'vol6',
-    kicker: 'ACT VI · NECRONOMICON',
+    kicker: 'ACT VI · DREAMLANDS & NECRONOMICON',
     title: '猫与死灵之书',
-    latin: 'IN SOMNIS',
-    glow: ['#452553', '#201129', '#070409'],
-    spark: 'rgba(222, 157, 235,',
-    bgm: 'dark_archive',
+    latin: 'PER SOMNIA · SUB POLARI STELLA',
+    glow: ['#1d2846', '#10152a', '#05070e'],
+    spark: 'rgba(196, 214, 255,',
+    bgm: 'floating_cities',
     sfx: 'chimes',
     svg: VOL6_SVG,
   },
@@ -500,6 +631,43 @@ class VolumeOpening {
         ctx.fillStyle = `rgba(246, 198, 108, ${0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2 + p.phase))})`;
         ctx.beginPath();
         ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (this.theme.key === 'vol6') {
+      // 第六卷《猫与死灵之书》：幻梦境星海微光 + 奥拉索尔细雪 + 北极星脉动
+      const polX = w * 0.5, polY = h * 0.14;
+      const polPulse = 0.72 + 0.28 * Math.sin(t * 2.1);
+      const polGlow = ctx.createRadialGradient(polX, polY, 2, polX, polY, w * 0.14);
+      polGlow.addColorStop(0, `rgba(228, 240, 255, ${0.24 * polPulse})`);
+      polGlow.addColorStop(0.45, `rgba(148, 174, 244, ${0.1 * polPulse})`);
+      polGlow.addColorStop(1, 'rgba(20, 28, 56, 0)');
+      ctx.fillStyle = polGlow;
+      ctx.fillRect(0, 0, w, h * 0.55);
+
+      const aldGlow = ctx.createRadialGradient(w * 0.82, h * 0.36, 2, w * 0.82, h * 0.36, w * 0.1);
+      aldGlow.addColorStop(0, `rgba(234, 120, 82, ${0.16 * (0.8 + 0.2 * Math.sin(t * 1.4))})`);
+      aldGlow.addColorStop(1, 'rgba(234, 120, 82, 0)');
+      ctx.fillStyle = aldGlow;
+      ctx.fillRect(w * 0.65, h * 0.15, w * 0.35, h * 0.45);
+
+      for (const p of this.particles) {
+        if (p.gold) {
+          // 浮升的梦境金银微尘
+          p.x += Math.sin(t * 0.8 + p.phase) * 0.42;
+          p.y -= Math.abs(p.vy) * 0.75 + 0.18;
+          if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+          const a = 0.22 + 0.48 * (0.5 + 0.5 * Math.sin(t * 2.2 + p.phase));
+          ctx.fillStyle = (p.phase > Math.PI) ? `rgba(244, 214, 146, ${a})` : `rgba(186, 206, 255, ${a})`;
+        } else {
+          // 奥拉索尔缓缓飘落的细雪
+          p.x += Math.sin(t * 0.95 + p.phase) * 0.7 + 0.15;
+          p.y += Math.abs(p.vy) * 1.15 + 0.28;
+          if (p.y > h + 8) { p.y = -8; p.x = Math.random() * w; }
+          if (p.x > w + 8) p.x = -8;
+          ctx.fillStyle = `rgba(230, 238, 255, ${0.24 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.2 + p.phase))})`;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 1.02, 0, Math.PI * 2);
         ctx.fill();
       }
     } else {

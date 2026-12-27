@@ -92,7 +92,7 @@ window.NOVEL_VOLUMES = [
     displayTitle: '第五卷 · 清凉一夏',
     cover: 'assets/volume-five.webp?v=20261228p',
     openingKey: 'vol5',
-    mapBgm: 'shanghai_afternoon',
+    mapBgm: 'ishikari_lore',
     firstChapterId: '5.1',
     subtitle: '原著第五卷 · 5.1–5.12、幕间与休幕演出',
     status: 'playable',
@@ -113,7 +113,7 @@ window.NOVEL_VOLUMES = [
     cover: 'assets/volume-six.webp',
     status: 'playable',
     openingKey: 'vol6',
-    mapBgm: 'night_prowl',
+    mapBgm: 'floating_cities',
     firstChapterId: '6.1',
     subtitle: '原著第六卷 · 6.1–6.16、幕间与番外全文演出',
     ending: {

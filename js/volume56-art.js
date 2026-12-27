@@ -163,7 +163,50 @@ window.expandedArtPage=page=>{
   }
   if(key==='6.11' && text.includes('打开盒子，里面是条做工精美的挂坠')) show('prop','elderSign');
   if(key==='6.13' && text.includes('一边阿斯平沃尔小姐的手里出现了死灵书')) show('prop','necronomicon');
-  if(key==='6.interlude104' && text.includes('—芝加哥，某小巷—')) {page.bg='southAlley';page.location='芝加哥 · 夜色小巷';}
+  if(key==='6.interlude104') {
+    if(n<1263) {page.bg='chicago_spanish';page.location='芝加哥 · 西班牙餐厅二楼';}
+    else if(n<1621) {page.bg='chicago_washroom';page.location='西班牙餐厅 · 男洗手间';}
+    else if(n<2593) {page.bg='chicago_spanish';page.location='芝加哥 · 西班牙餐厅二楼';}
+    else if(n<3594) {page.bg='southAlley';page.location='芝加哥 · 夜色小巷';}
+    else if(n<4403) {page.bg='car';page.location='芝加哥 · 借来的轿车';}
+    else if(n<5938) {page.bg='car';page.location='律所外 · 查理的车内';}
+    else if(n<7985) {page.bg='geology';page.location='密大 · 戴尔办公室';}
+    else if(n<8979) {page.bg='beihuang_dorm_night';page.location='北荒市 · 宿舍楼下';}
+    else {page.bg='car';page.location='北荒市 · 李华的车内';}
+    const i104Sfx=[
+      ['/脚步声/','steps'],['/缓慢的呼吸声/','breath'],['/水流声/','drip'],
+      ['/开门声/','door'],['/咣当！/','table_slam'],['/玻璃破碎声/','porcelain_shatter'],
+      ['/轻快迅捷的脚步声/','heavy_breath_run'],['/漏风的声音/','steam_hiss'],
+      ['/金属突刺的声音/','wax_crack'],['/粘稠的东西滴落的声音/','drip'],
+      ['/唰！/','wind'],['/隐约的笑声/','chuckle'],['/气球爆炸的声音/','burst'],
+      ['/枪响/','lightning_gun'],['/吞噬血肉的声音/','monster_growl_deep'],
+      ['/呕吐声/','cough'],['/打手声/','table_slam'],['/汽车启动声/','engine'],
+      ['/钢琴声/','chimes'],['/均匀的呼吸声/','breath'],['/敲车窗的声音/','knock'],
+      ['/喘气声/','heavy_breath_run'],
+    ];
+    if(!page.sfx) {
+      for(const [tag,snd] of i104Sfx) {
+        if(text.includes(tag)) {page.sfx=snd;break;}
+      }
+    }
+    if(text.includes('/隐约的笑声/') || text.includes('/漏风的声音/')) page.effect='omen';
+    if(text.includes('/打手声/') || text.includes('/咣当！/')) page.effect='shake';
+    if(text.includes('/气球爆炸的声音/') || text.includes('/玻璃破碎声/')) page.effect='flash';
+    if(text.includes('/枪响/')) page.effect='shock';
+    if(page.speaker==='clerk') {
+      page.speakerLabel='混沌元素调查员';
+      page.avatarSpeaker='outsider';
+      page.avatarForm='default';
+    }
+    if(page.speaker==='mazurewicz') {
+      page.speakerLabel='宿管大爷';
+      page.avatarSpeaker='uncle';
+      page.avatarForm='default';
+    }
+    if(page.speaker==='outsider') {
+      page.speakerLabel=n<2000?'壮汉保镖':'金发路人';
+    }
+  }
   if(key==='6.14' && text.includes('他的余光扫到了一本厚厚的书——《怪物之锤》')) show('prop','bestiary');
   if(key==='6.16.alt' && text.includes('拿起旧印戴上')) show('prop','elderSign');
   // 6.11 / 6.13 电话通讯段标记 remote，确保走头像与远程失真混响
@@ -192,6 +235,12 @@ window.expandedArtBlocking=pages=>{
       p.avatarSpeaker='shao_yang';
       p.avatarForm='default';
     }
+    if(p.chapterId==='6.interlude104') {
+      const n=p.offset;
+      if(p.speaker==='clerk') {p.speakerLabel='混沌元素调查员';p.avatarSpeaker='outsider';p.avatarForm='default';}
+      if(p.speaker==='mazurewicz') {p.speakerLabel='宿管大爷';p.avatarSpeaker='uncle';p.avatarForm='default';}
+      if(p.speaker==='outsider') p.speakerLabel=n<2000?'壮汉保镖':'金发路人';
+    }
     if(p.feature==='shantak' && !p.cutaway && !p.prop) {
       p.actors=[{id:'shantak',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
@@ -204,39 +253,100 @@ window.expandedArtBlocking=pages=>{
     if(p.chapterId==='6.9' && !p.cutaway && !p.prop && !p.cinema && p.feature!=='shantak' && p.feature!=='simon_buds') {
       const n=p.offset;
       const catInPouch=(n<428) || (n>=3203 && n<8712);
+      const duoCat=(n>=428 && n<914) || (n>=1342 && n<2522) || (n>=3087 && n<3203);
       if(n>=914 && n<1201) {
-        // 与小哈（角芽小蛇）对话段落：显示西蒙·道尔小蛇立绘，不放乌撒的猫
+        // 与小哈（角芽小蛇）对话段落：稳住邵杨与小蛇双人站位，不放乌撒的猫
         p.actors=[
-          {id:'shao_yang',form:'memory_shirt',x:-0.42,active:p.speaker==='shao_yang',emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
+          {id:'shao_yang',form:'memory_shirt',x:-0.42,active:p.speaker==='shao_yang'||!p.speaker,emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
           {id:'simon_doyle',form:'buds',x:0.42,active:false,emotion:'neutral'},
         ];
         p.shot=null;
       } else if(catInPouch) {
-        // 邵杨防风斗篷立绘的挎兜里已经有黑猫：不再叠加独立的乌撒黑猫立绘（猫说话时走头像）
+        // 邵杨防风斗篷立绘的挎兜里已经有黑猫：不叠加猫立绘，且邵杨始终居中不乱平移
         p.actors=p.actors.filter(a=>a.id!=='ulthar_cat');
         if(p.speaker==='ulthar_cat') {
           p.actors=[{id:'shao_yang',form:'dream_flight',x:0,active:false,emotion:'neutral'}];
           p.shot=null;
         }
-      } else if((n>=428 && n<914) || (n>=1201 && n<3203)) {
-        // 猫已离开挎兜且邵杨切换为无猫立绘（simon_shoulder）：可同屏显示乌撒的猫
-        if(p.speaker==='ulthar_cat' || p.actors.some(a=>a.id==='ulthar_cat')) {
-          p.actors=[
-            {id:'shao_yang',form:'simon_shoulder',x:-0.42,active:p.speaker==='shao_yang',emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
-            {id:'ulthar_cat',form:'default',x:0.42,active:p.speaker==='ulthar_cat',emotion:'neutral'},
-          ];
-          p.shot=null;
-        }
+      } else if(duoCat) {
+        // 猫离开挎兜的连续对话段：保持双人站位稳定，避免旁白插句时反复左移回中
+        p.actors=[
+          {id:'shao_yang',form:'simon_shoulder',x:-0.42,active:p.speaker!=='ulthar_cat',emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
+          {id:'ulthar_cat',form:'default',x:0.42,active:p.speaker==='ulthar_cat',emotion:'neutral'},
+        ];
+        p.shot=null;
       } else if(n>=9660 && n<10678) {
         p.actors=p.actors.filter(a=>!['dyer','carter','armitage'].includes(a.id));
       }
     }
-    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker) && p.chapterId!=='6.9') {
+    if(p.chapterId==='6.13' && !p.cutaway && !p.prop && !p.cinema) {
+      const n=p.offset;
+      if(n<=370) {
+        p.actors=[{id:'shao_yang',form:'default',x:0,active:p.speaker!=='charlie',emotion:p.speaker==='star_seed'?p.emotion:'neutral'}];
+        p.shot=null;
+      } else if(n<1927 || n>=4586) {
+        p.actors=[
+          {id:'shao_yang',form:'default',x:-0.45,active:p.speaker!=='aurora',emotion:p.speaker==='star_seed'?p.emotion:'neutral'},
+          {id:'aurora',form:'default',x:0.45,active:p.speaker==='aurora',emotion:p.speaker==='aurora'?p.emotion:'neutral'},
+        ];
+        p.shot=null;
+      } else {
+        p.actors=[
+          {id:'charlie',form:'default',x:-0.45,active:p.speaker==='charlie'||!p.speaker,emotion:p.speaker==='charlie'?p.emotion:'neutral'},
+          {id:'grace',form:'default',x:0.45,active:p.speaker==='grace',emotion:p.speaker==='grace'?p.emotion:'neutral'},
+        ];
+        p.shot=null;
+      }
+    }
+    if(p.chapterId==='6.interlude104' && !p.cutaway && !p.prop && !p.cinema) {
+      const n=p.offset;
+      if(n<1263 || (n>=1621 && n<4403)) {
+        const spkAura=p.speaker==='aurora';
+        const spkSeed=p.speaker==='star_seed';
+        const spkOther=Boolean(p.speaker && !spkAura && !spkSeed);
+        p.actors=[
+          {id:'shao_yang',form:'default',x:-0.45,active:spkSeed||(!p.speaker),emotion:spkSeed?p.emotion:'neutral'},
+          {id:'aurora',form:'default',x:0.45,active:spkAura,emotion:spkAura?p.emotion:'neutral'},
+        ];
+        if(spkOther) {p.actors[0].active=false;p.actors[1].active=false;}
+        p.shot=null;
+      } else if(n<1621) {
+        p.actors=[{id:'shao_yang',form:'default',x:0,active:p.speaker==='star_seed',emotion:p.speaker==='star_seed'?p.emotion:'neutral'}];
+        p.shot=null;
+      } else if(n<5938) {
+        const spkC=p.speaker==='charlie', spkG=p.speaker==='grace';
+        p.actors=[
+          {id:'charlie',form:'default',x:-0.45,active:spkC||(!p.speaker),emotion:spkC?p.emotion:'neutral'},
+          {id:'grace',form:'default',x:0.45,active:spkG,emotion:spkG?p.emotion:'neutral'},
+        ];
+        p.shot=null;
+      } else if(n<7985) {
+        p.actors=[{id:'dyer',form:'default',x:0,active:p.speaker==='dyer',emotion:p.speaker==='dyer'?p.emotion:'neutral'}];
+        p.shot=null;
+      } else if(n<8178) {
+        p.actors=[{id:'li_hua',form:'worn',x:0,active:p.speaker==='li_hua',emotion:p.speaker==='li_hua'?p.emotion:'neutral'}];
+        p.shot=null;
+      } else if(n<8815) {
+        const zForm=(n>=8652 && n<8695)?'reverence':'default';
+        const spkL=p.speaker==='li_hua', spkZ=p.speaker==='zhong_chen';
+        p.actors=[
+          {id:'li_hua',form:'worn',x:-0.45,active:spkL,emotion:spkL?p.emotion:'neutral'},
+          {id:'zhong_chen',form:zForm,x:0.45,active:spkZ,emotion:spkZ?p.emotion:'neutral'},
+        ];
+        p.shot=null;
+      } else {
+        p.actors=[{id:'li_hua',form:'worn',x:0,active:p.speaker==='li_hua',emotion:p.speaker==='li_hua'?p.emotion:'neutral'}];
+        p.shot=null;
+      }
+    }
+    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && ['ulthar_cat','aurora','joshua'].includes(p.speaker) && !['6.9','6.13','6.interlude104'].includes(p.chapterId)) {
       p.actors=[{id:p.speaker,form:window.expandedArtForm(p.speaker,p.chapterId,p.offset)||'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
-    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && p.speaker==='star_seed' && ['6.10','6.13','6.interlude104'].includes(p.chapterId)) {
+    if(!p.cutaway && !p.prop && !p.cinema && !p.remote && p.dialogue && p.speaker==='star_seed' && p.chapterId==='6.10') {
       p.actors=[{id:'shao_yang',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
     }
+    // 任意单人画面统一居中，避免单角色停留在左半屏或反复平移
+    if(p.actors.length===1) p.actors[0].x=0;
   }
   return pages;
 };
