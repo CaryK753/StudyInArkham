@@ -3,7 +3,7 @@
   "title": "特殊名额（70/70 完整 native 配音 · 含报告厅/家中空间混响）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "开篇第一章完整 70 句有声台词（跳过纯省略号静默页）：德克斯特叠加轻微 hall 空灵混响，咨询会叠加 big_room，家中争执叠加 small_room。",
+  "note": "开篇第一章完整 70 句有声台词：德克斯特采用优雅低沉英式绅士 Benedict 英文 spokenText（叠加轻微 hall 空灵混响），其余华人角色使用原生普通话音色。",
   "clips": {
     "636": {
       "file": "636_parent_zh.mp3",
@@ -58,13 +58,13 @@
       }
     },
     "1186": {
-      "file": "1186_dexter_zh.mp3",
+      "file": "1186_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.85,
       "subtitle": "你好。",
-      "spokenText": "你好。",
+      "spokenText": "Good afternoon.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
@@ -84,26 +84,26 @@
       }
     },
     "1295": {
-      "file": "1295_dexter_zh.mp3",
+      "file": "1295_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.86,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
       "subtitle": "对我们学校有兴趣吗？",
-      "spokenText": "对我们学校……有兴趣吗？",
+      "spokenText": "Might you be interested in our university?",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
       }
     },
     "1393": {
-      "file": "1393_dexter_zh.mp3",
+      "file": "1393_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.85,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.86,
       "subtitle": "密斯卡托尼克大学，常春藤盟校之一，始建于1765年，位于美国马萨诸塞州阿卡姆镇，其古历史，考古学，神秘学，民俗学，心理学等学科都在世界上享有盛誉。",
-      "spokenText": "密斯卡托尼克大学，常春藤盟校之一，始建于1765年，位于美国马萨诸塞州阿卡姆镇。其古历史、考古学、神秘学、民俗学、心理学等学科，都在世界上享有盛誉。",
+      "spokenText": "Miskatonic University—one of the Ivy League, founded in 1765 in Arkham, Massachusetts. Our departments of Ancient History, Archaeology, Occult Studies, Folklore, and Psychology are renowned across the world.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
@@ -123,13 +123,13 @@
       }
     },
     "1612": {
-      "file": "1612_dexter_zh.mp3",
+      "file": "1612_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.85,
       "subtitle": "由于某些原因，密大在普通人中的知名度没有那么高，但对于阿卡姆，敦威治，还有金斯波特的老绅士们来说，密大是比起哈佛也不逊色的顶尖学府，尤其是一些特别的学科…邵杨同学，你对什么专业比较有兴趣？",
-      "spokenText": "由于某些原因，密大在普通人中的知名度没有那么高，但对于阿卡姆、敦威治，还有金斯波特的老绅士们来说，密大是比起哈佛也不逊色的顶尖学府，尤其是一些特别的学科……邵杨同学，你对什么专业比较有兴趣？",
+      "spokenText": "For certain reasons, Miskatonic isn't quite as famous among the general public. Yet to the old gentlemen of Arkham, Dunwich, and Kingsport, it stands second to none—not even Harvard—especially in its rather singular disciplines. Tell me, Mr. Shao... what field of study interests you?",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
@@ -162,39 +162,39 @@
       }
     },
     "1775": {
-      "file": "1775_dexter_zh.mp3",
+      "file": "1775_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.86,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
       "subtitle": "哦哦，地质学。",
-      "spokenText": "哦哦，地质学。",
+      "spokenText": "Ah, Geology—a splendid choice.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
       }
     },
     "1797": {
-      "file": "1797_dexter_zh.mp3",
+      "file": "1797_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.85,
       "subtitle": "密大的地质学也是世界前列，你可以把手册翻到二十七页…看到了吗，这是密大的南极科考队，他们会定期去南极进行地质考察。",
-      "spokenText": "密大的地质学也是世界前列，你可以把手册翻到二十七页……看到了吗？这是密大的南极科考队，他们会定期去南极进行地质考察。",
+      "spokenText": "Miskatonic's Geology department ranks among the finest in the world. Turn the brochure to page twenty-seven... see there? Our Antarctic expedition. They journey south regularly for geological surveys.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
       }
     },
     "2030": {
-      "file": "2030_dexter_zh.mp3",
+      "file": "2030_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.84,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.82,
       "subtitle": "邵杨同学，你还在听吗？",
-      "spokenText": "邵杨同学……你还在听吗？",
+      "spokenText": "Mr. Shao... are you still listening?",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.18
@@ -214,39 +214,39 @@
       }
     },
     "2337": {
-      "file": "2337_dexter_zh.mp3",
+      "file": "2337_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.83,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.82,
       "subtitle": "邵杨同学。",
-      "spokenText": "邵杨同学。",
+      "spokenText": "Mr. Shao.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.2
       }
     },
     "2391": {
-      "file": "2391_dexter_zh.mp3",
+      "file": "2391_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.84,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.83,
       "subtitle": "邵杨，你有独特的天赋。",
-      "spokenText": "邵杨，你有独特的天赋。",
+      "spokenText": "Shao Yang... you possess a singular gift.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.18
       }
     },
     "2413": {
-      "file": "2413_dexter_zh.mp3",
+      "file": "2413_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.84,
       "subtitle": "就像荧光石一样，在白天，荧光石会被太阳掩盖光芒，只有在夜晚的黑暗中，它才会露出真正的，属于它自己的光辉。邵杨，你也是如此，普通人的幸福和平静并不适合你，只有在那一边，你的潜能才会得到发挥。",
-      "spokenText": "就像荧光石一样，在白天，荧光石会被太阳掩盖光芒，只有在夜晚的黑暗中，它才会露出真正的、属于它自己的光辉。邵杨，你也是如此。普通人的幸福和平静并不适合你，只有在那一边，你的潜能才会得到发挥。",
+      "spokenText": "Rather like a luminous stone. By day, its glow is drowned beneath the sun; only in the darkness of night does it reveal its true, unmistakable radiance. You are much the same, Shao Yang. Ordinary peace and quiet were never meant for you. Only on the other side will your true potential shine.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.18
@@ -266,26 +266,26 @@
       }
     },
     "2539": {
-      "file": "2539_dexter_zh.mp3",
+      "file": "2539_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.83,
       "subtitle": "密斯卡托尼克大学，这所大学会为你打开通往那边的门路，你将会看到的，那是一个真实的，全新的世界，不过也许在那些凡夫俗子的眼里，那是一个疯狂的，渎神的世界。",
-      "spokenText": "密斯卡托尼克大学，这所大学会为你打开通往那边的门路。你将会看到的，那是一个真实的、全新的世界。不过也许，在那些凡夫俗子的眼里，那是一个疯狂的、渎神的世界。",
+      "spokenText": "Miskatonic University will open the door to that other side. What you will behold is a true, wholly new world... though to ordinary eyes, I suppose it might appear mad—even blasphemous.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.2
       }
     },
     "2767": {
-      "file": "2767_dexter_zh.mp3",
+      "file": "2767_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.86,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.85,
       "subtitle": "有什么问题吗？",
-      "spokenText": "有什么问题吗？",
+      "spokenText": "Is something troubling you?",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
@@ -318,39 +318,39 @@
       }
     },
     "2901": {
-      "file": "2901_dexter_zh.mp3",
+      "file": "2901_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.85,
       "subtitle": "不用担心，邵杨同学，我会为你写一封推荐信的，密大不是只看成绩的学校，它很欢迎像你这样有天赋的学生。",
-      "spokenText": "不用担心，邵杨同学，我会为你写一封推荐信的。密大不是只看成绩的学校，它很欢迎像你这样有天赋的学生。",
+      "spokenText": "Think nothing of it, Mr. Shao. I shall write you a letter of recommendation myself. Miskatonic does not judge solely by test scores—we warmly welcome gifted students such as you.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
       }
     },
     "3005": {
-      "file": "3005_dexter_zh.mp3",
+      "file": "3005_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
       "speed": 0.85,
       "subtitle": "那么，记得报考密斯卡托尼克大学，那里会是你真正的归宿，有什么问题可以随时联系我，我的名字是安布罗斯德克斯特，核物理教授，联系方式你可以在宣传册或是密大的网站上找到。",
-      "spokenText": "那么，记得报考密斯卡托尼克大学，那里会是你真正的归宿。有什么问题可以随时联系我，我的名字是安布罗斯·德克斯特，核物理教授。联系方式你可以在宣传册，或是密大的网站上找到。",
+      "spokenText": "Now, do remember to apply to Miskatonic University. That is where you truly belong. Should you have any questions, reach out at any time. My name is Ambrose Dexter, Professor of Nuclear Physics—you'll find my details in the brochure, or on the university website.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
       }
     },
     "3096": {
-      "file": "3096_dexter_zh.mp3",
+      "file": "3096_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.85,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.84,
       "subtitle": "现在，回到你父母身边去吧，他们应该已经发现你不见了。",
-      "spokenText": "现在，回到你父母身边去吧，他们应该已经发现你不见了。",
+      "spokenText": "Now, run along back to your parents. They must be wondering where you've wandered off to.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.16
@@ -370,13 +370,13 @@
       }
     },
     "3158": {
-      "file": "3158_dexter_zh.mp3",
+      "file": "3158_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.84,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.82,
       "subtitle": "邵杨。",
-      "spokenText": "邵杨。",
+      "spokenText": "Shao Yang.",
       "audioEffects": {
         "environment_id": "hall",
         "send_level": 0.18
@@ -396,16 +396,16 @@
       }
     },
     "3177": {
-      "file": "3177_dexter_zh.mp3",
+      "file": "3177_dexter_en.mp3",
       "speaker": "dexter",
-      "lang": "zh",
-      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
-      "speed": 0.82,
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.8,
       "subtitle": "祝你十八岁生日快乐。",
-      "spokenText": "祝你……十八岁生日快乐。",
+      "spokenText": "Happy eighteenth birthday.",
       "audioEffects": {
         "environment_id": "hall",
-        "send_level": 0.2
+        "send_level": 0.22
       }
     },
     "3239": {

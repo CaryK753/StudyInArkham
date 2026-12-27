@@ -1,0 +1,867 @@
+{
+  "chapterId": "5.3",
+  "title": "墓穴鳞影（66/66 完整中文 native 配音 · 含屋舍/河畔/地下墓室混响）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "衔接 5.1/5.2 完成苍山开篇三部曲：夜色河边 forest、大伯家 small_room、结尾地下墓室 tunnel 混响。",
+  "clips": {
+    "101": {
+      "file": "101_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.89,
+      "subtitle": "邵杨哥，请你相信我，我说的都是真的！",
+      "spokenText": "邵杨哥，请你相信我，我说的都是真的！",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "133": {
+      "file": "133_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "嗯，我相信小堂说的。",
+      "spokenText": "嗯，我相信小堂说的。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "253": {
+      "file": "253_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "没事。",
+      "spokenText": "没事。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "388": {
+      "file": "388_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "邵杨哥，这是什么…",
+      "spokenText": "邵杨哥，这是什么……",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "401": {
+      "file": "401_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "看中间。",
+      "spokenText": "看中间。",
+      "audioEffects": {
+        "environment_id": "forest",
+        "send_level": 0.16
+      }
+    },
+    "615": {
+      "file": "615_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.85,
+      "subtitle": "邵杨哥…",
+      "spokenText": "邵杨哥……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "623": {
+      "file": "623_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "小堂，你醒了。",
+      "spokenText": "小堂，你醒了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "651": {
+      "file": "651_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.88,
+      "subtitle": "邵杨哥…我怎么晕过去了…对了，邵杨哥…你要相信我说的是真的…",
+      "spokenText": "邵杨哥……我怎么晕过去了……对了，邵杨哥，你要相信我说的是真的……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "726": {
+      "file": "726_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "小堂，你还记得那些事啊。",
+      "spokenText": "小堂，你还记得那些事啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "742": {
+      "file": "742_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.88,
+      "subtitle": "邵杨哥，你在说什么？",
+      "spokenText": "邵杨哥，你在说什么？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "756": {
+      "file": "756_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "subtitle": "不，没什么。",
+      "spokenText": "不，没什么。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "779": {
+      "file": "779_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "你已经好几天没正经吃过东西了吧。",
+      "spokenText": "你已经好几天没正经吃过东西了吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "829": {
+      "file": "829_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "小心！",
+      "spokenText": "小心！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "858": {
+      "file": "858_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.9,
+      "subtitle": "不能吃！面里面有东西…邵杨哥…你，你看不到吗？",
+      "spokenText": "不能吃！面里面有东西……邵杨哥，你、你看不到吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "959": {
+      "file": "959_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "小堂，你看到了什么？",
+      "spokenText": "小堂，你看到了什么？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "973": {
+      "file": "973_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "我看到了肉瘤…",
+      "spokenText": "我看到了肉瘤……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "984": {
+      "file": "984_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "在哪里看到的，是这里吗？能指给我看吗？",
+      "spokenText": "在哪里看到的？是这里吗？能指给我看吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1040": {
+      "file": "1040_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "在…在那里…",
+      "spokenText": "在……在那里……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1065": {
+      "file": "1065_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "现在呢？还能看到吗？",
+      "spokenText": "现在呢？还能看到吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1169": {
+      "file": "1169_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.92,
+      "subtitle": "邵杨哥…有的…有肉瘤…有怪物…相信我，邵杨哥…相信我…邵杨哥！为什么不相信！为什么不相信我！",
+      "spokenText": "邵杨哥……有的，有肉瘤，有怪物……相信我，邵杨哥，相信我……邵杨哥！为什么不相信！为什么不相信我！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1260": {
+      "file": "1260_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "小堂，小堂…",
+      "spokenText": "小堂，小堂……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1284": {
+      "file": "1284_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "对不起，我相信你，没事的…",
+      "spokenText": "对不起，我相信你，没事的……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1321": {
+      "file": "1321_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "但你总得吃些东西…",
+      "spokenText": "但你总得吃些东西……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1368": {
+      "file": "1368_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "你看，我刚撕开的，上面不可能有什么肉瘤吧。",
+      "spokenText": "你看，我刚撕开的，上面不可能有什么肉瘤吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1438": {
+      "file": "1438_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "吃吧。",
+      "spokenText": "吃吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1544": {
+      "file": "1544_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "慢点，别噎到。",
+      "spokenText": "慢点，别噎到。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1579": {
+      "file": "1579_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "你看，小堂，这也是刚刚打开的可乐，里面是不可能有东西的。",
+      "spokenText": "你看，小堂，这也是刚刚打开的可乐，里面是不可能有东西的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1736": {
+      "file": "1736_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "吃饱了吗？",
+      "spokenText": "吃饱了吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1759": {
+      "file": "1759_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.88,
+      "subtitle": "嗝…吃饱了，谢谢邵杨哥。",
+      "spokenText": "嗝……吃饱了，谢谢邵杨哥。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1775": {
+      "file": "1775_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "那么接下来就说正事吧。",
+      "spokenText": "那么接下来，就说正事吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1903": {
+      "file": "1903_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.9,
+      "subtitle": "邵杨哥，这也太危险了！",
+      "spokenText": "邵杨哥，这也太危险了！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1918": {
+      "file": "1918_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "那你愿意放弃你的爸爸妈妈逃走吗？",
+      "spokenText": "那你愿意放弃你的爸爸妈妈，逃走吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1952": {
+      "file": "1952_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "他们，他们还活着吗？",
+      "spokenText": "他们……他们还活着吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1966": {
+      "file": "1966_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "我想是的，而且，都很健康。",
+      "spokenText": "我想是的，而且，都很健康。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "1997": {
+      "file": "1997_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "一切交给我吧，小堂。",
+      "spokenText": "一切交给我吧，小堂。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2045": {
+      "file": "2045_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "今天也不早了，先睡觉吧，小堂。",
+      "spokenText": "今天也不早了，先睡觉吧，小堂。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2064": {
+      "file": "2064_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.87,
+      "subtitle": "好的，邵杨哥…邵杨哥，你要小心点…",
+      "spokenText": "好的，邵杨哥……邵杨哥，你要小心点……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2085": {
+      "file": "2085_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "我知道。",
+      "spokenText": "我知道。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2093": {
+      "file": "2093_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "那个，邵杨哥…",
+      "spokenText": "那个，邵杨哥……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2104": {
+      "file": "2104_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "快睡吧。",
+      "spokenText": "快睡吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2402": {
+      "file": "2402_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "怎么了，小堂…你怎么哭了？",
+      "spokenText": "怎么了，小堂……你怎么哭了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2419": {
+      "file": "2419_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "呜呜…邵杨哥…",
+      "spokenText": "呜呜……邵杨哥……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2616": {
+      "file": "2616_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "subtitle": "邵杨，回来啦。",
+      "spokenText": "邵杨，回来啦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2743": {
+      "file": "2743_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "subtitle": "累坏了吧，吃面。",
+      "spokenText": "累坏了吧，吃面。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2755": {
+      "file": "2755_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "谢谢大伯。",
+      "spokenText": "谢谢大伯。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2870": {
+      "file": "2870_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "小堂他，还认为面里面有东西吗？",
+      "spokenText": "小堂他，还认为面里面有东西吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2890": {
+      "file": "2890_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "是啊，抱歉，大伯，我也没别的办法，只能先让他吃方便食物。",
+      "spokenText": "是啊，抱歉，大伯，我也没别的办法，只能先让他吃方便食物。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2923": {
+      "file": "2923_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "subtitle": "不，我要谢谢你邵杨，不然这小兔崽子一直不吃东西，迟早会饿死！",
+      "spokenText": "不，我要谢谢你邵杨，不然这小兔崽子一直不吃东西，迟早会饿死！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2975": {
+      "file": "2975_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "subtitle": "这到什么时候才是个头啊…",
+      "spokenText": "这到什么时候才是个头啊……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2992": {
+      "file": "2992_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "subtitle": "快了，大伯，小堂很快就能恢复正常了，我保证。",
+      "spokenText": "快了，大伯，小堂很快就能恢复正常了，我保证。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3019": {
+      "file": "3019_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "subtitle": "真是谢谢你了，邵杨，不然我们真不知道该怎么办。",
+      "spokenText": "真是谢谢你了，邵杨，不然我们真不知道该怎么办。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3047": {
+      "file": "3047_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "客气了，大伯，那我去给小堂送吃的了。",
+      "spokenText": "客气了，大伯，那我去给小堂送吃的了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3303": {
+      "file": "3303_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "小堂，还在睡觉吗？",
+      "spokenText": "小堂，还在睡觉吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3354": {
+      "file": "3354_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.84,
+      "subtitle": "邵杨哥…",
+      "spokenText": "邵杨哥……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3384": {
+      "file": "3384_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "你又做梦了？",
+      "spokenText": "你又做梦了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3449": {
+      "file": "3449_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.83,
+      "subtitle": "嗯，是啊…有点困…",
+      "spokenText": "嗯，是啊……有点困……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3520": {
+      "file": "3520_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "subtitle": "很快就会没事了…小堂…",
+      "spokenText": "很快就会没事了……小堂……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3550": {
+      "file": "3550_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "吃吧，今天的晚餐。",
+      "spokenText": "吃吧，今天的晚餐。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3563": {
+      "file": "3563_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.85,
+      "subtitle": "就…就放在这里吧，我，我等会吃。",
+      "spokenText": "就……就放在这里吧，我、我等会吃。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3598": {
+      "file": "3598_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "不合胃口吗？",
+      "spokenText": "不合胃口吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3645": {
+      "file": "3645_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "你想吃点别的吗？可以和我说…",
+      "spokenText": "你想吃点别的吗？可以和我说……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "3663": {
+      "file": "3663_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.86,
+      "subtitle": "不，不，吃这个就好…",
+      "spokenText": "不、不，吃这个就好……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4614": {
+      "file": "4614_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.82,
+      "subtitle": "小堂，你在这里呀。",
+      "spokenText": "小堂……你在这里呀。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.24
+      }
+    },
+    "4673": {
+      "file": "4673_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.82,
+      "subtitle": "不要害怕，小堂，我不会伤害你。",
+      "spokenText": "不要害怕，小堂……我不会伤害你。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.24
+      }
+    },
+    "4874": {
+      "file": "4874_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.8,
+      "subtitle": "小堂，放松，不要怕，不要反抗，和我回去吧。",
+      "spokenText": "小堂，放松……不要怕，不要反抗，和我回去吧。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.26
+      }
+    },
+    "4960": {
+      "file": "4960_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.79,
+      "subtitle": "不用去想了，小堂，全都交给我吧，今天，一切都会结束。",
+      "spokenText": "不用去想了，小堂，全都交给我吧……今天，一切都会结束。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.26
+      }
+    }
+  }
+}

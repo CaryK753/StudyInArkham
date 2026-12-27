@@ -8,7 +8,7 @@
  *
  * 注意：绝不在此文件写入任何 API Key。
  */
-window.VOICE_MANIFEST_CHAPTERS = ['5.1', '3.1', '1.1', '5.2'];
+window.VOICE_MANIFEST_CHAPTERS = ['5.1', '3.1', '1.1', '5.2', '1.2', '5.3'];
 
 window.VOICE_CAST = {
   // 当前账号可用并核实的默认绑定音色（按年龄/性别/口音/人物气质匹配）
@@ -24,7 +24,7 @@ window.VOICE_CAST = {
     annie:         'cgSgspJ2msm6clMCkdW9', // Jessica - Playful, Bright, Warm（明快青春的同窗少女）
 
     // ── 阿卡姆 / 密大 / 欧美人物 ──
-    dexter:        'N2lVS1w4EtoT3dr4eOWO', // Callum - Husky Trickster（沙哑带玩味的奈亚化身）
+    dexter:        'oaGwHLz3csUaSnc2NBD4', // VN_Dexter_Benedict（温润低沉、优雅考究英式绅士，契合德克斯特/奈亚化身）
     dyer:          'JBFqnCBsd6RMkjVDRZzb', // George - Warm, Captivating Storyteller（温厚绅士学者）
     stewart:       'onwK4e9ZLuTAKqWW03F9', // Daniel - Steady Broadcaster（严谨冷峻的学院派）
     hills:         'pNInz6obpgDQGcFmaJgB', // Adam - Dominant, Firm（沉重压迫）

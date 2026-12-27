@@ -1,0 +1,217 @@
+{
+  "chapterId": "1.2",
+  "title": "启程阿卡姆（16/16 完整类人 native 双语配音）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "炎国机场同学告别（中文 street）、纽约抵达与初遇戴尔教授（英文 spokenText，炎国译为 China）；航班噩梦中克苏鲁低语（2670/2726/2746）按非类人规则由 ritual_drum 音效演绎。",
+  "clips": {
+    "419": {
+      "file": "419_classmate_zh.mp3",
+      "speaker": "classmate",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.92,
+      "subtitle": "记得带老干妈！",
+      "spokenText": "记得带老干妈！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "431": {
+      "file": "431_classmate_zh.mp3",
+      "speaker": "classmate",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.9,
+      "subtitle": "千万不要生病！",
+      "spokenText": "千万不要生病！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "443": {
+      "file": "443_classmate_zh.mp3",
+      "speaker": "classmate",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "speed": 0.9,
+      "subtitle": "老干妈能过海关吗？",
+      "spokenText": "老干妈能过海关吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.14
+      }
+    },
+    "2773": {
+      "file": "2773_flight_attendant_en.mp3",
+      "speaker": "flight_attendant",
+      "lang": "en",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "speed": 0.88,
+      "subtitle": "先生？先生？",
+      "spokenText": "Sir? Excuse me, sir?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2837": {
+      "file": "2837_flight_attendant_en.mp3",
+      "speaker": "flight_attendant",
+      "lang": "en",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "speed": 0.88,
+      "subtitle": "先生，我们到纽约了。",
+      "spokenText": "Sir, we've landed in New York.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2929": {
+      "file": "2929_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.8,
+      "subtitle": "C'thulhu fhtagn…",
+      "spokenText": "Cthulhu... fhtagn...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "2961": {
+      "file": "2961_flight_attendant_en.mp3",
+      "speaker": "flight_attendant",
+      "lang": "en",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "speed": 0.88,
+      "subtitle": "先生，您说什么？",
+      "spokenText": "I'm sorry, sir—what did you say?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2981": {
+      "file": "2981_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "不，没什么。",
+      "spokenText": "No... nothing. It's nothing.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4710": {
+      "file": "4710_clerk_en.mp3",
+      "speaker": "clerk",
+      "lang": "en",
+      "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+      "speed": 0.88,
+      "subtitle": "感谢您的惠顾，戴尔先生。",
+      "spokenText": "Thank you for your patronage, Mr. Dyer.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.14
+      }
+    },
+    "4864": {
+      "file": "4864_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "您好，戴尔教授！",
+      "spokenText": "Hello, Professor Dyer!",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4894": {
+      "file": "4894_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "subtitle": "孩子，你认识我？",
+      "spokenText": "Do you know me, my boy?",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4907": {
+      "file": "4907_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "抱歉，戴尔教授，我还没自我介绍，我是邵杨。",
+      "spokenText": "Oh, sorry, Professor Dyer—I didn't introduce myself. I'm Shao Yang.",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4936": {
+      "file": "4936_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "subtitle": "邵杨？",
+      "spokenText": "Shao Yang?",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "4954": {
+      "file": "4954_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.85,
+      "subtitle": "抱歉，但我对这个名字没有印象。",
+      "spokenText": "I'm terribly sorry, but the name doesn't ring a bell.",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5017": {
+      "file": "5017_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "戴尔教授，您可能不记得了，我就是那个在暑假里给您发过邮件的炎国学生，邵杨啊？",
+      "spokenText": "Professor Dyer, you might not remember, but I'm the student from China who emailed you over the summer—Shao Yang?",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5114": {
+      "file": "5114_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.84,
+      "subtitle": "孩子，你可能认错人了。",
+      "spokenText": "My boy... I'm afraid you've mistaken me for someone else.",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    }
+  }
+}
