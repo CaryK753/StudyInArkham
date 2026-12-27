@@ -121,7 +121,7 @@ window.expandedArtPage=page=>{
   if(key==='4.20' && text.includes('篮球大小的火团围绕着他的身侧')) show('wilmarthFire');
   if(key==='4.27') {
     if(n<2654) page.bg='pnakotus_citadel';
-    if(n>=2654 && n<4685) page.bg='polyp_ruins';
+    if(n>=2654 && n<4685) page.bg='australia_1935';
     if(n===0 || n===133) show('nakotusDeparture');
   }
   if(key==='4.28') {
@@ -140,6 +140,7 @@ window.expandedArtPage=page=>{
     if(n>200) page.prop=null;
   }
   if(key==='5.6' && text.includes('大夏龙印') && n<600) {page.prop='daxiaSeals';page.cutaway=page.cinema=null;}
+  if(key==='5.8' && page.prop==='luoyuJar' && n>6860) page.prop=null;
   if(key==='5.12' && text.includes('像是鲫鱼与鸽子的混合体')) {page.prop='luoyuJar';page.cutaway=page.cinema=null;}
 };
 const knyanPriorBlocking=window.expandedArtBlocking;

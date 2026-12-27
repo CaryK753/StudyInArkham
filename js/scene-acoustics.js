@@ -4,6 +4,7 @@
     outdoor: { wet: 0, decay: .12 }, vehicle: { wet: .065, decay: .22 },
     room: { wet: .09, decay: .55 }, hall: { wet: .15, decay: 1.25 },
     cave: { wet: .18, decay: 1.9 }, dry: { wet: 0, decay: .12 },
+    comms: { wet: .24, decay: .65, remote: true },
   };
   const groups = [
     ['vehicle','ny_transit',/车内|夜车|列车包厢|班车|机舱|客舱|(^|[_ -])(car|lateCar|train|plane|bus)([_ -]|$)/i],
@@ -92,7 +93,10 @@
     apply(node,manager) {
       this.manager=manager;
       const bg=BACKGROUNDS[node.bg];
-      const name=node.reverb ?? (node.stageOnly || !bg ? 'dry' : bg.audio?.reverb) ?? 'outdoor';
+      const isRemote=Boolean(node.remote || node.phoneCall || node.speaker==='nelson_pickman' || node.speaker==='yith_broadcast');
+      this.remoteActive=isRemote && Boolean(node.dialogue);
+      const name=this.remoteActive ? 'comms'
+        : (node.reverb ?? (node.stageOnly || !bg ? 'dry' : bg.audio?.reverb) ?? 'outdoor');
       this.setProfile(presets[name] ? name : 'dry');
       if (node.bgm === undefined) manager.playBGM(bg?.audio?.bgm ?? null);
     }
@@ -126,6 +130,14 @@
       this.sources.get(audio)?.disconnect();
       this.sources.delete(audio);
     }
+    _makeDistortionCurve(amount=16) {
+      const n=256, curve=new Float32Array(n), deg=Math.PI/180;
+      for (let i=0;i<n;i++) {
+        const x=(i*2)/n-1;
+        curve[i]=((3+amount)*x*20*deg)/(Math.PI+amount*Math.abs(x));
+      }
+      return curve;
+    }
     route(audio) {
       const ctx=this.manager?.ctx;
       // 浏览器 TTS 不提供音频流；未解锁或不支持 WebAudio 时维持原有干声播放。
@@ -138,10 +150,30 @@
           this.convolver=ctx.createConvolver();
           this.wet=ctx.createGain();
           this.convolver.connect(this.wet); this.wet.connect(ctx.destination);
+          // 远程通讯失真链路（高通/低通电话频带 + 轻度软削波）
+          this.commsHp=ctx.createBiquadFilter();
+          this.commsHp.type='highpass'; this.commsHp.frequency.value=360; this.commsHp.Q.value=.7;
+          this.commsLp=ctx.createBiquadFilter();
+          this.commsLp.type='lowpass'; this.commsLp.frequency.value=2850; this.commsLp.Q.value=.8;
+          this.commsDrive=ctx.createWaveShaper();
+          this.commsDrive.curve=this._makeDistortionCurve(14);
+          this.commsDrive.oversample='2x';
+          this.commsGain=ctx.createGain();
+          this.commsGain.gain.value=.92;
+          this.commsHp.connect(this.commsLp);
+          this.commsLp.connect(this.commsDrive);
+          this.commsDrive.connect(this.commsGain);
+          this.commsGain.connect(ctx.destination);
+          this.commsGain.connect(this.convolver);
           this.setProfile(this.profile);
         }
         const source=ctx.createMediaElementSource(audio);
-        source.connect(ctx.destination); source.connect(this.convolver);
+        if (this.remoteActive) {
+          source.connect(this.commsHp);
+        } else {
+          source.connect(ctx.destination);
+          source.connect(this.convolver);
+        }
         this.sources.set(audio,source); this.routedCount++;
         const release=()=>this.release(audio);
         audio.addEventListener('ended',release,{once:true});

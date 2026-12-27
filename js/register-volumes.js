@@ -1,6 +1,10 @@
 (function registerVolumes() {
-  // 开放第一至第五卷；第六卷保持 upcoming 筹备状态
-  for (const volume of window.NOVEL_VOLUMES.slice(5)) {
-    volume.status = 'upcoming';
+  const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  for (const volume of window.NOVEL_VOLUMES) {
+    if (volume.id === 'vol6') {
+      volume.status = isLocal ? 'playable' : 'upcoming';
+    } else {
+      volume.status = 'playable';
+    }
   }
 })();

@@ -59,6 +59,7 @@ class Live2DSpriteActor {
       let alt = this.formImages.get(this.form);
       if (!alt) {
         alt = new Image();
+        alt.decoding = 'async';
         alt.src = formMeta.sprite;
         this.formImages.set(this.form, alt);
       }
@@ -313,7 +314,7 @@ class Live2DStage {
     this.pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     this.lastTime = performance.now();
     this.rafId = null;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.zoom = 1;
     this.targetZoom = 1;
     this.slots = 1;
@@ -336,7 +337,7 @@ class Live2DStage {
     const rect = this.canvas.parentElement?.getBoundingClientRect();
     this.stageW = rect?.width || window.innerWidth;
     this.stageH = rect?.height || window.innerHeight;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.canvas.width = Math.round(this.stageW * this.dpr);
     this.canvas.height = Math.round(this.stageH * this.dpr);
     this.canvas.style.width = `${this.stageW}px`;
@@ -346,6 +347,7 @@ class Live2DStage {
   preloadAll() {
     Object.values(window.CHARACTERS || {}).forEach((c) => {
       const img = new Image();
+      img.decoding = 'async';
       img.src = c.sprite;
       this.images.set(c.id, img);
     });
@@ -414,10 +416,33 @@ class Live2DStage {
   }
 
   start() {
+    this._needsClear = false;
+    const isOccluded = () =>
+      document.hidden ||
+      Boolean(window.vnEngine?.atlas?.isOpen) ||
+      Boolean(document.querySelector('.modal-backdrop:not(.hidden)'));
+
     const tick = (now) => {
       const dt = Math.min(0.05, (now - this.lastTime) / 1000);
       this.lastTime = now;
+      if (isOccluded()) {
+        this.rafId = requestAnimationFrame(tick);
+        return;
+      }
+
       const t = now / 1000;
+      let anyVisible = false;
+      this.actors.forEach((actor) => {
+        if (actor.currentAlpha > 0.004 || actor.targetAlpha > 0.004) anyVisible = true;
+      });
+      if (!anyVisible) {
+        if (this._needsClear) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          this._needsClear = false;
+        }
+        this.rafId = requestAnimationFrame(tick);
+        return;
+      }
 
       // 平滑鼠标跟踪与预览缩放过渡（正片舞台 zoom 恒为 1）
       this.pointer.x += (this.pointer.targetX - this.pointer.x) * Math.min(1, dt * 4.5);
@@ -425,6 +450,7 @@ class Live2DStage {
       this.zoom += (this.targetZoom - this.zoom) * Math.min(1, dt * 6.0);
 
       this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      this._needsClear = true;
 
       // 非说话者先绘制，说话者在最上层
       const list = Array.from(this.actors.values());

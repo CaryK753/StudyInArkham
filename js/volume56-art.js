@@ -118,6 +118,8 @@ const vol56PriorPage=window.expandedArtPage;
 window.expandedArtPage=page=>{
   vol56PriorPage?.(page);
   const {chapterId:key,offset:n,text}=page;
+  // 4.interlude51 跨时通讯中伊斯1096为远程传讯，统一使用头像并触发远程失真混响
+  if(key==='4.interlude51' && n===4070) page.remote=true;
   const show=(field,id)=>{page.prop=page.cutaway=page.cinema=null;page[field]=id;};
   if(key==='5.break' && text.includes('修改完自己的人物卡')) show('prop','tabletopKit');
   if(key==='6.6' && n===0) show('cutaway','templeWarmth');
@@ -130,7 +132,7 @@ window.expandedArtPage=page=>{
     if(n===267) page.thought=true;
     if(text.includes('镶刻在黑檀木上的')) show('prop','inganokEmblem');
     if(n>=3600 && n<8712) {page.bg=null;page.location='幻梦境 · 夜航';}
-    if(n>=8712) {page.bg=null;page.location='现世 · 戴尔教授的办公室';}
+    if(n>=8712) {page.bg='geology';page.location='现世 · 戴尔教授的办公室';}
   }
   if(key==='6.10' && text.includes('蓝墨水一般的液体')) show('prop','primalWater');
 };

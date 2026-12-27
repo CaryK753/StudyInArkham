@@ -849,11 +849,127 @@ const fifthVolume = {
   ],
 };
 
+export const sixthVolume = {
+  id: 'vol6',
+  title: '第六卷 · 猫与死灵之书',
+  subtitle: '新学期 · 幻梦境与夕阳之城（本地开发）',
+  region: 'arkham',
+  chapters: [
+    {
+      id: '6.1', title: '猫与南极', date: '2026.09',
+      summary: '返校日的流浪猫、南极科考的邀约、闯入梦境的乌撒黑猫——醒来时镜子里竟是一只灰毛黑纹的狸花猫。',
+      stops: [
+        { key: 'square', label: '密大 · 新学期校园', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
+        { key: 'office', label: '地质学系 · 戴尔办公室', cast: [[scholar, -0.7, 0.4], [mentor, 0.8, 0.3]] },
+        { key: 'room', label: '男生宿舍 · 梦醒变猫', cast: [[friend, -0.6, 0.5]] },
+      ],
+    },
+    {
+      id: '6.2', title: '变成猫了', date: '2026.09',
+      summary: '顶开盥洗室门、在哈尔西广场狂奔，却在记忆的裂隙里跌回江海中学的高二教室。',
+      stops: [
+        { key: 'room', label: '宿舍 · 爪垫与镜子', cast: [[scholar, -0.6, 0.5]] },
+        { key: 'square', label: '哈尔西广场 · 草坪', cast: [[scholar, -0.8, 2.0]] },
+      ],
+    },
+    {
+      id: '6.3', title: '心城与记忆教室', date: '████.██.██',
+      summary: '虚空中逐阶浮现的大理石石板，乌撒小黑猫依偎脚边，记忆中的粉笔黑板悄然重现。',
+      stops: [{ key: 'yithChamber', label: '浅梦 · 虚空台阶', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.4', title: '十三人仪式', date: '████.██.██',
+      summary: '闪烁灯管下的旧教室与十二名黑袍人，邵杨踏入队列，迎接未知的十三人仪式。',
+      stops: [{ key: 'archive', label: '记忆教室 · 仪式之夜', cast: [[scholar, -0.6, 0.4]] }],
+    },
+    {
+      id: '6.5', title: '误入奥拉索尔', date: '████.██.██',
+      summary: '幽暗湿热的洞穴尽头并非火焰洞穴，而是风雪覆盖的洛玛人之城——奥拉索尔。',
+      stops: [{ key: 'tunnel', label: '幻梦境 · 通道尽头', cast: [[scholar, -0.6, 0.5]] }],
+    },
+    {
+      id: '6.6', title: '避风神庙', date: '████.██.██',
+      summary: '指尖第一次燃起的橘色火焰，避风白色神庙中的活火焰，以及与乌撒黑猫的拌嘴取暖。',
+      stops: [{ key: 'elderCity', label: '奥拉索尔 · 避风神庙', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.7', title: '雪原黑帆商船', date: '████.██.██',
+      summary: '白色废墟广场上坠落着因伽诺克的黑帆桨帆船，阴影中隐藏着沉眠的夏塔克鸟与巨蛋。',
+      stops: [{ key: 'elderCity', label: '奥拉索尔 · 雪原商船', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.7, 1.8]] }],
+    },
+    {
+      id: '6.8', title: '月亮果与往事', date: '████.██.██',
+      summary: '商船厨房里的月亮果与黄金螺旋床柱的客舱，梦境与往事的边界逐渐松动。',
+      stops: [{ key: 'room', label: '因伽诺克商船 · 客舱与厨房', cast: [[scholar, -0.6, 0.5]] }],
+    },
+    {
+      id: '6.9', title: '飞越奥拉索尔', date: '████.██.██',
+      summary: '为幼年夏塔克鸟装上鞍具，在北极星下迎风夜航，飞向猫之城乌撒。',
+      stops: [{ key: 'elderCity', label: '奥拉索尔 · 北极星夜航', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.10', title: '原初之水', date: '████.██.██',
+      summary: '如蓝墨水般流淌的原初之水映出梦境深处的低语与诅咒的源头。',
+      stops: [{ key: 'yithChamber', label: '幻梦境 · 原初之水', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.11', title: '乌撒与死灵', date: '2026.09',
+      summary: '解除诅咒后的归返，现世阿卡姆的平静表象之下暗流涌动。',
+      stops: [{ key: 'winterCampus', label: '密大 · 重返现世', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -0.8, 2.0], [friend, 0.6, 2.0], [grace, 1.7, 1.8]] }],
+    },
+    {
+      id: '6.12', title: '心理咨询室', date: '2026.09',
+      summary: '挂念远方友人的消息，穿过镶嵌蓝色玻璃的连廊，步入圣玛丽医院心理咨询室。',
+      stops: [{ key: 'ward', label: '圣玛丽 · 心理咨询室', cast: [[scholar, -0.7, 0.4], [seer, 0.8, 0.3]] }],
+    },
+    {
+      id: '6.13', title: '奥萝拉与律所', date: '2026.09',
+      summary: '阿斯平沃尔律所遇袭、查理与格蕾赶赴现场；夕阳公路的后排座位驶向灯火初上的城市。',
+      stops: [{ key: 'cityCorner', label: '夕阳公路 · 驶向城区', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -0.7, 2.0], ['奥萝拉', 0.8, 1.9]] }],
+    },
+    {
+      id: '6.interlude104', title: '幕间 · 芝加哥晚餐', date: '2026.09',
+      summary: '芝加哥西班牙餐厅二楼的试探与交锋，以及远在炎国的苏醒记忆。',
+      stops: [{ key: 'winterGarden', label: '芝加哥 · 西班牙餐厅', lighting: 'night', season: 'autumn', weather: 'none', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.14', title: '夕阳之城', date: '████.██.██',
+      summary: '滚落脚边的苹果与刺目的色块——幻梦境尽头的夕阳之城在伦道夫·卡特眼中重现。',
+      stops: [{ key: 'ward', label: '圣玛丽 · 幻梦回廊', cast: [[scholar, -0.6, 0.4]] }],
+    },
+    {
+      id: '6.15', title: '旧夏与流淌', date: '████.██',
+      summary: '炎热夏日的初中阶梯教室，顾玄寒回忆起初次遇见邵杨的那一天。',
+      stops: [{ key: 'jianghaiUni', label: '江海 · 旧夏阶梯教室', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.extra', title: '番外 · 失忆醒来', date: '████.██.██',
+      summary: '未知暗室中沉重苏醒，手表电量仅剩百分之三，门后等待着什么？',
+      stops: [{ key: 'room', label: '未知暗室 · 3% 电量', cast: [[scholar, -0.5, 0.5]] }],
+    },
+    {
+      id: '6.ne1', title: 'NE1 · 暗室尽头', date: '████.██.██',
+      summary: '选择暂不开门后的无尽漆黑——“你不是……你是谁？”',
+      stops: [{ key: 'yithChamber', label: '漆黑空间 · 异响逼近', cast: [[scholar, -0.5, 1.8]] }],
+    },
+    {
+      id: '6.15.alt', title: '晚霞车站', date: '████.██.██',
+      summary: '三十岁的暮色车站记忆，小黑猫咬破指腹后的晚霞破碎，与回首微笑的父母。',
+      stops: [{ key: 'jianghaiStation', label: '晚霞车站 · 三十岁', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] }],
+    },
+    {
+      id: '6.16.alt', title: '哨子与火球', date: '████.██.██',
+      summary: '平静生活像玻璃般碎裂的声音，门廊阴影里的人影与熊熊燃烧的血红火球。',
+      stops: [{ key: 'winterCampus', label: '密大 · 黑夜回响', lighting: 'night', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8]] }],
+    },
+  ],
+};
+
 export const VOLUMES_ATLAS = {
   ...Object.fromEntries(
     window.NOVEL_VOLUMES.slice(2)
       .filter((v) => v.status === 'playable' && typeof v.chaptersSource === 'function')
-      .map((v) => [v.id, v.id === 'vol3' ? thirdVolume : v.id === 'vol4' ? fourthVolume : v.id === 'vol5' ? fifthVolume : route(v)])
+      .map((v) => [v.id, v.id === 'vol3' ? thirdVolume : v.id === 'vol4' ? fourthVolume : v.id === 'vol5' ? fifthVolume : v.id === 'vol6' ? sixthVolume : route(v)])
   ),
   vol1: firstVolume,
   vol2: secondVolume,

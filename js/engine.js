@@ -47,6 +47,14 @@ class ParticleLayer {
   }
 
   loop() {
+    if (
+      document.hidden ||
+      window.vnEngine?.atlas?.isOpen ||
+      document.querySelector('.modal-backdrop:not(.hidden)')
+    ) {
+      requestAnimationFrame(() => this.loop());
+      return;
+    }
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.w, this.h);
     const t = performance.now() / 1000;
@@ -347,6 +355,18 @@ class VNEngine {
     const volume = document.getElementById('volume');
     volume.onclick = () => openMap('vol1');
     startButton?.addEventListener('click', () => openMap(null, chapter));
+
+    // 本地开发环境自动解禁已标记为 playable 的书架卡片（线上仍保持筹备中）
+    for (const v of window.NOVEL_VOLUMES || []) {
+      if (v.status !== 'playable') continue;
+      const card = document.getElementById(`volume-${v.number}`);
+      if (card && card.classList.contains('coming-soon')) {
+        card.classList.remove('coming-soon');
+        card.removeAttribute('data-upcoming');
+        card.dataset.volume = v.id;
+        card.setAttribute('aria-label', `进入第${v.number === 6 ? '六' : v.number}卷地图`);
+      }
+    }
 
     // 可游玩分卷封面（vol1、vol2...）直接打开对应卷 3D 沙盘地图
     document.querySelectorAll('.book-card[data-volume]:not(#volume)').forEach((card) => {

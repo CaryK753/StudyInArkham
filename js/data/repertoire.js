@@ -64,15 +64,5 @@
   DIALOGUE_PORTRAITS.remote.src = 'assets/portraits/v2-shade.webp';
   DIALOGUE_PORTRAITS.editor.src = 'assets/portraits/v1-editor.webp';
   DIALOGUE_PORTRAITS.thief = {name:'受诅咒的黑影', src:'assets/portraits/v1-shade.webp', color:'#658478'};
-  if (typeof Image === "undefined") return;
-  for (const [id, meta] of Object.entries(CHARACTERS)) {
-    if (meta.forms) for (const form of Object.values(meta.forms)) {
-      if (form.sprite) {
-        const image = new Image();
-        image.src = form.sprite;
-        form.image = image;
-        Object.defineProperty(form, 'image', {enumerable:false});
-      }
-    }
-  }
+  // 形态立绘改为由 Live2DStage 在登场时按需懒加载，避免首屏一次性解码全部变体立绘。
 })();

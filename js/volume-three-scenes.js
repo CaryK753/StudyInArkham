@@ -38,7 +38,7 @@ const vol3Props = {
   '3.2': [[441, 'nyarlathotepKnife'], [1543, 'nyarlathotepKnife'], [6254, 'knyanPass']],
   '3.3': [[3344, 'knyanPass'], [4825, 'nyarlathotepKnife']],
   '3.4': [[4256, 'nyarlathotepKnife'], [5975, 'nyarlathotepKnife']],
-  '3.7': [[5359, 'knyanCoin']],
+  '3.7': [[5357, 'knyanCoin']],
   '3.10': [[2118, 'nyarlathotepKnife']],
   '3.11': [[4841, 'talisman']],
   '3.12': [[0, 'talisman']],

@@ -80,7 +80,7 @@
 
   const chapter=id=>STORY_CHAPTERS_VOL4.find(c=>c.id===id);
   chapter('4.4').stage.bg='yith_exchange';
-  Object.assign(chapter('4.4').cues[0][1],{bg:'yith_exchange',cutaway:null});
+  Object.assign(chapter('4.4').cues[0][1],{bg:'yith_exchange',cutaway:'yithConclave'});
   chapter('4.4').cues.push(['宏伟高大的建筑均匀有律地分布',
     {bg:'pnakotus_citadel',location:'纳克特 · 城市落日'}]);
   chapter('4.5').cues[0][1].bg='yith_library_interior';

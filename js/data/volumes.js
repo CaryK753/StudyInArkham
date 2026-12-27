@@ -111,8 +111,17 @@ window.NOVEL_VOLUMES = [
     title: '猫与死灵之书',
     displayTitle: '第六卷 · 猫与死灵之书',
     cover: 'assets/volume-six.webp',
-    mapBgm: 'night_prowl',
     status: 'upcoming',
+    openingKey: 'vol6',
+    mapBgm: 'night_prowl',
+    firstChapterId: '6.1',
+    subtitle: '原著第六卷 · 6.1–6.16、幕间与番外（本地开发中）',
+    ending: {
+      title: '第六卷 · 猫与死灵之书',
+      subtitle: '《我在阿卡姆读大学[克苏鲁]》',
+      note: '已读完原著第六卷（本地开发版，共 20 篇）。',
+    },
+    chaptersSource: () => window.STORY_CHAPTERS_VOL6 || [],
   },
 ];
 

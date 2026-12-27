@@ -15,7 +15,7 @@ function volumeFourArt(page) {
   }
   const key=page.chapterId+':'+page.offset;
   const inserts={
-    '4.2:4577':['cutaway','prophecyPainting'],
+    '4.2:4451':['cutaway','prophecyPainting'],
     '4.4:2264':['cutaway','pnakotusSunset'],
     '4.8:321':['cutaway','polypAmbush'],
     '4.21:3529':['prop','silverBell'],
@@ -47,6 +47,7 @@ function volumeFourArt(page) {
   if(page.chapterId==='4.4' && page.cutaway==='yithConclave' && page.offset>620) page.cutaway=null;
   if(page.chapterId==='4.5' && page.prop==='pnakoticPage' && page.offset>900) page.prop=null;
   if(page.chapterId==='4.8' && page.prop==='stunGun' && page.offset>950) page.prop=null;
+  if(page.chapterId==='4.8' && page.cutaway==='polypAmbush' && page.offset>950) page.cutaway=null;
   if(page.chapterId==='4.20' && page.prop==='stunGun' && page.offset>4850) page.prop=null;
   if(page.chapterId==='4.22' && page.prop==='elderSign' && page.offset>8950) page.prop=null;
   if(page.chapterId==='4.interlude58' && page.prop==='timeRecording' && page.offset>80) page.prop=null;

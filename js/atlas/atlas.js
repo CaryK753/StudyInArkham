@@ -5,7 +5,7 @@ import { roomSlot } from './open-rooms.js?v=20261227o';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270101a';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270101f';
 import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261231v5q';
 import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20261231v5q';
 
@@ -75,6 +75,16 @@ class VolumeAtlas {
     this.buildChapterStrip();
     this.initScene();
     this.bindUI();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      } else if (this.isOpen && this.webglReady && !this.rafId) {
+        this.loop();
+      }
+    });
   }
 
   initScene() {
@@ -82,7 +92,7 @@ class VolumeAtlas {
       const gl = this.$canvas.getContext('webgl2') || this.$canvas.getContext('webgl');
       if (!gl) throw new Error('WebGL unavailable');
       this.renderer = new T.WebGLRenderer({ canvas: this.$canvas, antialias: true, alpha: false });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = T.PCFSoftShadowMap;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -1087,7 +1097,7 @@ class VolumeAtlas {
   }
 
   loop() {
-    if (!this.isOpen) { this.rafId = null; return; }
+    if (!this.isOpen || document.hidden) { this.rafId = null; return; }
     this.updateCamera();
     this.updateWeather();
     this.updateColourEffects();
