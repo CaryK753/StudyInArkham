@@ -1,0 +1,429 @@
+{
+  "chapterId": "5.4",
+  "title": "第五卷 · 苍山之行（30/41 精选中文配音 · 河边夜谈与大伯长独白）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "覆盖 5.4 开篇河边夜谈及大伯家中长独白核心段落（30/41，受当月 40,000 额度上限限制，末段 11 句待次月重置补齐）。",
+  "clips": {
+    "579": {
+      "file": "579_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.84,
+      "stability": 0.46,
+      "subtitle": "邵杨哥，对不起，我是不是很没用…我什么都想不起来了…",
+      "spokenText": "邵杨哥，对不起，我是不是很没用…我什么都想不起来了…",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "663": {
+      "file": "663_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "没事。",
+      "spokenText": "没事。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "758": {
+      "file": "758_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "物神，请为我找出夏盖的虫卵。",
+      "spokenText": "物神，请为我找出夏盖的虫卵。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "809": {
+      "file": "809_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.58,
+      "subtitle": "物神，请为我找出艾霍特的幼崽。",
+      "spokenText": "物神，请为我找出艾霍特的幼崽。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "988": {
+      "file": "988_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "邵堂，看中间。",
+      "spokenText": "邵堂，看中间。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "1024": {
+      "file": "1024_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "恶物不可侵。",
+      "spokenText": "恶物不可侵。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.14
+      }
+    },
+    "1142": {
+      "file": "1142_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "大伯，小堂他是不是受到了什么惊吓。",
+      "spokenText": "大伯，小堂他是不是受到了什么惊吓？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1184": {
+      "file": "1184_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.5,
+      "subtitle": "唉，邵杨，不怕你笑话，大伯我也不知道该怎么好了…",
+      "spokenText": "唉，邵杨，不怕你笑话，大伯我也不知道该怎么好了…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1212": {
+      "file": "1212_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "大概是一个月前，苍山下了场大雨，雨停后没两天，小堂突然跑山上去了，这熊孩子就知道瞎跑！那山上土都没干呢，找到他的时候我们都吓了一跳，因为他当时躺在地上，全身都是泥土，叫也叫不醒，当时我吓坏了。",
+      "spokenText": "大概是一个月前，苍山下了场大雨，雨停后没两天，小堂突然跑山上去了，这熊孩子就知道瞎跑！那山上土都没干呢，找到他的时候我们都吓了一跳，因为他当时躺在地上，全身都是泥土，叫也叫不醒，当时我吓坏了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1312": {
+      "file": "1312_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "…我去找了医生，医生说他劳累过度晕倒了，真是吓死我了这兔崽子，他醒了之后还跟我扯了一大堆有的没的，说什么山洞里有怪物，我教训了他一顿，让他以后不要胡说八道。",
+      "spokenText": "我去找了医生，医生说他劳累过度晕倒了，真是吓死我了这兔崽子，他醒了之后还跟我扯了一大堆有的没的，说什么山洞里有怪物，我教训了他一顿，让他以后不要胡说八道。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1394": {
+      "file": "1394_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.52,
+      "subtitle": "…完了吧孩儿他妈在洗衣服的时候，在她兜里发现了个东西，邵杨，你还没看过吧，我这有照片。",
+      "spokenText": "完了吧，孩儿他妈在洗衣服的时候，在他兜里发现了个东西，邵杨，你还没看过吧，我这有照片。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1543": {
+      "file": "1543_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "这个…很漂亮？是文物吗？",
+      "spokenText": "这个…很漂亮？是文物吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1566": {
+      "file": "1566_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "我也是这么想的，邵杨你知道我们苍山流传的传说吧？",
+      "spokenText": "我也是这么想的，邵杨你知道我们苍山流传的传说吧？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1594": {
+      "file": "1594_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "知道。",
+      "spokenText": "知道。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1631": {
+      "file": "1631_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "所以我就想，这孩子是不是走了狗屎运，找到了什么墓葬吧？其实我也没什么指望，就挑了个好天气想去看看，万一呢，你说是不是？",
+      "spokenText": "所以我就想，这孩子是不是走了狗屎运，找到了什么墓葬吧？其实我也没什么指望，就挑了个好天气想去看看，万一呢，你说是不是？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1694": {
+      "file": "1694_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "嗯，就是大伯您说过的那个墓穴？",
+      "spokenText": "嗯，就是大伯您说过的那个墓穴？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1713": {
+      "file": "1713_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "没错，",
+      "spokenText": "没错。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1724": {
+      "file": "1724_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.5,
+      "subtitle": "后来我告诉了村长，村长又找了市里的人，据说是大墓，而且是个很奇特的大墓，别人都没见过这样的！但是…",
+      "spokenText": "后来我告诉了村长，村长又找了市里的人，据说是大墓，而且是个很奇特的大墓，别人都没见过这样的！但是…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1787": {
+      "file": "1787_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.83,
+      "stability": 0.48,
+      "subtitle": "但是在那之后，小堂越来越不对劲儿了…",
+      "spokenText": "但是在那之后，小堂越来越不对劲儿了…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1809": {
+      "file": "1809_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.46,
+      "subtitle": "先是头疼，然后整天睡个没完，带他去市里的医生看了，医生也说不好是什么毛病，说是可能说了点惊吓，找了些中药回来吃，但是他还是一直头疼，一直睡…睡醒了还是很困，那阵子我们不停带他上医院，做检查，但是都没用…",
+      "spokenText": "先是头疼，然后整天睡个没完，带他去市里的医生看了，医生也说不好是什么毛病，说是可能受了点惊吓，找了些中药回来吃，但是他还是一直头疼，一直睡…睡醒了还是很困，那阵子我们不停带他上医院、做检查，但是都没用…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1914": {
+      "file": "1914_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.46,
+      "subtitle": "我不知道怎么办好了，当时我想小孩子嘛，可能长身体，每天多睡会儿就睡吧，也不碍事，但谁知道这孩子有天突然闹脾气，连饭都不吃了！那天他直接把碗摔了，还瞪他妈！真是反了天了！我还没来得及揍他，他就跑走了…满村子乱跑，狗都撵不上。",
+      "spokenText": "我不知道怎么办好了，当时我想小孩子嘛，可能长身体，每天多睡会儿就睡吧，也不碍事，但谁知道这孩子有天突然闹脾气，连饭都不吃了！那天他直接把碗摔了，还瞪他妈！真是反了天了！我还没来得及揍他，他就跑走了…满村子乱跑，狗都撵不上。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2029": {
+      "file": "2029_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.46,
+      "subtitle": "把他抓回来后，问题一天比一天严重，他开始不听我们说话，跟仇人似的看我们。然后还经常失踪，有几次他还跑到了悬崖边上，跟要自杀似的！你知道吗？邵杨，事后我们问他什么他不是答不知道就是说不记得了，这不成心和我们作对吗？",
+      "spokenText": "把他抓回来后，问题一天比一天严重，他开始不听我们说话，跟仇人似的看我们。然后还经常失踪，有几次他还跑到了悬崖边上，跟要自杀似的！你知道吗，邵杨，事后我们问他什么他不是答不知道就是说不记得了，这不成心和我们作对吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2139": {
+      "file": "2139_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.48,
+      "subtitle": "带他去看医生吧，也不听话，然后医生说…",
+      "spokenText": "带他去看医生吧，也不听话，然后医生说…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2182": {
+      "file": "2182_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.83,
+      "stability": 0.46,
+      "subtitle": "医生说我们可以带小堂去心理医生或者精神科那儿看看…",
+      "spokenText": "医生说我们可以带小堂去心理医生或者精神科那儿看看…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2211": {
+      "file": "2211_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.46,
+      "subtitle": "我不是不相信医生，但小堂他就是淘气了点，不可能是…是脑袋有问题吧…",
+      "spokenText": "我不是不相信医生，但小堂他就是淘气了点，不可能是…是脑袋有问题吧…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2277": {
+      "file": "2277_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.5,
+      "subtitle": "是啊，是啊…我也是这么想。",
+      "spokenText": "是啊，是啊…我也是这么想。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2306": {
+      "file": "2306_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.44,
+      "subtitle": "但他越来越过分，不吃东西，出去后弄得全身是泥巴，我想把他锁屋里，他就开始很凶地砸门…这孩子，我都不知道怎么管了…而且，有天半夜我听到厨房里有声音，我本来以为是老鼠，结果我一看…",
+      "spokenText": "但他越来越过分，不吃东西，出去后弄得全身是泥巴，我想把他锁屋里，他就开始很凶地砸门…这孩子，我都不知道怎么管了…而且，有天半夜我听到厨房里有声音，我本来以为是老鼠，结果我一看…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2398": {
+      "file": "2398_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.8,
+      "stability": 0.4,
+      "subtitle": "小堂他在厨房里吃…生肉…他当时吃东西的样子…我那时候想，这一定不是我的孩子，这一定是妖怪…",
+      "spokenText": "小堂他在厨房里吃…生肉…他当时吃东西的样子…我那时候想，这一定不是我的孩子，这一定是妖怪…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2447": {
+      "file": "2447_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.81,
+      "stability": 0.4,
+      "subtitle": "但我能怎么办呢，邵杨，我能怎么办呢…",
+      "spokenText": "但我能怎么办呢，邵杨，我能怎么办呢…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2488": {
+      "file": "2488_uncle_zh.mp3",
+      "speaker": "uncle",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.82,
+      "stability": 0.4,
+      "subtitle": "但他就是我们的孩子，孩儿他妈，唉…每天都会在厨房放东西给他吃…只是不希望他饿着，看他在那里…吃东西都不像个人孩儿他妈都哭了好几次了…我也没办法，管不了，邵杨…我不想让他去精神病院，但他这样…",
+      "spokenText": "但他就是我们的孩子。孩儿他妈，唉…每天都会在厨房放东西给他吃，只是不希望他饿着。看他在那里…吃东西都不像个人，孩儿他妈都哭了好几次了。我也没办法，管不了，邵杨…我不想让他去精神病院，但他这样…",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    }
+  }
+}

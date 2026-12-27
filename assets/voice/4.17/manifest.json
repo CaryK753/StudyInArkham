@@ -1,0 +1,233 @@
+{
+  "chapterId": "4.17",
+  "title": "第四卷日常 · 睡眠与梦痕（16/16 完整英文配音）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "查理、邵杨（伊斯躯壳）、小皮洛森教授、格蕾与伊斯1925全部英文演绎。",
+  "clips": {
+    "2688": {
+      "file": "2688_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "stability": 0.44,
+      "subtitle": "邵杨！邵杨！",
+      "spokenText": "[worried] Shao Yang! Shao Yang!",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2733": {
+      "file": "2733_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "邵杨…你怎么了？",
+      "spokenText": "Shao Yang... what's wrong?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2799": {
+      "file": "2799_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.62,
+      "subtitle": "我没事。",
+      "spokenText": "I'm fine.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2945": {
+      "file": "2945_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "你真的没事吗？邵…啊不，伊斯…",
+      "spokenText": "Are you sure? Shao... I mean, Yith...",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2972": {
+      "file": "2972_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "stability": 0.5,
+      "subtitle": "你看起来很不舒服。",
+      "spokenText": "You don't look well.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2985": {
+      "file": "2985_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.64,
+      "subtitle": "交换之后的正常反应，我还没有适应这个身体。",
+      "spokenText": "A normal reaction after the swap. I haven't adjusted to this body yet.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3136": {
+      "file": "3136_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "伊斯，要不去医院看一下吧？",
+      "spokenText": "Should we get you checked at the hospital?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3165": {
+      "file": "3165_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.64,
+      "subtitle": "不必。",
+      "spokenText": "No need.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3220": {
+      "file": "3220_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "嗯，好吧…",
+      "spokenText": "Oh... okay.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3258": {
+      "file": "3258_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "伊斯，今天有物品鉴定地课。",
+      "spokenText": "We have Artifact Appraisal class today.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3290": {
+      "file": "3290_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.64,
+      "subtitle": "嗯，我知道。",
+      "spokenText": "Yes. I know.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3497": {
+      "file": "3497_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "stability": 0.44,
+      "subtitle": "欸？",
+      "spokenText": "Huh?",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4344": {
+      "file": "4344_younger_en.mp3",
+      "speaker": "younger",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.86,
+      "stability": 0.6,
+      "subtitle": "这便是现在的纳克特城，其于1932年为罗伯特.麦肯齐，之后以纳撒尼尔.温盖特.匹斯里教授为首的密大探险队又于1935年对其进行了二次考察。之后，纳克特城一度隐藏在黄沙之下，难以追寻…",
+      "spokenText": "This is the modern city of Pnakotus—discovered by Robert Mackenzie in 1932, and surveyed again in 1935 by Professor Peaslee's Miskatonic expedition, before vanishing beneath the sands.",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "4816": {
+      "file": "4816_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "stability": 0.58,
+      "subtitle": "你怎么了？",
+      "spokenText": "What's wrong with you?",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.16
+      }
+    },
+    "5600": {
+      "file": "5600_yith_1925_en.mp3",
+      "speaker": "yith_1925",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.82,
+      "stability": 0.6,
+      "subtitle": "别关。",
+      "spokenText": "[low, intense] Don't close it.",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.14
+      }
+    },
+    "5693": {
+      "file": "5693_yith_1925_en.mp3",
+      "speaker": "yith_1925",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.82,
+      "stability": 0.58,
+      "subtitle": "我有话对你说，另一个我。",
+      "spokenText": "I have something to tell you, my other self.",
+      "audioEffects": {
+        "environment_id": "hall",
+        "send_level": 0.14
+      }
+    }
+  }
+}

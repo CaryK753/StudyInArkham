@@ -1,0 +1,23 @@
+{
+  "chapterId": "2.interlude",
+  "title": "第二卷幕间 · 往来邮件（1/1 完整配音）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "丹在邮件中的英文警告台词。",
+  "clips": {
+    "1690": {
+      "file": "1690_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.86,
+      "stability": 0.56,
+      "subtitle": "再敢出现就把你扔到密斯卡托尼克河里喂鱼",
+      "spokenText": "Show up again and I'll toss you into the Miskatonic River to feed the fish.",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "chapterId": "5.6",
+  "title": "第五卷 · 祖先的陵墓（14/14 完整中文配音）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "苍山陵墓邵杨与邵堂全段中文对白（tunnel 洞穴混响）。",
+  "clips": {
+    "1955": {
+      "file": "1955_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "很快就会没事了…",
+      "spokenText": "很快就会没事了……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.1
+      }
+    },
+    "2740": {
+      "file": "2740_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.85,
+      "stability": 0.54,
+      "subtitle": "小堂，你在这里呀。",
+      "spokenText": "小堂，你在这里呀。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "2806": {
+      "file": "2806_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "不要害怕，小堂。",
+      "spokenText": "不要害怕，小堂。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "2892": {
+      "file": "2892_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "小堂，放松，不要怕，和我回去吧。",
+      "spokenText": "小堂，放松，不要怕，和我回去吧。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "3050": {
+      "file": "3050_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "全都交给我吧，小堂，今天，一切都会结束。",
+      "spokenText": "[determined] 全都交给我吧，小堂，今天，一切都会结束。",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "3972": {
+      "file": "3972_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.84,
+      "stability": 0.44,
+      "subtitle": "邵杨哥…",
+      "spokenText": "[scared, trembling] 邵杨哥……",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "4017": {
+      "file": "4017_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.36,
+      "subtitle": "小堂！",
+      "spokenText": "[shouting] 小堂！",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "4296": {
+      "file": "4296_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.84,
+      "stability": 0.46,
+      "subtitle": "邵杨哥…",
+      "spokenText": "邵杨哥……",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "5613": {
+      "file": "5613_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.9,
+      "stability": 0.4,
+      "subtitle": "邵杨哥，我们一起逃…",
+      "spokenText": "邵杨哥，我们一起逃……",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "5627": {
+      "file": "5627_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "stability": 0.36,
+      "subtitle": "压下去！",
+      "spokenText": "[shouting] 压下去！",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "5680": {
+      "file": "5680_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "stability": 0.44,
+      "subtitle": "漂亮！",
+      "spokenText": "漂亮！",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "5701": {
+      "file": "5701_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.38,
+      "subtitle": "维瑞之印！",
+      "spokenText": "[intense] 维瑞之印！",
+      "audioEffects": {
+        "environment_id": "tunnel",
+        "send_level": 0.2
+      }
+    },
+    "6081": {
+      "file": "6081_shao_tang_zh.mp3",
+      "speaker": "shao_tang",
+      "lang": "zh",
+      "voiceId": "HwCQhUOzGkrJRc3JVghq",
+      "speed": 0.9,
+      "stability": 0.42,
+      "subtitle": "邵杨哥…！",
+      "spokenText": "邵杨哥……！",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    },
+    "6437": {
+      "file": "6437_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.83,
+      "stability": 0.56,
+      "subtitle": "抱歉，祖先。",
+      "spokenText": "[quiet, solemn] 抱歉，祖先。",
+      "audioEffects": {
+        "environment_id": "valley",
+        "send_level": 0.16
+      }
+    }
+  }
+}

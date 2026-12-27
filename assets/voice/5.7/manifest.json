@@ -1,0 +1,1143 @@
+{
+  "chapterId": "5.7",
+  "title": "第五卷日常 · 蒙布雕塑（81/81 完整中文配音）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "沈山工作室日常斗嘴（齐颜/沈山）与江海西区初遇邵杨。",
+  "clips": {
+    "983": {
+      "file": "983_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "沈山！你在吗？沈山？",
+      "spokenText": "沈山！你在吗？沈山？",
+      "audioEffects": {
+        "environment_id": "big_room",
+        "send_level": 0.16
+      }
+    },
+    "1837": {
+      "file": "1837_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "起床啦，沈山，已经四点了。",
+      "spokenText": "起床啦，沈山，已经四点了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1857": {
+      "file": "1857_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.82,
+      "stability": 0.56,
+      "subtitle": "嗯嗯",
+      "spokenText": "[sleepy mumble] 嗯嗯……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1887": {
+      "file": "1887_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "沈山，快点起来。",
+      "spokenText": "沈山，快点起来。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "1954": {
+      "file": "1954_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.92,
+      "stability": 0.34,
+      "subtitle": "哇啊啊啊啊！",
+      "spokenText": "[startled yelp] 哇啊啊啊啊！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2100": {
+      "file": "2100_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.89,
+      "stability": 0.48,
+      "subtitle": "喂，沈山，别睡啦。",
+      "spokenText": "喂，沈山，别睡啦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2130": {
+      "file": "2130_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.54,
+      "subtitle": "哦哦，你来了。",
+      "spokenText": "哦哦，你来了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2157": {
+      "file": "2157_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.54,
+      "subtitle": "你谁啊？",
+      "spokenText": "你谁啊？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2165": {
+      "file": "2165_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.89,
+      "stability": 0.48,
+      "subtitle": "我是绑匪，来绑架你的。",
+      "spokenText": "[playful] 我是绑匪，来绑架你的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2180": {
+      "file": "2180_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.54,
+      "subtitle": "啊，好可怕。",
+      "spokenText": "啊，好可怕。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2204": {
+      "file": "2204_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.89,
+      "stability": 0.48,
+      "subtitle": "别闹了，沈山，赶紧起来！",
+      "spokenText": "别闹了，沈山，赶紧起来！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2334": {
+      "file": "2334_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "你还好吧？",
+      "spokenText": "你还好吧？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2343": {
+      "file": "2343_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "啊，我很好啊。",
+      "spokenText": "啊，我很好啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2370": {
+      "file": "2370_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.54,
+      "subtitle": "如果没有人来打扰我午睡的话。",
+      "spokenText": "如果没有人来打扰我午睡的话。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2388": {
+      "file": "2388_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "你管四点叫午睡？",
+      "spokenText": "你管四点叫午睡？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2400": {
+      "file": "2400_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "你怎么突然来了啊？",
+      "spokenText": "你怎么突然来了啊？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2461": {
+      "file": "2461_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "担心你是不是被陨石砸了，或是没东西吃饿死。",
+      "spokenText": "担心你是不是被陨石砸了，或是没东西吃饿死。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2486": {
+      "file": "2486_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.54,
+      "subtitle": "要涂牙膏吗？",
+      "spokenText": "要涂牙膏吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2531": {
+      "file": "2531_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "牙膏就不必了，我去洗一下。",
+      "spokenText": "牙膏就不必了，我去洗一下。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2576": {
+      "file": "2576_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "沈山。",
+      "spokenText": "沈山。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2583": {
+      "file": "2583_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "没有什么陨石。",
+      "spokenText": "没有什么陨石。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2594": {
+      "file": "2594_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "什么？",
+      "spokenText": "什么？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2601": {
+      "file": "2601_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "你不是说陨石吗？来了好几波人，但都没找到，所以没什么陨石。",
+      "spokenText": "你不是说陨石吗？来了好几波人，但都没找到，所以没什么陨石。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2791": {
+      "file": "2791_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "可是，不是有人听见了爆炸声？",
+      "spokenText": "可是，不是有人听见了爆炸声？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2809": {
+      "file": "2809_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.54,
+      "subtitle": "哦，还有人发现了坑呢，就在河那块，要我说啊，是有人在那里炸鱼吧？因为坑里什么都没发现哦，如果是陨石，应该多少会留下些碎片吧。",
+      "spokenText": "哦，还有人发现了坑呢，就在河那块，要我说啊，是有人在那里炸鱼吧？因为坑里什么都没发现哦，如果是陨石，应该多少会留下些碎片吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2886": {
+      "file": "2886_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "这样啊。",
+      "spokenText": "这样啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2921": {
+      "file": "2921_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.85,
+      "stability": 0.52,
+      "subtitle": "你和小颜…",
+      "spokenText": "你和小颜……",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2930": {
+      "file": "2930_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.58,
+      "subtitle": "我不想聊她。",
+      "spokenText": "我不想聊她。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2956": {
+      "file": "2956_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "你们毕竟是情侣，也不能一直冷战吧。",
+      "spokenText": "你们毕竟是情侣，也不能一直冷战吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2982": {
+      "file": "2982_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "你们一直都没联系过吗？",
+      "spokenText": "你们一直都没联系过吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "2997": {
+      "file": "2997_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "没有啊，我为什么要联系她？",
+      "spokenText": "没有啊，我为什么要联系她？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3040": {
+      "file": "3040_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "都怪你，现在我睡不着了。",
+      "spokenText": "都怪你，现在我睡不着了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3056": {
+      "file": "3056_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "呃，这个…对不起？",
+      "spokenText": "呃，这个……对不起？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3069": {
+      "file": "3069_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "我这两天刚做了个东西，你看看怎么样？",
+      "spokenText": "我这两天刚做了个东西，你看看怎么样？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3104": {
+      "file": "3104_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "你又开始做东西了？",
+      "spokenText": "你又开始做东西了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3117": {
+      "file": "3117_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "我没停过啊。",
+      "spokenText": "我没停过啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3137": {
+      "file": "3137_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "在那个架子上，倒二层右边，玻璃做的。",
+      "spokenText": "在那个架子上，倒二层右边，玻璃做的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3202": {
+      "file": "3202_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "橘子酱？",
+      "spokenText": "橘子酱？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3210": {
+      "file": "3210_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "不是，旁边的镇纸。",
+      "spokenText": "不是，旁边的镇纸。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3269": {
+      "file": "3269_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.54,
+      "subtitle": "黄缘蛱蝶，我最近在学怎么制作标本。",
+      "spokenText": "黄缘蛱蝶，我最近在学怎么制作标本。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3316": {
+      "file": "3316_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.5,
+      "subtitle": "好厉害，看不出粘合的痕迹。",
+      "spokenText": "好厉害，看不出粘合的痕迹。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3579": {
+      "file": "3579_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.83,
+      "stability": 0.58,
+      "subtitle": "不是粘起来的哦。",
+      "spokenText": "不是粘起来的哦。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3596": {
+      "file": "3596_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.82,
+      "stability": 0.6,
+      "subtitle": "它本来就是这样的。",
+      "spokenText": "它本来就是这样的。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3609": {
+      "file": "3609_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.5,
+      "subtitle": "什么意思？",
+      "spokenText": "什么意思？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3632": {
+      "file": "3632_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.87,
+      "stability": 0.44,
+      "subtitle": "是自然的创造啊，它是真正的艺术家，我只是拙劣地将其保存，企图对它模仿而已。你看，它的触角，它的眼睛，这是我永远都无法复制，也没有人类可以复制出来的真实！",
+      "spokenText": "[awed, obsessive] 是自然的创造啊，它是真正的艺术家，我只是拙劣地将其保存，企图对它模仿而已。你看，它的触角，它的眼睛，这是我永远都无法复制，也没有人类可以复制出来的真实！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3737": {
+      "file": "3737_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.48,
+      "subtitle": "看吧，这些细节，除了自然，有谁能做到吗？",
+      "spokenText": "看吧，这些细节，除了自然，有谁能做到吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3761": {
+      "file": "3761_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.85,
+      "stability": 0.54,
+      "subtitle": "嗯嗯，是没人能做到。",
+      "spokenText": "嗯嗯，是没人能做到。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3836": {
+      "file": "3836_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.56,
+      "subtitle": "完全比不过啊。",
+      "spokenText": "完全比不过啊。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3892": {
+      "file": "3892_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "要吃干脆面吗？",
+      "spokenText": "要吃干脆面吗？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3912": {
+      "file": "3912_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.54,
+      "subtitle": "不了。",
+      "spokenText": "不了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "3989": {
+      "file": "3989_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.85,
+      "stability": 0.56,
+      "subtitle": "早点回去吧，我要工作了。",
+      "spokenText": "早点回去吧，我要工作了。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4028": {
+      "file": "4028_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "有新灵感了？",
+      "spokenText": "有新灵感了？",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4038": {
+      "file": "4038_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.58,
+      "subtitle": "算是吧，过度生长。",
+      "spokenText": "算是吧，过度生长。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4084": {
+      "file": "4084_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.84,
+      "stability": 0.58,
+      "subtitle": "…还不到削的时候吧。",
+      "spokenText": "……还不到削的时候吧。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4157": {
+      "file": "4157_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.52,
+      "subtitle": "那我走了啊，沈山，你照顾好自己。",
+      "spokenText": "那我走了啊，沈山，你照顾好自己。",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "4232": {
+      "file": "4232_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "记得关门！",
+      "spokenText": "记得关门！",
+      "audioEffects": {
+        "environment_id": "small_room",
+        "send_level": 0.12
+      }
+    },
+    "5050": {
+      "file": "5050_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "您不要紧吧？",
+      "spokenText": "您不要紧吧？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5105": {
+      "file": "5105_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.9,
+      "stability": 0.4,
+      "subtitle": "但是…那个…那个！",
+      "spokenText": "[shaken] 但是……那个……那个！",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5118": {
+      "file": "5118_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "您在说什么？",
+      "spokenText": "您在说什么？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5175": {
+      "file": "5175_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.48,
+      "subtitle": "您，您还好吗？有哪里受伤吗？",
+      "spokenText": "您、您还好吗？有哪里受伤吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5334": {
+      "file": "5334_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.87,
+      "stability": 0.52,
+      "subtitle": "呃，您好？",
+      "spokenText": "呃，您好？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5360": {
+      "file": "5360_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.85,
+      "stability": 0.52,
+      "subtitle": "抱歉…",
+      "spokenText": "抱歉……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5390": {
+      "file": "5390_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "呃，不…没有啦…",
+      "spokenText": "呃，不……没有啦……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5481": {
+      "file": "5481_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.85,
+      "stability": 0.52,
+      "subtitle": "你有看到毛毛虫吗？",
+      "spokenText": "你有看到毛毛虫吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5494": {
+      "file": "5494_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "欸？毛毛虫？",
+      "spokenText": "欸？毛毛虫？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5532": {
+      "file": "5532_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "总之，谢谢你拉住我。",
+      "spokenText": "总之，谢谢你拉住我。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5546": {
+      "file": "5546_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "啊不，没什么啦…",
+      "spokenText": "啊不，没什么啦……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5601": {
+      "file": "5601_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "那个…您…",
+      "spokenText": "那个……您……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5624": {
+      "file": "5624_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "我没事，刚刚只是有些走神，所以才会跌倒。",
+      "spokenText": "我没事，刚刚只是有些走神，所以才会跌倒。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5648": {
+      "file": "5648_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "哦哦，这样啊…呃…",
+      "spokenText": "哦哦，这样啊……呃……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5721": {
+      "file": "5721_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "有什么事想问吗？",
+      "spokenText": "有什么事想问吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5733": {
+      "file": "5733_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "啊，嗯…",
+      "spokenText": "啊，嗯……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5751": {
+      "file": "5751_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "请问您知道这附近有一位名字是沈山的艺术家吗？我…",
+      "spokenText": "请问您知道这附近有一位名字是沈山的艺术家吗？我……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5807": {
+      "file": "5807_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "我是他的朋友，你找他有什么事吗？",
+      "spokenText": "我是他的朋友，你找他有什么事吗？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5827": {
+      "file": "5827_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.5,
+      "subtitle": "欸…这…",
+      "spokenText": "欸……这……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5851": {
+      "file": "5851_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "stability": 0.5,
+      "subtitle": "您好，我是江海大学建筑学系的学生，呃，我们的报社想对沈山学长进行一次专访，因为他很厉害，但找不到他的联系方式，只是听说…",
+      "spokenText": "您好，我是江海大学建筑学系的学生，呃，我们的报社想对沈山学长进行一次专访，因为他很厉害，但找不到他的联系方式，只是听说……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5915": {
+      "file": "5915_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "听说他住在这里，所以想过来碰碰运气？",
+      "spokenText": "听说他住在这里，所以想过来碰碰运气？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5937": {
+      "file": "5937_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "是的…",
+      "spokenText": "是的……",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5984": {
+      "file": "5984_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.86,
+      "stability": 0.54,
+      "subtitle": "还不知道你的名字？",
+      "spokenText": "还不知道你的名字？",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "5997": {
+      "file": "5997_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "抱歉，我忘了自我介绍。",
+      "spokenText": "抱歉，我忘了自我介绍。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    },
+    "6034": {
+      "file": "6034_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "stability": 0.52,
+      "subtitle": "邵杨，我的名字是邵杨。",
+      "spokenText": "邵杨，我的名字是邵杨。",
+      "audioEffects": {
+        "environment_id": "street",
+        "send_level": 0.12
+      }
+    }
+  }
+}
