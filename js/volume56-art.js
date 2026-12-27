@@ -219,6 +219,10 @@ window.expandedArtPage=page=>{
   if(key==='6.13' && n<=370 && page.speaker==='charlie') page.remote=true;
   if(key==='6.10' && n===368) page.speaker='star_seed';
   if(key==='6.10' && text.includes('蓝墨水一般的液体')) show('prop','primalWater');
+  // 6.9 结尾醒来的“邵杨”署名为带双引号的“邵杨”（暗示躯壳内并非真正的邵杨）
+  if(key==='6.9' && page.speaker==='shao_yang' && n>=10325) {
+    page.speakerLabel='“邵杨”';
+  }
   // 第六卷星种邵统一署名为 西蒙·道尔（无双引号），头像使用邵杨寻常默认头像
   if(key.startsWith('6.') && page.speaker==='star_seed') {
     page.speakerLabel='西蒙·道尔';
