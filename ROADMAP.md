@@ -145,6 +145,7 @@
   - `assets/cg/cg-4-jensen-window.webp` / `assets/bg/bg-st-mary-window.webp`（`4.3` 圣玛丽医院红砖窗外仰视：初春枯枝下的病房玻璃窗，窗内反射出简森·德雷克锐利平静的目光与窗外等候的邵杨；当前暂以 `hospital` 背景 + `jensen` 远端头像过渡）。
   - `assets/cg/cg-4-jensen-cult-trio.webp`（`4.3` 简森眼神传视画面一：佝偻老妇人凯夏·梅森、身旁人面鼠布朗·詹金与身后背对画面的黑袍高大男子“黑色之人”奈亚拉托提普）。
   - `assets/cg/cg-4-pickman-hotel-purple.webp`（`4.3` 简森眼神传视画面二：七年前夜晚寂静的皮克曼街东197号豪华旅馆，顶层窗口透出诡异幽紫光芒）。
+  - `assets/cg/cg-4-hotel-hypergeometry.webp`（`4.3` 简森眼神传视画面：豪华旅馆顶层标间天花板角落出现令人窒息的倾斜非欧几里得夹角线条与空间缝隙；不再复用卡特地下室 `carter-geometry.webp`，当前暂用房间背景 + `warp` 扭曲过渡）。
   - `assets/cg/cg-4-jensen-attic-oberon.webp`（`4.3` 简森回忆：狭小木质夹层阁楼、地面三角形深坑、受缚第一视角下奥伯伦·詹金摘下面罩兜帽露出湛蓝双眸与颈部蔓延黑纹）。
   - `assets/cg/cg-4-vicena-purple-eyes.webp`（`4.3` 简森回忆：紫雾中现身并显出蛇人真身的维茜娜/小维睁开紫色双眼，匕首与三角形深坑的终局一幕）。
   - `assets/props/prop-witch-ritual-bowl.webp`（`4.3` 关键物品：刻满华丽诡异花纹、碗口留有干涸血迹的祭祀碗）。

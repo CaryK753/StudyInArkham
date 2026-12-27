@@ -68,11 +68,12 @@ function volumeFourArt(page) {
       page.location='圣玛丽医院 · 病房窗下';
       page.effectSpan=null;
     } else if(page.offset>=1312 && page.offset<5553) {
-      page.effectSpan={ id:'v4_3_jensen_vision', effect:'echo' };
+      page.effectSpan=(page.offset>=3360 && page.offset<3558)
+        ? { id:'v4_3_jensen_angle', effect:'warp' }
+        : { id:'v4_3_jensen_vision', effect:'echo' };
       page.actors=[];
       page.shot=null;
-      if(page.offset>=3360 && page.offset<3558) page.cutaway='carterGeometry';
-      else if(page.offset>=3558) page.cutaway=null;
+      page.cutaway=null;
       if(page.offset>=3026 && page.offset<3243) page.prop='elderSign';
       else page.prop=null;
     } else if(page.offset>=5553 && page.offset<5582) {

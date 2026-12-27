@@ -575,9 +575,12 @@ export const fourthVolume = {
     },
     {
       id: '4.3', title: '邵杨在纳克特', date: '2026.03.03',
-      summary: '超越者的启示将白垩纪与五朔节强行系于一条因果线。加密记忆、留下字条——出发前夜，邵杨在自习室郑重托付了两位同伴。',
+      summary: '约书亚的启示将白垩纪与五朔节强行系于一线；邵杨赶赴圣玛丽医院窗下与简森对视传心，窥见七年前皮克曼街的教团秘辛。随后加密记忆，在自习室郑重托付两位同伴。',
       stops: [
         { key: 'winterCampus', label: '密大 · 街角', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, -0.800, 3.100], [seer, 0.9, 1.9]] },
+        { key: 'clinic', label: '圣玛丽医院 · 病房窗下', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.9, 3.4], ['简森', 0.8, 0.2]] },
+        { key: 'witchHouse', label: '皮克曼街东197号', lighting: 'night', season: 'spring', weather: 'none', cast: [['简森', -0.7, 2.5], ['小维', 0.9, 2.5]] },
+        { key: 'winterDorm', label: '密大 · 男生宿舍', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, -0.7, 1.6], [friend, 0.9, 1.6]] },
         { key: 'library', label: '奥恩图书馆 · 自习室', cast: [[scholar, -0.9, 0.3], [friend, 1.150, 0.200], [grace, 2.150, 0.100]] },
       ],
     },
