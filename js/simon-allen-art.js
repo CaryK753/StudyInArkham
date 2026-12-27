@@ -38,6 +38,7 @@
   const form=window.expandedArtForm;
   window.expandedArtForm=(id,key,n)=>{
     if(id==='simon_doyle') {
+      if(key==='6.15.alt') return 'human_sign';
       if(key==='6.16.alt') return n<518 || n>=3752?'human_sign':'human';
       if(['6.5','6.6'].includes(key) || key==='6.7' && n<1905) return 'small';
       if(['6.7','6.8','6.9'].includes(key)) return 'buds';
@@ -82,6 +83,7 @@
     if(p.chapterId==='6.6' && p.text.includes('小蛇的脑袋昂了昂')) show('cutaway','simonTouch');
     if(p.chapterId==='6.7' && p.text.includes('而且它头上还长了角')) show('prop','simonBuds');
     if(p.chapterId==='6.16.alt' && p.offset>=538 && p.offset<918) {p.bg=null;p.location='邵杨 · 入睡前';}
+    if(p.chapterId==='6.15.alt' && p.speaker==='simon_doyle') p.speakerLabel=p.offset<4001?'少年':'西蒙';
     if(p.chapterId==='6.16.alt' && p.speaker==='simon_doyle') p.speakerLabel='西蒙';
   };
   const blocking=window.expandedArtBlocking;
