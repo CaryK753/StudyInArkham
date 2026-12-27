@@ -5,9 +5,9 @@ import { roomSlot } from './open-rooms.js?v=20261227o';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270101f';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261231v5q';
-import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20261231v5q';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270101y';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270101w';
+import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270101w';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;
@@ -232,7 +232,9 @@ class VolumeAtlas {
     const [w, d] = reg?.size || [48, 36];
     const b = reg?.bounds || { minX: -w * 0.4, maxX: w * 0.4, minZ: -d * 0.4, maxZ: d * 0.4 };
     const ratio = 0.78;
-    const maxDist = Math.min(this.currentRegion === 'mountain' ? 98.0 : 76.0, Math.max(28.0, Math.max(w, d) * 0.92));
+    const cap = (this.currentRegion === 'mountain' || this.currentRegion === 'dreamlands') ? 98.0
+      : (this.currentRegion === 'jianghaiSchool' || this.currentRegion === 'jianghaiAlt') ? 92.0 : 76.0;
+    const maxDist = Math.min(cap, Math.max(28.0, Math.max(w, d) * 0.92));
     return {
       minX: b.minX * ratio, maxX: b.maxX * ratio,
       minZ: b.minZ * ratio, maxZ: b.maxZ * ratio,
@@ -869,6 +871,36 @@ class VolumeAtlas {
       this.targetYaw = 0.06;
       this.targetPitch = 0.76;
       this.targetDist = 58;
+    } else if (this.currentRegion === 'shallowDream') {
+      this.targetFocus.set(0, 7.0, -2);
+      this.targetYaw = 0.08;
+      this.targetPitch = 0.46;
+      this.targetDist = 48;
+    } else if (this.currentRegion === 'dreamlands') {
+      this.targetFocus.set(0, 2.5, 0);
+      this.targetYaw = 0.06;
+      this.targetPitch = 0.68;
+      this.targetDist = 92;
+    } else if (this.currentRegion === 'jianghaiSchool') {
+      this.targetFocus.set(-2, 1.5, 1);
+      this.targetYaw = 0.05;
+      this.targetPitch = 0.72;
+      this.targetDist = 88;
+    } else if (this.currentRegion === 'jianghaiAlt') {
+      this.targetFocus.set(0, 2.0, 2);
+      this.targetYaw = 0.05;
+      this.targetPitch = 0.68;
+      this.targetDist = 90;
+    } else if (this.currentRegion === 'chicago') {
+      this.targetFocus.set(0, 2.5, 0);
+      this.targetYaw = 0.08;
+      this.targetPitch = 0.68;
+      this.targetDist = 66;
+    } else if (this.currentRegion === 'harvard') {
+      this.targetFocus.set(0, 1.8, 0);
+      this.targetYaw = 0.06;
+      this.targetPitch = 0.72;
+      this.targetDist = 62;
     } else if (this.currentRegion === 'mountain') {
       this.targetFocus.set(0, 1.5, 8);
       this.targetYaw = 0.05;
@@ -896,13 +928,14 @@ class VolumeAtlas {
     const stop = this.volumeData.chapters[this.chapterIdx]?.stops[this.stopIdx];
     const anchor = stop ? STOP_ANCHORS[stop.key] : null;
     if (!anchor) return;
-    this.targetYaw = 0.05;
+    this.targetYaw = anchor.yaw ?? 0.05;
     this.targetPitch = anchor.pitch ?? (stop.key === 'room' ? 1.14 : anchor.layout ? 1.09 : anchor.openRoom ? .83 : anchor.interior ? 0.54 : 0.6);
     this.targetDist = anchor.dist;
     const fx = anchor.interior ? 0 : anchor.cx;
     const fz = anchor.interior ? 0 : anchor.cz;
     const panelShift = anchor.openRoom && this.camera.aspect > 1.1 ? .85 : 0;
-    this.targetFocus.set(fx + panelShift, 0.8, fz);
+    const fy = anchor.interior ? 0.8 : (anchor.fy ?? 0.8);
+    this.targetFocus.set(fx + panelShift, fy, fz);
     if (snap) {
       this.focus.copy(this.targetFocus);
       this.yaw = this.targetYaw;
@@ -1017,7 +1050,7 @@ class VolumeAtlas {
       stop.cast.forEach(([name, dx, dz, state = 'standing']) => {
         const [x,z,height,pose] = anchor.openRoom
           ? anchor.layout ? districtSlot(anchor.layout,dx,dz,state) : roomSlot(dx,dz,state)
-          : [dx,dz,0,state];
+          : [dx,dz,anchor.floorY ?? 0,state];
         const pawn = storyPawn(this.pawnGroup,name,baseX+x,baseZ+z,pawnScale,pose);
         pawn.name = name;
         pawn.userData.pose = pose;

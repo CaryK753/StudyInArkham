@@ -164,6 +164,12 @@ export const REGIONS = {
   jianghaiUni: { id: 'jianghaiUni', label: '炎国 · 江海大学',     size: [48, 36], bounds: { minX: -21, maxX: 21, minZ: -15, maxZ: 15 } },
   salem:       { id: 'salem',       label: '1692 · 塞勒姆古镇与马瑟庄园', size: [64, 48], bounds: { minX: -28, maxX: 28, minZ: -20, maxZ: 20 } },
   wreck:       { id: 'wreck',       label: '深海 · 幽蓝沉船',     size: [48, 36], bounds: { minX: -21, maxX: 21, minZ: -15, maxZ: 15 } },
+  shallowDream:   { id: 'shallowDream',   label: '浅层梦境 · 虚空大理石台阶', size: [58, 46], bounds: { minX: -26, maxX: 26, minZ: -20, maxZ: 20 } },
+  dreamlands:     { id: 'dreamlands',     label: '幻梦境 · 奥拉索尔、商船与高空', size: [112, 82], bounds: { minX: -52, maxX: 52, minZ: -37, maxZ: 37 } },
+  jianghaiSchool: { id: 'jianghaiSchool', label: '江海市 · 学校、教室与郊外山林', size: [104, 76], bounds: { minX: -48, maxX: 48, minZ: -34, maxZ: 34 } },
+  jianghaiAlt:    { id: 'jianghaiAlt',    label: '江海 · 玻璃城、暗室与铁门长廊', size: [104, 72], bounds: { minX: -48, maxX: 48, minZ: -32, maxZ: 32 } },
+  chicago:        { id: 'chicago',        label: '芝加哥 · 律所、西班牙餐厅与暗巷', size: [76, 56], bounds: { minX: -34, maxX: 34, minZ: -25, maxZ: 25 } },
+  harvard:        { id: 'harvard',        label: '哈佛大学 · 威德纳图书馆与修复室', size: [72, 54], bounds: { minX: -32, maxX: 32, minZ: -24, maxZ: 24 } },
   quail:     { id: 'quail',     label: '鹌鹑乡',         size: [42, 30], bounds: { minX: -19, maxX: 19, minZ: -13, maxZ: 13 } },
 };
 

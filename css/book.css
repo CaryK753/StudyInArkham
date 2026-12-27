@@ -158,7 +158,8 @@
   #sections {min-width:76vw;max-height:46dvh}
 }
 #dialogue-box,#dialogue-text {min-height:0}
-#dialogue-line {align-items:center}
+#dialogue-line {align-items:flex-start}
+#dialogue-text {text-align:left;align-self:flex-start}
 #dialogue-avatar {width:clamp(48px,5vw,64px)}
 
 

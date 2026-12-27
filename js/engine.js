@@ -1272,13 +1272,13 @@ class VNEngine {
   fitDialogueBox(text) {
     if (!this.$dialogueBox || !this.$text) return;
     const isMobile = window.innerWidth <= 760;
-    const baseH = isMobile ? 148 : 176;
+    const baseH = isMobile ? 132 : 148;
     const maxH = Math.min(Math.round(window.innerHeight * 0.46), isMobile ? 340 : 380);
-    // 用完整文本离屏预估高度，避免打字机过程中对话框逐字抖动跳高
+    // 用完整文本离屏预估高度：常规文本严格保持基准高度，仅在超出时临时增高且不逐字抖动
     const boxCs = getComputedStyle(this.$dialogueBox);
     const padY = (parseFloat(boxCs.paddingTop) || 0) + (parseFloat(boxCs.paddingBottom) || 0);
     const borderY = (parseFloat(boxCs.borderTopWidth) || 0) + (parseFloat(boxCs.borderBottomWidth) || 0);
-    const textW = Math.max(120, this.$text.clientWidth || (this.$dialogueBox.clientWidth - 96));
+    const textW = Math.max(120, this.$text.clientWidth || (this.$dialogueBox.clientWidth - 64));
     if (!this._measureEl) {
       const m = document.createElement('div');
       m.setAttribute('aria-hidden', 'true');
@@ -1293,8 +1293,11 @@ class VNEngine {
     m.style.letterSpacing = textCs.letterSpacing;
     m.style.lineHeight = textCs.lineHeight;
     m.textContent = text;
-    const neededH = Math.ceil(m.getBoundingClientRect().height + padY + borderY + 20);
-    const targetH = Math.min(maxH, Math.max(baseH, neededH));
+    const contentH = m.getBoundingClientRect().height;
+    const availH = baseH - padY - borderY;
+    const targetH = contentH <= availH
+      ? baseH
+      : Math.min(maxH, Math.ceil(contentH + padY + borderY + 6));
     this.$dialogueBox.style.height = `${targetH}px`;
     this.$text.style.maxHeight = `${Math.max(60, targetH - padY - borderY)}px`;
   }

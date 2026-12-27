@@ -95,13 +95,13 @@ for (const [id, spec] of Object.entries(YITH_STAGE_ACTORS)) {
     window.CHARACTERS[id] = {
       id,
       ...spec,
-      scale: 0.96,
+      scale: 0.80,
       build: 1.0,
-      offsetY: -0.06,
+      offsetY: 0.02,
       creature: true,
       live2d: { breathSpeed: 0.85, breathAmp: 0.0012, trackStrength: 5 },
       voice: { providerVoiceId: '', hint: '冷静非人回响', webSpeechLang: 'zh-CN', webSpeechRate: 0.94, webSpeechPitch: 0.82 },
-      forms: { default: { label: '白垩纪本体', creature: true, sprite: spec.sprite, face: spec.face, avatar: spec.avatar, scale: 0.96, offsetY: -0.06 } },
+      forms: { default: { label: '白垩纪本体', creature: true, alignBaseline: true, sprite: spec.sprite, face: spec.face, avatar: spec.avatar, scale: 0.80, offsetY: 0.02 } },
     };
   }
 }

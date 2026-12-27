@@ -729,7 +729,7 @@ window.BACKGROUNDS = {
   garden_cafe: { label: '密大西校区 · 花园咖啡', src: 'assets/bg/bg-garden-cafe.webp', particle: 'warm' },
   fair: { label: '高中实验楼 · 报考咨询会', src: 'assets/bg/bg_fair-wiki.webp', fallback: 'assets/bg/bg_campus-wiki.webp', particle: 'dust' },
   plane: { label: '万米高空 · 夜间航线', src: 'assets/bg/bg_plane-wiki.webp', fallback: 'assets/bg/bg_dream_cosmos-wiki.webp', particle: 'mist' },
-  dream: { label: '深渊星海 · 旧印微光', src: 'assets/bg/bg_dream_cosmos-wiki.webp', particle: 'eldritch' },
+  dream: { label: '“深渊”', src: 'assets/bg/bg_dream_cosmos-wiki.webp', particle: 'eldritch' },
   arkham_gate: { label: '阿卡姆河边 · 城堡', src: 'assets/bg/bg_arkham_gate-wiki.webp', particle: 'leaves' },
   archive: { label: '密大南部校区 · 档案馆', src: 'assets/bg/bg_archive-wiki.webp', particle: 'dust' },
   archive_horror: { label: '档案馆 · 史都华异变', src: 'assets/bg/bg_archive_horror-wiki.webp', fallback: 'assets/bg/bg_archive-wiki.webp', particle: 'eldritch' },

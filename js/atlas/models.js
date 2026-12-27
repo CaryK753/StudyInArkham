@@ -78,6 +78,9 @@ export const PAWN_DESIGNS = {
   杜拉吉: { body: 0x6e443c, accent: 0xd8c6a8, hair: 0x4d3c34, skin: 0xe4c7a8, scale: 1.02, width: 1.08, trait: 'bun' },
   莫娜:   { body: 0x586b72, accent: 0xded4c0, hair: 0x4c3626, skin: 0xedd8c6, scale: 0.98, width: 0.92 },
   道格拉斯:{ body: 0x38464d, accent: 0xc9a86c, hair: 0x9a968e, skin: 0xe0c4a6, scale: 1.08, width: 1.08, trait: 'spectacles' },
+  奥萝拉: { body: 0x2c5c4b, accent: 0xe0bc6e, hair: 0x8f5932, skin: 0xf2e1ce, scale: 1.01, width: 0.92, trait: 'bun' },
+  李华:   { body: 0x2c3844, accent: 0xd0a252, hair: 0x1b1e22, skin: 0xe5caab, scale: 1.10, width: 1.02, trait: 'spectacles' },
+  西蒙:   { body: 0x3b4450, accent: 0xd9a84e, hair: 0x1a1e24, skin: 0xebd3b3, scale: 1.05, width: 0.98, trait: 'elder_sign' },
 };
 
 /**

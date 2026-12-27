@@ -36,8 +36,10 @@
   costume('shao_yang','tired','疲惫','shao-tired',.145,.5,.98);
   costume('shao_yang','heart','银黑触须','shao-heart',.143,.45,.98);
   costume('shao_yang','yith_shao','“伊斯1219”','shao-yith',.145,.53,.98,{name:'“伊斯1219”',avatar:{x:.53,span:.38},bio:'暂居邵杨身体的伊斯来客，以冷静而审慎的目光观察阿卡姆。'});
-  beast('shao_yang','yith','伊斯 · 白垩纪本体','yith-1219',.105,.70,.96);
+  beast('shao_yang','yith','伊斯 · 白垩纪本体','yith-1219',.105,.70,.80);
   CHARACTERS.shao_yang.forms.yith.avatar = { x: .70, span: .38 };
+  CHARACTERS.shao_yang.forms.yith.offsetY = .02;
+  CHARACTERS.shao_yang.forms.yith.alignBaseline = true;
   costume('joe','station','车站旅客','traveller',.18,.48,.96);
   costume('joe','lady','房东太太','landlady',.17,.515,.72);
   costume('hills','bar','酒保','bartender',.158,.49,1);

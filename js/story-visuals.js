@@ -54,7 +54,7 @@ const storyIllustrations = {
   oceanTentacle: { src: 'assets/cg/ocean-tentacle.webp', label: '万米高空的舷窗之外，巨大的黑色触手刺破雷云' },
   arrival: { src: 'assets/cg/arrival.webp', label: '阳光照进已落地的机舱' },
   shoggothWave: { src: 'assets/cg/shoggoth-wave.webp', label: '档案馆内翻涌出长满苍白眼眸的漆黑修格斯浪潮' },
-  ward: { src: 'assets/cg/ward.webp', label: '邵杨举起旧印，金光挡住档案馆里的黑浪' },
+  ward: { src: 'assets/cg/ward.webp?v=20270101s', label: '邵杨举起旧印，金光挡住档案馆里的黑浪' },
   dormNight: { src: 'assets/cg/dorm-night.webp', label: '夜深后的密大宿舍，月光从窗户照进来' },
   nightLibrary: { src: 'assets/cg/night-library.webp', label: '午夜雾气中的奥恩图书馆前，红眼巡逻犬静静凝视石阶' },
   slateTest: { src: 'assets/cg/slate-test.webp', label: '邵杨将手放在神力测试的石板上' },
