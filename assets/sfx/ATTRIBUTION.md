@@ -100,7 +100,7 @@
 
 ## ElevenLabs 合成剧情音效（非商用展示）
 
-以下 22 个 `mp3_44100_128` 音效通过本机已授权的 ElevenLabs CLI（`text-to-sound-effects` / `eleven_text_to_sound_v2`）生成，用于补齐洞穴、碎碗、蒸汽列车、留声机、冬雪脚步、复古电话、午夜钟声与空间裂隙等缺失声景：
+以下 26 个 `mp3_44100_128` 音效通过本机已授权的 ElevenLabs CLI（`text-to-sound-effects` / `eleven_text_to_sound_v2`）生成，用于补齐洞穴、碎碗、蒸汽列车、留声机、冬雪脚步、复古电话、午夜钟声、空间裂隙、古老者号角、拍桌与大厅失真低鸣等缺失声景：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -126,3 +126,7 @@
 | `wax_crack.mp3` | 蜡像/石雕龟裂碎落（`3.10` 蜡像馆之夜） |
 | `whisper_void.mp3` | 虚空深处不可名状低沉耳语群 |
 | `monster_growl_deep.mp3` | 地底远古巨兽共鸣低吼 |
+| `elder_pipe_echo.mp3` | 极地冰原远古古老者五音吹鸣回响（`1.1` 南极科考伏笔） |
+| `mind_surge.mp3` | 记忆刺痛苏醒低频冲击与微弱耳鸣（`1.1` 念出 Miskatonic） |
+| `table_slam.mp3` | 暴怒拍击木餐桌声（`1.1` 邵父拍案而起） |
+| `hall_dread_drone.mp3` | 大厅喧嚣抽离远去后的压抑低频失真嗡鸣（`1.1` 扭曲迷惑） |

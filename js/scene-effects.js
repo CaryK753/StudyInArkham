@@ -64,9 +64,9 @@ class SceneEffects {
       this.activeSpanId = spanId;
       this.stage.classList.toggle('has-effect-span', Boolean(spanId));
       if (spanId && !reduced && span.effect) {
-        const minO = span.effect === 'fire' ? 0.34 : 0.28;
-        const maxO = span.effect === 'fire' ? 0.68 : 0.62;
-        const period = span.effect === 'fire' ? 2800 : 4200;
+        const minO = span.effect === 'fire' ? 0.34 : span.effect === 'warp' ? 0.72 : 0.28;
+        const maxO = span.effect === 'fire' ? 0.68 : span.effect === 'warp' ? 0.96 : 0.62;
+        const period = span.effect === 'fire' ? 2800 : span.effect === 'warp' ? 5200 : 4200;
         this.spanAnim = this.layer.animate(
           [{ opacity: minO }, { opacity: maxO }, { opacity: minO }],
           { duration: period, iterations: Infinity, easing: 'ease-in-out' },

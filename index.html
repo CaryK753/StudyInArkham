@@ -8,10 +8,11 @@
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
   <link rel="stylesheet" href="css/interface.css?v=20261231v6c" />
-  <link rel="stylesheet" href="css/panels.css?v=20261230p" />
+  <link rel="stylesheet" href="css/panels.css?v=20261231v6m" />
   <link rel="stylesheet" href="css/book.css?v=20261231v5u" />
   <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
   <link rel="stylesheet" href="css/atlas.css?v=20261231v5n" />
+  <link rel="stylesheet" href="css/vehicle-interior.css?v=20270101a" />
   <link rel="stylesheet" href="css/opening.css?v=20261226b" />
 </head>
 <body>
@@ -25,6 +26,18 @@
     <img id="story-cg" class="story-cg" alt="" hidden />
     <img id="story-prop" class="story-prop" alt="" hidden />
     <div id="scene-fx" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="vn-curve-warp" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="2" seed="7" result="noise">
+            <animate attributeName="baseFrequency" dur="9s" values="0.010 0.018;0.018 0.028;0.012 0.020;0.010 0.018" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G">
+            <animate attributeName="scale" dur="7s" values="14;28;18;14" repeatCount="indefinite" />
+          </feDisplacementMap>
+        </filter>
+      </defs>
+    </svg>
     <!-- 闪回回忆滤镜层与转场光爆层 -->
     <div id="flashback-overlay" hidden aria-hidden="true">
       <div class="fb-bar fb-bar-top"></div>
@@ -623,7 +636,7 @@
             <p style="margin:0 0 4px;font-size:12px;color:#4f4032;">配乐 Kevin MacLeod · <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC BY 4.0</a> · 音效 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC0 公开录音</a></p>
             <ul style="margin:0;padding-left:18px;font-size:12px;color:#4f4032;display:flex;flex-direction:column;gap:3px;">
               <li>配乐：<strong>Kevin MacLeod</strong>（incompetech.com）· <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">CC BY 4.0</a>，含巴赫 / 圣桑 / 萨蒂等公共领域古典乐曲改编演奏，及原创室内乐。详见 <a href="assets/bgm/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/bgm/ATTRIBUTION.md</a>。</li>
-              <li>音效：部分取自 Freesound / ESC-50 / Wikimedia Commons / BigSoundBank 中明确标注 <strong>CC0 1.0 / 公共领域</strong> 的公开录音与本仓库原创合成 CC0 1.0 音效；另含 22 个通过 <strong>ElevenLabs</strong> AI 合成的剧情音效。详见 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/sfx/ATTRIBUTION.md</a>。</li>
+              <li>音效：部分取自 Freesound / ESC-50 / Wikimedia Commons / BigSoundBank 中明确标注 <strong>CC0 1.0 / 公共领域</strong> 的公开录音与本仓库原创合成 CC0 1.0 音效；另含 26 个通过 <strong>ElevenLabs</strong> AI 合成的剧情音效。详见 <a href="assets/sfx/ATTRIBUTION.md" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">assets/sfx/ATTRIBUTION.md</a>。</li>
               <li>配音：已绑定章节的角色对话语音由 <strong>ElevenLabs</strong> AI 语音模型生成（仅合成对话节点，旁白不合成）。</li>
             </ul>
           </section>
@@ -650,14 +663,14 @@
 
   <script src="js/characters.js?v=20261231v5f"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
-  <script src="js/audio.js?v=20261231v6h"></script>
+  <script src="js/audio.js?v=20261231v6n"></script>
   <script src="js/data/voice-cast.js?v=20261231v6j"></script>
   <script src="js/voice.js?v=20261231v6g"></script>
   <script src="js/live2d-pose.js?v=20261231v6e"></script>
   <script src="js/live2d.js?v=20261231v6e"></script>
   <script src="js/dialogue-avatar.js?v=20261231v5p"></script>
   <script src="js/data/volumes.js?v=20261231v5"></script>
-  <script src="js/story-cues.js?v=20261231v5r"></script>
+  <script src="js/story-cues.js?v=20261231v6n"></script>
   <script src="js/story-cues-volume1-tail.js?v=20261231v5r"></script>
   <script src="js/story-cues-volume2.js?v=20261231v5r"></script>
   <script src="js/volume-speakers.js?v=20261226c"></script>
@@ -681,9 +694,9 @@
   <script src="js/stage-cues.js?v=20261231v5s"></script>
   <script src="js/volume-two-scenes.js?v=20261230s"></script>
   <script src="js/volume-three-scenes.js?v=20261230l"></script>
-  <script src="js/script.js?v=20261231v6e"></script>
+  <script src="js/script.js?v=20270101a"></script>
   <script src="js/scene-transition.js?v=20261230p"></script>
-  <script src="js/scene-effects.js?v=20261230s"></script>
+  <script src="js/scene-effects.js?v=20261231v6k"></script>
   <script src="js/story-visuals.js?v=20261230m"></script>
   <script src="js/volume-four-art.js?v=20261230r"></script>
   <script src="js/art-expansion.js?v=20261231c"></script>
@@ -692,12 +705,14 @@
   <script src="js/battle-object-art.js?v=20261231d"></script>
   <script src="js/volume56-art.js?v=20261231d"></script>
   <script src="js/volume-six-art-voices.js?v=20261231b"></script>
+  <script src="js/season-vehicle-scenes.js?v=20270101a"></script>
+  <script src="js/scene-acoustics.js?v=20270101a"></script>
   <script src="js/early-inserts.js?v=20261230s"></script>
   <script src="js/volume-opening.js?v=20261231v5"></script>
   <script type="module" src="js/atlas/atlas.js?v=20261231v5q"></script>
   <script src="js/archive.js?v=20261231b"></script>
   <script src="js/router.js?v=20261231v6c"></script>
-  <script src="js/engine.js?v=20261231v6c"></script>
+  <script src="js/engine.js?v=20270101a"></script>
   <script>
     if (location.protocol.startsWith('http') && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
       const s = document.createElement('script');

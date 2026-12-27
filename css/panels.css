@@ -505,6 +505,33 @@
 [data-effect="flash"] #scene-fx {
   background: transparent;
 }
+[data-effect="warp"] #scene-fx {
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 44%, rgba(6, 5, 10, 0.08) 12%, rgba(16, 10, 22, 0.56) 44%, rgba(3, 3, 6, 0.94) 80%),
+    radial-gradient(ellipse 72% 38% at 32% 62%, rgba(42, 24, 38, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 68% 42% at 72% 34%, rgba(18, 32, 38, 0.26) 0%, transparent 65%);
+  animation: vn-hall-warp-veil 5.8s ease-in-out infinite alternate;
+}
+[data-effect="warp"] #bg-layer,
+[data-effect="warp"] #story-cg {
+  filter: url(#vn-curve-warp) contrast(1.20) saturate(0.55) brightness(0.66) hue-rotate(-10deg);
+  animation: vn-hall-warp-distort 7.4s ease-in-out infinite alternate;
+  transform-origin: 50% 45%;
+}
+@keyframes vn-hall-warp-veil {
+  0% { opacity: 0.82; transform: scale(1); }
+  100% { opacity: 0.98; transform: scale(1.06); }
+}
+@keyframes vn-hall-warp-distort {
+  0% { transform: scale(1.07); }
+  50% { transform: scale(1.11, 1.06); }
+  100% { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-effect="warp"] #scene-fx,
+  [data-effect="warp"] #bg-layer,
+  [data-effect="warp"] #story-cg { animation: none; }
+}
 @keyframes vn-system-scan {
   from { background-position: 0 0, 0 0; }
   to { background-position: 0 22px, 0 0; }

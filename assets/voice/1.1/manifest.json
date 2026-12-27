@@ -1,9 +1,9 @@
 {
   "chapterId": "1.1",
-  "title": "特殊名额（70/70 完整 native 配音 · 含报告厅/家中空间混响）",
+  "title": "特殊名额（70/70 精修版 · 情绪演技 + 优雅英式德克斯特）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "开篇第一章完整 70 句有声台词：德克斯特采用优雅低沉英式绅士 Benedict 英文 spokenText（叠加轻微 hall 空灵混响），其余华人角色使用原生普通话音色。",
+  "note": "德克斯特为 Benedict 优雅英式英文 spokenText（hall 混响）；邵杨被蛊惑恍惚/狂喜、父母暴怒与颤抖哀求及读完手册后的诡异亢奋均采用 eleven_v4 情绪演技标签重录。",
   "clips": {
     "636": {
       "file": "636_parent_zh.mp3",
@@ -75,9 +75,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.86,
+      "speed": 0.84,
+      "stability": 0.34,
       "subtitle": "您…您好。",
-      "spokenText": "您……您好。",
+      "spokenText": "[dazed, slightly breathless] 您……您好。",
       "audioEffects": {
         "environment_id": "big_room",
         "send_level": 0.14
@@ -257,12 +258,13 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.84,
+      "speed": 0.8,
+      "stability": 0.3,
       "subtitle": "老师，您说的那一边是指什么？",
-      "spokenText": "老师，您说的那一边……是指什么？",
+      "spokenText": "[dreamy, hypnotized, soft] 老师……您说的那一边……是指什么？",
       "audioEffects": {
-        "environment_id": "big_room",
-        "send_level": 0.14
+        "environment_id": "hall",
+        "send_level": 0.18
       }
     },
     "2539": {
@@ -361,12 +363,13 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.85,
+      "speed": 0.8,
+      "stability": 0.36,
       "subtitle": "哦…",
-      "spokenText": "哦……",
+      "spokenText": "[dazed, distant, drifting] 哦……",
       "audioEffects": {
-        "environment_id": "big_room",
-        "send_level": 0.14
+        "environment_id": "hall",
+        "send_level": 0.18
       }
     },
     "3158": {
@@ -452,9 +455,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
+      "speed": 0.94,
+      "stability": 0.22,
       "subtitle": "密斯卡托尼克…密斯卡托尼克…对了！对了！我要上的是密斯卡托尼克大学！！",
-      "spokenText": "密斯卡托尼克……密斯卡托尼克……对了！对了！我要上的是密斯卡托尼克大学！",
+      "spokenText": "[dazed, ecstatic, laughing breathlessly] 密斯卡托尼克……密斯卡托尼克……对了！对了！！我要上的是——密斯卡托尼克大学！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -465,9 +469,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.91,
+      "speed": 0.96,
+      "stability": 0.22,
       "subtitle": "我要去密斯卡托尼克大学！",
-      "spokenText": "我要去密斯卡托尼克大学！",
+      "spokenText": "[excited, euphoric, shouting joyfully] 我要去密斯卡托尼克大学！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -478,9 +483,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.86,
+      "speed": 0.88,
+      "stability": 0.38,
       "subtitle": "你说什么大学？",
-      "spokenText": "你说什么大学？",
+      "spokenText": "[confused, startled, frowning] 你说什么大学？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -491,9 +497,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.91,
+      "speed": 0.95,
+      "stability": 0.24,
       "subtitle": "密斯卡托尼克大学！",
-      "spokenText": "密斯卡托尼克大学！",
+      "spokenText": "[proud, euphoric, energized] 密斯卡托尼克大学！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -505,8 +512,9 @@
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
       "speed": 0.86,
+      "stability": 0.42,
       "subtitle": "什么斯诺克大学？",
-      "spokenText": "什么斯诺克大学？",
+      "spokenText": "[baffled, skeptical] 什么斯诺克大学？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -517,9 +525,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.92,
+      "speed": 0.96,
+      "stability": 0.22,
       "subtitle": "听不懂吗？是密斯卡托尼克大学！",
-      "spokenText": "听不懂吗？是密斯卡托尼克大学！",
+      "spokenText": "[irritable, frustrated, shouting] 听不懂吗？！是密斯卡托尼克大学！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -530,9 +539,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.89,
+      "speed": 0.96,
+      "stability": 0.24,
       "subtitle": "怎么和你妈说话呢？",
-      "spokenText": "怎么和你妈说话呢？",
+      "spokenText": "[angry, stern, snapping] 怎么和你妈说话呢？！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -544,8 +554,9 @@
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
       "speed": 0.84,
+      "stability": 0.36,
       "subtitle": "娃啊，你是不是生病了？",
-      "spokenText": "娃啊，你是不是生病了？",
+      "spokenText": "[worried, anxious, gentle] 娃啊……你是不是生病了？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -556,9 +567,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.91,
+      "speed": 0.96,
+      "stability": 0.26,
       "subtitle": "哎呀，不是。",
-      "spokenText": "哎呀，不是。",
+      "spokenText": "[impatient, snapping] 哎呀，不是！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -569,9 +581,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
+      "speed": 0.94,
+      "stability": 0.24,
       "subtitle": "不是今天报志愿吗？我要去密斯卡托尼克大学读书！",
-      "spokenText": "不是今天报志愿吗？我要去密斯卡托尼克大学读书！",
+      "spokenText": "[impatient, obsessed, raised voice] 不是今天报志愿吗？我要去密斯卡托尼克大学读书！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -582,9 +595,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.91,
+      "speed": 0.98,
+      "stability": 0.22,
       "subtitle": "多大人了还胡闹！",
-      "spokenText": "多大人了还胡闹！",
+      "spokenText": "[angry, stern, shouting] 多大人了还胡闹！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -595,9 +609,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.89,
+      "speed": 0.96,
+      "stability": 0.24,
       "subtitle": "你的志愿已经定好了，不是什么托尼史塔克大学！",
-      "spokenText": "你的志愿已经定好了，不是什么托尼史塔克大学！",
+      "spokenText": "[angry, scolding, frustrated] 你的志愿已经定好了！不是什么托尼史塔克大学！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -608,9 +623,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
+      "speed": 0.94,
+      "stability": 0.22,
       "subtitle": "是密斯卡托尼克大学！",
-      "spokenText": "是密斯卡托尼克大学！",
+      "spokenText": "[clenched teeth, furious, strained] 是密斯卡托尼克大学！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -621,9 +637,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.92,
+      "speed": 1.0,
+      "stability": 0.18,
       "subtitle": "我不管是什么大学，你快回房间去，别在这里胡说八道。",
-      "spokenText": "我不管是什么大学，你快回房间去，别在这里胡说八道！",
+      "spokenText": "[furious, yelling loudly] 我不管是什么大学！你快回房间去，别在这里胡说八道！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -634,9 +651,10 @@
       "speaker": "mother",
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
-      "speed": 0.88,
+      "speed": 0.9,
+      "stability": 0.34,
       "subtitle": "哎呀，你别这么大声。",
-      "spokenText": "哎呀，你别这么大声。",
+      "spokenText": "[flustered, calming, hurried] 哎呀，你别这么大声！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -648,8 +666,9 @@
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
       "speed": 0.85,
+      "stability": 0.42,
       "subtitle": "娃啊，你说的这个密斯卡了啥大学，是什么学校啊？",
-      "spokenText": "娃啊，你说的这个密斯卡了啥大学，是什么学校啊？",
+      "spokenText": "[concerned, hesitant, gentle] 娃啊，你说的这个密斯卡了啥大学……是什么学校啊？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -660,9 +679,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.87,
+      "speed": 0.9,
+      "stability": 0.34,
       "subtitle": "是密斯卡托…算了，",
-      "spokenText": "是密斯卡托……算了，",
+      "spokenText": "[exasperated, sighing] 是密斯卡托……算了，",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -673,9 +693,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.89,
+      "speed": 0.93,
+      "stability": 0.26,
       "subtitle": "是一所美国的大学，在马萨诸塞州阿卡姆镇，是常春藤盟校之一，很有名的！",
-      "spokenText": "是一所美国的大学，在马萨诸塞州阿卡姆镇，是常春藤盟校之一，很有名的！",
+      "spokenText": "[insistent, feverish, excited] 是一所美国的大学，在马萨诸塞州阿卡姆镇！是常春藤盟校之一，很有名的！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -686,9 +707,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.91,
+      "speed": 1.02,
+      "stability": 0.2,
       "subtitle": "放屁！常春藤里哪有这学校！",
-      "spokenText": "放屁！常春藤里哪有这学校！",
+      "spokenText": "[angry, shouting] 放屁！！常春藤里哪有这学校！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -699,9 +721,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.89,
+      "speed": 0.96,
+      "stability": 0.24,
       "subtitle": "是不是有谁对你说什么了？",
-      "spokenText": "是不是有谁对你说什么了？",
+      "spokenText": "[suspicious, furious, glaring] 是不是有谁对你说什么了？！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -712,9 +735,10 @@
       "speaker": "mother",
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
-      "speed": 0.85,
+      "speed": 0.86,
+      "stability": 0.38,
       "subtitle": "是啊，娃，而且你怎么突然想要留学了，时间上也来不及了吧。",
-      "spokenText": "是啊，娃，而且你怎么突然想要留学了，时间上也来不及了吧。",
+      "spokenText": "[anxious, pleading] 是啊，娃，而且你怎么突然想要留学了，时间上也来不及了吧。",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -725,9 +749,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.87,
+      "speed": 0.88,
+      "stability": 0.3,
       "subtitle": "这个你们不用管。",
-      "spokenText": "这个你们不用管。",
+      "spokenText": "[cold, dismissive] 这个你们不用管。",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -738,9 +763,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.89,
+      "speed": 0.92,
+      "stability": 0.24,
       "subtitle": "我只是来通知你们一声，密斯卡托尼克大学，我去定了！",
-      "spokenText": "我只是来通知你们一声，密斯卡托尼克大学，我去定了！",
+      "spokenText": "[defiant, arrogant, triumphant] 我只是来通知你们一声——密斯卡托尼克大学，我去定了！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -751,9 +777,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.92,
+      "speed": 1.02,
+      "stability": 0.18,
       "subtitle": "反了你还！",
-      "spokenText": "反了你还！",
+      "spokenText": "[explosive rage, roaring] 反了你还！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -764,9 +791,10 @@
       "speaker": "mother",
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
-      "speed": 0.85,
+      "speed": 0.92,
+      "stability": 0.26,
       "subtitle": "娃啊，你听话点，别乱说话了，看把你爸气得…",
-      "spokenText": "娃啊，你听话点，别乱说话了，看把你爸气得……",
+      "spokenText": "[panicked, distressed, pleading] 娃啊，你听话点，别乱说话了！看把你爸气得……",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -777,9 +805,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.85,
+      "speed": 0.84,
+      "stability": 0.28,
       "subtitle": "他怎么样关我什么事？",
-      "spokenText": "他怎么样，关我什么事？",
+      "spokenText": "[cold, mocking, chuckling] 他怎么样，关我什么事？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -790,9 +819,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.88,
+      "speed": 0.92,
+      "stability": 0.22,
       "subtitle": "你！",
-      "spokenText": "你！",
+      "spokenText": "[shocked, trembling with rage, gasping] 你……！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -803,9 +833,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.86,
+      "speed": 0.89,
+      "stability": 0.24,
       "subtitle": "演啊，怎么不接着演了？猴戏我还没看够呢，从小到大就是这么一套三板斧，你们不嫌烦我都看腻味了。",
-      "spokenText": "演啊，怎么不接着演了？猴戏我还没看够呢。从小到大就是这么一套三板斧，你们不嫌烦，我都看腻味了。",
+      "spokenText": "[sneering, sarcastic, venomous] 演啊，怎么不接着演了？猴戏我还没看够呢。从小到大就是这么一套三板斧，你们不嫌烦，我都看腻味了。",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -816,9 +847,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.92,
+      "speed": 1.02,
+      "stability": 0.18,
       "subtitle": "我看你是皮痒了！",
-      "spokenText": "我看你是皮痒了！",
+      "spokenText": "[furious, shouting violently] 我看你是皮痒了！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -829,9 +861,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.83,
+      "speed": 0.82,
+      "stability": 0.3,
       "subtitle": "你可以试试看，你以为你还能打过我吗？",
-      "spokenText": "你可以试试看……你以为你还能打过我吗？",
+      "spokenText": "[quiet, menacing, icy smirk] 你可以试试看……你以为你还能打过我吗？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -842,9 +875,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.84,
+      "speed": 0.88,
+      "stability": 0.26,
       "subtitle": "从小到大我都一直很听你们的话，现在我已经成年了，应该自己做决定了吧。对了，你们不知道你们的儿子已经成年了吧，毕竟前几天他的生日，你们都不记得了。",
-      "spokenText": "从小到大我都一直很听你们的话，现在我已经成年了，应该自己做决定了吧。对了，你们不知道你们的儿子已经成年了吧——毕竟前几天他的生日，你们都不记得了。",
+      "spokenText": "[bitter, sarcastic, cold] 从小到大我都一直很听你们的话，现在我已经成年了，应该自己做决定了吧。对了……你们不知道你们的儿子已经成年了吧？毕竟前几天他的生日，你们都不记得了。",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -855,9 +889,10 @@
       "speaker": "mother",
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
-      "speed": 0.84,
+      "speed": 0.82,
+      "stability": 0.24,
       "subtitle": "娃，你今天到底怎么了。",
-      "spokenText": "娃，你今天到底怎么了……",
+      "spokenText": "[trembling, tearful, heartbroken] 娃……你今天到底怎么了……",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -868,9 +903,10 @@
       "speaker": "mother",
       "lang": "zh",
       "voiceId": "sWFjfLoPg7p07sMt2Cfl",
-      "speed": 0.83,
+      "speed": 0.82,
+      "stability": 0.24,
       "subtitle": "你的生日爸妈其实没忘，如果是因为这个，那爸妈和你说对不起，再给你补办生日，别生气了，好吗？",
-      "spokenText": "你的生日，爸妈其实没忘。如果是因为这个，那爸妈和你说对不起，再给你补办生日，别生气了，好吗？",
+      "spokenText": "[crying softly, voice shaking, pleading] 你的生日，爸妈其实没忘……如果是因为这个，那爸妈和你说对不起，再给你补办生日，别生气了，好吗？",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -881,9 +917,10 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.85,
+      "speed": 0.84,
+      "stability": 0.36,
       "subtitle": "反正…反正我就是想去密斯卡托尼克大学…对了，你们看看这个宣传册，密大真的很好。",
-      "spokenText": "反正……反正我就是想去密斯卡托尼克大学……对了，你们看看这个宣传册，密大真的很好。",
+      "spokenText": "[guilty, softening, still stubborn] 反正……反正我就是想去密斯卡托尼克大学……对了，你们看看这个宣传册，密大真的很好。",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -894,9 +931,10 @@
       "speaker": "shao_father",
       "lang": "en",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.82,
+      "speed": 0.8,
+      "stability": 0.38,
       "subtitle": "Miskatonic",
-      "spokenText": "Miskatonic...",
+      "spokenText": "[suddenly quiet, entranced, hypnotized whisper] Miskatonic...",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14
@@ -907,9 +945,10 @@
       "speaker": "shao_father",
       "lang": "zh",
       "voiceId": "wRGvBzuCaQQE2Z3xUMlm",
-      "speed": 0.84,
+      "speed": 0.9,
+      "stability": 0.26,
       "subtitle": "儿子，就这么定了，我们就去密斯卡托尼克大学！",
-      "spokenText": "儿子，就这么定了！我们就去……密斯卡托尼克大学！",
+      "spokenText": "[eerie, suddenly ecstatic, beaming with unnatural joy] 儿子！就这么定了！我们就去——密斯卡托尼克大学！！",
       "audioEffects": {
         "environment_id": "small_room",
         "send_level": 0.14

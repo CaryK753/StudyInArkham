@@ -312,6 +312,10 @@ const recordedCues = {
   wax_crack: { src: 'assets/sfx/wax_crack.mp3', volume: 0.26 },
   whisper_void: { src: 'assets/sfx/whisper_void.mp3', volume: 0.20 },
   monster_growl_deep: { src: 'assets/sfx/monster_growl_deep.mp3', volume: 0.26 },
+  elder_pipe_echo: { src: 'assets/sfx/elder_pipe_echo.mp3', volume: 0.22 },
+  mind_surge: { src: 'assets/sfx/mind_surge.mp3', volume: 0.26 },
+  table_slam: { src: 'assets/sfx/table_slam.mp3', volume: 0.28 },
+  hall_dread_drone: { src: 'assets/sfx/hall_dread_drone.mp3', volume: 0.24 },
 };
 
 class AudioManager {
