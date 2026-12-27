@@ -45,24 +45,30 @@ function openArchive(engine, writing, fromRoute = false) {
     const key = slot ? engine.SAVE_KEY + '.' + slot : engine.SAVE_KEY;
     const row = document.createElement('section');
     const name = document.createElement('span');
+    name.className = 'save-row-label';
     let data;
+    let legacyData;
     let node;
     try {
       data = localStorage.getItem(key);
+      legacyData = slot ? null : localStorage.getItem(engine.LEGACY_SAVE_KEY);
       if (data) node = engine.script[engine.findSavedPage(JSON.parse(data).id)];
     } catch {
-      // 保留损坏的记录，用户仍可显式覆盖。
+      // 保留损坏的记录，用户仍可显式覆盖或删除。
     }
+    const hasRecord = Boolean(data || legacyData);
     name.textContent = (slot ? '书签 ' + slot : '快捷档') + '　' +
-      (node ? node.chapterId + ' · ' + (node.text?.trim().slice(0, 20) || '已读完') : data ? '存档不可用' : '空');
+      (node ? node.chapterId + ' · ' + (node.text?.trim().slice(0, 20) || '已读完') : data ? '存档不可用' : legacyData ? '旧版存档' : '空');
     row.append(name);
     if (data === undefined) {
       name.textContent = '此浏览器无法访问存档';
       archive.append(row);
       continue;
     }
+    const actions = document.createElement('div');
+    actions.className = 'save-row-actions';
     if (writing) {
-      row.append(action(data ? '覆盖' : '保存', () => {
+      actions.append(action(data ? '覆盖' : '保存', () => {
         if (data && !confirm('覆盖这个位置的存档？')) return;
         if (!engine.saveProgress(slot)) {
           name.textContent = '保存失败，请检查本地存储空间。';
@@ -70,8 +76,8 @@ function openArchive(engine, writing, fromRoute = false) {
         }
         archive.close();
       }));
-    } else if (node) {
-      row.append(action('读取', () => {
+    } else if (node || legacyData) {
+      actions.append(action('读取', () => {
         engine.audio.unlock();
         if (!engine.loadSave(slot)) {
           name.textContent = '读取失败';
@@ -82,6 +88,23 @@ function openArchive(engine, writing, fromRoute = false) {
         engine.closeAllModals();
       }));
     }
+    if (hasRecord) {
+      const delBtn = action('删除', () => {
+        const label = slot ? '书签 ' + slot : '快捷档';
+        if (!confirm(`确定删除“${label}”？删除后无法恢复。`)) return;
+        try {
+          localStorage.removeItem(key);
+          if (!slot) localStorage.removeItem(engine.LEGACY_SAVE_KEY);
+          engine.updateSaveIndicator();
+          openArchive(engine, writing, true);
+        } catch {
+          name.textContent = '删除失败，请检查浏览器存储权限。';
+        }
+      });
+      delBtn.classList.add('save-delete-btn');
+      actions.append(delBtn);
+    }
+    if (actions.childNodes.length) row.append(actions);
     archive.append(row);
   }
 }

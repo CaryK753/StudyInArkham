@@ -1608,7 +1608,14 @@ class VNEngine {
       });
     }
     this.openModal('modal-backlog');
-    list.scrollTop = list.scrollHeight;
+    requestAnimationFrame(() => {
+      const currentEl = list.querySelector('.backlog-item.is-current');
+      if (currentEl) {
+        currentEl.scrollIntoView({ block: 'center' });
+      } else {
+        list.scrollTop = list.scrollHeight;
+      }
+    });
   }
 
   jumpToBacklogNode(targetIdx) {

@@ -33,7 +33,7 @@ const chapterShots = {
 // 切换场地时一并重置过场遗留的滤镜、演员记忆、环境音及道具。
 const venues = {
   '2.1': [[440,'geology'],[5311,'auditorium','mystery_campus']],
-  '2.2': [[0,'library'],[2588,'car'],[3374,'southAlley'],[3568,'simpson']],
+  '2.2': [[0,'library'],[2588,'car'],[3176,'road_town'],[3374,'southAlley'],[3568,'simpson']],
   '2.3': [[0,'simpson'],[1383,'cramped'],[4697,'simpson'],[6033,'car']],
   '2.4': [[0,'southAlley'],[2569,'hospital']],
   '2.5': [[3317,'lateCar','ny_transit'],[4204,'speakeasy','jazz_speakeasy'],[5577,'privateBar','jazz_speakeasy'],[9180,'lateCar','night_prowl']],
@@ -59,7 +59,7 @@ const scenesByFrame = {
   '2.13': [[0,384]],
 };
 const soundsByEvent = {
-  '2.2': [[4761, 'door'], [6935, 'glass']],
+  '2.2': [[2588, 'door'], [3176, 'door'], [4761, 'door'], [6935, 'glass']],
   '2.3': [[1140, 'hinge'],[4697,'door']],
   '2.5': [[4359, 'door'], [5635, 'pour'], [6097, 'sip']],
   '2.6': [[2972, 'door']],

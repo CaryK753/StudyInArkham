@@ -140,6 +140,16 @@
   - 局部修复 `assets/cg/dexter-encounter.webp` 德克斯特左手腕穿入木桌面的穿模问题（左手臂/五指自然平放于完整木桌面，其余构图、光照与人物完全保持不变）。
   - 参考 `assets/portraits/annie.webp` 生成安妮（`annie`）独立立绘 `assets/sprites/annie-profile.webp`（`832×1248` RGBA，面部与头像坐标校准完成），已注册进 `js/characters.js` 接入 `1.13` / `4.1` / `4.18` / `4.21` 舞台立绘与古书「美术资源」（总计 36 位角色）。
 - [ ] 配角服装、表情、受伤状态的进一步扩充继续按原文出场推进。
+- [ ] **新增专属 CG（配额恢复后补绘）**：
+  - `assets/cg/cg-4-white-stone-vision.webp`（`4.1` 邵杨经草甸山溪谷时的朦胧幻觉：月下溪谷中心光滑白石祭石、十余名隐于阴影的兜帽斗篷教徒、铁扣黑皮古籍、新鲜血迹与被束缚的祭品轮廓；当前暂以 `meadow_hill` 背景 + `warp` 扭曲 + `mind_surge` 音效过渡）。
+  - `assets/cg/cg-4-jensen-window.webp` / `assets/bg/bg-st-mary-window.webp`（`4.3` 圣玛丽医院红砖窗外仰视：初春枯枝下的病房玻璃窗，窗内反射出简森·德雷克锐利平静的目光与窗外等候的邵杨；当前暂以 `hospital` 背景 + `jensen` 远端头像过渡）。
+  - `assets/cg/cg-4-jensen-cult-trio.webp`（`4.3` 简森眼神传视画面一：佝偻老妇人凯夏·梅森、身旁人面鼠布朗·詹金与身后背对画面的黑袍高大男子“黑色之人”奈亚拉托提普）。
+  - `assets/cg/cg-4-pickman-hotel-purple.webp`（`4.3` 简森眼神传视画面二：七年前夜晚寂静的皮克曼街东197号豪华旅馆，顶层窗口透出诡异幽紫光芒）。
+  - `assets/cg/cg-4-jensen-attic-oberon.webp`（`4.3` 简森回忆：狭小木质夹层阁楼、地面三角形深坑、受缚第一视角下奥伯伦·詹金摘下面罩兜帽露出湛蓝双眸与颈部蔓延黑纹）。
+  - `assets/cg/cg-4-vicena-purple-eyes.webp`（`4.3` 简森回忆：紫雾中现身并显出蛇人真身的维茜娜/小维睁开紫色双眼，匕首与三角形深坑的终局一幕）。
+  - `assets/props/prop-witch-ritual-bowl.webp`（`4.3` 关键物品：刻满华丽诡异花纹、碗口留有干涸血迹的祭祀碗）。
+  - `assets/props/prop-witch-ritual-dagger.webp`（`4.3` 关键物品：夹层密室中反着冷光的祭祀匕首；区别于邵杨的现代折刀 `prop-nyarlathotep-knife.webp`）。
+- [ ] **载具 Foley 音效细化（待补）**：当前无 `elevenlabs` CLI 环境，暂复用 `door.wav` / `engine.wav` / `steps.wav`；后续可生成独立 `car_door_open.mp3`、`car_door_close.mp3` 区分上下车开关车门。
 - [ ] **全局硬规则（长期约束）**：所有已拥有立绘的角色（尤其与主角团关系较深者）在剧情实际出场时必须使用舞台立绘，不得仅展示方形头像；后续需继续排查各卷仅用头像且戏份较重的人物（如安妮、简森、小维、艾莉、卡莎等）并按优先级补绘独立立绘注册进 `window.CHARACTERS`。
 
 #### 1. 第二卷缺失重要人物立绘

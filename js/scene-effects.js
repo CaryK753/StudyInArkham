@@ -74,7 +74,8 @@ class SceneEffects {
       }
     }
 
-    const effect = node.effect || span?.effect || '';
+    // 持续区间动画（effectSpan）优先维持 stage.dataset.effect，避免同页一次性 effect（如 shock）覆盖掉 warp 等持续滤镜
+    const effect = span?.effect || node.effect || '';
     const focus = node.dialogue && !node.cutaway && !node.prop
       ? node.actors?.find(actor => actor.id === node.speaker) : null;
     const key = `${node.effect || ''}:${node.prop || ''}:${focus?.id || ''}`;

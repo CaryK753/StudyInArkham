@@ -704,6 +704,28 @@ dialog#archive[data-view="save"] section {
   border: 1px solid rgba(212, 182, 126, 0.16);
   color: #e6dbc7;
 }
+dialog#archive[data-view="save"] .save-row-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+dialog#archive[data-view="save"] .save-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+dialog#archive[data-view="save"] .save-delete-btn {
+  border-color: rgba(196, 92, 74, 0.45);
+  color: #efb8ae;
+}
+dialog#archive[data-view="save"] .save-delete-btn:hover {
+  background: rgba(158, 56, 42, 0.34);
+  border-color: rgba(224, 118, 98, 0.78);
+  color: #fff2ee;
+}
 
 .gallery-tabs {
   display: flex;

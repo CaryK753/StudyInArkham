@@ -39,9 +39,55 @@ function volumeFourArt(page) {
     page.bg='polyp_ruins';
     page.location='白垩纪 · 地下玄武岩裂隙';
   }
+  // 4.1 出租车提及凯夏·梅森白石集会时的轻微预感
+  if(page.chapterId==='4.1' && page.offset===457) {
+    page.sfx='whisper_void';
+    page.effect='omen';
+  }
+  // 4.1 溪谷白石幻觉：配额恢复前先以既有白石背景 meadow_hill + warp/mind_surge 过渡，待重绘专属 cg-4-white-stone-vision.webp
+  if(page.chapterId==='4.1' && page.offset>=758 && page.offset<920) {
+    page.bg='meadow_hill';
+    page.location='幻觉 · 溪谷白石';
+    page.effectSpan={ id:'v4_1_vision', effect:'warp' };
+    page.actors=[];
+    page.shot=null;
+  }
+  if(page.chapterId==='4.1' && page.offset>=920 && page.offset<1277) {
+    page.effectSpan=null;
+    if(page.offset>=940) { page.bg='road_town'; page.location='阿卡姆 · 巴士站'; }
+    else { page.bg='road_spring'; page.location='草甸山旁 · 溪谷边'; }
+  }
   // 4.1 与 4.3 简森均通过隔空心念交流（方括号），仅显示头像而非当场现身
   if((page.chapterId==='4.1' || page.chapterId==='4.3') && page.speaker==='jensen') {
     page.remote=true;
+  }
+  // 4.3 简森心念传视段：保持医院窗下/心念场景切换精准，并在 5582 提到查理时立刻切回宿舍
+  if(page.chapterId==='4.3') {
+    if(page.offset>=1109 && page.offset<1312) {
+      page.bg='hospital';
+      page.location='圣玛丽医院 · 病房窗下';
+      page.effectSpan=null;
+    } else if(page.offset>=1312 && page.offset<5553) {
+      page.effectSpan={ id:'v4_3_jensen_vision', effect:'echo' };
+      page.actors=[];
+      page.shot=null;
+      if(page.offset>=3360 && page.offset<3558) page.cutaway='carterGeometry';
+      else if(page.offset>=3558) page.cutaway=null;
+      if(page.offset>=3026 && page.offset<3243) page.prop='elderSign';
+      else page.prop=null;
+    } else if(page.offset>=5553 && page.offset<5582) {
+      page.bg='hospital';
+      page.location='圣玛丽医院 · 病房窗下';
+      page.effectSpan=null;
+      page.cutaway=null;
+      page.prop=null;
+    } else if(page.offset>=5582 && page.offset<6539) {
+      page.bg='dorm';
+      page.location='密大 · 男生宿舍';
+      page.effectSpan=null;
+      page.cutaway=null;
+      page.prop=null;
+    }
   }
   // 防止道具特写与单次 CG 长时间霸占舞台、遮挡角色立绘（仅保留动作节点前后短窗口）
   if(page.chapterId==='4.4' && page.cutaway==='yithConclave' && page.offset>620) page.cutaway=null;
@@ -193,3 +239,25 @@ function volumeInterludeStyle(page) {
 }
 window.volumeFourArt=volumeFourArt;
 window.volumeInterludeStyle=volumeInterludeStyle;
+// 4.1 巴士站重逢：约书亚在场无台词，在 arrangeCast 之后补齐三人固定站位，防止人物缺失或跳位
+(() => {
+  const prevFinish = window.finishBlocking;
+  if (typeof prevFinish !== 'function') return;
+  window.finishBlocking = (pages) => prevFinish(pages).map((page) => {
+    if (page.chapterId !== '4.1') return page;
+    if (page.offset >= 982 && page.offset < 1222 && !page.cutaway && !page.prop) {
+      const sp = page.speaker;
+      const showShao = page.offset >= 1034;
+      const ids = showShao ? ['shao_yang', 'joshua', 'annie'] : ['joshua', 'annie'];
+      const xs = showShao ? [-0.62, 0.08, 0.62] : [-0.36, 0.36];
+      page.actors = ids.map((id, i) => ({
+        id,
+        x: xs[i],
+        emotion: sp === id ? (page.emotion || 'neutral') : 'neutral',
+        form: window.storyForm ? window.storyForm(id, page) : 'default',
+        active: sp ? sp === id : true,
+      }));
+    }
+    return page;
+  });
+})();
