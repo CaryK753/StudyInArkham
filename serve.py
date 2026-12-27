@@ -15,8 +15,21 @@ SPA_ROUTE_RE = re.compile(r"^/(?:bookshelf|home|atlas|play|gallery|inspector|sav
 
 
 class VividNovelHandler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".webmanifest": "application/manifest+json; charset=utf-8",
+        ".svg": "image/svg+xml",
+    }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
+
+    def end_headers(self):
+        clean_path = self.path.split("?", 1)[0].split("#", 1)[0]
+        if clean_path == "/sw.js":
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.send_header("Service-Worker-Allowed", "/")
+        super().end_headers()
 
     def send_custom_404(self):
         err_path = os.path.join(ROOT, "404.html")

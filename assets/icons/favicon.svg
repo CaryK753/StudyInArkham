@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#2b2320"/>
+      <stop offset="55%" stop-color="#172022"/>
+      <stop offset="100%" stop-color="#0c1012"/>
+    </radialGradient>
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffdfa0"/>
+      <stop offset="45%" stop-color="#d9893d"/>
+      <stop offset="100%" stop-color="#8b3d26" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2dcb8"/>
+      <stop offset="52%" stop-color="#d5b68c"/>
+      <stop offset="100%" stop-color="#9e7f56"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="54" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.72"/>
+  <circle cx="64" cy="64" r="47" fill="none" stroke="#d5b68c" stroke-width="1" stroke-dasharray="3.5 5" stroke-opacity="0.45"/>
+  <!-- Twisted Miskatonic Elder Sign -->
+  <path d="M64 17 L75 50 L110 47 L81 69 L92 106 L64 83 L34 108 L46 70 L18 49 L52 50 Z"
+        fill="rgba(139,61,38,0.18)" stroke="url(#gold)" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Glowing Flame Eye -->
+  <circle cx="64" cy="64" r="20" fill="url(#eyeGlow)"/>
+  <path d="M44 64 Q64 49 84 64 Q64 79 44 64 Z" fill="#181c1e" stroke="#f0d7b0" stroke-width="2.4"/>
+  <path d="M64 53 Q70 62 64 74 Q58 62 64 53 Z" fill="#ffcf7d"/>
+  <path d="M64 58 Q66.5 63 64 70 Q61.5 63 64 58 Z" fill="#fff6e0"/>
+</svg>

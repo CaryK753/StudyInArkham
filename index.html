@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="/" />
   <title>我在阿卡姆读大学 · 视觉小说体验版</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0c1012" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="阿卡姆读大学" />
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
   <link rel="stylesheet" href="css/interface.css?v=20261231v6c" />
   <link rel="stylesheet" href="css/panels.css?v=20261231v6m" />
@@ -664,7 +673,7 @@
   <script src="js/characters.js?v=20261231v5f"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
   <script src="js/audio.js?v=20261231v6n"></script>
-  <script src="js/data/voice-cast.js?v=20270101b"></script>
+  <script src="js/data/voice-cast.js?v=20270101c"></script>
   <script src="js/voice.js?v=20261231v6g"></script>
   <script src="js/live2d-pose.js?v=20261231v6e"></script>
   <script src="js/live2d.js?v=20261231v6e"></script>
@@ -714,6 +723,13 @@
   <script src="js/router.js?v=20261231v6c"></script>
   <script src="js/engine.js?v=20270101a"></script>
   <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
+          console.warn('Service Worker registration failed:', err);
+        });
+      });
+    }
     if (location.protocol.startsWith('http') && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
       const s = document.createElement('script');
       s.defer = true;

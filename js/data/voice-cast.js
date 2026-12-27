@@ -17,7 +17,7 @@ window.VOICE_CAST = {
     shao_yang:     'NQeNmZaYigdXrzsGNA9w', // VN_ShaoYang_Muye（京腔青年男声，中英双语切换自然）
     charlie:       'IKne3meq5aSn9XLyUdCD', // Charlie - Deep, Confident, Energetic（浑厚仗义的室友）
     grace:         'EXAVITQu4vr4xnSDxMaL', // Sarah - Mature, Reassuring, Confident（冷静笃定的学霸）
-    joshua:        'SAz9YHcvj6GT2YYXdXww', // River - Relaxed, Neutral, Informative（清冷中性先知）
+    joshua:        'NyrRLaUa44ITSnjwDo9k', // VN_Joshua_Theo（沉静温和、年轻清朗美式男声，契合阿卡姆先知约书亚）
     dan:           'nPczCjzI2devNBz1zQrb', // Brian - Deep, Resonant and Comforting（成熟稳重磁性低音，契合丹学长）
     ann:           'pFZP5JQG7iQjIQuC4Bku', // Lily - Velvety Actress（丝绒般冷艳克制的昆扬女性）
     jean:          'TX3LPaxmHKxFdv7VOQHJ', // Liam - Energetic, Young（年轻清朗、敏感倔强）
