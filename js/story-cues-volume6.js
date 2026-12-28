@@ -347,7 +347,7 @@ window.STORY_CHAPTERS_VOL6 = [
     key: 'midnight', serial: 109,
   },
   {
-    id: '6.16.alt', name: '哨子与火球', title: '6.16.alt · 哨子与火球',
+    id: '6.16.alt', name: '逢魔时刻', title: '6.16.alt · 逢魔时刻',
     stage: { bg: 'home', bgm: 'night_prowl', location: '江海 · 邵杨家中', cast: ['shao_yang'] },
     cues: [
       ['厨房内完全是漆黑一片', { bgm: 'dark_archive', effect: 'omen', location: '江海公寓 · 漆黑厨房' }],
@@ -525,7 +525,7 @@ window.STORY_CHAPTERS_VOL6 = [
     stage: { bg: 'beihuang_dorm_night', bgm: 'eastern_thought', sfx: 'wind', reverb: 'room', location: '炎国北荒市 · 异常事务局安全屋', cast: ['li_hua'] },
     cues: [
       ['四十八个同学，还有所有', { bgm: 'noir_investigation', effect: 'omen' }],
-      ['“两年前，我们高二升高三的那个暑假。', { bg: 'memory_classroom', bgm: 'ishikari_lore', sfx: 'crickets', reverb: 'outdoor', effectSpan: { id: 'v6_25_flashback', effect: 'sepia' }, location: '回忆 · 江海一中高二教室', transition: true, cast: [] }],
+      ['“两年前，我们高二升高三的那个暑假。', { bgm: 'ishikari_lore', sfx: 'crickets', effect: null }],
       ['钻进一片碗状盆地之后', { bg: 'jianghai_infected_grass', bgm: 'frozen_star', sfx: 'wind', location: '回忆 · 白花盆地', transition: true, cast: [] }],
       ['他们缺的第十三个人呢？', { bg: 'tunnel', bgm: 'cosmic_dread', sfx: 'drip', reverb: 'cave', location: '回忆 · 发光溶洞与黑袍祭坛', transition: true, cast: [] }],
       ['“邵杨反应比我们快得多。', { bgm: 'clash_defiant', sfx: 'cave_rumble', effect: 'quake' }],

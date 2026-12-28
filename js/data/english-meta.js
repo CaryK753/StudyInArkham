@@ -274,7 +274,7 @@
     '6.extra': 'Extra · Waking Amnesiac',
     '6.ne1': 'NE1 · End of the Dark Room',
     '6.15.alt': 'Sunset Station',
-    '6.16.alt': 'Whistle & Fireball',
+    '6.16.alt': 'The Witching Hour',
     '6.17': '"The Dream-Quest of Unknown Kadath"',
     '6.18': 'Hello, Simon',
     '6.19': 'Escape from the Rabbit Hole',

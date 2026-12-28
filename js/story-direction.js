@@ -97,7 +97,10 @@ function stripContinuationHeading(text, chapterId, offset) {
 window.stripContinuationHeading = stripContinuationHeading;
 
 function dialogueText(node) {
-  const text = readingText(stripContinuationHeading(node.text, node.chapterId, node.offset));
+  let text = readingText(stripContinuationHeading(node.text, node.chapterId, node.offset));
+  if (node.chapterId === '6.26') {
+    text = text.replace(/\r?\n?——第六卷《猫与死灵之书》\s*完——\s*$/g, '').trim();
+  }
   if (!node.thought) {
     // 插话已拆为独立对白，旁白不留孤立的左右括号。
     if (!node.dialogue) return text.replace(/^）[，、]?|（$/g, '').trim();

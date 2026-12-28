@@ -1058,7 +1058,7 @@ export const sixthVolume = {
       ],
     },
     {
-      id: '6.16.alt', title: '哨子与火球', date: '████.██.██',
+      id: '6.16.alt', title: '逢魔时刻', date: '████.██.██',
       summary: '水龙头流出粘稠血色、黑暗中的血红圆日、反复重写的日记与 SPECIES 病历——门口传来邵杨冷声：“看够了吗？”',
       stops: [
         { key: 'altApartment', label: '江海 · 公寓', lighting: 'indoor_warm', season: 'summer', weather: 'none', cast: [[scholar, 2.0, 0.6], ['西蒙', -1.2, 0.8]] },
