@@ -154,6 +154,7 @@ export default async function middleware(request) {
   if (!res.ok) return res;
 
   let html = await res.text();
+  html = html.replace(/<head>/i, '<head>\n  <meta name="vn-hosting" content="vercel" />');
   const meta = resolveMeta(reqUrl.pathname, reqUrl.origin);
   const t = escAttr(meta.title);
   const d = escAttr(meta.description);

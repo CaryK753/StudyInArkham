@@ -18,7 +18,9 @@
         .catch((err) => console.warn('Service Worker registration failed:', err));
     });
   }
-  if (!config.hash && location.protocol.startsWith('http') && !['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  const onVercel = location.hostname.endsWith('.vercel.app')
+    || document.querySelector('meta[name="vn-hosting"]')?.content === 'vercel';
+  if (!config.hash && onVercel && location.protocol.startsWith('http')) {
     const script = document.createElement('script');
     script.defer = true;
     script.src = '/_vercel/insights/script.js';
