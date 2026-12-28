@@ -5,6 +5,26 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "684": {
+      "file": "assets/voice/shared/charlie_whats_wrong.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“…怎么了，邵杨？”",
+      "spokenText": "What's wrong, Yang?",
+      "reusedFrom": "shared/charlie_whats_wrong"
+    },
+    "1147": {
+      "file": "assets/voice/shared/charlie_what_happened.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“邵杨，你怎么了？”",
+      "spokenText": "What happened, Yang?",
+      "reusedFrom": "shared/charlie_what_happened"
+    },
     "2221": {
       "file": "assets/voice/shared/shao_en_coming.mp3",
       "speaker": "shao_yang",

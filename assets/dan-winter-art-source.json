@@ -1,0 +1,28 @@
+{
+  "author": "wwj",
+  "file": "assets/sprites/dan-winter.webp",
+  "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-de6da481-908c-451a-abe6-e46900104a8c.png",
+  "reference": "assets/sprites/dan-composed.webp",
+  "size": [
+    945,
+    1400
+  ],
+  "form": "dan.winter",
+  "design": "黑色羊毛长大衣，黑衬衫、深灰马甲、墨绿领带；保留黑发蓝绿眼与高挑体型",
+  "scenes": [
+    "2.15冬夜河岸",
+    "2.16河畔对话（非回忆室内）",
+    "6.26同人机场送别"
+  ],
+  "verification": {
+    "browser": "5处桌面剧情、3处390px手机剧情、冬装鉴赏入口通过；人工查看河畔与机场截图",
+    "fullText": "六卷120章全文与实施前一致，页数及ID一致",
+    "resourceAudit": "607个唯一图像引用，缺文件0，非16:9背景候选0",
+    "changedPages": {
+      "2.15": 8,
+      "2.16": 177,
+      "6.26": 28
+    },
+    "browserResults": "/tmp/dan-winter-browser.json"
+  }
+}

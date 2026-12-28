@@ -1,6 +1,6 @@
 {
   "id": "shared",
-  "title": "高频可复用短句库（Tier 1 · 干声）",
+  "title": "高频可复用短句库（Tier 1–3 · 共 117 条干声）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
   "note": "全部为干声，运行时由 SceneAcoustics 按室内/户外/通讯环境自动叠加混响与失真；称呼遵循熟人 Yang / 师长 Mr. Shao。",
@@ -324,6 +324,856 @@
       "subtitle": "“安学姐！”",
       "spokenText": "安学姐！",
       "speed": 0.94
+    },
+    "star_seed_en_hm": {
+      "file": "assets/voice/shared/star_seed_en_hm.mp3",
+      "speaker": "star_seed",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "key": "嗯",
+      "subtitle": "“嗯？”",
+      "spokenText": "Hm?",
+      "speed": 0.88
+    },
+    "dyer_mr_shao": {
+      "file": "assets/voice/shared/dyer_mr_shao.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "邵杨",
+      "subtitle": "“邵杨。”",
+      "spokenText": "Mr. Shao.",
+      "speed": 0.89
+    },
+    "shao_en_uh_well": {
+      "file": "assets/voice/shared/shao_en_uh_well.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "呃这个",
+      "subtitle": "“呃，这个…”",
+      "spokenText": "Uh, well...",
+      "speed": 0.9
+    },
+    "ann_yes": {
+      "file": "assets/voice/shared/ann_yes.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "key": "是的",
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "speed": 0.86
+    },
+    "xiaowei_jensen": {
+      "file": "assets/voice/shared/xiaowei_jensen.mp3",
+      "speaker": "xiaowei",
+      "lang": "en",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "key": "简森",
+      "subtitle": "“简森！”",
+      "spokenText": "Jensen!",
+      "speed": 0.95
+    },
+    "aurora_mr_shao_ex": {
+      "file": "assets/voice/shared/aurora_mr_shao_ex.mp3",
+      "speaker": "aurora",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "邵先生",
+      "subtitle": "“邵先生！？”",
+      "spokenText": "[startled] Mr. Shao?!",
+      "speed": 0.95
+    },
+    "charlie_whats_wrong": {
+      "file": "assets/voice/shared/charlie_whats_wrong.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "怎么了邵杨",
+      "subtitle": "“怎么了，邵杨？”",
+      "spokenText": "What's wrong, Yang?",
+      "speed": 0.92
+    },
+    "charlie_youre_awake": {
+      "file": "assets/voice/shared/charlie_youre_awake.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "邵杨你醒了",
+      "subtitle": "“邵杨，你醒了！”",
+      "spokenText": "Yang, you're awake!",
+      "speed": 0.94
+    },
+    "charlie_what_happened": {
+      "file": "assets/voice/shared/charlie_what_happened.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "邵杨你怎么了",
+      "subtitle": "“邵杨，你怎么了？”",
+      "spokenText": "What happened, Yang?",
+      "speed": 0.92
+    },
+    "charlie_mr_hills": {
+      "file": "assets/voice/shared/charlie_mr_hills.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "希尔斯先生",
+      "subtitle": "“希尔斯先生？”",
+      "spokenText": "Mr. Hills?",
+      "speed": 0.9
+    },
+    "charlie_mr_mather_2": {
+      "file": "assets/voice/shared/charlie_mr_mather_2.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "马瑟先生马瑟先生",
+      "subtitle": "“马瑟先生？马瑟先生？”",
+      "spokenText": "Mr. Mather? Mr. Mather?",
+      "speed": 0.92
+    },
+    "charlie_kasha": {
+      "file": "assets/voice/shared/charlie_kasha.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "卡莎",
+      "subtitle": "“卡莎？”",
+      "spokenText": "Keziah?",
+      "speed": 0.9
+    },
+    "grace_though": {
+      "file": "assets/voice/shared/grace_though.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "不过",
+      "subtitle": "“不过，”",
+      "spokenText": "Though,",
+      "speed": 0.89
+    },
+    "grace_really": {
+      "file": "assets/voice/shared/grace_really.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "真的",
+      "subtitle": "“真的？”",
+      "spokenText": "Really?",
+      "speed": 0.89
+    },
+    "grace_what_is_it": {
+      "file": "assets/voice/shared/grace_what_is_it.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "怎么了",
+      "subtitle": "“怎么了？”",
+      "spokenText": "What is it?",
+      "speed": 0.89
+    },
+    "grace_but": {
+      "file": "assets/voice/shared/grace_but.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "可是",
+      "subtitle": "“可是…”",
+      "spokenText": "But...",
+      "speed": 0.88
+    },
+    "shao_en_what_mean": {
+      "file": "assets/voice/shared/shao_en_what_mean.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "什么意思",
+      "subtitle": "“什么意思…”",
+      "spokenText": "What do you mean...?",
+      "speed": 0.91
+    },
+    "shao_en_no_i_just": {
+      "file": "assets/voice/shared/shao_en_no_i_just.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "不我只是",
+      "subtitle": "“不，我只是…”",
+      "spokenText": "No, I just...",
+      "speed": 0.91
+    },
+    "shao_en_oh_ok": {
+      "file": "assets/voice/shared/shao_en_oh_ok.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "哦好",
+      "subtitle": "“哦，好…”",
+      "spokenText": "Oh, okay...",
+      "speed": 0.9
+    },
+    "shao_en_but": {
+      "file": "assets/voice/shared/shao_en_but.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "可是",
+      "subtitle": "“可是…”",
+      "spokenText": "But...",
+      "speed": 0.9
+    },
+    "shao_en_whats_up_c": {
+      "file": "assets/voice/shared/shao_en_whats_up_c.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "怎么了查理",
+      "subtitle": "“怎么了？查理？”",
+      "spokenText": "What's up, Charlie?",
+      "speed": 0.93
+    },
+    "shao_en_maybe": {
+      "file": "assets/voice/shared/shao_en_maybe.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "也许吧",
+      "subtitle": "“也许吧。”",
+      "spokenText": "Maybe.",
+      "speed": 0.9
+    },
+    "shao_en_charlie_2": {
+      "file": "assets/voice/shared/shao_en_charlie_2.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "查理查理",
+      "subtitle": "“查理？查理？”",
+      "spokenText": "[calling] Charlie? Charlie?",
+      "speed": 0.94
+    },
+    "shao_en_pant": {
+      "file": "assets/voice/shared/shao_en_pant.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "哈哈",
+      "subtitle": "“哈…哈…”",
+      "spokenText": "[panting] Hah... hah...",
+      "speed": 0.92
+    },
+    "shao_en_uh_sorry": {
+      "file": "assets/voice/shared/shao_en_uh_sorry.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "呃抱歉",
+      "subtitle": "“呃…抱歉…”",
+      "spokenText": "Uh... sorry...",
+      "speed": 0.89
+    },
+    "shao_en_oh_really": {
+      "file": "assets/voice/shared/shao_en_oh_really.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "呃是嘛",
+      "subtitle": "“呃…是嘛。”",
+      "spokenText": "Uh... really?",
+      "speed": 0.9
+    },
+    "shao_en_i": {
+      "file": "assets/voice/shared/shao_en_i.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "我",
+      "subtitle": "“我…”",
+      "spokenText": "I...",
+      "speed": 0.86
+    },
+    "shao_en_no_no": {
+      "file": "assets/voice/shared/shao_en_no_no.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "没有没有",
+      "subtitle": "“没有没有。”",
+      "spokenText": "No, no.",
+      "speed": 0.94
+    },
+    "shao_en_not_bad": {
+      "file": "assets/voice/shared/shao_en_not_bad.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "不错",
+      "subtitle": "“不错。”",
+      "spokenText": "Not bad.",
+      "speed": 0.92
+    },
+    "shao_en_so": {
+      "file": "assets/voice/shared/shao_en_so.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "所以",
+      "subtitle": "“所以…”",
+      "spokenText": "So...",
+      "speed": 0.9
+    },
+    "shao_en_who_knows": {
+      "file": "assets/voice/shared/shao_en_who_knows.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "谁知道呢",
+      "subtitle": "“谁知道呢？”",
+      "spokenText": "Who knows?",
+      "speed": 0.92
+    },
+    "shao_en_thanks_josh": {
+      "file": "assets/voice/shared/shao_en_thanks_josh.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "谢了老约",
+      "subtitle": "“谢了，老约。”",
+      "spokenText": "Thanks, Josh.",
+      "speed": 0.93
+    },
+    "shao_zh_oh": {
+      "file": "assets/voice/shared/shao_zh_oh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "哦",
+      "subtitle": "“哦。”",
+      "spokenText": "哦。",
+      "speed": 0.9
+    },
+    "shao_zh_i_will": {
+      "file": "assets/voice/shared/shao_zh_i_will.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "会的",
+      "subtitle": "[会的。]",
+      "spokenText": "会的。",
+      "speed": 0.9
+    },
+    "shao_zh_ok": {
+      "file": "assets/voice/shared/shao_zh_ok.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "好",
+      "subtitle": "“好。”",
+      "spokenText": "好。",
+      "speed": 0.9
+    },
+    "shao_zh_me": {
+      "file": "assets/voice/shared/shao_zh_me.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "欸我吗",
+      "subtitle": "“欸？我吗？”",
+      "spokenText": "欸？我吗？",
+      "speed": 0.94
+    },
+    "shao_zh_how_taste": {
+      "file": "assets/voice/shared/shao_zh_how_taste.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "味道怎么样",
+      "subtitle": "“味道怎么样？”",
+      "spokenText": "味道怎么样？",
+      "speed": 0.92
+    },
+    "shao_zh_what_mean": {
+      "file": "assets/voice/shared/shao_zh_what_mean.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "什么意思",
+      "subtitle": "“…什么意思？”",
+      "spokenText": "……什么意思？",
+      "speed": 0.91
+    },
+    "dan_larry": {
+      "file": "assets/voice/shared/dan_larry.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "key": "拉里",
+      "subtitle": "“拉里…”",
+      "spokenText": "Larry...",
+      "speed": 0.86
+    },
+    "dan_answer_intruder": {
+      "file": "assets/voice/shared/dan_answer_intruder.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "key": "回答我的问题入侵者",
+      "subtitle": "“回答我的问题，入侵者。”",
+      "spokenText": "Answer my question, intruder.",
+      "speed": 0.88
+    },
+    "ann_correct": {
+      "file": "assets/voice/shared/ann_correct.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "key": "没错",
+      "subtitle": "“没错。”",
+      "spokenText": "Correct.",
+      "speed": 0.86
+    },
+    "jean_i": {
+      "file": "assets/voice/shared/jean_i.mp3",
+      "speaker": "jean",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "key": "我",
+      "subtitle": "“我…”",
+      "spokenText": "I...",
+      "speed": 0.86
+    },
+    "duraji_who": {
+      "file": "assets/voice/shared/duraji_who.mp3",
+      "speaker": "duraji",
+      "lang": "en",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "key": "你们是谁",
+      "subtitle": "“你们是谁？”",
+      "spokenText": "Who are you?",
+      "speed": 0.9
+    },
+    "kasha_master_mather": {
+      "file": "assets/voice/shared/kasha_master_mather.mp3",
+      "speaker": "kasha",
+      "lang": "en",
+      "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+      "key": "马瑟大人",
+      "subtitle": "“马瑟大人！？”",
+      "spokenText": "[shocked] Master Mather?!",
+      "speed": 0.94
+    },
+    "maz_dont_know": {
+      "file": "assets/voice/shared/maz_dont_know.mp3",
+      "speaker": "mazurewicz",
+      "lang": "en",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "key": "不知道",
+      "subtitle": "“不知道。”",
+      "spokenText": "I don't know.",
+      "speed": 0.9
+    },
+    "yith1096_forbidden_en": {
+      "file": "assets/voice/shared/yith1096_forbidden_en.mp3",
+      "speaker": "yith_1096",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "key": "这是禁止事项",
+      "subtitle": "“这是禁止事项。”",
+      "spokenText": "That is forbidden.",
+      "speed": 0.86
+    },
+    "misk_boy_yang": {
+      "file": "assets/voice/shared/misk_boy_yang.mp3",
+      "speaker": "miskatonic_boy",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "key": "邵杨",
+      "subtitle": "“邵杨？”",
+      "spokenText": "Yang?",
+      "speed": 0.92
+    },
+    "shao_en_second_thing": {
+      "file": "assets/voice/shared/shao_en_second_thing.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "唔关于这个第二件事",
+      "subtitle": "“唔，关于这个第二件事…”",
+      "spokenText": "Hmm, about the second thing...",
+      "speed": 0.9
+    },
+    "shao_en_yes": {
+      "file": "assets/voice/shared/shao_en_yes.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "是",
+      "subtitle": "“是。”",
+      "spokenText": "Yes.",
+      "speed": 0.92
+    },
+    "shao_en_no": {
+      "file": "assets/voice/shared/shao_en_no.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "不",
+      "subtitle": "“不。”",
+      "spokenText": "No.",
+      "speed": 0.92
+    },
+    "shao_en_wait": {
+      "file": "assets/voice/shared/shao_en_wait.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "等等",
+      "subtitle": "“等等！”",
+      "spokenText": "Wait!",
+      "speed": 0.95
+    },
+    "shao_en_really": {
+      "file": "assets/voice/shared/shao_en_really.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "真的",
+      "subtitle": "“真的？”",
+      "spokenText": "Really?",
+      "speed": 0.93
+    },
+    "shao_en_thanks": {
+      "file": "assets/voice/shared/shao_en_thanks.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "谢谢",
+      "subtitle": "“谢谢。”",
+      "spokenText": "Thank you.",
+      "speed": 0.92
+    },
+    "shao_en_careful": {
+      "file": "assets/voice/shared/shao_en_careful.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "小心",
+      "subtitle": "“小心！”",
+      "spokenText": "Watch out!",
+      "speed": 0.96
+    },
+    "shao_en_lets_go": {
+      "file": "assets/voice/shared/shao_en_lets_go.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "走吧",
+      "subtitle": "“走吧。”",
+      "spokenText": "Let's go.",
+      "speed": 0.94
+    },
+    "shao_en_sorry": {
+      "file": "assets/voice/shared/shao_en_sorry.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "抱歉",
+      "subtitle": "“抱歉。”",
+      "spokenText": "Sorry.",
+      "speed": 0.9
+    },
+    "shao_en_got_it": {
+      "file": "assets/voice/shared/shao_en_got_it.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "明白了",
+      "subtitle": "“明白了。”",
+      "spokenText": "Got it.",
+      "speed": 0.94
+    },
+    "shao_en_what": {
+      "file": "assets/voice/shared/shao_en_what.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "什么",
+      "subtitle": "“什么？”",
+      "spokenText": "What?",
+      "speed": 0.95
+    },
+    "shao_en_who": {
+      "file": "assets/voice/shared/shao_en_who.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "谁",
+      "subtitle": "“谁？”",
+      "spokenText": "Who?",
+      "speed": 0.93
+    },
+    "shao_en_dan": {
+      "file": "assets/voice/shared/shao_en_dan.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "丹",
+      "subtitle": "“丹？”",
+      "spokenText": "Dan?",
+      "speed": 0.92
+    },
+    "shao_en_prof_dyer": {
+      "file": "assets/voice/shared/shao_en_prof_dyer.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "戴尔教授",
+      "subtitle": "“戴尔教授？”",
+      "spokenText": "Professor Dyer?",
+      "speed": 0.92
+    },
+    "shao_en_mr_stewart": {
+      "file": "assets/voice/shared/shao_en_mr_stewart.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "史都华先生",
+      "subtitle": "“史都华先生？”",
+      "spokenText": "Mr. Stewart?",
+      "speed": 0.92
+    },
+    "shao_en_grace_q": {
+      "file": "assets/voice/shared/shao_en_grace_q.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "格蕾",
+      "subtitle": "“格蕾？”",
+      "spokenText": "Grace?",
+      "speed": 0.93
+    },
+    "shao_en_charlie_ex": {
+      "file": "assets/voice/shared/shao_en_charlie_ex.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "查理",
+      "subtitle": "“查理！”",
+      "spokenText": "Charlie!",
+      "speed": 0.96
+    },
+    "shao_zh_what": {
+      "file": "assets/voice/shared/shao_zh_what.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "什么",
+      "subtitle": "“什么？”",
+      "spokenText": "什么？",
+      "speed": 0.94
+    },
+    "shao_zh_wait": {
+      "file": "assets/voice/shared/shao_zh_wait.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "等等",
+      "subtitle": "“等等。”",
+      "spokenText": "等等。",
+      "speed": 0.94
+    },
+    "shao_zh_sorry": {
+      "file": "assets/voice/shared/shao_zh_sorry.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "抱歉",
+      "subtitle": "“抱歉。”",
+      "spokenText": "抱歉。",
+      "speed": 0.9
+    },
+    "shao_zh_no": {
+      "file": "assets/voice/shared/shao_zh_no.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "不是",
+      "subtitle": "“不是。”",
+      "spokenText": "不是。",
+      "speed": 0.92
+    },
+    "shao_zh_right": {
+      "file": "assets/voice/shared/shao_zh_right.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "没错",
+      "subtitle": "“没错。”",
+      "spokenText": "没错。",
+      "speed": 0.92
+    },
+    "dyer_yes": {
+      "file": "assets/voice/shared/dyer_yes.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "是的",
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "speed": 0.9
+    },
+    "dyer_mr_shao_q": {
+      "file": "assets/voice/shared/dyer_mr_shao_q.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "邵杨",
+      "subtitle": "“邵杨？”",
+      "spokenText": "Mr. Shao?",
+      "speed": 0.9
+    },
+    "dyer_understand": {
+      "file": "assets/voice/shared/dyer_understand.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "我明白了",
+      "subtitle": "“我明白了。”",
+      "spokenText": "I understand.",
+      "speed": 0.89
+    },
+    "dyer_of_course": {
+      "file": "assets/voice/shared/dyer_of_course.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "当然",
+      "subtitle": "“当然。”",
+      "spokenText": "Of course.",
+      "speed": 0.9
+    },
+    "armitage_mr_shao": {
+      "file": "assets/voice/shared/armitage_mr_shao.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "key": "邵杨",
+      "subtitle": "“邵杨。”",
+      "spokenText": "Mr. Shao.",
+      "speed": 0.85
+    },
+    "armitage_yes": {
+      "file": "assets/voice/shared/armitage_yes.mp3",
+      "speaker": "armitage",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "key": "是的",
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "speed": 0.85
+    },
+    "stewart_mr_shao": {
+      "file": "assets/voice/shared/stewart_mr_shao.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "key": "邵杨",
+      "subtitle": "“邵杨。”",
+      "spokenText": "Mr. Shao.",
+      "speed": 0.88
+    },
+    "stewart_yes": {
+      "file": "assets/voice/shared/stewart_yes.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "key": "是的",
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "speed": 0.88
+    },
+    "grace_yes": {
+      "file": "assets/voice/shared/grace_yes.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "是的",
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "speed": 0.89
+    },
+    "grace_no": {
+      "file": "assets/voice/shared/grace_no.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "不是",
+      "subtitle": "“不是。”",
+      "spokenText": "No.",
+      "speed": 0.89
+    },
+    "grace_understand": {
+      "file": "assets/voice/shared/grace_understand.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "明白了",
+      "subtitle": "“明白了。”",
+      "spokenText": "Understood.",
+      "speed": 0.88
+    },
+    "grace_follow": {
+      "file": "assets/voice/shared/grace_follow.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "key": "走吧",
+      "subtitle": "“走吧。”",
+      "spokenText": "Let's go.",
+      "speed": 0.89
+    },
+    "charlie_wait": {
+      "file": "assets/voice/shared/charlie_wait.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "等等",
+      "subtitle": "“等等！”",
+      "spokenText": "Wait!",
+      "speed": 0.95
+    },
+    "charlie_what": {
+      "file": "assets/voice/shared/charlie_what.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "什么",
+      "subtitle": "“什么？”",
+      "spokenText": "What?",
+      "speed": 0.94
+    },
+    "charlie_lets_go": {
+      "file": "assets/voice/shared/charlie_lets_go.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "走吧",
+      "subtitle": "“走吧。”",
+      "spokenText": "Let's go.",
+      "speed": 0.94
+    },
+    "charlie_are_ok": {
+      "file": "assets/voice/shared/charlie_are_ok.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "key": "你还好吗",
+      "subtitle": "“你还好吗？”",
+      "spokenText": "Are you okay?",
+      "speed": 0.92
     }
   }
 }

@@ -1,10 +1,90 @@
 {
   "chapterId": "1.6",
-  "title": "1.6（高频复用短句包 · 零额度链接）",
+  "title": "新室友（60/60 精配版 · 4 复用 + 56 新录干声）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "note": "修正 @1248 归属为 charlie；@564/@3624/@4526/@4589 独处或受袭惊呼切回中文；@3210 路人同学用 Liam 与查理区分；全部干声运行时自动响度均衡。",
   "clips": {
+    "564": {
+      "file": "564_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“好啦，该收拾行李了！”",
+      "spokenText": "好啦，该收拾行李了！",
+      "note": "独自打气（中文）"
+    },
+    "803": {
+      "file": "803_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“你好，我叫邵杨，炎国人，你一定就是我的室友吧？”",
+      "spokenText": "Hi, I'm Yang Shao—from China. You must be my roommate?",
+      "note": "热情自我介绍"
+    },
+    "962": {
+      "file": "962_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“你好，我是查理.皮克曼，叫我查理就好。”",
+      "spokenText": "Hi, I'm Charlie Pickman. Just call me Charlie.",
+      "note": "爽朗温和初次见面"
+    },
+    "1085": {
+      "file": "1085_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“哦哦，我想起来了…”",
+      "spokenText": "Oh, wait—I remember now...",
+      "note": "恍然想起"
+    },
+    "1109": {
+      "file": "1109_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“皮克曼核能研究所，你是纳尔逊.皮克曼先生的…？”",
+      "spokenText": "Pickman Nuclear Research—are you Mr. Nelson Pickman's...?",
+      "note": "好奇追问"
+    },
+    "1136": {
+      "file": "1136_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“不…其实不是…”",
+      "spokenText": "Uh... no, actually...",
+      "note": "略腼腆否认"
+    },
+    "1157": {
+      "file": "1157_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“皮克曼先生是个好人，我是被他收养的。”",
+      "spokenText": "Mr. Pickman's a good man. He adopted me.",
+      "note": "真诚温和"
+    },
+    "1179": {
+      "file": "1179_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“抱歉，我不是有意…呃，有意问这个的。”",
+      "spokenText": "[apologetic] Oh—sorry! I didn't mean to pry.",
+      "note": "愧疚忙道歉"
+    },
     "1228": {
       "file": "assets/voice/shared/charlie_yang_q.mp3",
       "speaker": "charlie",
@@ -14,6 +94,136 @@
       "subtitle": "“邵…杨…”",
       "spokenText": "Yang...?",
       "reusedFrom": "shared/charlie_yang_q"
+    },
+    "1248": {
+      "file": "1248_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“如果你想换宿舍的话，我可以和史都华先生说。”",
+      "spokenText": "If you want to switch rooms, I can talk to Mr. Stewart.",
+      "note": "小心试探（修正原误绑）"
+    },
+    "1273": {
+      "file": "1273_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“啥？换宿舍，为什么？”",
+      "spokenText": "[confused] Huh? Switch rooms—why?",
+      "note": "一愣反问"
+    },
+    "1292": {
+      "file": "1292_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“史都华先生告诉我，你是特殊入学的，也就是说…你是人类。”",
+      "spokenText": "Mr. Stewart said you're a special admit... so you're human.",
+      "note": "略沉重低声"
+    },
+    "1331": {
+      "file": "1331_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“啊…我当然是啊…瞧你说的，难道还有不是…”",
+      "spokenText": "Well, yeah—of course I am. Wait, are some people not?",
+      "note": "哭笑不得愣住"
+    },
+    "1427": {
+      "file": "1427_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“是啊，我其实是个…”",
+      "spokenText": "[hesitant, quiet] Yeah... I'm actually a—",
+      "note": "鼓起勇气低声"
+    },
+    "1521": {
+      "file": "1521_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "“…虽然还不完全，但迟早有一天，我会变成他们那样的，所以，为了你的安全着想，还是换寝室吧。”",
+      "spokenText": "[low, vulnerable] Not fully yet, but one day I'll turn into one of them. For your own safety, you should move out.",
+      "note": "自卑诚恳劝告"
+    },
+    "1630": {
+      "file": "1630_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“啊，没关系的，我不在意的。”",
+      "spokenText": "Nah, it's fine—I really don't mind.",
+      "note": "毫不犹豫爽快安慰"
+    },
+    "1647": {
+      "file": "1647_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“不，你不明白，我的种族…并不是很好，会很危险的。”",
+      "spokenText": "No, you don't get it—my kind can be dangerous.",
+      "note": "急切担心"
+    },
+    "1684": {
+      "file": "1684_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“史都华先生其实和我说过了，他觉得没问题。”",
+      "spokenText": "Mr. Stewart actually told me already. He said you're fine.",
+      "note": "淡定宽慰"
+    },
+    "1765": {
+      "file": "1765_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“史都华先生和你说过了？”",
+      "spokenText": "[surprised] He told you?",
+      "note": "惊讶睁眼"
+    },
+    "1794": {
+      "file": "1794_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“是啊…他说你很可靠。”",
+      "spokenText": "[warm] Yeah. Said you were reliable.",
+      "note": "笑着点头"
+    },
+    "1868": {
+      "file": "1868_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "“你真的不介意和我住一个房间？”",
+      "spokenText": "You really don't mind sharing a room with me?",
+      "note": "不敢相信又感动"
+    },
+    "1895": {
+      "file": "1895_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“…当然啊。”",
+      "spokenText": "Of course not.",
+      "note": "干脆自然"
     },
     "1918": {
       "file": "assets/voice/shared/charlie_thanks.mp3",
@@ -25,6 +235,66 @@
       "spokenText": "Thanks.",
       "reusedFrom": "shared/charlie_thanks"
     },
+    "1993": {
+      "file": "1993_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“呃，你吃过饭了吗？”",
+      "spokenText": "Uh... have you eaten yet?",
+      "note": "岔开尴尬随口问"
+    },
+    "2006": {
+      "file": "2006_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“晚饭吗？我已经吃过了。”",
+      "spokenText": "Dinner? Yeah, already ate.",
+      "note": "老实回答"
+    },
+    "2025": {
+      "file": "2025_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“啊啊，这样，嗯…”",
+      "spokenText": "Oh, right... mm.",
+      "note": "小尴尬"
+    },
+    "2048": {
+      "file": "2048_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“那…”",
+      "spokenText": "Then—",
+      "note": "刚想收声"
+    },
+    "2054": {
+      "file": "2054_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.93,
+      "subtitle": "“但我现在又饿了。”",
+      "spokenText": "I'm hungry again, though.",
+      "note": "理直气壮接话"
+    },
+    "2074": {
+      "file": "2074_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“那，一起去吃个饭？”",
+      "spokenText": "Wanna grab something together?",
+      "note": "忍俊不禁邀约"
+    },
     "2093": {
       "file": "assets/voice/shared/charlie_sure.mp3",
       "speaker": "charlie",
@@ -34,6 +304,296 @@
       "subtitle": "“好。”",
       "spokenText": "Sure.",
       "reusedFrom": "shared/charlie_sure"
+    },
+    "2260": {
+      "file": "2260_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“呃…因为密大的食物很好吃。”",
+      "spokenText": "Well... Miskatonic's food is really good.",
+      "note": "嘴馋开心解释"
+    },
+    "2284": {
+      "file": "2284_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“哈哈，是嘛。”",
+      "spokenText": "[chuckles] Yeah, guess so.",
+      "note": "笑着附和"
+    },
+    "2533": {
+      "file": "2533_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "“皮克曼先生希望我能成为一名调查员…当然，我也希望自己能学到些什么，以免将来变成那样，但是…”",
+      "spokenText": "Mr. Pickman wants me to be an investigator... and I want to learn, so I don't end up like that. Still...",
+      "note": "认真吐露心声"
+    },
+    "2596": {
+      "file": "2596_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "“所以我很佩服你，特殊入学…你一定很勇敢。”",
+      "spokenText": "I admire you, Yang. Special admission... you must be brave.",
+      "note": "由衷钦佩"
+    },
+    "2620": {
+      "file": "2620_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“哪里哪里，其实我是…”",
+      "spokenText": "No, no—actually I was—",
+      "note": "心虚摆手"
+    },
+    "2661": {
+      "file": "2661_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“我是说…哈哈，有那么糟糕吗，邪神什么的也不至于跟土豆一样到处都是吧，我们…的处境应该没有那么危险？”",
+      "spokenText": "[awkward laugh] Is it really that bad? Outer Gods aren't lying around like potatoes... right?",
+      "note": "硬打哈哈"
+    },
+    "2714": {
+      "file": "2714_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“邪神的确不常见。”",
+      "spokenText": "Outer Gods are rare, sure.",
+      "note": "严肃点头"
+    },
+    "2731": {
+      "file": "2731_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.89,
+      "subtitle": "“但神话生物就不一定了，更不要说这里是——阿卡姆。”",
+      "spokenText": "Mythos creatures aren't—especially in Arkham.",
+      "note": "压低声音认真"
+    },
+    "2759": {
+      "file": "2759_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“阿卡姆怎么了？”",
+      "spokenText": "What's wrong with Arkham?",
+      "note": "好奇一问"
+    },
+    "2779": {
+      "file": "2779_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“不知道什么原因，也许是因为这里有丰富的地脉…阿卡姆及周边很受神话生物的欢迎，再加上这里历史上有不少教团——也许现在他们都还在活动，至少，他们留下了很多…痕迹，按皮克曼先生的说法，密大是全阿卡姆最安全的地方。”",
+      "spokenText": "Maybe it's the ley lines, maybe the old cults—creatures love it here. Mr. Pickman says Miskatonic is the safest spot in Arkham.",
+      "note": "细数隐忧"
+    },
+    "2886": {
+      "file": "2886_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“这么夸张？”",
+      "spokenText": "That bad?",
+      "note": "吃惊"
+    },
+    "2895": {
+      "file": "2895_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“比如皮克曼先生就在散步的时候捡到了…我，你也知道，我算是…神话生物，所以我想概率应该不会很低。”",
+      "spokenText": "Well, he literally found me on a walk. So the odds aren't low.",
+      "note": "自嘲苦笑"
+    },
+    "2981": {
+      "file": "2981_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.8,
+      "subtitle": "“邵…杨…真的很谢谢你…谢谢你不介意和我一个寝室，但是…我怕我会伤到你…我们这个种族可是…虽然只是下级种族，但是人类…莫尔迪基安…理查德.厄普顿.皮克曼…”",
+      "spokenText": "[drowsy, slurring softly] Yang... thanks for staying... I'm scared I'll hurt you... Mordiggian... Richard Upton Pickman...",
+      "note": "醉意微醺喃喃恐惧"
+    },
+    "3210": {
+      "file": "3210_classmate_en.mp3",
+      "speaker": "classmate",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.92,
+      "subtitle": "“他皮肤怎么会这么好。”",
+      "spokenText": "[puzzled, casual] How is his skin this smooth?",
+      "note": "路过同学奇异嘀咕"
+    },
+    "3624": {
+      "file": "3624_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“这都什么乱七八糟的。”",
+      "spokenText": "这都什么乱七八糟的。",
+      "note": "独自小声吐槽（中文）"
+    },
+    "4526": {
+      "file": "4526_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.98,
+      "subtitle": "“卧——”",
+      "spokenText": "[shocked, shouting] 卧——",
+      "note": "遭突袭惊呼（中文）"
+    },
+    "4589": {
+      "file": "4589_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“——槽！”",
+      "spokenText": "[groaning in pain] ——槽！",
+      "note": "摔地上疼骂（中文）"
+    },
+    "5469": {
+      "file": "5469_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "subtitle": "“邵杨？邵杨？”",
+      "spokenText": "[worried, calling out] Yang? Yang!",
+      "note": "急切拍醒邵杨"
+    },
+    "5644": {
+      "file": "5644_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“早上好，查理。”",
+      "spokenText": "[groggy] Morning, Charlie.",
+      "note": "迷糊打招呼"
+    },
+    "5663": {
+      "file": "5663_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“早上好，邵杨，不过现在并不是早上。”",
+      "spokenText": "Morning, Yang—except it's not morning.",
+      "note": "无奈提醒"
+    },
+    "5694": {
+      "file": "5694_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“现在的时间更接近中午，我为什么会睡得这么沉…我们昨天喝酒了吗？”",
+      "spokenText": "It's almost noon. Why did I sleep so hard? Did we drink?",
+      "note": "困惑揉头"
+    },
+    "5729": {
+      "file": "5729_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“没有，我喝不来酒的。”",
+      "spokenText": "No, I can't hold my liquor.",
+      "note": "老实否认"
+    },
+    "5758": {
+      "file": "5758_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.96,
+      "subtitle": "“无论怎样，我们要快点了。”",
+      "spokenText": "Either way, we need to hurry.",
+      "note": "突然急促"
+    },
+    "5781": {
+      "file": "5781_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.95,
+      "subtitle": "“今天是新生见面会。”",
+      "spokenText": "Freshman orientation's today.",
+      "note": "提醒大事"
+    },
+    "5794": {
+      "file": "5794_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“新生见面会？”",
+      "spokenText": "Orientation?",
+      "note": "一愣"
+    },
+    "5812": {
+      "file": "5812_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "subtitle": "“嗯，在哈尔西广场，现在过去应该不会迟。”",
+      "spokenText": "Yeah, Halsey Square. We'll make it if we leave now.",
+      "note": "利落报地点"
+    },
+    "5837": {
+      "file": "5837_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "subtitle": "“当然，如果你想洗漱，可要抓紧一点了。”",
+      "spokenText": "Better wash up fast, though.",
+      "note": "催促打趣"
+    },
+    "5859": {
+      "file": "5859_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“哦哦，好的。”",
+      "spokenText": "Oh—right, got it!",
+      "note": "慌忙应声"
+    },
+    "6064": {
+      "file": "6064_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.93,
+      "subtitle": "“邵杨，你好了吗？”",
+      "spokenText": "Ready yet, Yang?",
+      "note": "门外轻催"
     },
     "6093": {
       "file": "assets/voice/shared/shao_en_coming.mp3",

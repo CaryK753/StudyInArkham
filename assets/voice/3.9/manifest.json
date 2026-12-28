@@ -14,6 +14,26 @@
       "subtitle": "“是的…”",
       "spokenText": "是的……",
       "reusedFrom": "assets/voice/5.7/5937_shao_yang_zh.mp3"
+    },
+    "3862": {
+      "file": "assets/voice/shared/shao_zh_what.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“什么！”",
+      "spokenText": "什么？",
+      "reusedFrom": "shared/shao_zh_what"
+    },
+    "4101": {
+      "file": "assets/voice/shared/shao_zh_me.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“欸？我吗？”",
+      "spokenText": "欸？我吗？",
+      "reusedFrom": "shared/shao_zh_me"
     }
   }
 }

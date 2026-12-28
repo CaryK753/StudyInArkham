@@ -35,6 +35,36 @@
       "spokenText": "Yang...?",
       "reusedFrom": "shared/charlie_yang_q"
     },
+    "2693": {
+      "file": "assets/voice/shared/shao_en_not_bad.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“不错。”",
+      "spokenText": "Not bad.",
+      "reusedFrom": "shared/shao_en_not_bad"
+    },
+    "3324": {
+      "file": "assets/voice/shared/shao_en_second_thing.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“唔，关于这个第二件事…”\n\n———",
+      "spokenText": "Hmm, about the second thing...",
+      "reusedFrom": "shared/shao_en_second_thing"
+    },
+    "3954": {
+      "file": "assets/voice/shared/grace_though.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“不过，”",
+      "spokenText": "Though,",
+      "reusedFrom": "shared/grace_though"
+    },
     "3982": {
       "file": "assets/voice/3.1/7459_shao_yang_en.mp3",
       "speaker": "shao_yang",

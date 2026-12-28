@@ -15,6 +15,16 @@
       "spokenText": "Huh?",
       "reusedFrom": "assets/voice/3.1/7459_shao_yang_en.mp3"
     },
+    "1457": {
+      "file": "assets/voice/shared/shao_en_thanks_josh.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“谢了，老约。”",
+      "spokenText": "Thanks, Josh.",
+      "reusedFrom": "shared/shao_en_thanks_josh"
+    },
     "2066": {
       "file": "assets/voice/3.1/7459_shao_yang_en.mp3",
       "speaker": "shao_yang",
@@ -24,6 +34,16 @@
       "subtitle": "“欸？”",
       "spokenText": "Huh?",
       "reusedFrom": "assets/voice/3.1/7459_shao_yang_en.mp3"
+    },
+    "2142": {
+      "file": "assets/voice/shared/shao_en_i.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“我…”",
+      "spokenText": "I...",
+      "reusedFrom": "shared/shao_en_i"
     }
   }
 }

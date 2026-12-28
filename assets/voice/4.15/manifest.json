@@ -15,6 +15,16 @@
       "spokenText": "Mm-hmm.",
       "reusedFrom": "shared/charlie_mmhmm"
     },
+    "4691": {
+      "file": "assets/voice/shared/shao_en_so.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“所以…”",
+      "spokenText": "So...",
+      "reusedFrom": "shared/shao_en_so"
+    },
     "5160": {
       "file": "assets/voice/shared/charlie_yang_q.mp3",
       "speaker": "charlie",

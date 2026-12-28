@@ -1,0 +1,202 @@
+{
+  "author": "wwj",
+  "styleReferences": [
+    "assets/volume-four.webp",
+    "assets/volume-six.webp"
+  ],
+  "canonRef": "akam refs/heads/main@36f1fbb",
+  "covers": [
+    {
+      "volume": "vol2",
+      "file": "assets/volume-two-v2.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0e1051a3-d121-46ae-bedd-730dce14dbe9.png",
+      "size": [
+        1008,
+        1512
+      ]
+    },
+    {
+      "volume": "vol3",
+      "file": "assets/volume-three-v2.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-58e5faca-66fa-499d-b2bc-8b6b54315568.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "rejected": true,
+      "reason": "底部空画框被误读为未填完的铭牌，改为铁轨与蕨叶连续收束"
+    },
+    {
+      "volume": "vol5",
+      "file": "assets/volume-five-v2.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-2eea230f-0e60-4b2a-a558-aba219017c60.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "rejected": true,
+      "reason": "草穗误画狗尾草，按虎尾草指状花序修正"
+    },
+    {
+      "volume": "vol5",
+      "file": "assets/volume-five-v3.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-722ff0b6-bd8c-471a-ab86-b92764f70945.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "botanicalReference": "https://shflora.ibiodiversity.net/pages/Chloris_virgata.html",
+      "rejected": true,
+      "reason": "罗伊格尔和星之彩主视觉过于隐晦，用户要求突出两条事件主线"
+    },
+    {
+      "volume": "vol7",
+      "file": "assets/volume-seven.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-b49d547d-6bc1-43b2-b7d1-664d7f82b8ad.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "fanfic": true,
+      "plan": "docs/continuation/03-第七卷细纲.md",
+      "selection": "用户明确选择当前新细纲《南极行记》，未采用旧分支《旧账新算》"
+    },
+    {
+      "volume": "vol3",
+      "file": "assets/volume-three-v3.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-61f98142-0ccb-42eb-a337-cb34b970dd0e.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "revision": "去除底部空框，延续岩层、铁轨与卷枝，无待填文案槽",
+      "rejected": true,
+      "reason": "按用户补充在列车右侧岩石增加蜡人"
+    },
+    {
+      "volume": "vol5",
+      "file": "assets/volume-five-v4.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-92fdc956-876d-4504-8612-d0d2f6553ba0.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "canonChapters": [
+        "5.6",
+        "5.12"
+      ],
+      "revision": "放大显形鳞甲四足罗伊格尔与仓库升起的异常磷光洪流；草木改为陪衬；两事件为封面并置，非对战场面"
+    },
+    {
+      "volume": "vol3",
+      "file": "assets/volume-three-v4.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-06be3fe1-5d18-4a98-83b9-6561748b8912.png",
+      "size": [
+        1008,
+        1512
+      ],
+      "canonChapters": [
+        "3.10",
+        "3.12"
+      ],
+      "revision": "按用户建议在右侧岩台添加匿名凝蜡人像，保持列车主构图，无空铭牌；为艺术馆线索并置，不是人像实际站在昆扬铁轨旁"
+    }
+  ],
+  "canonEvidence": [
+    {
+      "chapter": "2.9",
+      "path": "08-正文/第02卷-调查员初体验/0023-2.9.md",
+      "terms": [
+        "破旧的卡特公馆",
+        "廷达罗斯之猎犬"
+      ],
+      "sha256": "dbaf14a210a9286e0d8f1fe4025c25d21f20fb4a8c570b2b99748271944eee62"
+    },
+    {
+      "chapter": "3.3",
+      "path": "08-正文/第03卷-寒假生活007/0033-3.3.md",
+      "terms": [
+        "复古的蒸汽列车",
+        "列车首先短暂地停在了勒塞"
+      ],
+      "sha256": "d27811c28448035e6f832c2c3b44cc5041b975d87e6a5d8d81db3878b775a86a"
+    },
+    {
+      "chapter": "5.5",
+      "path": "08-正文/第05卷-清凉一夏/0081-5.5.md",
+      "terms": [
+        "罗伊格尔潜伏",
+        "伊斯的陵墓"
+      ],
+      "sha256": "e0d88cc7cfa8d665edb1dec044ae7236b8a43543b7b0b3045378ba2342190a74"
+    },
+    {
+      "chapter": "5.10",
+      "path": "08-正文/第05卷-清凉一夏/0087-5.10.md",
+      "terms": [
+        "这是虎尾草",
+        "陨石是被人拿走了"
+      ],
+      "sha256": "d178daeaccfc1e2c727221854b80a20dea9eefc5865e4bc4bbe94d871c566ec6"
+    },
+    {
+      "chapter": "5.12",
+      "path": "08-正文/第05卷-清凉一夏/0089-5.12.md",
+      "terms": [
+        "而在虎尾草延伸的顶端",
+        "枯萎成了毫无生机的灰烬"
+      ],
+      "sha256": "da46a14a643c84c15a82fc34f0c1b07660c43f13c68a21fd62a4bfb232d11e07"
+    },
+    {
+      "chapter": "5.6",
+      "path": "08-正文/第05卷-清凉一夏/0082-5.6.md",
+      "terms": [
+        "鳞甲",
+        "落枕的鳄鱼",
+        "啤酒肚的蟒蛇",
+        "减肥药吃多的蜥蜴"
+      ],
+      "sha256": "3d7f7cc04bf3e5115b86e814479f10d97e8656cadadfcb31ba89e24180f585ee"
+    }
+  ],
+  "planningSha256": "bbfff2653ac19fa44634250903156e26dce1eaa34f5ba3f87d797e14f1bfae10",
+  "verification": {
+    "browser": "三卷地图真实点击；四图解码与登记一致；第七卷筹备提示；390px四种书架布局",
+    "errors": 0,
+    "text": "六卷120章全文、偏移、资源与形态校验通过",
+    "results": "/tmp/volume-covers-browser.json"
+  },
+  "revisionVerification": {
+    "covers": [
+      "assets/volume-three-v4.webp",
+      "assets/volume-five-v4.webp"
+    ],
+    "checks": [
+      "2:3解码与登记一致",
+      "第三/第五卷实际点击进入地图并返回",
+      "390px三列与列表布局",
+      "人工复核手机缩略图与两张生成原图",
+      "全六卷120章导出校验"
+    ],
+    "errors": 0,
+    "result": "/tmp/cover-theme-fix-browser.json"
+  },
+  "presentation": {
+    "bookshelf": "所有封面与标题统一尺寸和亮度，无额外同人筹备标签",
+    "chapterNavigation": "按用户确认保留蓝色续写章节导航",
+    "entry": "不额外弹出首次同人确认，来源元数据保留"
+  },
+  "presentationVerification": {
+    "result": "/tmp/uniform-ui-results.json",
+    "checks": [
+      "书架第七卷与第六卷高度、亮度一致",
+      "无额外同人筹备标签",
+      "按用户要求保留蓝色导航",
+      "首次6.17点击及进入不被弹窗阻挡",
+      "换场图片相对网站base解析",
+      "390px书架检查"
+    ],
+    "errors": 0
+  }
+}

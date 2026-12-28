@@ -5,6 +5,26 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "1332": {
+      "file": "assets/voice/shared/shao_en_oh_really.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“呃…是嘛…”",
+      "spokenText": "Uh... really?",
+      "reusedFrom": "shared/shao_en_oh_really"
+    },
+    "1911": {
+      "file": "assets/voice/shared/shao_en_but.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“可是…”",
+      "spokenText": "But...",
+      "reusedFrom": "shared/shao_en_but"
+    },
     "4451": {
       "file": "assets/voice/shared/shao_en_mm.mp3",
       "speaker": "shao_yang",

@@ -14,6 +14,16 @@
       "subtitle": "“邵先生？”",
       "spokenText": "Mr. Shao?",
       "reusedFrom": "shared/jean_mr_shao_q"
+    },
+    "4566": {
+      "file": "assets/voice/shared/jean_i.mp3",
+      "speaker": "jean",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.86,
+      "subtitle": "“我…”",
+      "spokenText": "I...",
+      "reusedFrom": "shared/jean_i"
     }
   }
 }

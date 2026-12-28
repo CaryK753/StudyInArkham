@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "1811": {
+      "file": "assets/voice/shared/shao_zh_how_taste.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“味道怎么样？”",
+      "spokenText": "味道怎么样？",
+      "reusedFrom": "shared/shao_zh_how_taste"
+    },
     "2344": {
       "file": "assets/voice/5.7/5937_shao_yang_zh.mp3",
       "speaker": "shao_yang",
@@ -24,6 +34,16 @@
       "subtitle": "“谢谢。”",
       "spokenText": "谢谢……",
       "reusedFrom": "shared/shao_zh_thanks"
+    },
+    "5282": {
+      "file": "assets/voice/shared/shao_zh_what_mean.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“…什么意思？”",
+      "spokenText": "……什么意思？",
+      "reusedFrom": "shared/shao_zh_what_mean"
     }
   }
 }

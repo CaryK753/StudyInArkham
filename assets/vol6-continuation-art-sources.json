@@ -1,0 +1,406 @@
+[
+  {
+    "cell": "g8:8",
+    "file": "assets/bg/bg-arkham-airport-apron.webp",
+    "key": "airport_apron",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-b0383129-ac5d-42a6-b80a-3fb8196d3503.png",
+    "alpha": false,
+    "rejected": true,
+    "reason": "按既有围栏CG统一同一运输机与塔台"
+  },
+  {
+    "cell": "g8:9",
+    "file": "assets/bg/bg-arkham-airport-fence.webp",
+    "key": "airport_fence",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-a2bdd4c2-4f71-4946-a4c3-8b9eeaa4a2c5.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:10",
+    "file": "assets/bg/bg-polar-transport-cabin.webp",
+    "key": "polar_cabin",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0b50a4f5-29d2-44e4-809b-3d257de76a2c.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:11",
+    "file": "assets/bg/bg-expedition-departure.webp",
+    "key": "expedition_departure",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-dca79859-4cfa-4a14-8bb4-f24c08184868.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:12",
+    "file": "assets/bg/bg-beihuang-safehouse.webp",
+    "key": "beihuang_safehouse",
+    "chapter": "6.25",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-15a9ede4-6c4f-4537-a08b-d0edd5f66e60.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:13",
+    "file": "assets/bg/bg-whiteflower-basin.webp",
+    "key": "whiteflower_basin",
+    "chapter": "6.25",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ef71ee79-161a-4d80-a012-14c8562e22df.png",
+    "alpha": false,
+    "rejected": true,
+    "reason": "按文稿补巨树封闭树冠和圆形天光"
+  },
+  {
+    "cell": "g8:14",
+    "file": "assets/bg/bg-silver-vein-cavern.webp",
+    "key": "silver_vein_cavern",
+    "chapter": "6.25",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-2be647e3-4fcc-41bc-95d2-fc8d7b3f7f68.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:16",
+    "file": "assets/bg/bg-mirror-library-cracked.webp",
+    "key": "mirror_library_cracked",
+    "chapter": "6.18",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-5ad8dfde-33d1-4791-87bf-ae67b433124d.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:17",
+    "file": "assets/bg/bg-mirror-library-broken.webp",
+    "key": "mirror_library_broken",
+    "chapter": "6.19",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-84a126d1-fcf0-4f5f-8cee-848467f598fb.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:18",
+    "file": "assets/bg/bg-sunset-city-collapse.webp",
+    "key": "sunset_city_collapse",
+    "chapter": "6.17",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c965d05b-bd19-430e-a2cc-c9aa0a311962.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:19",
+    "file": "assets/bg/bg-st-mary-recovery-room.webp",
+    "key": "recovery_room",
+    "chapter": "6.24",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-68895e53-29ec-42c8-938d-d2ba4e25d44c.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:20",
+    "file": "assets/bg/bg-jensen-empty-room.webp",
+    "key": "jensen_empty_room",
+    "chapter": "6.24",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-44a3a2a1-e632-40ee-bd4c-2a167b264e7c.png",
+    "alpha": false,
+    "rejected": true,
+    "reason": "床单过于整齐，按当前文稿重绘凌乱状态"
+  },
+  {
+    "cell": "g8:21",
+    "file": "assets/bg/bg-desrochers-study.webp",
+    "key": "desrochers_study",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-a6f5acb0-93ae-442f-8abd-1aa28a9758d3.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:22",
+    "file": "assets/bg/bg-pickman-private-study.webp",
+    "key": "pickman_private_study",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ce7c0e98-526c-4c98-9990-f46beb12376d.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:23",
+    "file": "assets/bg/bg-hospital-autumn-garden.webp",
+    "key": "hospital_autumn_garden",
+    "chapter": "6.26",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-f0019a65-1cbd-4bb5-911d-363b08b40ddd.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:24",
+    "file": "assets/bg/bg-admin-basement-corridor.webp",
+    "key": "admin_basement_corridor",
+    "chapter": "6.23",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-2b9c1708-bdbf-4f56-bb70-c928f36c4819.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:25",
+    "file": "assets/bg/bg-witness-assessment-room.webp",
+    "key": "witness_assessment",
+    "chapter": "6.23",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0feb0c03-0684-4e84-9149-83bd85eb8352.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:26",
+    "file": "assets/bg/bg-pine-motel-dawn.webp",
+    "key": "pine_motel_dawn",
+    "chapter": "6.21",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-afbb37bf-4c44-4898-8f78-a68413804e89.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:27",
+    "file": "assets/bg/bg-pine-motel-reception.webp",
+    "key": "pine_motel_reception",
+    "chapter": "6.20",
+    "kind": "bg",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8033c39d-0cba-4b6f-a6c5-fc627482081a.png",
+    "alpha": false
+  },
+  {
+    "cell": "g8:28",
+    "file": "assets/props/prop-species-badge.webp",
+    "key": "speciesBadge",
+    "chapter": "6.18",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-14cc6c2d-d187-40eb-bb8f-49bb9852b1f3.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:29",
+    "file": "assets/props/prop-thirteenth-clippings.webp",
+    "key": "thirteenthClippings",
+    "chapter": "6.18",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-baff43cd-739c-4bf4-9202-4b72903c4d42.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:30",
+    "file": "assets/props/prop-simon-handheld.webp",
+    "key": "simonHandheld",
+    "chapter": "6.20",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c7122dbc-012f-4b20-81b9-35e91aee5d59.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:32",
+    "file": "assets/props/prop-bedboard-warning.webp",
+    "key": "bedboardWarning",
+    "chapter": "6.24",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-da04f2dd-d0b8-4a7d-aa38-d808b7b03781.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:33",
+    "file": "assets/props/prop-silver-halfkey.webp",
+    "key": "silverHalfKey",
+    "chapter": "6.23",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4716e862-e200-4604-887b-7888159eabf4.png",
+    "alpha": true,
+    "rejected": true,
+    "reason": "误读为断钥匙，正文为星图底座残片"
+  },
+  {
+    "cell": "g8:34",
+    "file": "assets/props/prop-polar-gift-kit.webp",
+    "key": "polarGiftKit",
+    "chapter": "6.26",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-33676215-317d-4e71-92e6-e245f7798e2c.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:35",
+    "file": "assets/props/prop-spare-calm-amulet.webp",
+    "key": "spareCalmAmulet",
+    "chapter": "6.26",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-3ed9a5f6-e3ce-4c69-ac16-e303322672e1.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:36",
+    "file": "assets/props/prop-horned-silver-cross.webp",
+    "key": "hornedCross",
+    "chapter": "6.26",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0019a971-4a11-4402-af59-3fc5a6e22fb1.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:37",
+    "file": "assets/props/prop-headmaster-badge.webp",
+    "key": "headmasterBadge",
+    "chapter": "6.22",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-32cb6062-2600-4c91-98a0-d7325a12db15.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:38",
+    "file": "assets/props/prop-sealed-warning-letter.webp",
+    "key": "warningLetter",
+    "chapter": "6.25",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-11321b81-de18-45cd-a81b-d0b4944fa70d.png",
+    "alpha": true
+  },
+  {
+    "cell": "g8:39",
+    "file": "assets/props/prop-family-evidence-phone.webp",
+    "key": "familyEvidencePhone",
+    "chapter": "6.23",
+    "kind": "prop",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-fb156bd2-04e4-478c-a9d2-09b08c97ba0d.png",
+    "alpha": true
+  },
+  {
+    "key": "gu_xuanhan",
+    "kind": "sprite",
+    "chapter": "6.25",
+    "file": "assets/sprites/gu-xuanhan-profile.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-017a497a-460e-4731-9e2b-64bc06b42fc5.png"
+  },
+  {
+    "key": "shao-polar",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/shao-polar.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-aea098f7-49cb-4aea-a446-d4c30a79f7ab.png"
+  },
+  {
+    "key": "shao-recovery-rest",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/shao-recovery-rest.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-68bf848b-67c8-42af-a060-ff8439d424f2.png"
+  },
+  {
+    "key": "grace-polar",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/grace-polar.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-9ec105f9-b414-4bbf-bd3c-a6eb12653bdf.png"
+  },
+  {
+    "key": "li-hua-safehouse",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/li-hua-safehouse.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0c3ef23c-8380-4fc6-b8c1-5f4f93d6fcc7.png"
+  },
+  {
+    "key": "charlie-polar",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/charlie-polar.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-b93b057a-d9d7-4d82-a295-cb36e49e94e6.png"
+  },
+  {
+    "key": "dyer-polar",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/dyer-polar.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-05247a44-858f-425d-aa19-1662f9d4c801.png"
+  },
+  {
+    "key": "ellie-profile",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/ellie-profile.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-29af41d6-92cf-404b-a7dc-052f69019d7c.png"
+  },
+  {
+    "key": "randolph-carter-dark-coat",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/randolph-carter-dark-coat.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-e3d79604-5a4d-4d9b-8524-9b1164801bf3.png"
+  },
+  {
+    "key": "shao-recovery-walk",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/shao-recovery-walk.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0ddb799d-8e97-421a-bfa0-5d8fca9ebda6.png"
+  },
+  {
+    "key": "shao-motel-after",
+    "kind": "sprite",
+    "chapter": "6.17–6.26",
+    "file": "assets/sprites/shao-motel-after.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-5213ea78-c38d-4051-9bc2-87819c54d1b5.png"
+  },
+  {
+    "key": "contDanCrystalHand",
+    "kind": "cg",
+    "chapter": "6.20–6.26",
+    "file": "assets/cg/cg-6-dan-crystal-hand.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-d9ebb94d-7d92-4609-bf8f-23420e465a27.png"
+  },
+  {
+    "key": "contPickmanReveal",
+    "kind": "cg",
+    "chapter": "6.20–6.26",
+    "file": "assets/cg/cg-6-pickman-window.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-9a1f5c95-0274-40f9-b2a2-f012979ee8be.png"
+  },
+  {
+    "key": "silverHalfBase",
+    "kind": "prop",
+    "chapter": "6.20–6.26",
+    "file": "assets/props/prop-silver-halfbase.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-f4846db4-0898-4055-936e-e192748883f3.png"
+  },
+  {
+    "key": "silverAncientKey",
+    "kind": "prop",
+    "chapter": "6.20–6.26",
+    "file": "assets/props/prop-ancient-silver-key.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-e14385cb-da71-44cd-a7c4-e6016a2be72d.png"
+  },
+  {
+    "key": "jensen_empty_room",
+    "kind": "bg",
+    "chapter": "6.20–6.26",
+    "file": "assets/bg/bg-jensen-empty-room-v2.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-d1a936c4-589b-4b81-8c45-91c2a9e33e05.png"
+  },
+  {
+    "key": "airport_apron",
+    "kind": "bg",
+    "chapter": "6.25–6.26",
+    "file": "assets/bg/bg-arkham-airport-apron-v2.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-017f7602-37e9-4792-a491-c6a88c1c2834.png"
+  },
+  {
+    "key": "whiteflower_basin",
+    "kind": "bg",
+    "chapter": "6.25–6.26",
+    "file": "assets/bg/bg-whiteflower-basin-v2.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-1ef1acea-03b6-4c57-9bc1-fb2a1dd73407.png"
+  }
+]

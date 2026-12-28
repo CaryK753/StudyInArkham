@@ -11,7 +11,7 @@ const sandbox = {console, location:{hostname:'export.invalid'}, fetch: async fil
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 for (const [, file] of read('index.html').matchAll(/<script src="(js\/[^"?]+\.js)/g)) {
-  if (/^js\/(archive|engine|voice|live2d|live2d-pose|scene-transition|scene-effects|volume-opening|deployment)\.js$/.test(file)) continue;
+  if (/^js\/(archive|engine|voice|live2d|live2d-pose|scene-transition|scene-effects|volume-opening|deployment|onboarding)\.js$/.test(file)) continue;
   vm.runInContext(read(file), sandbox, {filename:file});
 }
 

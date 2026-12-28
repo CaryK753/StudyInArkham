@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "1346": {
+      "file": "assets/voice/shared/grace_what_is_it.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“怎么了？”",
+      "spokenText": "What is it?",
+      "reusedFrom": "shared/grace_what_is_it"
+    },
     "2625": {
       "file": "assets/voice/shared/charlie_mmhmm.mp3",
       "speaker": "charlie",

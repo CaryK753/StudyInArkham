@@ -37,9 +37,10 @@
   <link rel="stylesheet" href="css/interface.css?v=20261228b" />
   <link rel="stylesheet" href="css/panels.css?v=20261228a" />
   <link rel="stylesheet" href="css/book.css?v=20261228mob1" />
+  <link rel="stylesheet" href="css/book-motion.css?v=20261228d" />
   <link rel="stylesheet" href="css/onboarding.css?v=20261228fix1" />
   <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
-  <link rel="stylesheet" href="css/atlas.css?v=20270102fanfic1" />
+  <link rel="stylesheet" href="css/atlas.css?v=20261228uniform2" />
   <link rel="stylesheet" href="css/vehicle-interior.css?v=20270101o" />
   <link rel="stylesheet" href="css/opening.css?v=20261226b" />
 </head>
@@ -240,11 +241,11 @@
           <strong>第一卷 · 欢迎来到密大</strong>
         </button>
         <button class="book-card" type="button" id="volume-2" data-volume="vol2" aria-label="进入第二卷地图">
-          <img src="assets/volume-two.webp" alt="第二卷封面">
+          <img src="assets/volume-two-v2.webp" alt="第二卷封面">
           <strong>第二卷 · 调查员初体验</strong>
         </button>
         <button class="book-card" type="button" id="volume-3" data-volume="vol3" aria-label="进入第三卷地图">
-          <img src="assets/volume-three.webp?v=20261227j" alt="第三卷封面">
+          <img src="assets/volume-three-v4.webp" alt="第三卷封面">
           <strong>第三卷 · 寒假生活</strong>
         </button>
         <button class="book-card" type="button" id="volume-4" data-volume="vol4" aria-label="进入第四卷地图">
@@ -252,12 +253,16 @@
           <strong>第四卷 · 他来自白垩纪</strong>
         </button>
         <button class="book-card" type="button" id="volume-5" data-volume="vol5" aria-label="进入第五卷地图">
-          <img src="assets/volume-five.webp?v=20261228p" alt="第五卷封面">
+          <img src="assets/volume-five-v4.webp" alt="第五卷封面">
           <strong>第五卷 · 清凉一夏</strong>
         </button>
         <button class="book-card" type="button" id="volume-6" data-volume="vol6" aria-label="进入第六卷地图">
           <img src="assets/volume-six.webp" alt="第六卷封面">
           <strong>第六卷 · 猫与死灵之书</strong>
+        </button>
+        <button class="book-card" type="button" id="volume-7" data-upcoming="第七卷 · 南极行记" aria-label="第七卷 · 南极行记">
+          <img src="assets/volume-seven.webp" alt="第七卷南极行记艺术封面">
+          <strong>第七卷 · 南极行记</strong>
         </button>
         </div>
         <button type="button" class="shelf-nav next" id="shelf-next" aria-label="向右滚动书架">
@@ -327,7 +332,7 @@
         <div class="drawer-head">
           <div class="drawer-id-wrap">
             <span class="drawer-id" id="atlas-drawer-id">1.1</span>
-            <span class="drawer-fanfic-badge" id="atlas-drawer-fanfic-badge" hidden>同人续写</span>
+
           </div>
           <span class="drawer-date" id="atlas-drawer-date">2025.06.27</span>
         </div>
@@ -335,6 +340,15 @@
         <div class="drawer-rule" aria-hidden="true"></div>
         <p class="drawer-summary" id="atlas-drawer-summary"></p>
         <div id="atlas-stops"></div>
+        <div class="drawer-voice-progress" id="atlas-voice-progress" aria-label="配音进度">
+          <div class="drawer-voice-meta">
+            <span class="drawer-voice-label">配音进度</span>
+            <span class="drawer-voice-count" id="atlas-voice-count">—</span>
+          </div>
+          <div class="drawer-voice-track">
+            <div class="drawer-voice-fill" id="atlas-voice-fill"></div>
+          </div>
+        </div>
         <button type="button" class="atlas-btn primary drawer-start" id="btn-atlas-enter">开始演绎 ▸</button>
       </aside>
 
@@ -690,7 +704,7 @@
           </section>
           <section>
             <div class="field-label" style="margin-bottom:2px;color:#5c442c;">原著与同人续写说明</div>
-            <p style="margin:0;">第一卷至第六卷 <code>6.16.alt</code> 改编自原著 <code>main</code> 分支；<strong>第六卷 <code>6.16.alt</code> 之后的章节以及后续分卷均为同人续写内容</strong>，非原作者撰写。沙盘底部导航栏中，同人续写章节统一以<span style="color:#366a9c;font-weight:600;">蓝色</span>标识（原著章节为金色），首次点击时会弹出提示弹窗。</p>
+            <p style="margin:0;">第一至六卷的原著部分改编自 <code>main</code> 分支；第六卷 <code>6.17</code> 起及后续分卷为续写。各卷采用统一的阅读与演出界面。</p>
           </section>
           <section>
             <div class="field-label" style="margin-bottom:2px;color:#5c442c;">美术资源与 AI 配音说明</div>
@@ -716,24 +730,6 @@
       </div>
     </div>
 
-    <!-- 同人续写首次点击提示模态框 -->
-    <div class="modal-backdrop hidden" id="modal-fanfic-notice" role="dialog" aria-modal="true" aria-labelledby="fanfic-notice-title">
-      <div class="modal-card" style="max-width:480px;padding:22px 26px;border-top:3px solid #5c92c4;">
-        <div class="modal-header" style="margin-bottom:10px;">
-          <div class="modal-title" id="fanfic-notice-title" style="color:#244869;">同人续写内容提示</div>
-        </div>
-        <div style="font-size:13px;line-height:1.75;color:#2b231c;display:flex;flex-direction:column;gap:8px;">
-          <p style="margin:0;">你即将进入的章节在沙盘底部导航栏中以<strong style="color:#366a9c;">蓝色</strong>标记。</p>
-          <p style="margin:0;">自第六卷 <code>6.16.alt</code> 之后的全部章节及后续分卷均属于<strong>同人续写内容</strong>（非原著 <code>main</code> 分支），仅作延展阅读与互动演绎体验，与原作作者官方后续剧情无关。</p>
-          <p style="margin:0;color:#5c5042;font-size:12px;">确认后本浏览器将不再重复弹出此提示，你也可以随时在书架「关于」中查看说明。</p>
-        </div>
-        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn-ghost" id="btn-fanfic-cancel">暂不查看</button>
-          <button type="button" class="btn-primary" id="btn-fanfic-continue" style="background:#386b99;border-color:#2b547a;">知道了，继续阅读</button>
-        </div>
-      </div>
-    </div>
-
     <!-- 结尾总结模态框 -->
     <div class="modal-backdrop hidden" id="modal-ending">
       <div class="modal-card" style="text-align:center;">
@@ -750,17 +746,17 @@
 
   <script src="js/characters.js?v=20270101t"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
-  <script src="js/audio.js?v=20261228b"></script>
-  <script src="js/data/voice-cast.js?v=20270101g"></script>
+  <script src="js/audio.js?v=20261228sfx1"></script>
+  <script src="js/data/voice-cast.js?v=20270101i"></script>
   <script src="js/voice.js?v=20270102i"></script>
   <script src="js/live2d-pose.js?v=20261231v6e"></script>
   <script src="js/live2d.js?v=20270102c"></script>
   <script src="js/dialogue-avatar.js?v=20261231v5p"></script>
-  <script src="js/data/volumes.js?v=20270102cont2"></script>
+  <script src="js/data/volumes.js?v=20261228uniform1"></script>
   <script src="js/story-cues.js?v=20270102b"></script>
-  <script src="js/story-cues-volume1-tail.js?v=20261231v5r"></script>
-  <script src="js/story-cues-volume2.js?v=20270102a"></script>
-  <script src="js/volume-speakers.js?v=20270101b"></script>
+  <script src="js/story-cues-volume1-tail.js?v=20261231sfx1"></script>
+  <script src="js/story-cues-volume2.js?v=20270102sfx1"></script>
+  <script src="js/volume-speakers.js?v=20270101d"></script>
   <script src="js/volume2-speakers.js?v=20261227r"></script>
   <script src="js/later-volumes.js?v=20270102np1"></script>
   <script src="js/story-cues-volume3.js?v=20270102a"></script>
@@ -771,9 +767,9 @@
   <script src="js/volume4-thoughts.js?v=20261228h"></script>
   <script src="js/story-cues-volume5.js?v=20270102b"></script>
   <script src="js/volume5-speakers.js?v=20261231v5r"></script>
-  <script src="js/story-cues-volume6.js?v=20261228sync4"></script>
+  <script src="js/story-cues-volume6.js?v=20261228sfx2"></script>
   <script src="js/volume6-speakers.js?v=20261228sync4"></script>
-  <script src="js/register-volumes.js?v=20270102a"></script>
+  <script src="js/register-volumes.js?v=20261228covers2"></script>
   <script src="js/story-dialogue.js?v=20261228e"></script>
   <script src="js/story-direction.js?v=20270102kadath4"></script>
   <script src="js/data/repertoire.js?v=20270101r"></script>
@@ -782,7 +778,7 @@
   <script src="js/volume-two-scenes.js?v=20261230s"></script>
   <script src="js/volume-three-scenes.js?v=20270101h"></script>
   <script src="js/script.js?v=20261228precise1"></script>
-  <script src="js/scene-transition.js?v=20261228a"></script>
+  <script src="js/scene-transition.js?v=20261228base1"></script>
   <script src="js/scene-effects.js?v=20270102a"></script>
   <script src="js/story-visuals.js?v=20270101s"></script>
   <script src="js/volume-four-art.js?v=20270102l"></script>
@@ -807,13 +803,19 @@
   <script src="js/six-volume-review-art.js?v=20261228a"></script>
   <script src="js/six-volume-review-scenes.js?v=20261228a"></script>
   <script src="js/office-train-art.js?v=20261228a"></script>
+  <script src="js/continuation-art-catalog.js?v=20261228a"></script>
+  <script src="js/continuation-cast-art.js?v=20261228b"></script>
+  <script src="js/continuation-scene-cues.js?v=20261228b"></script>
+  <script src="js/continuation-scene-art.js?v=20261228a"></script>
+  <script src="js/dan-winter-art.js?v=20261228a"></script>
   <script src="js/volume-opening.js?v=20270102v6b"></script>
-  <script type="module" src="js/atlas/atlas.js?v=20261228bgm1"></script>
+  <script type="module" src="js/atlas/atlas.js?v=20261228ref1"></script>
   <script src="js/archive.js?v=20261228b"></script>
   <script src="js/deployment.js?v=20261228analytics1"></script>
   <script src="js/router.js?v=20261228og1"></script>
   <script src="js/data/english-meta.js?v=20261228ch619"></script>
-  <script src="js/engine.js?v=20261228ready1"></script>
+  <script src="js/book-motion.js?v=20261228d"></script>
+  <script src="js/engine.js?v=20261228book1"></script>
   <script src="js/onboarding.js?v=20261228ready1"></script>
 </body>
 </html>

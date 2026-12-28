@@ -24,6 +24,16 @@
       "subtitle": "“邵杨！”",
       "spokenText": "Yang!",
       "reusedFrom": "shared/ellie_yang_ex"
+    },
+    "3629": {
+      "file": "assets/voice/shared/shao_en_thanks_josh.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“谢了，老约。”",
+      "spokenText": "Thanks, Josh.",
+      "reusedFrom": "shared/shao_en_thanks_josh"
     }
   }
 }

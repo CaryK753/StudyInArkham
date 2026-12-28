@@ -1,0 +1,19 @@
+{
+  "chapterId": "6.13",
+  "title": "6.13（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1338": {
+      "file": "assets/voice/shared/star_seed_en_hm.mp3",
+      "speaker": "star_seed",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.88,
+      "subtitle": "“嗯？”",
+      "spokenText": "Hm?",
+      "reusedFrom": "shared/star_seed_en_hm"
+    }
+  }
+}

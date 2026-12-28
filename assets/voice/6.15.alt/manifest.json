@@ -25,6 +25,16 @@
       "spokenText": "Oh...",
       "reusedFrom": "shared/simon_oh"
     },
+    "5889": {
+      "file": "assets/voice/shared/shao_zh_how_taste.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“味道怎么样？”",
+      "spokenText": "味道怎么样？",
+      "reusedFrom": "shared/shao_zh_how_taste"
+    },
     "6118": {
       "file": "assets/voice/shared/shao_zh_thanks.mp3",
       "speaker": "shao_yang",

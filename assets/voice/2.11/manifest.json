@@ -5,15 +5,25 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
-    "1235": {
-      "file": "assets/voice/shared/shao_en_charlie.mp3",
+    "859": {
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
       "speaker": "shao_yang",
       "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.92,
+      "speed": 0.96,
+      "subtitle": "“维瑞之印。”\n\n————",
+      "spokenText": "Voorish Sign!",
+      "reusedFrom": "shared/shao_en_voorish"
+    },
+    "1235": {
+      "file": "assets/voice/shared/shao_en_charlie_ex.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
       "subtitle": "“查理！”",
-      "spokenText": "Charlie,",
-      "reusedFrom": "shared/shao_en_charlie"
+      "spokenText": "Charlie!",
+      "reusedFrom": "shared/shao_en_charlie_ex"
     },
     "1672": {
       "file": "assets/voice/shared/shao_en_voorish.mp3",
@@ -24,6 +34,26 @@
       "subtitle": "“维瑞之印！”",
       "spokenText": "Voorish Sign!",
       "reusedFrom": "shared/shao_en_voorish"
+    },
+    "1866": {
+      "file": "assets/voice/shared/shao_en_pant.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“哈…哈…”",
+      "spokenText": "[panting] Hah... hah...",
+      "reusedFrom": "shared/shao_en_pant"
+    },
+    "2395": {
+      "file": "assets/voice/shared/shao_en_charlie_2.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“查理！查理？”",
+      "spokenText": "[calling] Charlie? Charlie?",
+      "reusedFrom": "shared/shao_en_charlie_2"
     },
     "2427": {
       "file": "assets/voice/shared/charlie_yang_q.mp3",

@@ -229,15 +229,35 @@
         "send_level": 0.12
       }
     },
+    "2914": {
+      "file": "assets/voice/shared/shao_en_no_no.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“没有没有。”",
+      "spokenText": "No, no.",
+      "reusedFrom": "shared/shao_en_no_no"
+    },
+    "3013": {
+      "file": "assets/voice/shared/grace_really.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“真的？”",
+      "spokenText": "Really?",
+      "reusedFrom": "shared/grace_really"
+    },
     "4761": {
-      "file": "assets/voice/shared/shao_en_hey_dan.mp3",
+      "file": "assets/voice/shared/shao_en_dan.mp3",
       "speaker": "shao_yang",
       "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "speed": 0.92,
       "subtitle": "“丹学长？”",
-      "spokenText": "Hey, Dan.",
-      "reusedFrom": "shared/shao_en_hey_dan"
+      "spokenText": "Dan?",
+      "reusedFrom": "shared/shao_en_dan"
     },
     "7241": {
       "file": "7241_stewart_en.mp3",

@@ -22,6 +22,7 @@ window.STORY_CHAPTERS_VOL2 = [
       ['“委托人：辛普森公寓，杜拉吉', { prop: 'notice', sfx: 'page', effect: null, cinema: null }],
       ['查理匆匆与二人告别', { prop: null, cinema: null, cast: ['shao_yang', 'grace'], sfx: 'steps' }],
       ['走在路上的感觉比邵杨想象中好一点', { bg: 'arkham_gate', location: '阿卡姆 · 低地南区', bgm: 'noir_investigation', effect: 'rain', sfx: 'rain' }],
+      ['而且邵杨听到了他们的议论', { sfx: 'crowd_chatter' }],
     ],
   },
   {

@@ -104,7 +104,7 @@
     apply(node,manager) {
       this.manager=manager;
       const bg=BACKGROUNDS[node.bg];
-      const isRemote=Boolean(node.remote || node.phoneCall || node.speaker==='nelson_pickman' || node.speaker==='yith_broadcast');
+      const isRemote=!node.inPerson && Boolean(node.remote || node.phoneCall || node.speaker==='nelson_pickman' || node.speaker==='yith_broadcast');
       this.remoteActive=isRemote && Boolean(node.dialogue);
       const name=this.remoteActive ? 'comms'
         : (node.reverb ?? (node.stageOnly || !bg ? 'dry' : bg.audio?.reverb) ?? 'outdoor');

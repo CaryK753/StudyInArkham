@@ -5,6 +5,26 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "1982": {
+      "file": "assets/voice/shared/grace_though.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“不过，”",
+      "spokenText": "Though,",
+      "reusedFrom": "shared/grace_though"
+    },
+    "3773": {
+      "file": "assets/voice/shared/duraji_who.mp3",
+      "speaker": "duraji",
+      "lang": "en",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "speed": 0.9,
+      "subtitle": "“你们是谁？”",
+      "spokenText": "Who are you?",
+      "reusedFrom": "shared/duraji_who"
+    },
     "5988": {
       "file": "assets/voice/shared/shao_en_coming.mp3",
       "speaker": "shao_yang",
@@ -24,6 +44,16 @@
       "subtitle": "“呃…”",
       "spokenText": "Uh...",
       "reusedFrom": "shared/shao_en_uh"
+    },
+    "7109": {
+      "file": "assets/voice/shared/shao_en_what_mean.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“什么意思？”",
+      "spokenText": "What do you mean...?",
+      "reusedFrom": "shared/shao_en_what_mean"
     }
   }
 }

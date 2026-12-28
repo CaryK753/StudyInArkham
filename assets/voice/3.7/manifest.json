@@ -15,6 +15,26 @@
       "spokenText": "Mr. Shao?",
       "reusedFrom": "shared/jean_mr_shao_q"
     },
+    "1936": {
+      "file": "assets/voice/shared/shao_zh_no.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“不。”",
+      "spokenText": "不是。",
+      "reusedFrom": "shared/shao_zh_no"
+    },
+    "1964": {
+      "file": "assets/voice/shared/shao_zh_oh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“哦。”",
+      "spokenText": "哦。",
+      "reusedFrom": "shared/shao_zh_oh"
+    },
     "1999": {
       "file": "assets/voice/shared/jean_mr_shao_q.mp3",
       "speaker": "jean",
@@ -34,6 +54,16 @@
       "subtitle": "[安学姐！]",
       "spokenText": "安学姐！",
       "reusedFrom": "shared/shao_zh_ann"
+    },
+    "3259": {
+      "file": "assets/voice/shared/shao_zh_i_will.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "[会的。]",
+      "spokenText": "会的。",
+      "reusedFrom": "shared/shao_zh_i_will"
     }
   }
 }

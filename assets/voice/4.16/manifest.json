@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "312": {
+      "file": "assets/voice/shared/charlie_mr_mather_2.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“马瑟先生？马瑟先生？”",
+      "spokenText": "Mr. Mather? Mr. Mather?",
+      "reusedFrom": "shared/charlie_mr_mather_2"
+    },
     "2165": {
       "file": "assets/voice/shared/charlie_yeah.mp3",
       "speaker": "charlie",
@@ -25,6 +35,16 @@
       "spokenText": "Mr. Mather...",
       "reusedFrom": "shared/charlie_mr_mather"
     },
+    "2839": {
+      "file": "assets/voice/shared/charlie_kasha.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“卡莎？”",
+      "spokenText": "Keziah?",
+      "reusedFrom": "shared/charlie_kasha"
+    },
     "5150": {
       "file": "assets/voice/shared/charlie_mr_mather.mp3",
       "speaker": "charlie",
@@ -34,6 +54,36 @@
       "subtitle": "“马瑟先生…”",
       "spokenText": "Mr. Mather...",
       "reusedFrom": "shared/charlie_mr_mather"
+    },
+    "5744": {
+      "file": "assets/voice/shared/charlie_kasha.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“卡莎？”",
+      "spokenText": "Keziah?",
+      "reusedFrom": "shared/charlie_kasha"
+    },
+    "6751": {
+      "file": "assets/voice/shared/kasha_master_mather.mp3",
+      "speaker": "kasha",
+      "lang": "en",
+      "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+      "speed": 0.94,
+      "subtitle": "“马瑟大人！？”",
+      "spokenText": "[shocked] Master Mather?!",
+      "reusedFrom": "shared/kasha_master_mather"
+    },
+    "6948": {
+      "file": "assets/voice/shared/kasha_master_mather.mp3",
+      "speaker": "kasha",
+      "lang": "en",
+      "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+      "speed": 0.94,
+      "subtitle": "“马瑟大人？”",
+      "spokenText": "[shocked] Master Mather?!",
+      "reusedFrom": "shared/kasha_master_mather"
     }
   }
 }

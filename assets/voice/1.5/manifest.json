@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "592": {
+      "file": "assets/voice/shared/dyer_yes.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.9,
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "reusedFrom": "shared/dyer_yes"
+    },
     "2664": {
       "file": "assets/voice/shared/shao_en_alright.mp3",
       "speaker": "shao_yang",
@@ -24,6 +34,16 @@
       "subtitle": "“嗯。”",
       "spokenText": "Mm.",
       "reusedFrom": "shared/shao_en_mm"
+    },
+    "6417": {
+      "file": "assets/voice/shared/dyer_mr_shao.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.89,
+      "subtitle": "“邵杨，”",
+      "spokenText": "Mr. Shao.",
+      "reusedFrom": "shared/dyer_mr_shao"
     }
   }
 }

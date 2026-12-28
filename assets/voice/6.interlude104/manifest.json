@@ -1,0 +1,89 @@
+{
+  "chapterId": "6.interlude104",
+  "title": "6.interlude104（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "583": {
+      "file": "assets/voice/shared/star_seed_en_hm.mp3",
+      "speaker": "star_seed",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.88,
+      "subtitle": "“嗯。”",
+      "spokenText": "Hm?",
+      "reusedFrom": "shared/star_seed_en_hm"
+    },
+    "823": {
+      "file": "assets/voice/shared/star_seed_en_hm.mp3",
+      "speaker": "star_seed",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.88,
+      "subtitle": "“嗯。”",
+      "spokenText": "Hm?",
+      "reusedFrom": "shared/star_seed_en_hm"
+    },
+    "1947": {
+      "file": "assets/voice/shared/star_seed_en_hm.mp3",
+      "speaker": "star_seed",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.88,
+      "subtitle": "“嗯？”",
+      "spokenText": "Hm?",
+      "reusedFrom": "shared/star_seed_en_hm"
+    },
+    "2562": {
+      "file": "assets/voice/shared/aurora_mr_shao_ex.mp3",
+      "speaker": "aurora",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.95,
+      "subtitle": "“邵先生！？”",
+      "spokenText": "[startled] Mr. Shao?!",
+      "reusedFrom": "shared/aurora_mr_shao_ex"
+    },
+    "3083": {
+      "file": "assets/voice/shared/aurora_mr_shao_ex.mp3",
+      "speaker": "aurora",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.95,
+      "subtitle": "“邵先生！？”",
+      "spokenText": "[startled] Mr. Shao?!",
+      "reusedFrom": "shared/aurora_mr_shao_ex"
+    },
+    "3713": {
+      "file": "assets/voice/shared/star_seed_en_hm.mp3",
+      "speaker": "star_seed",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.88,
+      "subtitle": "“…嗯？”",
+      "spokenText": "Hm?",
+      "reusedFrom": "shared/star_seed_en_hm"
+    },
+    "4305": {
+      "file": "assets/voice/shared/aurora_mr_shao_ex.mp3",
+      "speaker": "aurora",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.95,
+      "subtitle": "“邵先生…”",
+      "spokenText": "[startled] Mr. Shao?!",
+      "reusedFrom": "shared/aurora_mr_shao_ex"
+    },
+    "4985": {
+      "file": "assets/voice/shared/grace_what_is_it.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“怎么了？”",
+      "spokenText": "What is it?",
+      "reusedFrom": "shared/grace_what_is_it"
+    }
+  }
+}

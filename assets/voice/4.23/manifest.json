@@ -45,6 +45,16 @@
       "spokenText": "Mr. Mather...",
       "reusedFrom": "shared/charlie_mr_mather"
     },
+    "4352": {
+      "file": "assets/voice/shared/charlie_mr_mather_2.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“马瑟先生！马瑟先生！”",
+      "spokenText": "Mr. Mather? Mr. Mather?",
+      "reusedFrom": "shared/charlie_mr_mather_2"
+    },
     "6432": {
       "file": "assets/voice/shared/charlie_mr_mather.mp3",
       "speaker": "charlie",

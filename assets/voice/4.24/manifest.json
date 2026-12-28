@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "782": {
+      "file": "assets/voice/shared/dan_answer_intruder.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“回答我的问题，入侵者。”",
+      "spokenText": "Answer my question, intruder.",
+      "reusedFrom": "shared/dan_answer_intruder"
+    },
     "7647": {
       "file": "assets/voice/shared/ellie_yang_ex.mp3",
       "speaker": "ellie",

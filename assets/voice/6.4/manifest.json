@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "1585": {
+      "file": "assets/voice/shared/shao_zh_what_mean.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“什么意思？”",
+      "spokenText": "……什么意思？",
+      "reusedFrom": "shared/shao_zh_what_mean"
+    },
     "7186": {
       "file": "assets/voice/shared/shao_zh_en.mp3",
       "speaker": "shao_yang",

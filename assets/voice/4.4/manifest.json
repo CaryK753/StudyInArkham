@@ -1,0 +1,19 @@
+{
+  "chapterId": "4.4",
+  "title": "4.4（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "2107": {
+      "file": "assets/voice/shared/yith1096_forbidden_en.mp3",
+      "speaker": "yith_1096",
+      "lang": "en",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "speed": 0.86,
+      "subtitle": "“这是禁止事项。”",
+      "spokenText": "That is forbidden.",
+      "reusedFrom": "shared/yith1096_forbidden_en"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "author": "wwj",
+  "textUnchanged": true,
+  "chapters": [
+    {
+      "chapter": "6.17",
+      "sha256": "eafab0b38fc052686ff33dae3410b32e841ecd18264d7174b52eb4fa63027439",
+      "textPages": 161
+    },
+    {
+      "chapter": "6.18",
+      "sha256": "46822ff37727f02c63b3dfcbe537e9765bacce8c98a639a0de6bd63f853e4bbd",
+      "textPages": 132
+    },
+    {
+      "chapter": "6.19",
+      "sha256": "1fad85bacbb61d4d3e7cd399acf2f7f6f3e733a48f2fef557c08d5e0f3c6f2f2",
+      "textPages": 157
+    },
+    {
+      "chapter": "6.20",
+      "sha256": "683c99cf118ad3324978dba6da3fb740925ec58635fbefd5de42547f9c14dcfb",
+      "textPages": 154
+    },
+    {
+      "chapter": "6.21",
+      "sha256": "2f5bcd717e4d09cd3050c35109fccb3a76a049fe896e346391abd41901ead8ce",
+      "textPages": 145
+    },
+    {
+      "chapter": "6.22",
+      "sha256": "6f7c3f57008fe51c834cfad2461da4da9252b4fdcedd7c57aa588d12b7f61830",
+      "textPages": 150
+    },
+    {
+      "chapter": "6.23",
+      "sha256": "01d79defeadcfbccf406bf8c12723c0b53854d192b13b91a809df750a4a6debe",
+      "textPages": 138
+    },
+    {
+      "chapter": "6.24",
+      "sha256": "85d75ead87cc1e8f91edd57451f479655deac4205de136a6270e72e0f399b7bd",
+      "textPages": 151
+    },
+    {
+      "chapter": "6.25",
+      "sha256": "ad9f08c56b091046fea83635e94303b295c6fdcccffc1520bfee7ee437e64e4a",
+      "textPages": 129
+    },
+    {
+      "chapter": "6.26",
+      "sha256": "2efba5047c101c3077187c155ec00358656d7c9862963f595b0eec57d411301d",
+      "textPages": 118
+    }
+  ],
+  "activeAssets": 44,
+  "browserDesktopAndMobileScreens": 58,
+  "browserGalleryEntries": 44,
+  "browserErrors": 0,
+  "inventoryMissingFiles": 0,
+  "nonWideBackgrounds": 0
+}

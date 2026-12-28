@@ -5,6 +5,26 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "2316": {
+      "file": "assets/voice/shared/charlie_mr_hills.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“希尔斯先生？”",
+      "spokenText": "Mr. Hills?",
+      "reusedFrom": "shared/charlie_mr_hills"
+    },
+    "2533": {
+      "file": "assets/voice/shared/charlie_mr_hills.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“希尔斯先生！”",
+      "spokenText": "Mr. Hills?",
+      "reusedFrom": "shared/charlie_mr_hills"
+    },
     "3126": {
       "file": "assets/voice/shared/charlie_you.mp3",
       "speaker": "charlie",
@@ -14,6 +34,26 @@
       "subtitle": "“你！”",
       "spokenText": "You—!",
       "reusedFrom": "shared/charlie_you"
+    },
+    "3949": {
+      "file": "assets/voice/shared/dan_larry.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.86,
+      "subtitle": "“拉里…”",
+      "spokenText": "Larry...",
+      "reusedFrom": "shared/dan_larry"
+    },
+    "4003": {
+      "file": "assets/voice/shared/dan_larry.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.86,
+      "subtitle": "“拉里…”",
+      "spokenText": "Larry...",
+      "reusedFrom": "shared/dan_larry"
     },
     "5819": {
       "file": "assets/voice/shared/shao_en_charlie.mp3",

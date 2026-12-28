@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "4468": {
+      "file": "assets/voice/shared/shao_en_charlie_2.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“查理？查理？”",
+      "spokenText": "[calling] Charlie? Charlie?",
+      "reusedFrom": "shared/shao_en_charlie_2"
+    },
     "5368": {
       "file": "assets/voice/shared/shao_en_its_gone.mp3",
       "speaker": "shao_yang",
@@ -46,14 +56,14 @@
       "reusedFrom": "shared/shao_en_grace"
     },
     "9924": {
-      "file": "assets/voice/shared/shao_en_grace.mp3",
+      "file": "assets/voice/shared/shao_en_grace_q.mp3",
       "speaker": "shao_yang",
       "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.88,
+      "speed": 0.93,
       "subtitle": "“格蕾？！”",
-      "spokenText": "Grace...",
-      "reusedFrom": "shared/shao_en_grace"
+      "spokenText": "Grace?",
+      "reusedFrom": "shared/shao_en_grace_q"
     }
   }
 }

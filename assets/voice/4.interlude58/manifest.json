@@ -1,0 +1,59 @@
+{
+  "chapterId": "4.interlude58",
+  "title": "4.interlude58（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "3794": {
+      "file": "assets/voice/shared/xiaowei_jensen.mp3",
+      "speaker": "xiaowei",
+      "lang": "en",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "speed": 0.95,
+      "subtitle": "“简森！”",
+      "spokenText": "Jensen!",
+      "reusedFrom": "shared/xiaowei_jensen"
+    },
+    "4121": {
+      "file": "assets/voice/shared/xiaowei_jensen.mp3",
+      "speaker": "xiaowei",
+      "lang": "en",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "speed": 0.95,
+      "subtitle": "“简森！”",
+      "spokenText": "Jensen!",
+      "reusedFrom": "shared/xiaowei_jensen"
+    },
+    "4294": {
+      "file": "assets/voice/shared/maz_dont_know.mp3",
+      "speaker": "mazurewicz",
+      "lang": "en",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "speed": 0.9,
+      "subtitle": "“不知道。”",
+      "spokenText": "I don't know.",
+      "reusedFrom": "shared/maz_dont_know"
+    },
+    "4319": {
+      "file": "assets/voice/shared/maz_dont_know.mp3",
+      "speaker": "mazurewicz",
+      "lang": "en",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "speed": 0.9,
+      "subtitle": "“不知道。”",
+      "spokenText": "I don't know.",
+      "reusedFrom": "shared/maz_dont_know"
+    },
+    "4622": {
+      "file": "assets/voice/shared/xiaowei_jensen.mp3",
+      "speaker": "xiaowei",
+      "lang": "en",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "speed": 0.95,
+      "subtitle": "“简森！”",
+      "spokenText": "Jensen!",
+      "reusedFrom": "shared/xiaowei_jensen"
+    }
+  }
+}

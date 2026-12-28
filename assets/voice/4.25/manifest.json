@@ -15,6 +15,16 @@
       "spokenText": "Yang!",
       "reusedFrom": "shared/ellie_yang_ex"
     },
+    "1014": {
+      "file": "assets/voice/shared/misk_boy_yang.mp3",
+      "speaker": "miskatonic_boy",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.92,
+      "subtitle": "“邵杨？”",
+      "spokenText": "Yang?",
+      "reusedFrom": "shared/misk_boy_yang"
+    },
     "1321": {
       "file": "assets/voice/shared/ellie_yang_ex.mp3",
       "speaker": "ellie",
@@ -24,6 +34,26 @@
       "subtitle": "“邵杨…”",
       "spokenText": "Yang!",
       "reusedFrom": "shared/ellie_yang_ex"
+    },
+    "1882": {
+      "file": "assets/voice/shared/misk_boy_yang.mp3",
+      "speaker": "miskatonic_boy",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.92,
+      "subtitle": "“邵杨！”",
+      "spokenText": "Yang?",
+      "reusedFrom": "shared/misk_boy_yang"
+    },
+    "2208": {
+      "file": "assets/voice/shared/shao_en_pant.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“哈…哈…”",
+      "spokenText": "[panting] Hah... hah...",
+      "reusedFrom": "shared/shao_en_pant"
     }
   }
 }

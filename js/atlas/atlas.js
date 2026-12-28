@@ -34,17 +34,16 @@ class VolumeAtlas {
     this.$fallback = document.getElementById('atlas-fallback');
     this.$drawer = document.getElementById('atlas-drawer');
     this.$drawerId = document.getElementById('atlas-drawer-id');
-    this.$drawerFanficBadge = document.getElementById('atlas-drawer-fanfic-badge');
     this.$drawerDate = document.getElementById('atlas-drawer-date');
     this.$drawerTitle = document.getElementById('atlas-drawer-title');
     this.$drawerSummary = document.getElementById('atlas-drawer-summary');
+    this.$voiceCount = document.getElementById('atlas-voice-count');
+    this.$voiceFill = document.getElementById('atlas-voice-fill');
+    this._voiceProgSeq = 0;
     this.$stops = document.getElementById('atlas-stops');
     this.$chapters = document.getElementById('atlas-chapters');
+    this.$refBtn = document.getElementById('btn-atlas-ref');
     this.$mapRefModal = document.getElementById('modal-map-ref');
-    this.$fanficModal = document.getElementById('modal-fanfic-notice');
-    this.$fanficContinue = document.getElementById('btn-fanfic-continue');
-    this.$fanficCancel = document.getElementById('btn-fanfic-cancel');
-    this._pendingFanficAction = null;
 
     this.volumeId = 'vol1';
     this.volumeData = VOLUMES_ATLAS.vol1;
@@ -684,40 +683,17 @@ class VolumeAtlas {
     this.buildChapterStrip();
   }
 
-  isChapterFanfic(ch) {
-    return Boolean(window.isFanficChapter?.(ch, this.volumeId, this.volumeData?.chapters));
-  }
-
-  confirmFanficNotice(onConfirm) {
-    if (window.hasAcknowledgedFanficNotice?.() || !this.$fanficModal) {
-      onConfirm();
-      return;
-    }
-    this._pendingFanficAction = onConfirm;
-    this.$fanficModal.classList.remove('hidden');
-  }
-
-  closeFanficNotice(accepted = false) {
-    this.$fanficModal?.classList.add('hidden');
-    const action = this._pendingFanficAction;
-    this._pendingFanficAction = null;
-    if (accepted) {
-      window.acknowledgeFanficNotice?.();
-      action?.();
-    }
-  }
-
   buildChapterStrip() {
     this.$chapters.innerHTML = '';
     this.$chapters.setAttribute('aria-label', `${this.volumeData.title}各小节`);
     this.volumeData.chapters.forEach((ch, idx) => {
       const btn = document.createElement('button');
-      const isFanfic = this.isChapterFanfic(ch);
       btn.type = 'button';
+      const isFanfic = Boolean(window.isFanficChapter?.(ch, this.volumeId, this.volumeData?.chapters));
       btn.className = isFanfic ? 'atlas-chapter-btn is-fanfic' : 'atlas-chapter-btn';
+      if (isFanfic) btn.dataset.fanfic = 'true';
       btn.dataset.idx = String(idx);
       btn.dataset.id = ch.id;
-      if (isFanfic) btn.dataset.fanfic = 'true';
       btn.innerHTML = `
         <div class="atlas-chapter-id">${shortChapterLabel(ch)}</div>
         <div class="atlas-chapter-name">${ch.title}</div>
@@ -728,20 +704,13 @@ class VolumeAtlas {
           this.selectChapter(idx, 0, false, true);
           window.VNRouter?.sync(`atlas/${this.volumeId}/${ch.id}`, true);
         };
-        if (isFanfic) this.confirmFanficNotice(proceed);
-        else proceed();
+        proceed();
       });
       this.$chapters.appendChild(btn);
     });
   }
 
   bindUI() {
-    this.$fanficContinue?.addEventListener('click', () => this.closeFanficNotice(true));
-    this.$fanficCancel?.addEventListener('click', () => this.closeFanficNotice(false));
-    this.$fanficModal?.addEventListener('click', (e) => {
-      if (e.target === this.$fanficModal) this.closeFanficNotice(false);
-    });
-
     document.getElementById('btn-atlas-enter').addEventListener('click', () => {
       const chapter = this.volumeData.chapters[this.chapterIdx];
       if (!chapter) return;
@@ -749,12 +718,10 @@ class VolumeAtlas {
         this.close();
         this.onEnterChapter(chapter.id, this.volumeId);
       };
-      if (this.isChapterFanfic(chapter)) this.confirmFanficNotice(enter);
-      else enter();
+      enter();
     });
 
     document.getElementById('btn-atlas-back').addEventListener('click', () => {
-      this.close();
       this.onClose();
     });
 
@@ -767,6 +734,7 @@ class VolumeAtlas {
     });
 
     document.getElementById('btn-atlas-ref')?.addEventListener('click', () => {
+      if (this.currentRegion !== 'arkham') return;
       this.$mapRefModal?.classList.remove('hidden');
     });
 
@@ -774,17 +742,13 @@ class VolumeAtlas {
 
     window.addEventListener('keydown', (e) => {
       if (!this.isOpen) return;
-      if (this.$fanficModal && !this.$fanficModal.classList.contains('hidden')) {
-        if (e.key === 'Escape') this.closeFanficNotice(false);
-        return;
-      }
       if (this.$mapRefModal && !this.$mapRefModal.classList.contains('hidden')) {
         if (e.key === 'Escape') this.$mapRefModal.classList.add('hidden');
         return;
       }
       if (e.key === 'Escape') {
         if (!this.$drawer.classList.contains('hidden')) this.closeDrawer();
-        else { this.close(); this.onClose(); }
+        else this.onClose();
       } else if (e.key === 'ArrowRight' && this.chapterIdx < this.volumeData.chapters.length - 1) {
         this.selectChapter(this.chapterIdx + 1, 0, false, true);
       } else if (e.key === 'ArrowLeft' && this.chapterIdx > 0) {
@@ -860,6 +824,15 @@ class VolumeAtlas {
 
   openDrawer() { this.$drawer.classList.remove('hidden'); }
   closeDrawer() { this.$drawer.classList.add('hidden'); }
+
+  updateRefButton() {
+    if (!this.$refBtn) return;
+    const isArkham = this.currentRegion === 'arkham';
+    this.$refBtn.hidden = !isArkham;
+    if (!isArkham && this.$mapRefModal && !this.$mapRefModal.classList.contains('hidden')) {
+      this.$mapRefModal.classList.add('hidden');
+    }
+  }
 
   close() {
     this.isOpen = false;
@@ -1036,9 +1009,6 @@ class VolumeAtlas {
       if (active) this.scrollChapterToCenterLeft(btn);
     });
 
-    const isFanfic = this.isChapterFanfic(chapter);
-    this.$drawer.classList.toggle('is-fanfic', isFanfic);
-    if (this.$drawerFanficBadge) this.$drawerFanficBadge.hidden = !isFanfic;
     this.$drawerId.textContent = shortChapterLabel(chapter);
     this.$drawerDate.textContent = chapter.date;
     this.$drawerTitle.textContent = chapter.title;
@@ -1058,7 +1028,49 @@ class VolumeAtlas {
 
     if (showDrawer) this.openDrawer();
     this.selectStop(stopIdx, instant);
+    this.updateVoiceProgress(chapter.id);
     this.onChapterChange(chapter.id, this.volumeId);
+  }
+
+  async updateVoiceProgress(chapterId) {
+    if (!this.$voiceCount || !this.$voiceFill) return;
+    const seq = ++this._voiceProgSeq;
+    const script = window.vnEngine?.script;
+    const voice = window.vnEngine?.voice;
+    if (!Array.isArray(script) || !script.length) {
+      this.$voiceCount.textContent = '加载中…';
+      this.$voiceFill.style.width = '0%';
+      return;
+    }
+    const eligible = script.filter((n) => (
+      n.chapterId === chapterId
+      && n.dialogue === true
+      && n.speaker
+      && !n.thought
+      && n.speaker !== 'narrator_quote'
+      && n.speaker !== 'ulthar_cat'
+      && n.speaker !== 'unassigned'
+      && !/^[…—\s“”"？?！!。.,，·~～]+$/.test(String(n.text || '').trim())
+    ));
+    if (!eligible.length) {
+      this.$voiceCount.textContent = '无对话';
+      this.$voiceFill.style.width = '0%';
+      return;
+    }
+    const map = voice?.loadStaticManifest ? await voice.loadStaticManifest(chapterId) : null;
+    if (seq !== this._voiceProgSeq) return;
+    let voiced = 0;
+    if (map) {
+      for (const n of eligible) {
+        if (map.has(String(n.offset))) voiced++;
+      }
+    }
+    const total = eligible.length;
+    const pct = Math.round((voiced / total) * 100);
+    this.$voiceCount.textContent = voiced === 0
+      ? `0 / ${total} · 待配音`
+      : `${voiced} / ${total} · ${pct}%`;
+    this.$voiceFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
   }
 
   selectStop(stopIdx, instant = false) {
@@ -1106,6 +1118,7 @@ class VolumeAtlas {
       for (const prop of this.activeGroup.userData.festivalProps || []) prop.visible=stop.sceneState !== 'aftermath';
       this.currentRegion = nextRegion;
       this.currentInterior = nextInterior;
+      this.updateRefButton();
       this.updateVoidSkirt();
       this.anomalyCenter.set(anchor.cx || 0, 0, anchor.cz || 0);
       this.anomalyRadius = stop.anomalyRadius || 11.0;

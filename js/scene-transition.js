@@ -32,7 +32,7 @@ class SceneTransition {
     let loaderWrap = null;
     if (isChapter) {
       if (chapter.bgSrc) {
-        const resolved = new URL(chapter.bgSrc, window.location.href).href;
+        const resolved = new URL(chapter.bgSrc, document.baseURI).href;
         this.veil.style.setProperty('--trans-bg', `url("${resolved}")`);
         this.veil.classList.add('has-chapter-bg');
       }

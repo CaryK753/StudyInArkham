@@ -287,8 +287,9 @@ window.STORY_CHAPTERS_VOL6 = [
   },
   {
     id: '6.15', name: '旧夏与流淌', title: '6.15 · 旧夏与流淌',
-    stage: { bg: 'memory_classroom', bgm: 'dreamy_flashback', location: '江海 · 初中阶梯教室', cast: ['shao_yang'] },
+    stage: { bg: 'memory_classroom', bgm: 'dreamy_flashback', sfx: 'class_murmur', location: '江海 · 初中阶梯教室', cast: ['shao_yang'] },
     cues: [
+      ['阶梯教室里几乎坐满了初中生', { sfx: 'class_murmur' }],
       ['“打球去不？”', { bg: 'jianghai_summer', bgm: 'cafe_autumn', location: '江海 · 盛夏球场', transition: true, cast: ['shao_yang'] }],
       ['“真没意思。”', { bgm: 'gymnopedie_no1', effect: 'omen' }],
       ['八月的末尾，太阳似乎还在坚持着盛夏的温度', { bg: 'jianghai_uni', bgm: 'shanghai_afternoon', effect: null, location: '江海中学 · 宣传栏', transition: true, cast: ['shao_yang'] }],

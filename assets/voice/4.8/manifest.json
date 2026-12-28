@@ -1,0 +1,19 @@
+{
+  "chapterId": "4.8",
+  "title": "4.8（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "5382": {
+      "file": "assets/voice/shared/shao_zh_oh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“哦。”",
+      "spokenText": "哦。",
+      "reusedFrom": "shared/shao_zh_oh"
+    }
+  }
+}

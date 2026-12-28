@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "12": {
+      "file": "assets/voice/shared/shao_en_second_thing.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“唔，关于这个第二件事。”",
+      "spokenText": "Hmm, about the second thing...",
+      "reusedFrom": "shared/shao_en_second_thing"
+    },
     "1850": {
       "file": "assets/voice/shared/shao_en_right.mp3",
       "speaker": "shao_yang",
@@ -14,6 +24,26 @@
       "subtitle": "“没错。”",
       "spokenText": "Right.",
       "reusedFrom": "shared/shao_en_right"
+    },
+    "2265": {
+      "file": "assets/voice/shared/shao_en_not_bad.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“不错。”",
+      "spokenText": "Not bad.",
+      "reusedFrom": "shared/shao_en_not_bad"
+    },
+    "2751": {
+      "file": "assets/voice/shared/shao_en_no.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“不是…”",
+      "spokenText": "No.",
+      "reusedFrom": "shared/shao_en_no"
     }
   }
 }

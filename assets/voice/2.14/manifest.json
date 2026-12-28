@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "677": {
+      "file": "assets/voice/shared/grace_really.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“真的？”",
+      "spokenText": "Really?",
+      "reusedFrom": "shared/grace_really"
+    },
     "1095": {
       "file": "assets/voice/shared/shao_en_alright.mp3",
       "speaker": "shao_yang",
@@ -14,6 +24,26 @@
       "subtitle": "“好。”",
       "spokenText": "Alright.",
       "reusedFrom": "shared/shao_en_alright"
+    },
+    "5092": {
+      "file": "assets/voice/shared/shao_en_uh_well.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“呃，这个…”",
+      "spokenText": "Uh, well...",
+      "reusedFrom": "shared/shao_en_uh_well"
+    },
+    "6015": {
+      "file": "assets/voice/shared/shao_en_oh_really.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“呃…是嘛。”",
+      "spokenText": "Uh... really?",
+      "reusedFrom": "shared/shao_en_oh_really"
     }
   }
 }

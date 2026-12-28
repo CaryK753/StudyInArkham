@@ -341,6 +341,16 @@
         "send_level": 0.14
       }
     },
+    "1907": {
+      "file": "assets/voice/shared/shao_en_oh_ok.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“哦，好…”",
+      "spokenText": "Oh, okay...",
+      "reusedFrom": "shared/shao_en_oh_ok"
+    },
     "4991": {
       "file": "assets/voice/shared/shao_en_uh.mp3",
       "speaker": "shao_yang",

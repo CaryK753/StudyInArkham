@@ -15,6 +15,16 @@
       "spokenText": "嗯……",
       "reusedFrom": "shared/shao_zh_en"
     },
+    "5000": {
+      "file": "assets/voice/shared/shao_zh_right.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“没错！”",
+      "spokenText": "没错。",
+      "reusedFrom": "shared/shao_zh_right"
+    },
     "9752": {
       "file": "assets/voice/shared/shao_zh_en.mp3",
       "speaker": "shao_yang",

@@ -1,10 +1,40 @@
 {
   "chapterId": "1.10",
-  "title": "1.10（高频复用短句包 · 零额度链接）",
+  "title": "借来的时间（46/46 精配版 · 3 复用 + 43 新录干声）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "note": "修正 @1319 归属为 shao_yang；格蕾严格保持伊斯人冷淡平直特质，仅摸头 CG @3198 带一丝温和；@3248/@4342/@4378 独处自言自语与立誓使用中文；德克斯特复用 Benedict 英式绅士音色。",
   "clips": {
+    "997": {
+      "file": "997_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“需要帮忙吗？”",
+      "spokenText": "Need a hand?",
+      "note": "热情主动上前"
+    },
+    "1009": {
+      "file": "1009_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“你借了不少书啊，格蕾。”",
+      "spokenText": "That's quite a stack of books, Grace.",
+      "note": "自然搭话"
+    },
+    "1151": {
+      "file": "1151_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“格蕾，你也在看《理查德.厄普顿.皮克曼艺术作品赏析》吗？真巧啊。”",
+      "spokenText": "Oh, you're reading Richard Upton Pickman's art book too? What a coincidence.",
+      "note": "装随口找话题"
+    },
     "1187": {
       "file": "assets/voice/shared/grace_mm.mp3",
       "speaker": "grace",
@@ -14,6 +44,16 @@
       "subtitle": "“嗯。”",
       "spokenText": "Mm.",
       "reusedFrom": "shared/grace_mm"
+    },
+    "1193": {
+      "file": "1193_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“理查德还真是个了不起的画家，尤其是他的成名作，我想当时的人们不接受也是正常的。”",
+      "spokenText": "Pickman was quite a painter. No wonder people back then weren't ready for his work.",
+      "note": "顺着夸赞试探"
     },
     "1236": {
       "file": "assets/voice/shared/grace_yang.mp3",
@@ -25,6 +65,76 @@
       "spokenText": "Yang.",
       "reusedFrom": "shared/grace_yang"
     },
+    "1259": {
+      "file": "1259_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你是想问我皮克曼家族的事情吗？”",
+      "spokenText": "You want to ask about the Pickman family, don't you?",
+      "note": "冷淡平直直接点破"
+    },
+    "1278": {
+      "file": "1278_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“呃…你怎么知…”",
+      "spokenText": "[flustered] Uh—how did you—",
+      "note": "被戳穿慌忙刹车"
+    },
+    "1308": {
+      "file": "1308_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“我主修心理学。”",
+      "spokenText": "I major in psychology.",
+      "note": "波澜不惊"
+    },
+    "1319": {
+      "file": "1319_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“心理学教猜心术吗，不要妖魔化心理学呀。”",
+      "spokenText": "Psychology doesn't teach mind-reading—stop making it sound spooky.",
+      "note": "吐槽（修正原误绑）"
+    },
+    "1348": {
+      "file": "1348_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“好吧，你说的对，格蕾你是阿卡姆本地的吧，那也许你会知道皮克曼家族的一些事情？呃，因为看了《鉴赏》之后，我有些在意，你看，理查德他不也姓皮克曼，所以…”",
+      "spokenText": "Alright, fair. You're from Arkham, right? After reading that book, I got curious—Richard shares the Pickman name, so...",
+      "note": "坦白并迂回打听"
+    },
+    "1426": {
+      "file": "1426_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“原因不是这个吧，你的室友查理是食尸鬼的换生灵，你怀疑他的家族和食尸鬼有不可告人的关系，所以才展开了调查，不是吗？”",
+      "spokenText": "That isn't why. Your roommate Charlie is a ghoul changeling, and you suspect his family's tied to them.",
+      "note": "冷静客观拆穿"
+    },
+    "1486": {
+      "file": "1486_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“……哈哈，这也能被你猜中，但也不全是，只能说多少有一点吧，可你不觉得奇怪吗，因为…”",
+      "spokenText": "[awkward laugh] Haha... busted. Well, maybe a little. Still, don't you think it's weird?",
+      "note": "尴尬干笑敷衍"
+    },
     "1531": {
       "file": "assets/voice/shared/grace_yang.mp3",
       "speaker": "grace",
@@ -34,6 +144,326 @@
       "subtitle": "“邵杨，”",
       "spokenText": "Yang.",
       "reusedFrom": "shared/grace_yang"
+    },
+    "1551": {
+      "file": "1551_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.87,
+      "subtitle": "“你应该听过，人类过分的好奇会招致灾祸。”",
+      "spokenText": "Excessive human curiosity invites disaster.",
+      "note": "平直无波告诫"
+    },
+    "1605": {
+      "file": "1605_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“格蕾，不要说这么戏剧化的台词啦，我只是稍微想知道一些八卦而已，没那么严重吧？”",
+      "spokenText": "Come on, Grace, don't sound so dramatic. I'm just curious—it's harmless gossip.",
+      "note": "打趣缓和气氛"
+    },
+    "1731": {
+      "file": "1731_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你的大胆和好奇心很适合调查员。”",
+      "spokenText": "Your boldness and curiosity suit an investigator.",
+      "note": "客观评价"
+    },
+    "1750": {
+      "file": "1750_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“呃，我没有…”",
+      "spokenText": "Uh, I wasn't—",
+      "note": "下意识否认"
+    },
+    "1760": {
+      "file": "1760_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“但是邵杨，即便是调查员，也要控制好自己的好奇心和求知欲，特别是——当你还是一年级新人的时候。”",
+      "spokenText": "Even investigators must restrain their curiosity, Yang—especially first-year ones.",
+      "note": "冷静提醒"
+    },
+    "1984": {
+      "file": "1984_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“这么说，你知道内情喽，难道这是阿卡姆人尽皆知的事情么。”",
+      "spokenText": "So you know something, then? Wait—does everyone in Arkham know?",
+      "note": "故作试探套话"
+    },
+    "2015": {
+      "file": "2015_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“套话是你的习惯么，邵杨。但我可以告诉你，答案是否定的，我想，恐怕连查理.皮克曼本人也不知道完全的内情。我会知道，仅仅是因为这具身体的记忆知道罢了。”",
+      "spokenText": "Fishing for answers again, Yang? No—even Charlie Pickman likely doesn't know it all. I only know because this body's memories do.",
+      "note": "淡漠平直"
+    },
+    "2100": {
+      "file": "2100_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“呃，这，这样啊…其实我也没那么好奇的，如果是什么不方便说的事情就算啦…不过，格蕾你刚才的说法是不是有点奇怪啊，这具身体什么的，哈哈…”",
+      "spokenText": "[nervous laugh] Oh, right—never mind then. Though... didn't that sound kinda strange? 'This body'?",
+      "note": "尴尬陪笑骤觉异样"
+    },
+    "2177": {
+      "file": "2177_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.87,
+      "subtitle": "“我的说法并不奇怪，邵杨。”",
+      "spokenText": "Nothing strange about it, Yang.",
+      "note": "直视平静（CG揭晓）"
+    },
+    "2203": {
+      "file": "2203_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "“因为格蕾.匹斯里的身体并不属于我。”",
+      "spokenText": "Grace Peaslee's body does not belong to me.",
+      "note": "毫无起伏惊世坦白"
+    },
+    "2322": {
+      "file": "2322_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你不用害怕，我是伊斯之伟大种族的一员，经过与匹斯里的协商后，格蕾.匹斯里自愿与我交换了精神，我以她的身体来密大进行此时间节点的考察，仅此而已。”",
+      "spokenText": "Don't be afraid. I am of the Great Race of Yith. Grace Peaslee agreed to swap minds so I could study this era at Miskatonic. Nothing more.",
+      "note": "冷静客观说明身份"
+    },
+    "2397": {
+      "file": "2397_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "“呃，哦，好吧…我是说…”",
+      "spokenText": "[stunned, stammering] Uh... oh. Okay. I mean—",
+      "note": "强装镇定结巴"
+    },
+    "2499": {
+      "file": "2499_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.87,
+      "subtitle": "“没错，就是你想的那样。”",
+      "spokenText": "Yes. Exactly what you are thinking.",
+      "note": "幽幽平淡补刀"
+    },
+    "2524": {
+      "file": "2524_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“呃，那行吧，格蕾，呃，也许该叫你伊斯？是这个发音吗？”",
+      "spokenText": "Right, okay—Grace. Or should I call you... Yith? Is that how you say it?",
+      "note": "勉强冷静试问"
+    },
+    "2566": {
+      "file": "2566_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“以格蕾称呼即可，她的精神正在约五千万年前的纳克特城，以现实的时间尺度，少有造成语意混淆的可能。”",
+      "spokenText": "Grace is fine. Her mind is in Pnakotus fifty million years ago—little chance of confusion.",
+      "note": "理性精确解释"
+    },
+    "2621": {
+      "file": "2621_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“嗯，嗯…”",
+      "spokenText": "Mm, yeah...",
+      "note": "机械点头"
+    },
+    "2636": {
+      "file": "2636_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“也就是说，你这个种族…呃…”",
+      "spokenText": "So your species, uh...",
+      "note": "硬找话题"
+    },
+    "2673": {
+      "file": "2673_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“请你放心，伊斯人不是什么残暴的种族，你可以等待皮洛森教授讲解或自行查阅《怪物之锤》，但我不建议后者。邵杨，我的建议是，你现在需要喝一点稀释后的黄金蜂蜜酒，或者请人施展一个极乐术，看来你今天受到的刺激已经够多了。”",
+      "spokenText": "Rest assured, Yithians are not violent. You could read the Hammer of the Witches, though I advise against it. Try diluted golden mead, Yang—you have had enough shock for one day.",
+      "note": "一本正经冷面宽慰"
+    },
+    "2796": {
+      "file": "2796_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“谢谢你的建议，我会考虑的。”",
+      "spokenText": "Thanks for the advice. I'll consider it.",
+      "note": "哭笑不得道谢"
+    },
+    "2951": {
+      "file": "2951_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“你需要精神分析吗？”",
+      "spokenText": "Do you require psychoanalysis?",
+      "note": "突兀冷淡问"
+    },
+    "2972": {
+      "file": "2972_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“什么是精神分析…？”",
+      "spokenText": "What even is psychoanalysis...?",
+      "note": "心累没兴趣"
+    },
+    "2996": {
+      "file": "2996_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“嗯，一种可以帮助人恢复理性的方法，卡特教授说只要在后脖颈用力一击就可以…”",
+      "spokenText": "A method to restore sanity. Dr. Carter says a sharp blow to the back of the neck works.",
+      "note": "一本正经讲冷笑话"
+    },
+    "3044": {
+      "file": "3044_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“喂你确定你学的是心理学而不是什么格斗术吗？拜托你们不要再妖魔化心理学啦！”",
+      "spokenText": "[exasperated] Sure you're studying psychology and not martial arts?! Stop ruining psychology's name!",
+      "note": "瞬间炸毛吐槽"
+    },
+    "3092": {
+      "file": "3092_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“看来你还蛮有精神的，邵杨。”",
+      "spokenText": "You seem lively enough, Yang.",
+      "note": "极轻似笑非笑"
+    },
+    "3129": {
+      "file": "3129_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“呃，我……”",
+      "spokenText": "Uh, I...",
+      "note": "愣住卡壳"
+    },
+    "3138": {
+      "file": "3138_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“书我来拿就可以。”",
+      "spokenText": "I can carry the books.",
+      "note": "干脆接过书"
+    },
+    "3163": {
+      "file": "3163_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.87,
+      "subtitle": "“现在的你需要休息。”",
+      "spokenText": "You need rest.",
+      "note": "克制关切"
+    },
+    "3198": {
+      "file": "3198_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "“谢谢你帮我搬书”",
+      "spokenText": "[quiet, faint warmth] Thank you for carrying my books.",
+      "note": "罕见一丝温和（摸头CG）"
+    },
+    "3248": {
+      "file": "3248_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“唉，女生啊…”",
+      "spokenText": "唉，女生啊……",
+      "note": "独自愣神感叹（中文）"
+    },
+    "4167": {
+      "file": "4167_dexter_en.mp3",
+      "speaker": "dexter",
+      "lang": "en",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "speed": 0.84,
+      "subtitle": "“邵杨，你也是如此，普通人的幸福和平静并不适合你，只有在那一边，你的潜能才会得到发挥。”",
+      "spokenText": "[smooth, soft, alluring British tone] You are the same, Mr. Shao. Ordinary peace and happiness were never meant for you. Only on the other side will your true potential awaken.",
+      "note": "回忆低语优雅危险"
+    },
+    "4342": {
+      "file": "4342_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“我不会让你得逞的！”",
+      "spokenText": "[firm, defiant] 我不会让你得逞的！",
+      "note": "独自握拳怒吼（中文）"
+    },
+    "4378": {
+      "file": "4378_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“我永远不会屈服的，你绝不会得偿所愿，来吧，奈亚，试试看吧，我一定会顺利的毕业，然后当着你的面，大笑着对你说你的计划完全落空了，我，邵杨，在此发誓，我一定会做到的！”",
+      "spokenText": "[passionate, resolute] 我永远不会屈服的，你绝不会得偿所愿！来吧，奈亚，试试看吧！我一定会顺利毕业，然后当着你的面，大笑着告诉你你的计划彻底落空了！我邵杨在此发誓，我一定会做到的！",
+      "note": "独自立誓激昂（中文）"
     }
   }
 }

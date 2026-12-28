@@ -53,7 +53,7 @@ window.STORY_CHAPTERS.push(
     id: '1.11', name: '魔力考核', title: '1.11 · 魔力考核',
     stage: { bg: 'cafeteria', bgm: 'cafe_autumn', cast: ['shao_yang', 'charlie'] },
     cues: [
-      ['午休时间很快过去，二人来到了天文楼', { bg: 'astronomy_class', bgm: 'alchemy_class' }],
+      ['午休时间很快过去，二人来到了天文楼', { bg: 'astronomy_class', bgm: 'alchemy_class', sfx: 'class_murmur' }],
       ['还没等他们坐热乎呢', { cast: ['shao_yang', 'joshua'] }],
       ['于是他悄悄问查理', { cast: ['shao_yang', 'charlie'] }],
       ['所有人重新落座后', { cast: [] }],
@@ -71,7 +71,7 @@ window.STORY_CHAPTERS.push(
     cues: [
       ['第二天，邵杨和查理都收到了威尔女士的简讯', { bgm: 'warm_dorm', prop: 'notice', cast: ['shao_yang', 'charlie'] }],
       ['“寻龙法？这是什么？', { prop: null }],
-      ['他的祈祷很快落空了，超维几何在理学楼', { bg: 'science_class', bgm: 'alchemy_class', cast: ['shao_yang', 'grace'] }],
+      ['他的祈祷很快落空了，超维几何在理学楼', { bg: 'science_class', bgm: 'alchemy_class', sfx: 'class_murmur', cast: ['shao_yang', 'grace'] }],
       ['和查理一起背诵寻龙法的咒文时', { bg: 'dorm', bgm: 'warm_dorm', cast: ['shao_yang', 'charlie'] }],
       ['邵杨休息了一天之后', { bg: 'forest', bgm: 'field_notes' }],
       ['邵杨闭上眼睛，握住手中的笔', { prop: 'dowsingPen', effect: 'arcane' }],
@@ -92,7 +92,7 @@ window.STORY_CHAPTERS.push(
       ['“邵杨，如果你不是奈亚的信徒，请务必小心。', { cutaway: 'joshuaWarning', bgm: 'threshold', effect: 'omen', sfx: 'wind' }],
       ['邵杨在心里吐槽了一会儿', { cutaway: null, bgm: 'mystery_campus', effect: null, cast: ['shao_yang'] }],
       ['事实上，邵杨一直没有找到机会', { bg: 'campus' }],
-      ['神系入门课上，大皮洛森教授', { bg: 'underground_class' }],
+      ['神系入门课上，大皮洛森教授', { bg: 'underground_class', sfx: 'class_murmur' }],
       ['法术原理课上，他们学习了深层魔法', { bg: 'astronomy_class' }],
       ['“请确保你们对搭档施展的极乐术和蔽目术', { cast: ['stewart', 'shao_yang'] }],
       ['至于超维几何', { bg: 'science_class', cast: ['shao_yang'] }],

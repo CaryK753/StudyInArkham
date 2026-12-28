@@ -4,17 +4,20 @@
   "scope": "Volumes 1-6; canon and continuation counted separately",
   "interpretation": "Portrait-only and no-insert counts are review candidates, not errors. Offscreen speech, recollections, embedded companions and plain dialogue can be intentional.",
   "registered": {
-    "characters": 62,
-    "backgrounds": 196,
-    "illustrations": 98,
-    "props": 81,
+    "characters": 64,
+    "backgrounds": 215,
+    "illustrations": 100,
+    "props": 93,
     "portraits": 103
   },
   "uniqueImageRefs": [
     "assets/bg/auditorium.webp",
+    "assets/bg/bg-admin-basement-corridor.webp",
     "assets/bg/bg-ancient-yan-shao.webp",
     "assets/bg/bg-apartment-dining-empty.webp",
     "assets/bg/bg-apartment-dining-meal.webp",
+    "assets/bg/bg-arkham-airport-apron-v2.webp",
+    "assets/bg/bg-arkham-airport-fence.webp",
     "assets/bg/bg-arkham-bus-day.webp",
     "assets/bg/bg-arkham-bus-sunset.webp",
     "assets/bg/bg-arkham-rose-camp.webp",
@@ -23,6 +26,7 @@
     "assets/bg/bg-aspinwall-law-lobby.webp",
     "assets/bg/bg-australia-1935.webp",
     "assets/bg/bg-beihuang-dorm-night.webp",
+    "assets/bg/bg-beihuang-safehouse.webp",
     "assets/bg/bg-binger-town.webp",
     "assets/bg/bg-boardgame-shop.webp",
     "assets/bg/bg-campus-early-spring.webp",
@@ -37,6 +41,7 @@
     "assets/bg/bg-cretaceous-fieldcamp.webp",
     "assets/bg/bg-cretaceous-night.webp",
     "assets/bg/bg-cretaceous-storm.webp",
+    "assets/bg/bg-desrochers-study.webp",
     "assets/bg/bg-dream-marble-steps.webp",
     "assets/bg/bg-dream-water-tunnel.webp",
     "assets/bg/bg-dreamlands-abyss-sea.webp",
@@ -44,6 +49,7 @@
     "assets/bg/bg-dreamlands-sky.webp",
     "assets/bg/bg-elder-city.webp",
     "assets/bg/bg-exhibition-hall.webp",
+    "assets/bg/bg-expedition-departure.webp",
     "assets/bg/bg-forest-rescue-light.webp",
     "assets/bg/bg-gallery-clock.webp",
     "assets/bg/bg-gallery-dark.webp",
@@ -54,12 +60,14 @@
     "assets/bg/bg-harvard-conservation-room.webp",
     "assets/bg/bg-harvard-secure-vault.webp",
     "assets/bg/bg-highway-rear-seat.webp",
+    "assets/bg/bg-hospital-autumn-garden.webp",
     "assets/bg/bg-hospital-consultation.webp",
     "assets/bg/bg-hunting-horrors-dome.webp",
     "assets/bg/bg-inganok-guest-cabin.webp",
     "assets/bg/bg-inganok-kitchen.webp",
     "assets/bg/bg-inganok-snow-wreck.webp",
     "assets/bg/bg-iron-door-corridor.webp",
+    "assets/bg/bg-jensen-empty-room-v2.webp",
     "assets/bg/bg-jianghai-billiards.webp",
     "assets/bg/bg-jianghai-infected-grass.webp",
     "assets/bg/bg-jianghai-memory-classroom.webp",
@@ -81,6 +89,8 @@
     "assets/bg/bg-meadow-hill.webp",
     "assets/bg/bg-meadow-june.webp",
     "assets/bg/bg-mirror-apartment-corridor.webp",
+    "assets/bg/bg-mirror-library-broken.webp",
+    "assets/bg/bg-mirror-library-cracked.webp",
     "assets/bg/bg-mirror-private-library.webp",
     "assets/bg/bg-miskatonic-winter.webp",
     "assets/bg/bg-nkai-temple.webp",
@@ -88,15 +98,19 @@
     "assets/bg/bg-olathoe-temple-interior.webp",
     "assets/bg/bg-pickman-hall.webp",
     "assets/bg/bg-pickman-manor.webp",
+    "assets/bg/bg-pickman-private-study.webp",
     "assets/bg/bg-pine-corridor-breached.webp",
     "assets/bg/bg-pine-corridor-burnt.webp",
     "assets/bg/bg-pine-corridor-intact.webp",
+    "assets/bg/bg-pine-motel-dawn.webp",
     "assets/bg/bg-pine-motel-rain.webp",
+    "assets/bg/bg-pine-motel-reception.webp",
     "assets/bg/bg-pine-room-dark.webp",
     "assets/bg/bg-pine-room-lit.webp",
     "assets/bg/bg-pnakotus-citadel.webp",
     "assets/bg/bg-pnakotus-library.webp",
     "assets/bg/bg-pnakotus-siege.webp",
+    "assets/bg/bg-polar-transport-cabin.webp",
     "assets/bg/bg-polyp-ruins.webp",
     "assets/bg/bg-private-study-clear.webp",
     "assets/bg/bg-private-study-oldsign.webp",
@@ -118,9 +132,12 @@
     "assets/bg/bg-shen-studio.webp",
     "assets/bg/bg-shen-warehouse-fire.webp",
     "assets/bg/bg-shen-warehouse.webp",
+    "assets/bg/bg-silver-vein-cavern.webp",
+    "assets/bg/bg-st-mary-recovery-room.webp",
     "assets/bg/bg-st-mary-window.webp",
     "assets/bg/bg-stewart-office-after.webp",
     "assets/bg/bg-stewart-office-marble.webp",
+    "assets/bg/bg-sunset-city-collapse.webp",
     "assets/bg/bg-sunset-city-terrace.webp",
     "assets/bg/bg-surface-night.webp",
     "assets/bg/bg-train-letse-exterior.webp",
@@ -132,8 +149,10 @@
     "assets/bg/bg-tsath-council.webp",
     "assets/bg/bg-tsath-palace.webp",
     "assets/bg/bg-walpurgis-night.webp",
+    "assets/bg/bg-whiteflower-basin-v2.webp",
     "assets/bg/bg-widener-library-front.webp",
     "assets/bg/bg-witch-attic.webp",
+    "assets/bg/bg-witness-assessment-room.webp",
     "assets/bg/bg-yith-chamber.webp",
     "assets/bg/bg-yith-exchange.webp",
     "assets/bg/bg-yith-library-interior.webp",
@@ -246,6 +265,7 @@
     "assets/cg/cg-6-blood-tap.webp",
     "assets/cg/cg-6-cat-bites-awake.webp",
     "assets/cg/cg-6-classroom-mask-window.webp",
+    "assets/cg/cg-6-dan-crystal-hand.webp",
     "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
     "assets/cg/cg-6-fanfic-blood-mirror.webp",
     "assets/cg/cg-6-fanfic-cat-leap.webp",
@@ -255,6 +275,7 @@
     "assets/cg/cg-6-fanfic-soup-notes.webp",
     "assets/cg/cg-6-nightgaunt-chase.webp",
     "assets/cg/cg-6-nightgaunt-encirclement.webp",
+    "assets/cg/cg-6-pickman-window.webp",
     "assets/cg/cg-6-shantak-flight.webp",
     "assets/cg/cg-6-simon-gentle-touch.webp",
     "assets/cg/cg-6-tabby-mirror.webp",
@@ -371,7 +392,9 @@
     "assets/props/pill-case.webp",
     "assets/props/primordial-water.webp",
     "assets/props/prop-ancient-cannon.webp",
+    "assets/props/prop-ancient-silver-key.webp",
     "assets/props/prop-aspinwall-key-seal.webp",
+    "assets/props/prop-bedboard-warning.webp",
     "assets/props/prop-bookbinding-tools.webp",
     "assets/props/prop-butterfly-weight.webp",
     "assets/props/prop-cangshan-fragment.webp",
@@ -381,7 +404,10 @@
     "assets/props/prop-daxia-seals.webp",
     "assets/props/prop-entanglement-wafer.webp",
     "assets/props/prop-eye-tentacle-sculpture.webp",
+    "assets/props/prop-family-evidence-phone.webp",
     "assets/props/prop-harvard-restored-book.webp",
+    "assets/props/prop-headmaster-badge.webp",
+    "assets/props/prop-horned-silver-cross.webp",
     "assets/props/prop-inganok-emblem.webp",
     "assets/props/prop-knyan-coin.webp",
     "assets/props/prop-knyan-pass.webp",
@@ -394,14 +420,20 @@
     "assets/props/prop-plasma-drone.webp",
     "assets/props/prop-pnakotic-manuscript.webp",
     "assets/props/prop-pocket-cannon.webp",
+    "assets/props/prop-polar-gift-kit.webp",
     "assets/props/prop-primal-water.webp",
     "assets/props/prop-prohibition-newspaper.webp",
     "assets/props/prop-recording-tape.webp",
     "assets/props/prop-repeated-diary.webp",
     "assets/props/prop-salem-geometry.webp",
     "assets/props/prop-school-oldsign-notebook.webp",
+    "assets/props/prop-sealed-warning-letter.webp",
     "assets/props/prop-secret-seal-wax.webp",
     "assets/props/prop-shantak-egg.webp",
+    "assets/props/prop-silver-halfbase.webp",
+    "assets/props/prop-simon-handheld.webp",
+    "assets/props/prop-spare-calm-amulet.webp",
+    "assets/props/prop-species-badge.webp",
     "assets/props/prop-species-record.webp",
     "assets/props/prop-species-watch-back.webp",
     "assets/props/prop-species-watch-code.webp",
@@ -411,6 +443,7 @@
     "assets/props/prop-summer-dossier.webp",
     "assets/props/prop-tabletop-kit.webp",
     "assets/props/prop-talisman.webp",
+    "assets/props/prop-thirteenth-clippings.webp",
     "assets/props/prop-tracking-pocket-watch.webp",
     "assets/props/prop-trapezohedron.webp",
     "assets/props/prop-tulu-agate-idol.webp",
@@ -452,6 +485,7 @@
     "assets/sprites/chaosium-field-investigator.webp",
     "assets/sprites/charlie-arm.webp",
     "assets/sprites/charlie-ghoul.webp",
+    "assets/sprites/charlie-polar.webp",
     "assets/sprites/charlie-profile.webp",
     "assets/sprites/charlie-salem-torn.webp",
     "assets/sprites/charlie-winter.webp",
@@ -466,12 +500,16 @@
     "assets/sprites/dan-offer.webp",
     "assets/sprites/dan-skeptic.webp",
     "assets/sprites/dan-tindalos.webp",
+    "assets/sprites/dan-winter.webp",
     "assets/sprites/dexter-profile.webp",
     "assets/sprites/douglas-profile.webp",
+    "assets/sprites/dyer-polar.webp",
     "assets/sprites/dyer-profile.webp",
     "assets/sprites/editor.webp",
+    "assets/sprites/ellie-profile.webp",
     "assets/sprites/ghoul.webp",
     "assets/sprites/grace-aim.webp",
+    "assets/sprites/grace-polar.webp",
     "assets/sprites/grace-profile.webp",
     "assets/sprites/grace-unarmed.webp",
     "assets/sprites/grace-ward-rest.webp",
@@ -479,6 +517,7 @@
     "assets/sprites/grace-winter.webp",
     "assets/sprites/grace-yith.webp",
     "assets/sprites/gu-daxia-human.webp",
+    "assets/sprites/gu-xuanhan-profile.webp",
     "assets/sprites/hills-profile.webp",
     "assets/sprites/hound.webp",
     "assets/sprites/jean-confession.webp",
@@ -500,6 +539,7 @@
     "assets/sprites/larry.webp",
     "assets/sprites/li-hua-field.webp",
     "assets/sprites/li-hua-profile.webp",
+    "assets/sprites/li-hua-safehouse.webp",
     "assets/sprites/li-hua-worn.webp",
     "assets/sprites/lin-xian-home.webp",
     "assets/sprites/lin-xian-profile.webp",
@@ -516,6 +556,7 @@
     "assets/sprites/pterosaur.webp",
     "assets/sprites/pursuer.webp",
     "assets/sprites/qi-yan.webp",
+    "assets/sprites/randolph-carter-dark-coat.webp",
     "assets/sprites/randolph-carter.webp",
     "assets/sprites/reed-senior.webp",
     "assets/sprites/shantak-saddled.webp",
@@ -525,7 +566,11 @@
     "assets/sprites/shao-hearing-hoodie.webp",
     "assets/sprites/shao-heart.webp",
     "assets/sprites/shao-memory-shirt.webp",
+    "assets/sprites/shao-motel-after.webp",
     "assets/sprites/shao-motel-white.webp",
+    "assets/sprites/shao-polar.webp",
+    "assets/sprites/shao-recovery-rest.webp",
+    "assets/sprites/shao-recovery-walk.webp",
     "assets/sprites/shao-ritual-robe.webp",
     "assets/sprites/shao-seed-repair.webp",
     "assets/sprites/shao-simon-robe.webp",
@@ -584,6 +629,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-admin-basement-corridor.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-ancient-yan-shao.webp",
       "size": [
         960,
@@ -601,6 +654,22 @@
     },
     {
       "src": "assets/bg/bg-apartment-dining-meal.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-arkham-airport-apron-v2.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-arkham-airport-fence.webp",
       "size": [
         1440,
         810
@@ -665,6 +734,14 @@
     },
     {
       "src": "assets/bg/bg-beihuang-dorm-night.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-beihuang-safehouse.webp",
       "size": [
         1440,
         810
@@ -784,6 +861,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-desrochers-study.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-dream-marble-steps.webp",
       "size": [
         960,
@@ -836,6 +921,14 @@
       "size": [
         960,
         540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-expedition-departure.webp",
+      "size": [
+        1440,
+        810
       ],
       "mode": "RGB"
     },
@@ -920,6 +1013,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-hospital-autumn-garden.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-hospital-consultation.webp",
       "size": [
         960,
@@ -961,6 +1062,14 @@
     },
     {
       "src": "assets/bg/bg-iron-door-corridor.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jensen-empty-room-v2.webp",
       "size": [
         1440,
         810
@@ -1136,6 +1245,22 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-mirror-library-broken.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-mirror-library-cracked.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-mirror-private-library.webp",
       "size": [
         1440,
@@ -1192,6 +1317,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-pickman-private-study.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-pine-corridor-breached.webp",
       "size": [
         1440,
@@ -1216,7 +1349,23 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-pine-motel-dawn.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-pine-motel-rain.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-motel-reception.webp",
       "size": [
         1440,
         810
@@ -1260,6 +1409,14 @@
       "size": [
         960,
         540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-polar-transport-cabin.webp",
+      "size": [
+        1440,
+        810
       ],
       "mode": "RGB"
     },
@@ -1432,6 +1589,22 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-silver-vein-cavern.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-st-mary-recovery-room.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-st-mary-window.webp",
       "size": [
         1440,
@@ -1449,6 +1622,14 @@
     },
     {
       "src": "assets/bg/bg-stewart-office-marble.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-sunset-city-collapse.webp",
       "size": [
         1440,
         810
@@ -1544,6 +1725,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-whiteflower-basin-v2.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-widener-library-front.webp",
       "size": [
         1440,
@@ -1553,6 +1742,14 @@
     },
     {
       "src": "assets/bg/bg-witch-attic.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-witness-assessment-room.webp",
       "size": [
         1440,
         810
@@ -2476,6 +2673,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/cg/cg-6-dan-crystal-hand.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
       "size": [
         1440,
@@ -2541,6 +2746,14 @@
     },
     {
       "src": "assets/cg/cg-6-nightgaunt-encirclement.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-pickman-window.webp",
       "size": [
         1440,
         810
@@ -3720,10 +3933,34 @@
       ]
     },
     {
+      "src": "assets/props/prop-ancient-silver-key.webp",
+      "size": [
+        800,
+        1200
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/props/prop-aspinwall-key-seal.webp",
       "size": [
         1200,
         807
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-bedboard-warning.webp",
+      "size": [
+        1200,
+        800
       ],
       "mode": "RGBA",
       "alpha": [
@@ -3840,10 +4077,46 @@
       ]
     },
     {
+      "src": "assets/props/prop-family-evidence-phone.webp",
+      "size": [
+        720,
+        1200
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/props/prop-harvard-restored-book.webp",
       "size": [
         1000,
         667
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-headmaster-badge.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-horned-silver-cross.webp",
+      "size": [
+        1125,
+        1200
       ],
       "mode": "RGBA",
       "alpha": [
@@ -3996,6 +4269,18 @@
       ]
     },
     {
+      "src": "assets/props/prop-polar-gift-kit.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/props/prop-primal-water.webp",
       "size": [
         520,
@@ -4068,6 +4353,18 @@
       ]
     },
     {
+      "src": "assets/props/prop-sealed-warning-letter.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/props/prop-secret-seal-wax.webp",
       "size": [
         1200,
@@ -4084,6 +4381,54 @@
       "size": [
         895,
         1233
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-silver-halfbase.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-simon-handheld.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-spare-calm-amulet.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-species-badge.webp",
+      "size": [
+        1200,
+        1097
       ],
       "mode": "RGBA",
       "alpha": [
@@ -4192,6 +4537,18 @@
       "size": [
         645,
         1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-thirteenth-clippings.webp",
+      "size": [
+        1200,
+        800
       ],
       "mode": "RGBA",
       "alpha": [
@@ -4684,6 +5041,18 @@
       ]
     },
     {
+      "src": "assets/sprites/charlie-polar.webp",
+      "size": [
+        1083,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/sprites/charlie-profile.webp",
       "size": [
         1103,
@@ -4852,6 +5221,18 @@
       ]
     },
     {
+      "src": "assets/sprites/dan-winter.webp",
+      "size": [
+        945,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/sprites/dexter-profile.webp",
       "size": [
         1024,
@@ -4867,6 +5248,18 @@
       "src": "assets/sprites/douglas-profile.webp",
       "size": [
         801,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dyer-polar.webp",
+      "size": [
+        933,
         1400
       ],
       "mode": "RGBA",
@@ -4900,6 +5293,18 @@
       ]
     },
     {
+      "src": "assets/sprites/ellie-profile.webp",
+      "size": [
+        933,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/sprites/ghoul.webp",
       "size": [
         635,
@@ -4921,6 +5326,18 @@
       "alpha": [
         0,
         254
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-polar.webp",
+      "size": [
+        984,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
       ]
     },
     {
@@ -5005,6 +5422,18 @@
       "alpha": [
         0,
         254
+      ]
+    },
+    {
+      "src": "assets/sprites/gu-xuanhan-profile.webp",
+      "size": [
+        933,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
       ]
     },
     {
@@ -5260,6 +5689,18 @@
       ]
     },
     {
+      "src": "assets/sprites/li-hua-safehouse.webp",
+      "size": [
+        933,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/sprites/li-hua-worn.webp",
       "size": [
         832,
@@ -5452,6 +5893,18 @@
       ]
     },
     {
+      "src": "assets/sprites/randolph-carter-dark-coat.webp",
+      "size": [
+        933,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/sprites/randolph-carter.webp",
       "size": [
         933,
@@ -5560,7 +6013,55 @@
       ]
     },
     {
+      "src": "assets/sprites/shao-motel-after.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
       "src": "assets/sprites/shao-motel-white.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-polar.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-recovery-rest.webp",
+      "size": [
+        1050,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-recovery-walk.webp",
       "size": [
         747,
         1400
@@ -6146,8 +6647,11 @@
   ],
   "unregisteredRasterFiles": [
     "assets/bg/bg-abyss-wreck-deck.webp",
+    "assets/bg/bg-arkham-airport-apron.webp",
+    "assets/bg/bg-jensen-empty-room.webp",
     "assets/bg/bg-stewart-ordinary-office.webp",
     "assets/bg/bg-train-wreck.webp",
+    "assets/bg/bg-whiteflower-basin.webp",
     "assets/cg/archive-surge.webp",
     "assets/cg/cg-4-1935-ruins.webp",
     "assets/cg/cg-4-cangshan-promise.webp",
@@ -6165,6 +6669,7 @@
     "assets/portraits/v2-patient.webp",
     "assets/portraits/v4-simon_doyle.webp",
     "assets/props/prop-abyss-compass.webp",
+    "assets/props/prop-silver-halfkey.webp",
     "assets/sprites/cast-allen.webp",
     "assets/sprites/dan-profile.webp",
     "assets/sprites/jean-resonance.webp",
@@ -6693,7 +7198,7 @@
       "id": "vol6",
       "canonChapters": 20,
       "fanficChapters": 10,
-      "textPages": 5135,
+      "textPages": 5379,
       "backgrounds": [
         "apartment_dining_empty",
         "apartment_dining_meal",
@@ -6711,6 +7216,25 @@
         "chicago_car_window",
         "chicago_spanish",
         "chicago_washroom",
+        "cont_admin_basement_corridor",
+        "cont_airport_apron",
+        "cont_airport_fence",
+        "cont_beihuang_safehouse",
+        "cont_desrochers_study",
+        "cont_expedition_departure",
+        "cont_hospital_autumn_garden",
+        "cont_jensen_empty_room",
+        "cont_mirror_library_broken",
+        "cont_mirror_library_cracked",
+        "cont_pickman_private_study",
+        "cont_pine_motel_dawn",
+        "cont_pine_motel_reception",
+        "cont_polar_cabin",
+        "cont_recovery_room",
+        "cont_silver_vein_cavern",
+        "cont_sunset_city_collapse",
+        "cont_whiteflower_basin",
+        "cont_witness_assessment",
         "corridor",
         "cretaceous_storm",
         "derelict_ward",
@@ -6733,7 +7257,6 @@
         "inganok_kitchen",
         "inganok_wreck",
         "iron_door_corridor",
-        "jianghai_infected_grass",
         "jianghai_station_summer",
         "jianghai_summer",
         "jianghai_uni",
@@ -6746,14 +7269,12 @@
         "mirror_private_library",
         "olathoe_ruins",
         "olathoe_temple",
-        "pickman_manor",
         "pine_corridor_breached",
         "pine_corridor_burnt",
         "pine_corridor_intact",
         "pine_motel_rain",
         "pine_room_dark",
         "pine_room_lit",
-        "plane",
         "private_study_clear",
         "private_study_sign",
         "road_night",
@@ -6772,35 +7293,50 @@
       ],
       "props": [
         "aspinwallSeal",
+        "bedboardWarning",
         "bestiary",
         "bindingTools",
         "elderSign",
+        "familyEvidencePhone",
         "harvardBook",
+        "headmasterBadge",
+        "hornedCross",
         "inganokEmblem",
         "medicalKit",
         "moonFruits",
         "necronomicon",
         "nyarlathotepKnife",
+        "polarGiftKit",
         "primalWater",
         "prohibitionPaper",
         "repeatedDiary",
         "schoolSignNotebook",
         "secretSealWax",
         "shantakEgg",
+        "silverAncientKey",
+        "silverHalfBase",
         "simonBuds",
+        "simonHandheld",
         "simonSmall",
+        "spareCalmAmulet",
+        "speciesBadge",
         "speciesRecord",
         "speciesWatchBack",
         "speciesWatchCode",
         "speciesWatchZero",
         "starSeedPlate",
-        "trackingWatch"
+        "talisman",
+        "thirteenthClippings",
+        "trackingWatch",
+        "warningLetter"
       ],
       "cgs": [
         "appleWard",
         "bloodTap",
         "catBitesAwake",
         "classroomMaskWindow",
+        "contDanCrystalHand",
+        "contPickmanReveal",
         "fanficAirportPromise",
         "fanficBloodMirror",
         "fanficCatLeap",
@@ -6817,7 +7353,7 @@
       ],
       "svgPortraitPages": {
         "girl": 2,
-        "pickman_dispatch": 2,
+        "pickman_dispatch": 5,
         "chaos_deputy": 1
       },
       "namedPortraitOnlyCandidates": [
@@ -6960,6 +7496,132 @@
           "feature": null
         },
         {
+          "id": "6.interlude104:8386",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:8453",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:8615",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:8821",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:8903",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:8925",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:8954",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9010",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9066",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9102",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9136",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9201",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9272",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9307",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9385",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9419",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9444",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9481",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9554",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9581",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:9600",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
           "id": "6.15.alt:4812",
           "speaker": "shao_yang",
           "thought": false,
@@ -7032,337 +7694,853 @@
           "feature": null
         },
         {
-          "id": "6.18:6649",
+          "id": "6.18:7763",
           "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:329",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:357",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:504",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:578",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:1327",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:1365",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:1663",
-          "speaker": "ulthar_cat",
           "thought": false,
           "feature": null
         },
         {
-          "id": "6.19:1702",
+          "id": "6.18:8283",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.18:8465",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:1982",
-          "speaker": "ulthar_cat",
+          "id": "6.19:341",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:358",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:499",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:567",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:1429",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:1471",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:1789",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:2156",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:2207",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:2580",
+          "speaker": "shao_yang",
           "thought": false,
-          "feature": null
+          "feature": "shantak"
         },
         {
-          "id": "6.19:2010",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:2055",
-          "speaker": "simon_doyle",
-          "thought": true,
-          "feature": null
-        },
-        {
-          "id": "6.19:2793",
+          "id": "6.19:2635",
           "speaker": "ulthar_cat",
           "thought": false,
           "feature": "shantak"
         },
         {
-          "id": "6.19:3680",
+          "id": "6.19:2681",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:2696",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:2718",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:2799",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:4242",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4390",
+          "id": "6.19:4470",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:4527",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:4548",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:4634",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:4807",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:5084",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4507",
+          "id": "6.19:5140",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5186",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4535",
+          "id": "6.19:5219",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4609",
+          "id": "6.19:5306",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4707",
+          "id": "6.19:5410",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4760",
+          "id": "6.19:5469",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:4974",
+          "id": "6.19:5596",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5682",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5125",
+          "id": "6.19:5879",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:6202",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6253",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6355",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6392",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6469",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6491",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6505",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6610",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:6709",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:6777",
+          "id": "6.19:6736",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:6800",
+          "id": "6.19:6771",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:6825",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7006",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7183",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7263",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7287",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7351",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7405",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7454",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7563",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7733",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7802",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7832",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:7893",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8094",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8118",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8189",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8239",
+          "speaker": "aurora",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8252",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8329",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8384",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:8455",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:1563",
+          "id": "6.19:8479",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:2704",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:1588",
+          "id": "6.20:2737",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:1861",
+          "id": "6.20:3038",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:1907",
+          "id": "6.20:3092",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:4737",
+          "id": "6.20:6581",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:5228",
+          "id": "6.20:7075",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:5256",
+          "id": "6.20:7105",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:6560",
+          "id": "6.20:7184",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:6610",
+          "id": "6.20:8520",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:1369",
+          "id": "6.20:8568",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2028",
+          "id": "6.20:8809",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2074",
+          "id": "6.20:8845",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2746",
+          "id": "6.21:250",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2802",
+          "id": "6.21:365",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2991",
+          "id": "6.21:1915",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:3038",
+          "id": "6.21:2674",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:3653",
+          "id": "6.21:2726",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:4528",
+          "id": "6.21:3593",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:4587",
+          "id": "6.21:3657",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:5924",
+          "id": "6.21:3754",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.23:5466",
+          "id": "6.21:3869",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.23:5487",
+          "id": "6.21:3894",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:484",
+          "id": "6.21:3980",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:534",
+          "id": "6.21:4545",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:2101",
+          "id": "6.21:5474",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:2127",
+          "id": "6.21:5524",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:4867",
+          "id": "6.21:6959",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:981",
+          "id": "6.23:6244",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:1020",
+          "id": "6.23:6257",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:2276",
+          "id": "6.24:690",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:2332",
+          "id": "6.24:742",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:5571",
+          "id": "6.24:2276",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:4111",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:5730",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:6056",
+          "speaker": "nurse",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.24:6147",
+          "speaker": "nurse",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:2090",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:2222",
+          "speaker": "li_hua",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:2245",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:2267",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:2501",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3286",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3401",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3527",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3604",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3720",
+          "speaker": "li_hua",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3730",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3872",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:3995",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4223",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4343",
+          "speaker": "li_hua",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4379",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4445",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4526",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4630",
+          "speaker": "li_hua",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4638",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4663",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4903",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:4964",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:5061",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:5210",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.25:5343",
+          "speaker": "gu_xuanhan",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:1725",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:1772",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:3035",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:6445",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6472",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6571",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6590",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6625",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6731",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6799",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6813",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.26:6952",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:7112",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
@@ -7372,8 +8550,7 @@
         "6.2",
         "6.3",
         "6.15",
-        "6.ne1",
-        "6.22"
+        "6.ne1"
       ]
     }
   ]

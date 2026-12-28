@@ -1,9 +1,9 @@
 {
   "chapterId": "2.16",
-  "title": "2.16（高频复用短句包 · 零额度链接）",
+  "title": "雪夜与托付（高潮情感精选 62 条 · 2 复用 + 60 新录干声）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "note": "覆盖道格拉斯探长痛悔告白、冬雪密大庭院众生相、河岸托付道别及雪夜灯径三人组尾声；全部干声，运行时自动响度均衡与混响。",
   "clips": {
     "3340": {
       "file": "assets/voice/shared/shao_en_uh.mp3",
@@ -15,6 +15,16 @@
       "spokenText": "Uh...",
       "reusedFrom": "shared/shao_en_uh"
     },
+    "3963": {
+      "file": "assets/voice/shared/shao_en_i.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“我…”",
+      "spokenText": "I...",
+      "reusedFrom": "shared/shao_en_i"
+    },
     "9508": {
       "file": "assets/voice/shared/shao_en_hey_dan.mp3",
       "speaker": "shao_yang",
@@ -24,6 +34,606 @@
       "subtitle": "“丹学长。”",
       "spokenText": "Hey, Dan.",
       "reusedFrom": "shared/shao_en_hey_dan"
+    },
+    "9573": {
+      "file": "9573_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.82,
+      "subtitle": "“…他就是我的外孙，丹.道格拉斯！”",
+      "spokenText": "[voice trembling, choked with grief] ...He is my grandson. Dan Douglas.",
+      "note": "苍老颤抖哽咽揭示真相"
+    },
+    "9679": {
+      "file": "9679_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“谢谢您告诉我这些，道格拉斯探长，真的非常感谢您的配合，情况紧急，我必须把这些事情告诉我的同伴，所以请您原谅，我要先离开了。”",
+      "spokenText": "Thank you, Inspector Douglas—truly. I'm sorry, it's urgent; I have to get back to my friends.",
+      "note": "礼貌克制急欲告辞"
+    },
+    "9766": {
+      "file": "9766_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.85,
+      "subtitle": "“调查员，你这次来，是因为丹的事情吗？”",
+      "spokenText": "[anxious, quiet] Investigator... are you here because of Dan?",
+      "note": "急切又小心试探"
+    },
+    "9797": {
+      "file": "9797_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "note": "稳重简短"
+    },
+    "9804": {
+      "file": "9804_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.89,
+      "subtitle": "“丹他还好吗？他怎么样？不会出什么事情吧？”",
+      "spokenText": "[worried, rushing slightly] Is he alright? How is he? Nothing's happened to him, has it?",
+      "note": "连声慌乱关切"
+    },
+    "9889": {
+      "file": "9889_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.82,
+      "subtitle": "“对不起…我知道你的想法，这都是我的错…”",
+      "spokenText": "[broken, guilty] I'm sorry... I know what you must think. It was all my fault.",
+      "note": "深沉自责"
+    },
+    "9917": {
+      "file": "9917_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.83,
+      "subtitle": "“调查员，我还有几句话想说，拜托你了…”",
+      "spokenText": "[pleading softly] Investigator, please—just hear me out.",
+      "note": "低声恳求"
+    },
+    "9973": {
+      "file": "9973_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“探长，您说吧，我听着。”",
+      "spokenText": "[gentle] Go ahead, Inspector. I'm listening.",
+      "note": "放柔语气耐心倾听"
+    },
+    "10011": {
+      "file": "10011_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.82,
+      "subtitle": "“那时候，丹…他变成了小孩子的样子，然后他很开心地向我跑来，现在回忆起来，他大概是想像小时候一样，得到一个拥抱吧，但是我…我当时害怕极了，我逃走了…等再回去的时候，丹，我的外孙，他已经不见了。”",
+      "spokenText": "[voice breaking, heavy regret] That day, Dan... he looked like a little boy again, running toward me, smiling. He just wanted a hug. And I—I was terrified. I ran away. When I came back, my grandson was gone.",
+      "note": "痛悔颤声回忆那一幕"
+    },
+    "10110": {
+      "file": "10110_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "“探长，这完全是正常的反应。”",
+      "spokenText": "[warm, reassuring] Anyone would have reacted that way, Inspector.",
+      "note": "真诚安慰"
+    },
+    "10133": {
+      "file": "10133_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.86,
+      "subtitle": "“不，我做错了，你不知道，孩子，后来在弗兰克的家里，我发现了我女儿的尸体…还有一些奇特的道具，药剂，笔记…我这才知道那个弗兰克，是个巫师，是他绑架了他们，是他，害死了我的女儿，还把我的外孙变成了怪物！丹…我的外孙，他其实是在报仇啊…”",
+      "spokenText": "[bitter, trembling, building anger] No, son—I was wrong. Later I found my daughter's body at Frank's house... potions, ritual notes. He was a sorcerer. He killed my daughter and turned my grandson into a monster! Dan was only avenging her!",
+      "note": "悔恨痛彻转愤怒嘶哑"
+    },
+    "10252": {
+      "file": "10252_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“呃，探长…这…”",
+      "spokenText": "[stunned, soft] Inspector... I...",
+      "note": "哽咽一时语塞"
+    },
+    "10348": {
+      "file": "10348_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.81,
+      "subtitle": "“我不该跑开的…他一定是认为我害怕了，所以才不回来的…”",
+      "spokenText": "[whispering, regretful] I shouldn't have run... He must think I was afraid of him.",
+      "note": "脆弱愧疚喃喃"
+    },
+    "10390": {
+      "file": "10390_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.85,
+      "subtitle": "“丹他到底怎么样了？”",
+      "spokenText": "How is he really doing?",
+      "note": "急切盼望"
+    },
+    "10403": {
+      "file": "10403_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“嗯…丹他很好，身体健康，嗯，学习也好…这次调查其实和他没什么关系啦，那个…您说的这事儿在我们那儿也很普通，没什么的…”",
+      "spokenText": "[reassuring, gentle] Dan's doing great—healthy, sharp, good grades. This case isn't even about him. Honestly, where I'm from... things like this aren't even that rare.",
+      "note": "温和努力宽慰"
+    },
+    "10476": {
+      "file": "10476_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.82,
+      "subtitle": "“那就好…那就好…”",
+      "spokenText": "[relieved exhale] Good... that's good...",
+      "note": "如释重负颤音"
+    },
+    "10496": {
+      "file": "10496_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.84,
+      "subtitle": "“调查员，我不知道…你可不可以帮我捎个话？”",
+      "spokenText": "Investigator... could you pass a message along for me?",
+      "note": "小心翼翼请求"
+    },
+    "10520": {
+      "file": "10520_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "“您说。”",
+      "spokenText": "Of course.",
+      "note": "爽快温和"
+    },
+    "10527": {
+      "file": "10527_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.81,
+      "subtitle": "“…如果丹他不忙的话，可不可以回鹌鹑乡来看看？我…我很想见他…”",
+      "spokenText": "[soft, longing] If he isn't too busy... ask him to visit Quail Hollow sometime. I'd really like to see him.",
+      "note": "饱含思念轻声"
+    },
+    "10624": {
+      "file": "10624_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.89,
+      "subtitle": "“好，我一定转告。”",
+      "spokenText": "[sincere, firm] I promise I'll tell him.",
+      "note": "郑重承诺"
+    },
+    "10642": {
+      "file": "10642_douglas_en.mp3",
+      "speaker": "douglas",
+      "lang": "en",
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "speed": 0.82,
+      "subtitle": "“…谢谢你，实在是，太感谢你了，调查员。”",
+      "spokenText": "[grateful, voice thick] ...Thank you. Thank you so much, Investigator.",
+      "note": "感激至极哽咽"
+    },
+    "10899": {
+      "file": "10899_duraji_en.mp3",
+      "speaker": "duraji",
+      "lang": "en",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "speed": 0.89,
+      "subtitle": "“丹是个好孩子，而且，他真的很喜欢密大，他不止一次和我说过，能在密大读书是他三生有幸。所以，孩子，我已经把我知道的都告诉你了，丹他不会被开除吧？”",
+      "spokenText": "[warm, anxious] Dan's a good boy—he loves Miskatonic. He won't be expelled, will he?",
+      "note": "慈祥担忧护短"
+    },
+    "10996": {
+      "file": "10996_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "speed": 0.86,
+      "subtitle": "“不适合当恋人，很适合当搭档。”",
+      "spokenText": "[cool, velvety] Terrible boyfriend. Wonderful partner.",
+      "note": "冷艳淡然一句话"
+    },
+    "11031": {
+      "file": "11031_joe_en.mp3",
+      "speaker": "joe",
+      "lang": "en",
+      "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+      "speed": 0.94,
+      "subtitle": "“啊，他超能打的，不过只要在他变身前我还是有胜算的！呃，其实我不大想和他为敌啦…”",
+      "spokenText": "[playful chuckle] Man, he's tough—though I'd win before he shifts! Still, rather not fight him.",
+      "note": "爽朗带点怂笑（少女女声 Laura 修正）"
+    },
+    "11094": {
+      "file": "11094_hills_en.mp3",
+      "speaker": "hills",
+      "lang": "en",
+      "voiceId": "pNInz6obpgDQGcFmaJgB",
+      "speed": 0.89,
+      "subtitle": "“心慈手软，业务不精，完全不配做帮派副手。他擅长的大概只有调酒和讨顾客欢心吧，你们密大什么时候才能把他放出来，我已经替他干很多活了。”",
+      "spokenText": "[dry, gruff] Too soft, sloppy, unfit to be a lieutenant. Good for mixing drinks—nothing more. When's Miskatonic giving him back? I'm doing his job.",
+      "note": "冷硬毒舌抱怨"
+    },
+    "11217": {
+      "file": "11217_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“呃，学长，道格拉斯探长真的很想你，很期待你能回去，他一个人住也很孤独。”",
+      "spokenText": "Dan, Inspector Douglas really misses you. He's lonely out there.",
+      "note": "真诚劝慰"
+    },
+    "11257": {
+      "file": "11257_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.84,
+      "subtitle": "“嗯…”",
+      "spokenText": "Mm...",
+      "note": "低沉心不在焉"
+    },
+    "11264": {
+      "file": "11264_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“不过学长你要是回去也要注意一点，当年的事情给他留下不小的惊吓，我觉得你得循序渐进，要不先给探长写个信什么的？”",
+      "spokenText": "Take it slow, though—maybe write him a letter first?",
+      "note": "认真出主意"
+    },
+    "11323": {
+      "file": "11323_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.84,
+      "subtitle": "“好…”",
+      "spokenText": "Alright...",
+      "note": "极轻点头"
+    },
+    "11330": {
+      "file": "11330_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“我说…学长，你真的有在听么。”",
+      "spokenText": "Hey... are you even listening?",
+      "note": "无奈试探"
+    },
+    "11397": {
+      "file": "11397_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.83,
+      "subtitle": "“谢谢你，邵杨。”",
+      "spokenText": "[low, genuinely moved] Thank you, Yang.",
+      "note": "低沉真心道谢"
+    },
+    "11408": {
+      "file": "11408_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“啊，没什么啦，倒不如说，知道大家都不是坏人后，我也松了口气。”",
+      "spokenText": "Hey, don't sweat it. I'm just glad nobody here is the bad guy.",
+      "note": "爽朗松口气"
+    },
+    "11958": {
+      "file": "11958_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“当然没问题，我可是猎犬啊，能有什么危险？”",
+      "spokenText": "[confident, faint smile] Sure. I'm a hound—what's the danger?",
+      "note": "沉着自信一诺"
+    },
+    "12298": {
+      "file": "12298_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.85,
+      "subtitle": "“因为你需要成长起来，邵杨。”",
+      "spokenText": "[deep, calm] Because you need to grow up, Yang.",
+      "note": "低沉郑重期许"
+    },
+    "12322": {
+      "file": "12322_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.89,
+      "subtitle": "“你知道吗？你的朋友查理和格蕾并没有走，他们还在那边紧张地监视我呢。”",
+      "spokenText": "[faint smile] You know, Charlie and Grace never left. They're still watching me from over there.",
+      "note": "含笑揭穿"
+    },
+    "12359": {
+      "file": "12359_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“啥？明明叫他们回去了啊。”",
+      "spokenText": "[surprised] What? I told them to go back!",
+      "note": "惊讶回头"
+    },
+    "12381": {
+      "file": "12381_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.86,
+      "subtitle": "“他们是担心你的安全，邵杨。”",
+      "spokenText": "[warm, steady] They were worried about you, Yang.",
+      "note": "沉稳温柔"
+    },
+    "12407": {
+      "file": "12407_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“先不用急着否认，每个队伍里都有负责决策的人，而这个人应该稳重，周到，考虑好所有情况。他应该更多的让队友放心，而不是担心。虽然不清楚具体情况，但如果真如你所说，要同时面对校内校外的敌手，你的处境就更不轻松，所以你更该明白这个道理，邵杨。”",
+      "spokenText": "Every team needs someone steady calling the shots—someone who puts their friends at ease, not on edge. With enemies inside and outside Miskatonic, remember that, Yang.",
+      "note": "前辈肺腑之言"
+    },
+    "12531": {
+      "file": "12531_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“嗯…我明白了。”",
+      "spokenText": "[quiet, thoughtful] Yeah... I get it.",
+      "note": "受教点头"
+    },
+    "12549": {
+      "file": "12549_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“当然，我也没什么资格说你。”",
+      "spokenText": "[dry chuckle] Not that I have much room to talk.",
+      "note": "失笑自嘲"
+    },
+    "12571": {
+      "file": "12571_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“安也经常说我过于急躁，乔还经常埋怨我不靠谱，也多亏她们能包容我的脾气啊…”",
+      "spokenText": "[warm, fond] Ann says I'm reckless; Joe calls me unreliable. Lucky they put up with me.",
+      "note": "温柔怀念同伴"
+    },
+    "12611": {
+      "file": "12611_dan_en.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“总之，共勉吧，学弟。”",
+      "spokenText": "[warm, encouraging] Hang in there, kid.",
+      "note": "爽朗道别勉励"
+    },
+    "12626": {
+      "file": "12626_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“我会的，学长。”",
+      "spokenText": "[firm, warm] I will, Dan.",
+      "note": "坚定回应"
+    },
+    "12673": {
+      "file": "12673_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“查理？格蕾？你们怎么没走啊！”",
+      "spokenText": "[surprised, smiling] Charlie? Grace? Why are you still here?!",
+      "note": "惊喜又好笑喊"
+    },
+    "12703": {
+      "file": "12703_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“丹学长他，他没把你怎么样吧？距离有点远，我们一直很担心…”",
+      "spokenText": "[worried, relieved] Did Dan hurt you? We were too far away—we got worried...",
+      "note": "松口气仍担忧"
+    },
+    "12749": {
+      "file": "12749_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“我倒想知道你们都说什么了。”",
+      "spokenText": "I'd rather know what you talked about.",
+      "note": "冷淡平直（伊斯）"
+    },
+    "12789": {
+      "file": "12789_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“回去慢慢和你们说啦，喔，下雪了。”",
+      "spokenText": "[bright, soft wonder] I'll tell you on the way back. Oh—it's snowing.",
+      "note": "轻快抬头看雪"
+    },
+    "12907": {
+      "file": "12907_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“如果你要说什么让我们来打雪仗吧之类的话，那我可真的生气了。”",
+      "spokenText": "If you suggest a snowball fight, I'll actually be annoyed.",
+      "note": "冷冷一本正经（微无奈）"
+    },
+    "12948": {
+      "file": "12948_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“我们还是快点回去吧，等会儿车可能不大好开。”",
+      "spokenText": "Let's head back before the roads get slick.",
+      "note": "操心催促"
+    },
+    "13043": {
+      "file": "13043_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“衣服穿的不够想拿我们当暖炉吗？”",
+      "spokenText": "Too cold to stand on your own? We are not space heaters.",
+      "note": "淡漠吐槽"
+    },
+    "13069": {
+      "file": "13069_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“邵杨，你冷的话可以穿我的外套，我比较抗冻。”",
+      "spokenText": "[warm, earnest] Take my coat if you're cold, Yang. I run warm.",
+      "note": "憨厚体贴"
+    },
+    "13101": {
+      "file": "13101_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“嗨呀，不是啦…我就是突然有感而发。”",
+      "spokenText": "[laughing softly] No, no—I just got sentimental for a second.",
+      "note": "笑着摆手"
+    },
+    "13130": {
+      "file": "13130_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“你们说的没错，我们快点回去吧，还有很多事情等着我们去做，首先，我们可以…”",
+      "spokenText": "You're right—let's get back. We've got so much to do! First we can—",
+      "note": "振奋干劲满满"
+    },
+    "13170": {
+      "file": "13170_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你知不知道要期末考了，虽然只是书面考试。”",
+      "spokenText": "Finals are coming up. Even if they are only written exams.",
+      "note": "冷淡浇冷水"
+    },
+    "13195": {
+      "file": "13195_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“我都复习好了，想来伊斯人不至于担心吧。”",
+      "spokenText": "[grinning] I already studied! Surely a Yithian isn't worried?",
+      "note": "得意摊手"
+    },
+    "13219": {
+      "file": "13219_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“格蕾，我觉得实践也很重要。”",
+      "spokenText": "Grace, fieldwork matters too.",
+      "note": "一本正经帮腔"
+    },
+    "13237": {
+      "file": "13237_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“漂亮！查理，这就是调查员该有的态度啊！”",
+      "spokenText": "[bright, enthusiastic] Nice! Now that's the investigator spirit, Charlie!",
+      "note": "兴奋击掌"
+    },
+    "13261": {
+      "file": "13261_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "“你们两个…”",
+      "spokenText": "[faint, dry sigh] You two...",
+      "note": "罕见一丝轻淡无奈"
+    },
+    "13271": {
+      "file": "13271_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.95,
+      "subtitle": "“邵杨，我还没说完呐，但考试可是决定我们会不会留级的，我还没复习好，而且你什么时候复习的…”",
+      "spokenText": "[panicking slightly] Yang, I wasn't done! Finals decide if we get held back—when did you even study?!",
+      "note": "突然反应过来慌张"
+    },
+    "13320": {
+      "file": "13320_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“所以说这只是个计划啦…”",
+      "spokenText": "[sheepish grin] Well... it's just a plan so far...",
+      "note": "狡黠笑着收尾"
     }
   }
 }

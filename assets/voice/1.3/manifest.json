@@ -1,0 +1,49 @@
+{
+  "chapterId": "1.3",
+  "title": "1.3（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "338": {
+      "file": "assets/voice/shared/dyer_mr_shao.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.89,
+      "subtitle": "“邵杨。”",
+      "spokenText": "Mr. Shao.",
+      "reusedFrom": "shared/dyer_mr_shao"
+    },
+    "1717": {
+      "file": "assets/voice/shared/shao_en_what.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“什么？！”",
+      "spokenText": "What?",
+      "reusedFrom": "shared/shao_en_what"
+    },
+    "3750": {
+      "file": "assets/voice/shared/shao_en_what_mean.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“什么意思…”",
+      "spokenText": "What do you mean...?",
+      "reusedFrom": "shared/shao_en_what_mean"
+    },
+    "5098": {
+      "file": "assets/voice/shared/shao_en_no_i_just.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“不，我只是…”",
+      "spokenText": "No, I just...",
+      "reusedFrom": "shared/shao_en_no_i_just"
+    }
+  }
+}

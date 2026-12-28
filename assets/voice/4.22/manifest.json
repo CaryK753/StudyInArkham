@@ -5,6 +5,16 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "676": {
+      "file": "assets/voice/shared/grace_but.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“可是…”",
+      "spokenText": "But...",
+      "reusedFrom": "shared/grace_but"
+    },
     "994": {
       "file": "assets/voice/shared/shao_en_right.mp3",
       "speaker": "shao_yang",
@@ -25,6 +35,26 @@
       "spokenText": "Mmm...",
       "reusedFrom": "shared/shao_en_mmm"
     },
+    "1611": {
+      "file": "assets/voice/shared/grace_but.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“可是…”",
+      "spokenText": "But...",
+      "reusedFrom": "shared/grace_but"
+    },
+    "4102": {
+      "file": "assets/voice/shared/dan_answer_intruder.mp3",
+      "speaker": "dan",
+      "lang": "en",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "speed": 0.88,
+      "subtitle": "“回答我的问题，入侵者。”",
+      "spokenText": "Answer my question, intruder.",
+      "reusedFrom": "shared/dan_answer_intruder"
+    },
     "5936": {
       "file": "assets/voice/1.13/1027_shao_yang_en.mp3",
       "speaker": "shao_yang",
@@ -44,6 +74,26 @@
       "subtitle": "“恶物不可侵。”",
       "spokenText": "Evil, begone!",
       "reusedFrom": "shared/shao_en_evil_begone"
+    },
+    "8880": {
+      "file": "assets/voice/shared/shao_en_who_knows.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“谁知道呢？”",
+      "spokenText": "Who knows?",
+      "reusedFrom": "shared/shao_en_who_knows"
+    },
+    "9275": {
+      "file": "assets/voice/shared/shao_en_sorry.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“抱歉。”",
+      "spokenText": "Sorry.",
+      "reusedFrom": "shared/shao_en_sorry"
     }
   }
 }

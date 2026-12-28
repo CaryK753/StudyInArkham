@@ -14,6 +14,36 @@
       "subtitle": "“呃…”",
       "spokenText": "Uh...",
       "reusedFrom": "shared/shao_en_uh"
+    },
+    "4428": {
+      "file": "assets/voice/shared/shao_en_uh_well.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“呃，这个…”",
+      "spokenText": "Uh, well...",
+      "reusedFrom": "shared/shao_en_uh_well"
+    },
+    "4641": {
+      "file": "assets/voice/shared/shao_en_uh_well.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“呃，这个…”",
+      "spokenText": "Uh, well...",
+      "reusedFrom": "shared/shao_en_uh_well"
+    },
+    "5169": {
+      "file": "assets/voice/shared/shao_en_no_i_just.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "subtitle": "“不，我只是…”",
+      "spokenText": "No, I just...",
+      "reusedFrom": "shared/shao_en_no_i_just"
     }
   }
 }

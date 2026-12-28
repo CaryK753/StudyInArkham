@@ -317,6 +317,8 @@ const recordedCues = {
   mind_surge: { src: 'assets/sfx/mind_surge.mp3', volume: 0.26 },
   table_slam: { src: 'assets/sfx/table_slam.mp3', volume: 0.28 },
   hall_dread_drone: { src: 'assets/sfx/hall_dread_drone.mp3', volume: 0.24 },
+  class_murmur: { src: 'assets/sfx/class_murmur.mp3', volume: 0.16 },
+  crowd_chatter: { src: 'assets/sfx/crowd_chatter.mp3', volume: 0.18 },
 };
 
 class AudioManager {

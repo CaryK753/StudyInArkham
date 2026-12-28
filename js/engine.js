@@ -196,6 +196,7 @@ class VNEngine {
     this.visuals = new window.StoryVisuals();
     this.transition = new window.SceneTransition(document.getElementById('scene-transition'));
     this.audio = new window.AudioManager();
+    this.bookMotion = new window.BookMotion(this.audio);
     this.BOOKSHELF_BGM = 'reading_room';
     this.MAP_BGM = 'field_notes';
     this.VOL5_LATE_MAP_BGM = 'colorless_aura';
@@ -349,12 +350,11 @@ class VNEngine {
     };
     const openMap = (volumeId = null, chapterId = null, showDrawer = false, fromRoute = false) => {
       this.audio.unlock();
-      // 从书架翻开大章节进入沙盘地图时播放翻书音效（优先走 WebAudio，确保首击即可闻声）
-      if (!fromRoute) this.audio.playSFX('page', { preferWebAudio: true });
       const targetVol = volumeId
         ? window.NOVEL_VOLUMES?.find((v) => v.id === volumeId)
         : window.getVolumeByChapterId?.(chapterId || this.script[firstPage]?.chapterId);
       const targetChapter = chapterId || targetVol?.firstChapterId || this.script[firstPage]?.chapterId || '1.1';
+      if (this.bookMotion.openFromShelf(this, targetVol, fromRoute, () => openMap(volumeId, chapterId, showDrawer, fromRoute))) return;
       const atlas = this.ensureAtlas();
       if (atlas) {
         this.resetStageState();
@@ -436,10 +436,10 @@ class VNEngine {
     // 后续卷封面点击提示
     const shelfToast = document.getElementById('shelf-toast');
     let toastTimer = null;
-    document.querySelectorAll('.book-card.coming-soon').forEach((card) => {
+    document.querySelectorAll('.book-card[data-upcoming]').forEach((card) => {
       card.addEventListener('click', () => {
         if (!shelfToast) return;
-        shelfToast.textContent = `${card.dataset.upcoming} · 筹备中，敬请期待`;
+        shelfToast.textContent = `${card.dataset.upcoming} · 章节整理中`;
         shelfToast.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { shelfToast.hidden = true; }, 2200);
@@ -784,6 +784,7 @@ class VNEngine {
   }
 
   returnToBookshelf(fromRoute = false) {
+    if (this.bookMotion.closeFromMap(this, fromRoute)) return;
     if (!fromRoute) window.VNRouter?.sync('bookshelf');
     this.closeAllModals(true);
     this.resetStageState();

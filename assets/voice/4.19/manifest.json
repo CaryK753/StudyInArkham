@@ -5,6 +5,26 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "585": {
+      "file": "assets/voice/shared/shao_en_maybe.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“也许吧…”",
+      "spokenText": "Maybe.",
+      "reusedFrom": "shared/shao_en_maybe"
+    },
+    "2089": {
+      "file": "assets/voice/shared/shao_en_so.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“所以？”",
+      "spokenText": "So...",
+      "reusedFrom": "shared/shao_en_so"
+    },
     "2666": {
       "file": "assets/voice/shared/grace_mm.mp3",
       "speaker": "grace",
@@ -14,6 +34,16 @@
       "subtitle": "“嗯…”",
       "spokenText": "Mm.",
       "reusedFrom": "shared/grace_mm"
+    },
+    "4513": {
+      "file": "assets/voice/shared/shao_en_who_knows.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“谁知道呢？”",
+      "spokenText": "Who knows?",
+      "reusedFrom": "shared/shao_en_who_knows"
     }
   }
 }

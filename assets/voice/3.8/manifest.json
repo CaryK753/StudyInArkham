@@ -44,6 +44,16 @@
       "subtitle": "“邵…先…生…”",
       "spokenText": "Mr. Shao?",
       "reusedFrom": "shared/jean_mr_shao_q"
+    },
+    "7182": {
+      "file": "assets/voice/shared/shao_zh_ok.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“好。”\n\n————",
+      "spokenText": "好。",
+      "reusedFrom": "shared/shao_zh_ok"
     }
   }
 }

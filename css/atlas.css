@@ -210,25 +210,6 @@
   gap: 8px;
 }
 
-.drawer-fanfic-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  font: 600 10px/1.2 var(--font-serif);
-  letter-spacing: 0.08em;
-  color: #cfe6fa;
-  background: rgba(68, 124, 178, 0.28);
-  border: 1px solid rgba(127, 182, 230, 0.58);
-  border-radius: 2px;
-}
-
-.drawer-fanfic-badge[hidden] { display: none; }
-
-#atlas-drawer.is-fanfic .drawer-id { color: #8ec1ec; }
-#atlas-drawer.is-fanfic .drawer-rule {
-  background: linear-gradient(90deg, rgba(108, 166, 216, 0.78), rgba(108, 166, 216, 0.16));
-}
-
 .drawer-date {
   font: 500 11px/1 "Didot", Georgia, serif;
   letter-spacing: 0.12em;
@@ -283,6 +264,48 @@
 
 .atlas-stop-btn:hover { background: rgba(212, 176, 114, 0.2); }
 .atlas-stop-btn.active { background: #d4b072; color: #191611; border-color: #f0d7a2; font-weight: 700; }
+
+.drawer-voice-progress {
+  margin: 4px 0 14px;
+  padding: 9px 11px 10px;
+  border: 1px solid rgba(212, 176, 114, 0.24);
+  background: rgba(236, 225, 203, 0.04);
+}
+
+.drawer-voice-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font: 500 11px/1 var(--font-serif);
+  letter-spacing: 0.06em;
+}
+
+.drawer-voice-label {
+  color: #b8aa8f;
+}
+
+.drawer-voice-count {
+  color: #e8d3a8;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer-voice-track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.drawer-voice-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #b88e4a, #ecd08e);
+  transition: width 0.28s ease;
+}
 
 .drawer-start {
   width: 100%;

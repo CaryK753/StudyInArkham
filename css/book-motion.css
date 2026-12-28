@@ -1,0 +1,400 @@
+/* 实体书翻页与沙盘画卷展开/收回过场（每页含花体英文诗）。作者：wwj */
+#book-motion {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  perspective: 1800px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#book-motion[hidden] {
+  display: none;
+}
+
+.book-motion-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(64, 48, 30, 0.94), rgba(16, 15, 13, 0.98) 68%, #070908 100%);
+  will-change: opacity;
+}
+
+.book-motion-stage {
+  position: relative;
+  z-index: 1;
+  width: min(82vw, 780px);
+  aspect-ratio: 4 / 3;
+  perspective: 1900px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.book-object {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.68));
+  will-change: transform;
+}
+
+/* 左右外侧纸叠厚度 */
+.book-edge-left,
+.book-edge-right {
+  position: absolute;
+  top: 2px;
+  bottom: -2px;
+  width: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.book-edge-left {
+  left: -7px;
+  background: repeating-linear-gradient(90deg, #9a8058 0 1px, #e7d6af 1px 2px, #b79c6d 2px 3px);
+  box-shadow: -3px 6px 14px rgba(0, 0, 0, 0.55);
+  border-radius: 4px 0 0 4px;
+}
+
+.book-edge-right {
+  right: -7px;
+  background: repeating-linear-gradient(90deg, #b79c6d 0 1px, #e7d6af 1px 2px, #8c724b 2px 3px);
+  box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.55);
+  border-radius: 0 4px 4px 0;
+}
+
+.book-paper,
+.book-cover,
+.book-leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border-radius: 3px 8px 8px 3px;
+  transform-style: preserve-3d;
+}
+
+.book-paper {
+  background:
+    radial-gradient(ellipse at center, rgba(255, 249, 232, 0.45), transparent 72%),
+    linear-gradient(90deg, #967b54 0%, #dfc999 7%, #f4e6c3 46%, #ecd8ad 88%, #cbb182 100%);
+  border: 1px solid #bf9e68;
+  box-shadow: inset 0 0 28px rgba(102, 74, 40, 0.18), 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+.book-paper-left {
+  left: 0;
+  border-radius: 8px 3px 3px 8px;
+  transform: rotateY(1.2deg);
+  background:
+    radial-gradient(ellipse at center, rgba(255, 249, 232, 0.45), transparent 72%),
+    linear-gradient(270deg, #967b54 0%, #dfc999 7%, #f4e6c3 46%, #ecd8ad 88%, #cbb182 100%);
+}
+
+.book-paper-right {
+  left: 50%;
+  transform: translateZ(-2px);
+}
+
+.book-cover,
+.book-leaf {
+  left: 50%;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.book-cover {
+  z-index: 6;
+  transform: rotateY(0deg);
+  background: #23261f;
+}
+
+.book-cover-front,
+.book-cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: inherit;
+}
+
+.book-cover-front {
+  background: var(--book-cover) center / 100% 100% no-repeat;
+  border: 2px solid #b89558;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 186, 0.25),
+    inset 14px 0 24px rgba(0, 0, 0, 0.34),
+    4px 2px 0 #e4d4ad,
+    7px 3px 0 #8f774d,
+    10px 4px 0 #261e16;
+}
+
+.book-cover-back {
+  transform: rotateY(180deg);
+  border-radius: 8px 3px 3px 8px;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 247, 224, 0.42), transparent 72%),
+    linear-gradient(270deg, #8e744c 0%, #d8c29a 9%, #eedec0 55%, #d6bf92 100%);
+  border: 1px solid #ae8e58;
+}
+
+.book-leaf {
+  background:
+    radial-gradient(ellipse at center, rgba(255, 248, 228, 0.35), transparent 74%),
+    linear-gradient(90deg, #9d835b 0%, #f2e4c2 9%, #ecdab0 72%, #d4bb8a 100%);
+  border: 1px solid #c4a977;
+  box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.book-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(64, 46, 26, 0.16), transparent 16%, transparent 86%, rgba(64, 46, 26, 0.1));
+  pointer-events: none;
+}
+
+.leaf-one { z-index: 5; }
+.leaf-two { z-index: 4; }
+.leaf-three { z-index: 3; }
+
+/* 书脊装订线与摊开后的中缝柔影 */
+.book-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: linear-gradient(180deg, #5e472d, #9b7d53 18%, #6c5234 50%, #9b7d53 82%, #5e472d);
+  transform: translateZ(3px);
+  pointer-events: none;
+  z-index: 7;
+}
+
+.book-spine-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44%;
+  right: 44%;
+  background: linear-gradient(90deg, transparent 0%, rgba(44, 30, 14, 0.22) 38%, rgba(28, 18, 8, 0.42) 50%, rgba(44, 30, 14, 0.22) 62%, transparent 100%);
+  pointer-events: none;
+  z-index: 6;
+  transform: translateZ(2px);
+  opacity: 0;
+}
+
+/* 书页装饰边框与花体英文诗（每页正反面均有文字，无空白页） */
+.book-paper::after,
+.book-cover-back::after,
+.book-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 6.5% 8%;
+  border: 1px solid rgba(138, 102, 56, 0.42);
+  outline: 1px solid rgba(138, 102, 56, 0.18);
+  outline-offset: 4px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.book-leaf::after {
+  transform: translateZ(0.2px);
+}
+
+.book-verse {
+  position: absolute;
+  inset: 10% 10.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #4f3820;
+  font-family: "Snell Roundhand", "Apple Chancery", "Zapfino", "URW Chancery L", "Segoe Script", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(11px, 1.45vw, 20px);
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.55);
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 0 4%;
+  box-sizing: border-box;
+}
+
+.book-verse-front {
+  transform: translateZ(0.4px);
+}
+
+.book-verse-back {
+  transform: rotateY(180deg) translateZ(0.4px);
+}
+
+.book-verse-ornament {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-size: 0.95em;
+  color: #8f6737;
+  margin-bottom: 0.45em;
+  opacity: 0.85;
+}
+
+.book-verse-title {
+  font-size: 1.38em;
+  font-weight: 500;
+  color: #3f2b17;
+  margin-bottom: 0.85em;
+  letter-spacing: 0.03em;
+}
+
+.book-verse-lines p {
+  margin: 0.28em 0;
+  white-space: nowrap;
+}
+
+.book-verse-rule {
+  width: 44%;
+  height: 1px;
+  margin-top: 1.25em;
+  background: linear-gradient(90deg, transparent, rgba(132, 95, 48, 0.62), transparent);
+}
+
+/* 落在双页内框里的沙盘画卷（开合过渡衔接层） */
+.book-spread-portal {
+  position: absolute;
+  inset: 5.5% 4.5%;
+  z-index: 8;
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(4px);
+  box-shadow:
+    0 0 0 1px rgba(186, 148, 86, 0.68),
+    0 0 28px rgba(214, 178, 112, 0.35),
+    inset 0 0 42px rgba(26, 20, 12, 0.42);
+}
+
+.book-spread-portal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-spread-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(44, 32, 18, 0.45) 100%),
+    linear-gradient(90deg, transparent 48.5%, rgba(28, 18, 8, 0.28) 50%, transparent 51.5%);
+  pointer-events: none;
+}
+
+/* 全屏 GPU 缩放画卷层（由 transform + clip-path 丝滑展开/收回） */
+.book-map-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, clip-path, opacity, filter;
+}
+
+.book-map-portal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-portal-glow {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(232, 198, 128, 0.46), inset 0 0 0 4px rgba(198, 160, 92, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+#book-motion[data-mode="open"] .book-paper-left,
+#book-motion[data-mode="open"] .book-edge-left {
+  opacity: 0;
+}
+
+#book-motion[data-mode="open"] .book-object {
+  transform: translateX(-25%);
+}
+
+#book-motion[data-mode="close"] .book-cover,
+#book-motion[data-mode="close"] .book-leaf {
+  transform: rotateY(-179deg);
+}
+
+#book-motion[data-mode="close"] .book-spine-shadow {
+  opacity: 1;
+}
+
+.book-motion-skip {
+  position: absolute;
+  z-index: 10;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  right: 26px;
+  background: rgba(18, 22, 20, 0.78);
+  color: #edd8ad;
+  border: 1px solid rgba(198, 166, 104, 0.72);
+  padding: 7px 18px;
+  font: 13px var(--font-serif);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.book-motion-skip:hover {
+  background: rgba(143, 61, 49, 0.9);
+  border-color: #f4d89e;
+}
+
+@media (max-width: 760px) {
+  .book-motion-stage {
+    width: min(92vw, 520px);
+  }
+  .book-verse {
+    inset: 9% 7%;
+    font-size: clamp(8.5px, 2.35vw, 15px);
+    line-height: 1.5;
+  }
+  .book-verse-title {
+    font-size: 1.25em;
+    margin-bottom: 0.55em;
+  }
+  .book-verse-ornament {
+    margin-bottom: 0.25em;
+  }
+  .book-verse-rule {
+    margin-top: 0.75em;
+  }
+  .book-motion-skip {
+    right: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-object { transform: translateX(-25%) !important; }
+  .book-cover { transform: rotateY(0deg) !important; }
+  .book-leaf, .book-map-portal, .book-spread-portal { display: none !important; }
+  .book-paper-left, .book-edge-left { opacity: 0 !important; }
+}

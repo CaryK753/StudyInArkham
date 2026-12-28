@@ -14,6 +14,16 @@
       "subtitle": "“好，”",
       "spokenText": "Sure.",
       "reusedFrom": "shared/charlie_sure"
+    },
+    "3219": {
+      "file": "assets/voice/shared/grace_yes.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“是的。”",
+      "spokenText": "Yes.",
+      "reusedFrom": "shared/grace_yes"
     }
   }
 }
