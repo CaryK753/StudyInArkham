@@ -198,7 +198,12 @@ class VNEngine {
     this.audio = new window.AudioManager();
     this.BOOKSHELF_BGM = 'reading_room';
     this.MAP_BGM = 'field_notes';
-    this.getMapBgm = (volumeId) => {
+    this.VOL5_LATE_MAP_BGM = 'colorless_aura';
+    const VOL5_LATE_IDS = new Set(['5.7', '5.8', '5.9', '5.interlude86', '5.10', '5.11', '5.12', '5.break']);
+    this.getMapBgm = (volumeId, chapterId = null) => {
+      if (volumeId === 'vol5' && chapterId && VOL5_LATE_IDS.has(chapterId)) {
+        return this.VOL5_LATE_MAP_BGM;
+      }
       const vol = window.NOVEL_VOLUMES?.find((v) => v.id === volumeId);
       return vol?.mapBgm || this.MAP_BGM;
     };
@@ -238,6 +243,11 @@ class VNEngine {
       onClose: () => {
         // 地图右上角“返回书架”或按 Esc 关闭地图时，统一回到书架并切换回书架 BGM
         this.returnToBookshelf();
+      },
+      onChapterChange: (chapterId, volumeId) => {
+        if (this.atlas?.isOpen) {
+          this.audio.playBGM(this.getMapBgm(volumeId, chapterId));
+        }
       },
     }) : null;
 
@@ -328,6 +338,11 @@ class VNEngine {
           onClose: () => {
             this.returnToBookshelf();
           },
+          onChapterChange: (chapterId, volumeId) => {
+            if (this.atlas?.isOpen) {
+              this.audio.playBGM(this.getMapBgm(volumeId, chapterId));
+            }
+          },
         });
       }
       return this.atlas;
@@ -344,7 +359,7 @@ class VNEngine {
       if (atlas) {
         this.resetStageState();
         this.$title.classList.add('hidden');
-        this.audio.playBGM(this.getMapBgm(targetVol?.id || 'vol1'));
+        this.audio.playBGM(this.getMapBgm(targetVol?.id || 'vol1', targetChapter));
         atlas.open(targetChapter, targetVol?.id || 'vol1', showDrawer);
         if (!fromRoute) window.VNRouter?.sync(`atlas/${targetVol?.id || 'vol1'}/${targetChapter}`);
       } else {
@@ -395,6 +410,26 @@ class VNEngine {
       window.addEventListener('resize', updateShelfArrows);
       prevBtn?.addEventListener('click', () => { shelf.scrollBy({ left: -Math.max(320, shelf.clientWidth * 0.65), behavior: 'smooth' }); });
       nextBtn?.addEventListener('click', () => { shelf.scrollBy({ left: Math.max(320, shelf.clientWidth * 0.65), behavior: 'smooth' }); });
+      const shelfLayoutSwitch = document.getElementById('shelf-layout-switch');
+      if (shelfLayoutSwitch) {
+        const applyShelfLayout = (mode) => {
+          const valid = ['grid3', 'grid2', 'list', 'scroll'].includes(mode) ? mode : 'grid3';
+          shelf.dataset.layout = valid;
+          shelfLayoutSwitch.querySelectorAll('[data-layout]').forEach((btn) => {
+            const active = btn.dataset.layout === valid;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+          try { localStorage.setItem('vividnovel_shelf_layout_v1', valid); } catch { /* ignore */ }
+        };
+        let initLayout = 'grid3';
+        try { initLayout = localStorage.getItem('vividnovel_shelf_layout_v1') || 'grid3'; } catch { /* ignore */ }
+        applyShelfLayout(initLayout);
+        shelfLayoutSwitch.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-layout]');
+          if (btn) applyShelfLayout(btn.dataset.layout);
+        });
+      }
       requestAnimationFrame(updateShelfArrows);
     }
 
@@ -639,8 +674,9 @@ class VNEngine {
       this.audio.stopSFX();
       clearTimeout(this.autoTimer);
       const curVolId = this.currentNode?.volumeId || window.getVolumeByChapterId?.(this.currentNode?.chapterId)?.id || 'vol1';
-      this.audio.playBGM(this.getMapBgm(curVolId));
-      this.atlas.open(this.currentNode?.chapterId || '1.1', curVolId);
+      const curChId = this.currentNode?.chapterId || '1.1';
+      this.audio.playBGM(this.getMapBgm(curVolId, curChId));
+      this.atlas.open(curChId, curVolId);
     });
 
     document.getElementById('btn-inspector').addEventListener('click', () => this.openModal('modal-inspector'));
@@ -739,7 +775,7 @@ class VNEngine {
     const atlas = this.ensureAtlas?.() || this.atlas;
     if (atlas) {
       this.$title.classList.add('hidden');
-      this.audio.playBGM(this.getMapBgm(volumeId));
+      this.audio.playBGM(this.getMapBgm(volumeId, chapterId));
       atlas.open(chapterId, volumeId);
       window.VNRouter?.sync(`atlas/${volumeId}/${chapterId}`);
     } else {
@@ -968,7 +1004,7 @@ class VNEngine {
     this.resetStageState(true);
     const atlas = this.ensureAtlas?.() || this.atlas;
     if (atlas) {
-      this.audio.playBGM(this.getMapBgm(volId));
+      this.audio.playBGM(this.getMapBgm(volId, targetCh));
       atlas.open(targetCh, volId, openDrawer);
       window.VNRouter?.sync(`atlas/${volId}/${targetCh}`);
       requestAnimationFrame(() => {

@@ -155,7 +155,10 @@ export default async function middleware(request) {
 
   let html = await res.text();
   html = html.replace(/<head>/i, '<head>\n  <meta name="vn-hosting" content="vercel" />');
-  const meta = resolveMeta(reqUrl.pathname, reqUrl.origin);
+  const fwdHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const fwdProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const publicOrigin = (fwdHost && fwdProto) ? `${fwdProto}://${fwdHost}` : reqUrl.origin;
+  const meta = resolveMeta(reqUrl.pathname, publicOrigin);
   const t = escAttr(meta.title);
   const d = escAttr(meta.description);
   const img = escAttr(meta.image);

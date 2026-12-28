@@ -23,6 +23,7 @@ function shortChapterLabel(ch) {
 class VolumeAtlas {
   constructor(options = {}) {
     this.onEnterChapter = options.onEnterChapter || (() => {});
+    this.onChapterChange = options.onChapterChange || (() => {});
     this.onClose = options.onClose || (() => {});
 
     this.$screen = document.getElementById('atlas-screen');
@@ -1057,6 +1058,7 @@ class VolumeAtlas {
 
     if (showDrawer) this.openDrawer();
     this.selectStop(stopIdx, instant);
+    this.onChapterChange(chapter.id, this.volumeId);
   }
 
   selectStop(stopIdx, instant = false) {

@@ -69,7 +69,8 @@
       const SITE_NAME = '我在阿卡姆读大学';
       const DEFAULT_TITLE = '我在阿卡姆读大学 · 互动视觉小说';
       const DEFAULT_DESC = '踏入被迷雾、古籍与星海低语笼罩的阿卡姆。基于原著改编的非商用互动视觉小说演绎，含第一至第六卷共 110 篇演出、3D 章节沙盘、480+ 美术资产、动态配音与古典声景。';
-      const origin = window.location.origin || 'https://studyinarkham.vercel.app';
+      const rawOrigin = window.location.origin;
+      const origin = rawOrigin && rawOrigin !== 'null' ? rawOrigin : '';
       const { view, parts } = this.parse(raw);
       const norm = this.normalizePath(raw ?? window.VNDeployment.currentPath());
       const displayPath = norm === '/bookshelf' ? '/' : norm;

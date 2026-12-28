@@ -146,15 +146,150 @@
 #entries {display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:7px}
 #entries button {background:none;border:1px solid #938264;color:inherit;padding:12px;cursor:pointer}
 #entries button:is(:hover,[aria-pressed=true]) {background:#283e35;color:white}
+.shelf-layout-switch {
+  display: none;
+}
 @media(max-width:760px){
   #title-screen {justify-content:safe center}
   .title-main span {display:inline}
-  #title-screen .title-sheet {display:flex;flex-direction:column;align-items:flex-start;padding:18px}
+  #title-screen .title-sheet {display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px 12px;gap:8px}
   #title-screen .title-actions {width:100%}
-  #title-screen .title-actions button {padding:8px 12px}
-  .book-card img {height:min(40dvh,56vw)}
-  .shelf {padding-inline:6vw;scroll-snap-type:x proximity}
-  .book-card {scroll-snap-align:center}
+  #title-screen .title-actions button {padding:7px 11px;font-size:13px}
+  .shelf-layout-switch {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:3px;
+    background:rgba(16, 26, 25, 0.78);
+    border:1px solid rgba(183, 151, 92, 0.45);
+    border-radius:4px;
+    align-self:flex-start;
+  }
+  .shelf-layout-btn {
+    border:0;
+    background:transparent;
+    color:rgba(239, 220, 184, 0.78);
+    font:500 12px var(--font-serif);
+    padding:5px 10px;
+    border-radius:3px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .shelf-layout-btn.active {
+    background:#934631;
+    color:#fff5e2;
+  }
+  .shelf-wrap {
+    border-block-width:6px;
+  }
+  /* 默认三列紧凑书架：单屏完整展示全部六卷 */
+  .shelf[data-layout="grid3"],
+  .shelf:not([data-layout]) {
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:12px 10px;
+    padding:14px 12px 12px;
+    overflow:visible;
+    align-items:start;
+  }
+  .shelf[data-layout="grid3"] .book-card,
+  .shelf:not([data-layout]) .book-card {
+    width:100%;
+    font-size:11px;
+    text-align:center;
+  }
+  .shelf[data-layout="grid3"] .book-card img,
+  .shelf:not([data-layout]) .book-card img {
+    width:100%;
+    height:auto;
+    aspect-ratio:2 / 3;
+    object-fit:cover;
+  }
+  .shelf[data-layout="grid3"] .book-card strong,
+  .shelf:not([data-layout]) .book-card strong {
+    padding:7px 2px 2px;
+    font-size:11px;
+    line-height:1.25;
+    letter-spacing:.02em;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  /* 双列画册布局 */
+  .shelf[data-layout="grid2"] {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:14px 12px;
+    padding:14px 14px 12px;
+    overflow:visible;
+    align-items:start;
+  }
+  .shelf[data-layout="grid2"] .book-card {
+    width:100%;
+    font-size:12px;
+    text-align:center;
+  }
+  .shelf[data-layout="grid2"] .book-card img {
+    width:100%;
+    height:auto;
+    aspect-ratio:2 / 3;
+    object-fit:cover;
+  }
+  .shelf[data-layout="grid2"] .book-card strong {
+    padding:8px 2px 2px;
+    font-size:12px;
+    line-height:1.3;
+  }
+  /* 列表书脊布局 */
+  .shelf[data-layout="list"] {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:12px 14px;
+    overflow:visible;
+  }
+  .shelf[data-layout="list"] .book-card {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:7px 10px;
+    text-align:left;
+    background:rgba(18, 28, 26, 0.72);
+    border:1px solid rgba(183, 151, 92, 0.34);
+    border-radius:4px;
+  }
+  .shelf[data-layout="list"] .book-card img {
+    width:40px;
+    height:60px;
+    object-fit:cover;
+    margin:0;
+    flex:none;
+    box-shadow:2px 1px #e8d8ae, 4px 2px #241c14;
+  }
+  .shelf[data-layout="list"] .book-card strong {
+    padding:0;
+    font-size:14px;
+    letter-spacing:.04em;
+  }
+  /* 隐藏网格/列表模式下的左右滚动箭头 */
+  .shelf-wrap:has(.shelf[data-layout="grid3"]) .shelf-nav,
+  .shelf-wrap:has(.shelf[data-layout="grid2"]) .shelf-nav,
+  .shelf-wrap:has(.shelf[data-layout="list"]) .shelf-nav {
+    display:none;
+  }
+  /* 经典横向滑动模式 */
+  .shelf[data-layout="scroll"] {
+    display:flex;
+    align-items:flex-end;
+    padding:18px 6vw 0;
+    overflow-x:auto;
+    scroll-snap-type:x proximity;
+  }
+  .shelf[data-layout="scroll"] .book-card img {height:min(40dvh,56vw)}
+  .shelf[data-layout="scroll"] .book-card {scroll-snap-align:center}
   #sections {min-width:76vw;max-height:46dvh}
 }
 #dialogue-box,#dialogue-text {min-height:0}

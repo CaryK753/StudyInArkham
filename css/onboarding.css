@@ -1,0 +1,141 @@
+/* ===== 新手引导（Spotlight Coach Marks，业内常规遮罩聚光灯方案） ===== */
+#vn-onboarding[hidden] { display: none; }
+
+#vn-onboarding {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+#vn-guide-blocker {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+
+#vn-guide-spotlight {
+  position: fixed;
+  border-radius: 8px;
+  border: 2px solid #e5c687;
+  box-shadow:
+    0 0 0 9999px rgba(6, 10, 14, 0.72),
+    0 0 28px rgba(229, 198, 135, 0.38),
+    inset 0 0 12px rgba(229, 198, 135, 0.14);
+  pointer-events: none;
+  transition:
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 201;
+}
+
+#vn-guide-card {
+  position: fixed;
+  z-index: 202;
+  width: min(320px, calc(100vw - 24px));
+  padding: 16px 18px 14px;
+  background: linear-gradient(180deg, #1d2427 0%, #141a1d 100%);
+  border: 1px solid rgba(218, 184, 120, 0.58);
+  border-radius: 6px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+  color: #f4ebd9;
+  font-family: var(--font-serif);
+  pointer-events: auto;
+  transition:
+    top 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.vn-guide-step {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #e5c687;
+  font-weight: 600;
+}
+
+.vn-guide-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.vn-guide-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(229, 198, 135, 0.25);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.vn-guide-dot.active {
+  width: 16px;
+  background: #e5c687;
+}
+
+.vn-guide-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fbf3e2;
+  letter-spacing: 0.04em;
+}
+
+.vn-guide-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(238, 226, 200, 0.86);
+}
+
+.vn-guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vn-guide-skip {
+  background: transparent;
+  border: 0;
+  padding: 6px 2px;
+  color: rgba(224, 210, 182, 0.65);
+  font: 500 12px var(--font-serif);
+  cursor: pointer;
+}
+
+.vn-guide-skip:hover {
+  color: #f4e6c8;
+  text-decoration: underline;
+}
+
+.vn-guide-next {
+  background: #934631;
+  border: 1px solid #d5b47c;
+  color: #fbf4e6;
+  padding: 7px 16px;
+  font: 600 13px var(--font-serif);
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.vn-guide-next:hover {
+  background: #aa5239;
+}
+
+@media (max-width: 760px) {
+  #vn-guide-card {
+    padding: 14px 15px 12px;
+  }
+  .vn-guide-title { font-size: 15px; }
+  .vn-guide-desc { font-size: 12.5px; }
+}

@@ -112,7 +112,7 @@
         p.bg = 'sunset_city_vista';
       }
       if (t.includes('The Star Seed……星之种')) show('prop', 'starSeedPlate');
-      if (n >= 6816 && n < 7068 && !p.cutaway && !p.prop) show('cutaway', 'nightgauntRing');
+      if (n >= 6815 && n < 7067 && !p.cutaway && !p.prop) show('cutaway', 'nightgauntRing');
     }
 
     // 6.18：无尽铁门血水走廊 + 书房背景 + SPECIES 病历与循环日记道具
@@ -172,7 +172,7 @@
       // 6.17：伦道夫·卡特正式登场至冲下喷泉前，同台展示卡特与邵杨（需要时含乌撒黑猫）
       if (p.chapterId === '6.17' && !p.cutaway && !p.prop && !p.cinema) {
         const n = p.offset;
-        if (n >= 2220 && n < 7203) {
+        if (n >= 2219 && n < 7202) {
           const withCat = p.speaker === 'ulthar_cat' || /黑猫|小家伙|乌撒/.test(p.text || '');
           const ids = withCat ? ['shao_yang', 'ulthar_cat', 'randolph_carter'] : ['shao_yang', 'randolph_carter'];
           p.actors = ids.map((id, i) => ({

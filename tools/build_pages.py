@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(output, base):
+def build(output, base, site_url=None):
     if not base.startswith('/') or not base.endswith('/') or any(c in base for c in '<>"?#'):
         raise ValueError('base 必须是以 / 开始和结束的 URL 路径')
     output = output.resolve()
@@ -21,11 +21,20 @@ def build(output, base):
         shutil.copytree(ROOT / name, output / name, dirs_exist_ok=True)
     for name in ('index.html', '404.html', 'sw.js', 'manifest.webmanifest'):
         shutil.copy2(ROOT / name, output / name)
+    origin = ''
+    if site_url:
+        parsed = urlparse(site_url)
+        if parsed.scheme and parsed.netloc:
+            origin = f'{parsed.scheme}://{parsed.netloc}'
+    full_root = f'{origin}{base}' if origin else base
     for name in ('index.html', '404.html'):
         path = output / name
         html = path.read_text()
         html = html.replace('<base href="/" />', f'<base href="{base}" />')
         html = html.replace('href="/assets/', 'href="assets/').replace('href="/manifest', 'href="manifest')
+        html = html.replace('<link rel="canonical" href="/" />', f'<link rel="canonical" href="{full_root}" />')
+        html = html.replace('<meta property="og:url" content="/" />', f'<meta property="og:url" content="{full_root}" />')
+        html = html.replace('content="/assets/og/', f'content="{full_root}assets/og/')
         html = html.replace('href="/"', f'href="{base}"')
         html = html.replace("(location.href = '/')", f'(location.href = {json.dumps(base).replace(chr(34), "&quot;")})')
         config = json.dumps({'base': base, 'hash': True})
@@ -42,4 +51,4 @@ if __name__ == '__main__':
     parser.add_argument('--url', help='由 configure-pages 提供的站点 URL，优先于 --base')
     args = parser.parse_args()
     base = urlparse(args.url).path.rstrip('/') + '/' if args.url else args.base
-    build(args.output, base)
+    build(args.output, base, site_url=args.url)

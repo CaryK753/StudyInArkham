@@ -33,25 +33,25 @@
       if(p.bg==='private_study_clear') p.bg='mirror_private_library';
     }
     if(key==='6.20') {
-      p.bg=n<390?'pine_motel_rain':n<4856?'pine_room_lit':'pine_room_dark';
-      p.reverb=n<390?'outdoor':'room';
-      if(n>=5072 && n<5167) {p.prop='trackingWatch';p.cutaway=p.cinema=p.shot=null;}
+      p.bg=n<383?'pine_motel_rain':n<4849?'pine_room_lit':'pine_room_dark';
+      p.reverb=n<383?'outdoor':'room';
+      if(n>=5065 && n<5160) {p.prop='trackingWatch';p.cutaway=p.cinema=p.shot=null;}
     }
     if(key==='6.21') {
-      p.bg=n<570?'pine_corridor_intact':n<1746?'pine_corridor_breached':'pine_corridor_burnt';
-      if(n>=169 && n<260) {p.prop='trackingWatch';p.cutaway=p.cinema=p.shot=null;}
-      if(n>=1100 && n<1746) p.effectSpan={id:'pine-room-fire',effect:'fire'};
+      p.bg=n<559?'pine_corridor_intact':n<1735?'pine_corridor_breached':'pine_corridor_burnt';
+      if(n>=158 && n<249) {p.prop='trackingWatch';p.cutaway=p.cinema=p.shot=null;}
+      if(n>=1089 && n<1735) p.effectSpan={id:'pine-room-fire',effect:'fire'};
     }
     if(key==='6.22') p.bg='secret_council_room';
     if(key==='6.23') {
-      if(n<3679) p.bg='secret_hearing_room';
-      else if(n<5900) p.bg='empty_steel_cell';
+      if(n<3664) p.bg='secret_hearing_room';
+      else if(n<5885) p.bg='empty_steel_cell';
       else p.bg=null;
-      if(n>=4038 && n<4245) {p.prop='secretSealWax';p.cutaway=p.cinema=p.shot=null;}
-      if(n>=3714 && n<3942) {p.cutaway='fanficEmptyCell';p.prop=p.cinema=p.shot=null;}
+      if(n>=4023 && n<4230) {p.prop='secretSealWax';p.cutaway=p.cinema=p.shot=null;}
+      if(n>=3699 && n<3927) {p.cutaway='fanficEmptyCell';p.prop=p.cinema=p.shot=null;}
     }
     if(['reed','wainscott','morris','chaos_investigator'].includes(p.speaker)) {
-      p.speakerLabel=p.speaker==='wainscott'&&key==='6.22'&&n<3917?'年轻男人':CHARACTERS[p.speaker].name;p.avatarSpeaker=p.speaker;p.avatarForm=window.expandedArtForm(p.speaker,key,n)||'default';
+      p.speakerLabel=p.speaker==='wainscott'&&key==='6.22'&&n<3905?'年轻男人':CHARACTERS[p.speaker].name;p.avatarSpeaker=p.speaker;p.avatarForm=window.expandedArtForm(p.speaker,key,n)||'default';
     }
   };
   const blocking=window.expandedArtBlocking;
@@ -61,15 +61,15 @@
       const key=p.chapterId,n=p.offset;
       if(!['6.17','6.18','6.19','6.20','6.21','6.22','6.23'].includes(key)) continue;
       if(p.cutaway || p.prop || p.cinema || p.remote || p.stageOnly) {p.actors=[];p.shot=null;continue;}
-      if(key==='6.21' && p.speaker==='morris') p.actors=n<1100?[{id:'morris'}]:[{id:'shao_yang'},{id:'morris'}];
+      if(key==='6.21' && p.speaker==='morris') p.actors=n<1089?[{id:'morris'}]:[{id:'shao_yang'},{id:'morris'}];
       if(key==='6.22') {
-        const other={reed:n>=3592?'wainscott':'dyer',chaos_investigator:'grace',wainscott:'reed',dyer:'reed',grace:'chaos_investigator',charlie:'reed',carter:'dyer',armitage:'reed',stewart:'wainscott'}[p.speaker];
+        const other={reed:n>=3580?'wainscott':'dyer',chaos_investigator:'grace',wainscott:'reed',dyer:'reed',grace:'chaos_investigator',charlie:'reed',carter:'dyer',armitage:'reed',stewart:'wainscott'}[p.speaker];
         if(other) p.actors=[{id:other},{id:p.speaker}];
-        if(n<3592) p.actors=p.actors.filter(a=>a.id!=='wainscott');
+        if(n<3580) p.actors=p.actors.filter(a=>a.id!=='wainscott');
       }
       if(key==='6.23' && ['morris','reed','wainscott'].includes(p.speaker)) p.actors=[{id:p.speaker==='morris'?'shao_yang':p.speaker==='reed'?'wainscott':'reed'},{id:p.speaker}].filter((a,i,arr)=>arr.findIndex(b=>a.id===b.id)===i);
-      if(key==='6.23' && n<2400) p.actors=p.actors.filter(a=>a.id!=='morris');
-      if(key==='6.21' && n>=4650) p.actors=p.actors.filter(a=>a.id!=='morris');
+      if(key==='6.23' && n<2385) p.actors=p.actors.filter(a=>a.id!=='morris');
+      if(key==='6.21' && n>=4639) p.actors=p.actors.filter(a=>a.id!=='morris');
       p.actors.forEach((a,i)=>{
         if(['6.22','6.23'].includes(key) && a.id==='chaosium_agent') a.id='reed';
         a.form=window.expandedArtForm(a.id,key,n)||a.form||'default';

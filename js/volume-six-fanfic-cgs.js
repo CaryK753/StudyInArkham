@@ -8,8 +8,8 @@
     "label": "同人续写 · 喷泉化镜",
     "start": "原本喷涌着金红色清泉的水池停住了",
     "end": "镜子里没有倒映出夕阳之城崩塌的尖塔",
-    "fromOffset": 7600,
-    "toOffset": 7681
+    "fromOffset": 7599,
+    "toOffset": 7680
   },
   {
     "chapter": "6.18",
@@ -18,8 +18,8 @@
     "label": "同人续写 · 你好，西蒙",
     "start": "“你好，西蒙。”",
     "end": "他很快别开视线",
-    "fromOffset": 3348,
-    "toOffset": 3442
+    "fromOffset": 3339,
+    "toOffset": 3433
   },
   {
     "chapter": "6.19",
@@ -28,8 +28,8 @@
     "label": "同人续写 · 黑猫跨越虚空",
     "start": "周遭百米虚空像一块被猫爪折起的天鹅绒",
     "end": "脚尖刚触到裂隙外沿的星尘",
-    "fromOffset": 3202,
-    "toOffset": 3285
+    "fromOffset": 3196,
+    "toOffset": 3279
   },
   {
     "chapter": "6.21",
@@ -38,8 +38,8 @@
     "label": "同人续写 · 三秒的共视",
     "start": "眼前的黑暗褪了一层，清冷如水银般的感知",
     "end": "在莫里斯仓促扣动第二枪之前",
-    "fromOffset": 3700,
-    "toOffset": 3996
+    "fromOffset": 3689,
+    "toOffset": 3985
   },
   {
     "chapter": "6.24",
@@ -48,8 +48,8 @@
     "label": "同人续写 · 热汤与笔记",
     "start": "查理支好病床前的折叠餐板",
     "end": "邵杨手里端着汤勺，心里骤然升起",
-    "fromOffset": 940,
-    "toOffset": 1182
+    "fromOffset": 932,
+    "toOffset": 1174
   },
   {
     "chapter": "6.26",
@@ -58,8 +58,8 @@
     "label": "同人续写 · 铁丝网前的约定",
     "start": "他抬起右手，隔着微凉生锈的铁丝网",
     "end": "“少废话，赶紧滚去登机吧",
-    "fromOffset": 4050,
-    "toOffset": 4185
+    "fromOffset": 4039,
+    "toOffset": 4174
   }
 ];
   for(const shot of shots) {
