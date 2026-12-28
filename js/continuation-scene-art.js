@@ -25,6 +25,7 @@
       const forms=window.continuationForms(p),sp=p.avatarSpeaker||p.speaker;
       if(p.contCast) p.actors=p.contCast.filter(id=>CHARACTERS[id]).map(id=>({id}));
       if(p.chapterId==='6.26' && p.contScene==='cont_expedition_departure' && p.speaker==='dyer') p.actors=[{id:'shao_yang'},{id:'dyer'}];
+      if(p.chapterId==='6.26' && p.contScene==='cont_polar_cabin' && p.offset>=6445 && p.offset<6900) p.actors=[{id:'shao_yang'},{id:'grace'}];
       if(p.chapterId==='6.19' && p.feature!=='shantak') p.actors=p.actors.filter(a=>a.id!=='shantak');
       if(p.chapterId==='6.21' && p.offset>=5587) p.actors=p.actors.filter(a=>a.id!=='morris');
       if(p.cutaway||p.prop||p.cinema||p.remote||p.stageOnly) p.actors=[];
