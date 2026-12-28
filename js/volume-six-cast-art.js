@@ -39,12 +39,12 @@
     if(id==='wainscott' && key==='6.23') return 'hearing';
     if(id==='morris') {
       if(key==='6.23') return 'detained';
-      if(key==='6.21' && n>=2370) return 'bare';
+      if(key==='6.21' && n>=3124) return 'bare';
     }
     if(id==='shao_yang') {
       if(key==='6.23') return 'hearing_hoodie';
-      if(['6.17','6.18'].includes(key) || key==='6.19' && n<3726) return 'dream_conscious';
-      if(['6.20','6.21'].includes(key) || key==='6.19' && n>=3726) return 'motel_white';
+      if(['6.17','6.18'].includes(key) || key==='6.19' && n<4320) return 'dream_conscious';
+      if(['6.20','6.21'].includes(key) || key==='6.19' && n>=4320) return 'motel_white';
     }
     return previous?.(id,key,n);
   };

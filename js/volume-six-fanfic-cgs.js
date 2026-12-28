@@ -6,10 +6,10 @@
     "key": "fanficBloodMirror",
     "src": "assets/cg/cg-6-fanfic-blood-mirror.webp",
     "label": "同人续写 · 喷泉化镜",
-    "start": "原本喷涌着金红色清泉的水池停住了",
+    "start": "原本喷涌着金红色清泉的中央水池停住了。",
     "end": "镜子里没有倒映出夕阳之城崩塌的尖塔",
-    "fromOffset": 7599,
-    "toOffset": 7680
+    "fromOffset": 9032,
+    "toOffset": 9126
   },
   {
     "chapter": "6.18",
@@ -17,49 +17,49 @@
     "src": "assets/cg/cg-6-fanfic-hello-simon.webp",
     "label": "同人续写 · 你好，西蒙",
     "start": "“你好，西蒙。”",
-    "end": "他很快别开视线",
-    "fromOffset": 3339,
-    "toOffset": 3433
+    "end": "很快有些不自然地别开视线",
+    "fromOffset": 4094,
+    "toOffset": 4177
   },
   {
     "chapter": "6.19",
     "key": "fanficCatLeap",
     "src": "assets/cg/cg-6-fanfic-cat-leap.webp",
     "label": "同人续写 · 黑猫跨越虚空",
-    "start": "周遭百米虚空像一块被猫爪折起的天鹅绒",
-    "end": "脚尖刚触到裂隙外沿的星尘",
-    "fromOffset": 3196,
-    "toOffset": 3279
+    "start": "周遭百米漆黑虚空如同被猫爪轻轻折起的天鹅绒",
+    "end": "脚尖刚触到裂隙外沿闪烁的星尘",
+    "fromOffset": 3697,
+    "toOffset": 3794
   },
   {
     "chapter": "6.21",
     "key": "fanficSharedSight",
     "src": "assets/cg/cg-6-fanfic-shared-sight.webp",
     "label": "同人续写 · 三秒的共视",
-    "start": "眼前的黑暗褪了一层，清冷如水银般的感知",
-    "end": "在莫里斯仓促扣动第二枪之前",
-    "fromOffset": 3689,
-    "toOffset": 3985
+    "start": "眼前的浓烟与黑暗褪了一层，清冷如同流动水银般的奇异感知",
+    "end": "在金发男人仓促扣动第二枪之前",
+    "fromOffset": 4596,
+    "toOffset": 4901
   },
   {
     "chapter": "6.24",
     "key": "fanficSoupNotes",
     "src": "assets/cg/cg-6-fanfic-soup-notes.webp",
     "label": "同人续写 · 热汤与笔记",
-    "start": "查理支好病床前的折叠餐板",
-    "end": "邵杨手里端着汤勺，心里骤然升起",
-    "fromOffset": 932,
-    "toOffset": 1174
+    "start": "查理熟练地支好病床前的折叠餐板",
+    "end": "格蕾把那摞沉重的笔记本咚一声放上床头柜",
+    "fromOffset": 1143,
+    "toOffset": 1254
   },
   {
     "chapter": "6.26",
     "key": "fanficAirportPromise",
     "src": "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
     "label": "同人续写 · 铁丝网前的约定",
-    "start": "他抬起右手，隔着微凉生锈的铁丝网",
+    "start": "他抬起右手，隔着冰凉生锈的铁丝网",
     "end": "“少废话，赶紧滚去登机吧",
-    "fromOffset": 4039,
-    "toOffset": 4174
+    "fromOffset": 5031,
+    "toOffset": 5168
   }
 ];
   for(const shot of shots) {
