@@ -2,18 +2,18 @@
 (() => {
   const sprite=file=>'assets/sprites/'+file+'.webp';
   const form=(file,label,eyes=.145,mouth=.21,extra={})=>({sprite:sprite(file),
-    label:'同人续写 · '+label,face:{eyes,mouth},avatar:{x:.5,span:.36},offsetY:.03,...extra});
+    label:label,face:{eyes,mouth},avatar:{x:.5,span:.36},offsetY:.03,...extra});
   const add=(id,name,file,scale,build,bio)=>{
     const base=form(file,name),old=CHARACTERS[id]||{};
     CHARACTERS[id]={...old,id,name,title:name,color:DIALOGUE_PORTRAITS[id]?.color||'#a6aeb4',
       sprite:base.sprite,face:base.face,avatar:base.avatar,scale,build,offsetY:.03,
-      forms:{default:{...base,label:'日常装束'}},artVolume:'第六卷',bio,tag:'同人续写 · 配角',
+      forms:{default:{...base,label:'日常装束'}},artVolume:'第六卷',bio,tag:'配角',
       live2d:old.live2d||{breathSpeed:1.1,breathAmp:.0015,trackStrength:3},voice:old.voice||{providerVoiceId:''}};
   };
   add('gu_xuanhan','顾玄寒','gu-xuanhan-profile',.96,.91,
-    '同人6.25安全屋见证者。延续已有头像的黑发、细框眼镜与大衣，具体五官为改编设计。');
+    '安全屋见证者。延续已有头像的黑发、细框眼镜与大衣，具体五官为改编设计。');
   add('ellie','艾莉','ellie-profile',.94,.92,
-    '邵杨的同学，延续既有头像的金棕发辫、雀斑和朴素学生装束；同人6.26发现父亲暗盒。');
+    '邵杨的同学，延续既有头像的金棕发辫、雀斑和朴素学生装束；在父亲家中发现暗盒。');
   const shao=CHARACTERS.shao_yang.forms;
   shao.polar=form('shao-polar','极地科考羽绒服',.145,.21,{scale:1,build:1});
   shao.motel_after=form('shao-motel-after','旅馆战后 · 肩部纱布',.145,.21,{scale:1,build:1});

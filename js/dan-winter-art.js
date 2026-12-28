@@ -5,7 +5,7 @@
     face:{eyes:.15,mouth:.215},avatar:{x:.5,span:.34},
     scale:CHARACTERS.dan.scale,build:CHARACTERS.dan.build,offsetY:.03,
     tag:'寒季户外 · 人形',
-    bio:'延续黑发、蓝绿宝石感眼睛与高挑体型，在衬衫马甲外加深色长大衣。具体衣料与剪裁为改编设计，用于冬夜河畔及同人深秋机场。',
+    bio:'延续黑发、蓝绿宝石感眼睛与高挑体型，在衬衫马甲外加深色长大衣。具体衣料与剪裁为改编设计，用于冬夜河畔及深秋机场。',
   };
   const winterScene=p=>p.chapterId==='2.15' && p.offset>=8396 ||
     p.chapterId==='2.16' && ['winterQuay','riverWalk','snowRiverBank'].includes(p.bg) ||

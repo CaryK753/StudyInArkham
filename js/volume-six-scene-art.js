@@ -1,7 +1,7 @@
 // 同人专属背景与事件状态，放在既有CG层之后，保留其六张CG区间。
 (() => {
   const bg=(key,file,label,bgm,reverb)=>BACKGROUNDS[key]={src:'assets/bg/'+file+'.webp',
-    label:'同人续写 · '+label,particle:null,audio:{bgm,reverb},fanfic:true};
+    label:label,particle:null,audio:{bgm,reverb},fanfic:true};
   bg('pine_motel_rain','bg-pine-motel-rain','老松树旅馆 · 雨夜停车场','noir_investigation','outdoor');
   bg('pine_room_lit','bg-pine-room-lit','204室 · 开灯','reading_room','room');
   bg('pine_room_dark','bg-pine-room-dark','204室 · 电视微光','tense_horror','room');
@@ -13,10 +13,10 @@
   bg('secret_council_room','bg-secret-council-room','行政楼三层 · 深夜会议室','noir_investigation','room');
   bg('secret_hearing_room','bg-secret-hearing-room','行政楼地下 · 石室听证','noir_investigation','hall');
   const cell='assets/cg/cg-6-fanfic-empty-steel-cell.webp';
-  BACKGROUNDS.empty_steel_cell={src:cell,label:'同人续写 · 全钢关押室',particle:null,audio:{bgm:'dark_archive',reverb:'room'},fanfic:true};
-  storyIllustrations.fanficEmptyCell={src:cell,label:'同人续写 · 空锁链与紫青封蜡',fanfic:true};
-  storyProps.trackingWatch={src:'assets/props/prop-tracking-pocket-watch.webp',label:'同人续写 · 超维折光银怀表',fanfic:true};
-  storyProps.secretSealWax={src:'assets/props/prop-secret-seal-wax.webp',label:'同人续写 · 紫青封蜡残屑',fanfic:true};
+  BACKGROUNDS.empty_steel_cell={src:cell,label:'全钢关押室',particle:null,audio:{bgm:'dark_archive',reverb:'room'},fanfic:true};
+  storyIllustrations.fanficEmptyCell={src:cell,label:'空锁链与紫青封蜡',fanfic:true};
+  storyProps.trackingWatch={src:'assets/props/prop-tracking-pocket-watch.webp',label:'超维折光银怀表',fanfic:true};
+  storyProps.secretSealWax={src:'assets/props/prop-secret-seal-wax.webp',label:'紫青封蜡残屑',fanfic:true};
   const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
   six('6.20').stage.bg='pine_motel_rain';six('6.21').stage.bg='pine_corridor_intact';
   six('6.22').stage.bg='secret_council_room';six('6.23').stage.bg='secret_hearing_room';
