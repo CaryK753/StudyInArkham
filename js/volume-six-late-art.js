@@ -86,7 +86,7 @@
     if (id==='6.13' && page.prop==='necronomicon') show('prop','harvardBook');
     if (id==='6.17' && text.includes('The Star Seed……星之种')) show('prop','bestiary');
     if (id==='6.18' && text.includes('挂着一枚邵杨再熟悉不过的图鲁金属旧印')) show('prop','elderSign');
-    if (id==='6.19' && n>=2400 && n<2820) {page.feature='shantak';page.prop=page.cutaway=page.cinema=null;}
+    if (id==='6.19' && n>=2381 && n<2820) {page.feature='shantak';page.prop=page.cutaway=page.cinema=null;}
     if (id==='6.20' && text.includes('阿米蒂奇亲手升级过的图鲁金属旧印')) show('prop','elderSign');
     if (id==='6.21' && text.includes('恶物——不可侵！！')) show('prop','elderSign');
     if (id==='6.21' && page.speaker==='pickman_dispatch') page.remote=true;

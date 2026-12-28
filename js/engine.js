@@ -159,6 +159,10 @@ class VNEngine {
     this.LEGACY_SAVE_KEY = 'vividnovel_save_v1';
     this.script = script;
     this.indexMap = new Map(script.map((node, i) => [node.id, i]));
+    script.forEach((node, i) => {
+      const startKey = `${node.chapterId}:0`;
+      if (!this.indexMap.has(startKey)) this.indexMap.set(startKey, i);
+    });
     // 统计每个小章节占比最多的场景背景图，用于章节开篇幕布的半透明场景底图
     this.chapterDominantBg = new Map();
     this.preloadedImages = new Map();

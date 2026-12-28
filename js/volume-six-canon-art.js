@@ -38,6 +38,7 @@
   ]) storyProps[key]={src:'assets/props/'+file+'.webp',label};
   storyIllustrations.catBitesAwake={src:'assets/cg/cg-6-cat-bites-awake.webp',label:'夕阳汽车站 · 黑猫咬醒'};
   storyIllustrations.bloodTap={src:'assets/cg/cg-6-blood-tap.webp',label:'漆黑厨房 · 水龙头中的红色液体'};
+  storyIllustrations.doorwayBloodMoon={src:'assets/cg/cg-6-doorway-blood-moon.webp',label:'书房门口 · 血月与哨子'};
   const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
   six('6.1').stage.bg='arkham_bus_day';six('6.1').stage.sfx='engine';
   six('6.10').stage.bg='dream_water_tunnel';six('6.10').stage.cast=[];
@@ -79,13 +80,14 @@
       if(t.includes('从水龙头中流出了深红色的，粘稠的液体。')) show('cutaway','bloodTap');
       if(n>=4171 && n<4303) show('prop','repeatedDiary');
       if(n>=4966 && n<5058) show('prop','speciesRecord');
+      if(n>=5086) show('cutaway','doorwayBloodMoon');
     }
   };
   const blocking=window.expandedArtBlocking;
   window.expandedArtBlocking=pages=>{
     blocking?.(pages);
     for(const p of pages) {
-      if(['catBitesAwake','bloodTap'].includes(p.cutaway)) {p.actors=[];p.shot=null;}
+      if(['catBitesAwake','bloodTap','doorwayBloodMoon'].includes(p.cutaway)) {p.actors=[];p.shot=null;}
       if(p.chapterId==='6.10' && p.offset<296) {p.actors=[];p.shot=null;}
       if(p.chapterId==='6.14' && p.offset>=4935) {
         p.actors=p.feature==='randolph_reveal'?[{id:'randolph_carter',form:'default',x:0,active:true,emotion:'neutral'}]:[];
@@ -96,5 +98,5 @@
     return pages;
   };
   const artVolume=window.artResourceVolume;
-  window.artResourceVolume=(key,src,label)=>/simon-shao-echo|randolph-carter|arkham-bus-|arkham-rose-camp|sunset-city-terrace|sealed-observation|iron-door-corridor|private-study-|dream-water-tunnel|apartment-dining-|species-watch-|species-record|repeated-diary|prohibition-newspaper|star-seed-textbook|cat-bites-awake|blood-tap/.test(src||'')?'第六卷':artVolume?.(key,src,label);
+  window.artResourceVolume=(key,src,label)=>/simon-shao-echo|randolph-carter|arkham-bus-|arkham-rose-camp|sunset-city-terrace|sealed-observation|iron-door-corridor|private-study-|dream-water-tunnel|apartment-dining-|species-watch-|species-record|repeated-diary|prohibition-newspaper|star-seed-textbook|cat-bites-awake|blood-tap|doorway-blood-moon/.test(src||'')?'第六卷':artVolume?.(key,src,label);
 })();

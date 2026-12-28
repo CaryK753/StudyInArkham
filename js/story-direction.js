@@ -90,8 +90,14 @@ function innerSpeech(source, id, dialogue) {
   return lines;
 }
 
+function stripContinuationHeading(text, chapterId, offset) {
+  if (!/^6\.(?:1[7-9]|2[0-6])$/.test(chapterId) || offset !== 0) return text;
+  return String(text || '').replace(/^\s*6\.(?:1[7-9]|2[0-6])\s+[^\r\n]+(?:\r?\n[ 　\t]*)+/, '');
+}
+window.stripContinuationHeading = stripContinuationHeading;
+
 function dialogueText(node) {
-  const text = readingText(node.text);
+  const text = readingText(stripContinuationHeading(node.text, node.chapterId, node.offset));
   if (!node.thought) {
     // 插话已拆为独立对白，旁白不留孤立的左右括号。
     if (!node.dialogue) return text.replace(/^）[，、]?|（$/g, '').trim();
