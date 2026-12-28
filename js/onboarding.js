@@ -77,9 +77,12 @@
   ];
 
   let root, spotlight, card, stepLabel, dotsWrap, titleEl, descEl, nextBtn, skipBtn;
+  let blockers = [];
   let currentIdx = -1;
   let active = false;
   let repositionRaf = 0;
+  let advanceTimer = 0;
+  let stepClickCleanup = null;
 
   function ensureDom() {
     if (root) return;
@@ -90,8 +93,12 @@
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', '新手引导');
 
-    const blocker = document.createElement('div');
-    blocker.id = 'vn-guide-blocker';
+    blockers = ['top', 'bottom', 'left', 'right'].map((side) => {
+      const b = document.createElement('div');
+      b.className = 'vn-guide-blocker';
+      b.dataset.side = side;
+      return b;
+    });
     spotlight = document.createElement('div');
     spotlight.id = 'vn-guide-spotlight';
 
@@ -134,7 +141,7 @@
 
     actions.append(skipBtn, nextBtn);
     card.append(head, titleEl, descEl, actions);
-    root.append(blocker, spotlight, card);
+    root.append(...blockers, spotlight, card);
     document.body.append(root);
 
     window.addEventListener('resize', () => { if (active) schedulePosition(); });
@@ -175,6 +182,12 @@
       spotlight.style.top = `${vh / 2 - 4}px`;
       spotlight.style.width = '8px';
       spotlight.style.height = '8px';
+      // 无目标时用 top 遮罩拦截外部误点
+      const [bt, bb, bl, br] = blockers;
+      if (bt) { bt.style.cssText = 'top:0;left:0;right:0;bottom:0;'; }
+      if (bb) { bb.style.cssText = 'width:0;height:0;'; }
+      if (bl) { bl.style.cssText = 'width:0;height:0;'; }
+      if (br) { br.style.cssText = 'width:0;height:0;'; }
       card.style.left = `${Math.max(margin, (vw - card.offsetWidth) / 2)}px`;
       card.style.top = `${Math.max(margin, (vh - card.offsetHeight) / 2)}px`;
       return;
@@ -186,11 +199,20 @@
     const st = Math.max(4, rect.top - pad);
     const sw = Math.min(vw - sl - 4, rect.width + pad * 2);
     const sh = Math.min(vh - st - 4, rect.height + pad * 2);
+    const sr = sl + sw;
+    const sb = st + sh;
 
     spotlight.style.left = `${sl}px`;
     spotlight.style.top = `${st}px`;
     spotlight.style.width = `${Math.max(24, sw)}px`;
     spotlight.style.height = `${Math.max(24, sh)}px`;
+
+    // 四片式挖空遮罩：外圈屏蔽误触，高亮孔洞内的真实元素完全可点击！
+    const [bt, bb, bl, br] = blockers;
+    if (bt) bt.style.cssText = `top:0;left:0;width:${vw}px;height:${Math.max(0, st)}px;`;
+    if (bb) bb.style.cssText = `top:${Math.min(vh, sb)}px;left:0;width:${vw}px;height:${Math.max(0, vh - sb)}px;`;
+    if (bl) bl.style.cssText = `top:${st}px;left:0;width:${Math.max(0, sl)}px;height:${Math.max(0, sh)}px;`;
+    if (br) br.style.cssText = `top:${st}px;left:${Math.min(vw, sr)}px;width:${Math.max(0, vw - sr)}px;height:${Math.max(0, sh)}px;`;
 
     const cw = card.offsetWidth || 300;
     const ch = card.offsetHeight || 150;
@@ -223,6 +245,27 @@
     card.style.top = `${Math.round(top)}px`;
   }
 
+  function bindStepClickThrough(idx, step) {
+    stepClickCleanup?.();
+    stepClickCleanup = null;
+    clearTimeout(advanceTimer);
+    const onDocClick = (e) => {
+      if (!active || currentIdx !== idx) return;
+      if (card.contains(e.target)) return;
+      const hitTarget = e.target.closest?.(step.clickSelector || step.selector);
+      if (!hitTarget) return;
+      if (idx + 1 >= STEPS.length) {
+        finish(true);
+      } else {
+        advanceTimer = setTimeout(() => {
+          if (active && currentIdx === idx) showStep(idx + 1);
+        }, step.advanceDelay ?? 260);
+      }
+    };
+    document.addEventListener('click', onDocClick, false);
+    stepClickCleanup = () => document.removeEventListener('click', onDocClick, false);
+  }
+
   function showStep(idx) {
     ensureDom();
     const step = STEPS[idx];
@@ -237,6 +280,7 @@
     descEl.textContent = step.desc;
     nextBtn.textContent = step.nextLabel || (idx === STEPS.length - 1 ? '知道了' : '下一步');
     root.hidden = false;
+    bindStepClickThrough(idx, step);
 
     // 等抽屉动画/DOM 布局稳定后再精确定位聚光灯
     positionCurrent();
@@ -245,6 +289,9 @@
   }
 
   function finish(markDone = true) {
+    stepClickCleanup?.();
+    stepClickCleanup = null;
+    clearTimeout(advanceTimer);
     active = false;
     currentIdx = -1;
     if (root) root.hidden = true;

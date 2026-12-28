@@ -8,11 +8,11 @@
   pointer-events: none;
 }
 
-#vn-guide-blocker {
+.vn-guide-blocker {
   position: fixed;
-  inset: 0;
   background: transparent;
   pointer-events: auto;
+  z-index: 200;
 }
 
 #vn-guide-spotlight {
