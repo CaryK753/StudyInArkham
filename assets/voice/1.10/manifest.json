@@ -1,0 +1,39 @@
+{
+  "chapterId": "1.10",
+  "title": "1.10（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1187": {
+      "file": "assets/voice/shared/grace_mm.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“嗯。”",
+      "spokenText": "Mm.",
+      "reusedFrom": "shared/grace_mm"
+    },
+    "1236": {
+      "file": "assets/voice/shared/grace_yang.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“邵杨。”",
+      "spokenText": "Yang.",
+      "reusedFrom": "shared/grace_yang"
+    },
+    "1531": {
+      "file": "assets/voice/shared/grace_yang.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“邵杨，”",
+      "spokenText": "Yang.",
+      "reusedFrom": "shared/grace_yang"
+    }
+  }
+}

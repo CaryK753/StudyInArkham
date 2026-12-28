@@ -8,7 +8,7 @@
  *
  * 注意：绝不在此文件写入任何 API Key。
  */
-window.VOICE_MANIFEST_CHAPTERS = ['5.1', '3.1', '1.1', '5.2', '1.2', '5.3', '4.28', '1.13', '5.12', '3.14', '4.1', '2.1', '2.interlude', '4.17', '5.4', '5.6', '5.7'];
+window.VOICE_MANIFEST_CHAPTERS = ['1.1', '1.10', '1.11', '1.12', '1.13', '1.2', '1.4', '1.5', '1.6', '1.7', '1.9', '2.1', '2.10', '2.11', '2.12', '2.13', '2.14', '2.15', '2.16', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9', '2.interlude', '3.1', '3.10', '3.11', '3.13', '3.14', '3.2', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '4.1', '4.10', '4.11', '4.12', '4.14', '4.15', '4.16', '4.17', '4.18', '4.19', '4.2', '4.21', '4.22', '4.23', '4.24', '4.25', '4.28', '4.5', '5.1', '5.10', '5.11', '5.12', '5.2', '5.3', '5.4', '5.5', '5.6', '5.7', '5.8', '5.9', '6.1', '6.10', '6.11', '6.12', '6.14', '6.15.alt', '6.16.alt', '6.2', '6.21', '6.23', '6.26', '6.3', '6.4', '6.5', '6.7', '6.8', '6.9'];
 
 window.VOICE_CAST = {
   // 当前账号可用并核实的默认绑定音色（按年龄/性别/口音/人物气质匹配）
@@ -24,6 +24,13 @@ window.VOICE_CAST = {
     annie:         'cgSgspJ2msm6clMCkdW9', // Jessica - Playful, Bright, Warm（明快青春的同窗少女）
 
     // ── 阿卡姆 / 密大 / 欧美人物 ──
+    randolph_carter:'onwK4e9ZLuTAKqWW03F9', // Daniel（温润考究英式绅士，夕阳之城的梦行者伦道夫·卡特）
+    aurora:        'EXAVITQu4vr4xnSDxMaL', // Sarah（年轻优雅、略带敏感的奥萝拉·阿斯平沃尔）
+    reed:          'pNInz6obpgDQGcFmaJgB', // Adam（四十余岁冷硬沉稳的混沌元素领队亚历山大·里德）
+    morris:        'N2lVS1w4EtoT3dr4eOWO', // Callum（冷冽带神经质兴味的清道夫莫里斯）
+    wainscott:     'IKne3meq5aSn9XLyUdCD', // Charlie（三十出头爽利强势年轻校长韦恩斯科特）
+    chaos_investigator:'Xb7hH8MSUJpSbSDYk0k2', // Alice（尖锐冷峻问询女调查员）
+    pickman_dispatch:'cjVigY5qzO86Huf0OWal', // Eric（克制干练远程专线，运行时叠加 comms 失真）
     dexter:        'oaGwHLz3csUaSnc2NBD4', // VN_Dexter_Benedict（温润低沉、优雅考究英式绅士，契合德克斯特/奈亚化身）
     dyer:          'JBFqnCBsd6RMkjVDRZzb', // George - Warm, Captivating Storyteller（温厚绅士学者）
     stewart:       'onwK4e9ZLuTAKqWW03F9', // Daniel - Steady Broadcaster（严谨冷峻的学院派）
@@ -56,7 +63,7 @@ window.VOICE_CAST = {
     armitage:      'pqHfZKP75CvOlQylNhV4', // Bill（苍老渊博的密大图书馆馆长）
     piloson:       'JBFqnCBsd6RMkjVDRZzb', // George（温雅博学的生物教授）
     will:          'Xb7hH8MSUJpSbSDYk0k2', // Alice（严厉干练的威尔女士）
-    carter:        'pFZP5JQG7iQjIQuC4Bku', // Lily（冷艳典雅的卡特夫人）
+    carter:        'pFZP5JQG7iQjIQuC4Bku', // Lily（冷艳典雅的瑟蕾娜·卡特医生，女；伦道夫·卡特见 randolph_carter）
     joe:           'CwhRBWXzGAHq8TQ4Fs17', // Roger（幽默随性的乔）
     allen:         'iP95p4xoKVk53GoZ742B', // Chris（朴实沉稳的艾伦）
     gilman:        'TX3LPaxmHKxFdv7VOQHJ', // Liam（年轻神经质的吉尔曼）
@@ -145,6 +152,8 @@ window.VOICE_CAST = {
     armitage: 'en', piloson: 'en', will: 'en', carter: 'en', ellie: 'en',
     cotton_mather: 'en', mather: 'en', freeborn: 'en', mazurewicz: 'en',
     kasha: 'en', oberon: 'en', simon_doyle: 'en',
+    randolph_carter: 'en', aurora: 'en', reed: 'en', morris: 'en',
+    wainscott: 'en', chaos_investigator: 'en', pickman_dispatch: 'en',
     // 炎国与中文圈角色
     li_hua: 'zh', leader_li: 'zh', lin_xian: 'zh', shen_shan: 'zh', yan_liang: 'zh',
     shao_tang: 'zh', mother: 'zh', shao_father: 'zh', qi_yan: 'zh',
@@ -152,7 +161,8 @@ window.VOICE_CAST = {
     gu_xuanhan: 'zh', doctor: 'contextual', reporter: 'zh', villager: 'zh',
     ancient_girl: 'zh', parent: 'zh', teacher: 'zh', girl: 'contextual',
     // 跨语种/非人/幕后角色
-    ann: 'contextual', jean: 'contextual', gien_agen: 'contextual', kp: 'contextual',
+    ann: 'contextual', gien_agen: 'contextual', kp: 'contextual',
+    jean: 'en',
     knyan_crowd: 'contextual', staff: 'contextual', students: 'contextual', classmate: 'contextual',
     clerk: 'contextual', flight_attendant: 'contextual', stalker: 'contextual', stranger: 'contextual',
     remote: 'contextual', dark_voice: 'contextual', voice: 'contextual', thief: 'contextual',
@@ -220,7 +230,7 @@ window.VOICE_CAST = {
     // 1. 明显炎国 / 苍山 / 江海 / 桌游店中文场域
     const isZhLocation = /炎国|江海|苍山|苍州|古代炎国|桌游店|休幕|大伯家|火车站|茶餐厅|桌球馆|特别组|沈山/.test(loc);
     // 2. 明显欧美 / 阿卡姆 / 密大 / 纽约 / 塞勒姆 / 澳大利亚场域
-    const isEnLocation = /阿卡姆|密大|密斯卡托尼克|圣玛丽|纽约|普罗维登斯|塞勒姆|草甸山|鹌鹑乡|卡特公馆|皮克曼|宾格镇|澳大利亚|纳克特/.test(loc);
+    const isEnLocation = /阿卡姆|密大|密斯卡托尼克|圣玛丽|纽约|芝加哥|老松树|哈佛|阿斯平沃尔|普罗维登斯|塞勒姆|草甸山|鹌鹑乡|卡特公馆|皮克曼|宾格镇|澳大利亚|纳克特|夕阳之城|卡达斯/.test(loc);
 
     // 邵杨的内心独白 / 括号心理活动始终使用母语中文
     if (node.thought && (sp === 'shao_yang' || charTendency === 'zh')) {

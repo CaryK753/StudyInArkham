@@ -1,0 +1,49 @@
+{
+  "chapterId": "4.11",
+  "title": "4.11（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "304": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨。”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "1136": {
+      "file": "assets/voice/shared/shao_en_right.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“没错。”",
+      "spokenText": "Right.",
+      "reusedFrom": "shared/shao_en_right"
+    },
+    "2210": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "3982": {
+      "file": "assets/voice/3.1/7459_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“欸？”",
+      "spokenText": "Huh?",
+      "reusedFrom": "assets/voice/3.1/7459_shao_yang_en.mp3"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "chapterId": "5.8",
+  "title": "5.8（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "2048": {
+      "file": "assets/voice/5.3/756_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“不，没什么…”",
+      "spokenText": "不，没什么。",
+      "reusedFrom": "assets/voice/5.3/756_shao_yang_zh.mp3"
+    },
+    "3355": {
+      "file": "assets/voice/5.12/2511_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“欸！？”",
+      "spokenText": "欸？",
+      "reusedFrom": "assets/voice/5.12/2511_shao_yang_zh.mp3"
+    },
+    "6977": {
+      "file": "assets/voice/5.7/3609_qi_yan_zh.mp3",
+      "speaker": "qi_yan",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "speed": 0.9,
+      "subtitle": "“什么意思？”",
+      "spokenText": "什么意思？",
+      "reusedFrom": "assets/voice/5.7/3609_qi_yan_zh.mp3"
+    }
+  }
+}

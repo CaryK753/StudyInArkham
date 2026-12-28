@@ -1,0 +1,19 @@
+{
+  "chapterId": "6.1",
+  "title": "6.1（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1333": {
+      "file": "assets/voice/2.1/466_dyer_en.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "speed": 0.9,
+      "subtitle": "“请进。”",
+      "spokenText": "Come in.",
+      "reusedFrom": "assets/voice/2.1/466_dyer_en.mp3"
+    }
+  }
+}

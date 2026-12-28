@@ -1,0 +1,39 @@
+{
+  "chapterId": "6.15.alt",
+  "title": "6.15.alt（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "4356": {
+      "file": "assets/voice/shared/simon_oh.mp3",
+      "speaker": "simon_doyle",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.84,
+      "subtitle": "“哦…”",
+      "spokenText": "Oh...",
+      "reusedFrom": "shared/simon_oh"
+    },
+    "5306": {
+      "file": "assets/voice/shared/simon_oh.mp3",
+      "speaker": "simon_doyle",
+      "lang": "en",
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "speed": 0.84,
+      "subtitle": "“哦…”",
+      "spokenText": "Oh...",
+      "reusedFrom": "shared/simon_oh"
+    },
+    "6118": {
+      "file": "assets/voice/shared/shao_zh_thanks.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“谢谢。”",
+      "spokenText": "谢谢……",
+      "reusedFrom": "shared/shao_zh_thanks"
+    }
+  }
+}

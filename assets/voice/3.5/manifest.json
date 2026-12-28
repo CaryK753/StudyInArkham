@@ -1,0 +1,19 @@
+{
+  "chapterId": "3.5",
+  "title": "3.5（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "3966": {
+      "file": "assets/voice/shared/jean_mr_shao_q.mp3",
+      "speaker": "jean",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.9,
+      "subtitle": "“邵先生？”",
+      "spokenText": "Mr. Shao?",
+      "reusedFrom": "shared/jean_mr_shao_q"
+    }
+  }
+}

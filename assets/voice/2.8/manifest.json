@@ -1,0 +1,29 @@
+{
+  "chapterId": "2.8",
+  "title": "2.8（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "3126": {
+      "file": "assets/voice/shared/charlie_you.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.95,
+      "subtitle": "“你！”",
+      "spokenText": "You—!",
+      "reusedFrom": "shared/charlie_you"
+    },
+    "5819": {
+      "file": "assets/voice/shared/shao_en_charlie.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“查…理…？”",
+      "spokenText": "Charlie,",
+      "reusedFrom": "shared/shao_en_charlie"
+    }
+  }
+}

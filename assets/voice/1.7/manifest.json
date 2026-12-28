@@ -1,0 +1,29 @@
+{
+  "chapterId": "1.7",
+  "title": "1.7（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "2751": {
+      "file": "assets/voice/shared/charlie_huh.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.95,
+      "subtitle": "“啊？”",
+      "spokenText": "Huh?",
+      "reusedFrom": "shared/charlie_huh"
+    },
+    "3028": {
+      "file": "assets/voice/shared/shao_en_mm.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“嗯…”",
+      "spokenText": "Mm.",
+      "reusedFrom": "shared/shao_en_mm"
+    }
+  }
+}

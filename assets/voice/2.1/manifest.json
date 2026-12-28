@@ -340,6 +340,26 @@
         "environment_id": "small_room",
         "send_level": 0.14
       }
+    },
+    "4991": {
+      "file": "assets/voice/shared/shao_en_uh.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“呃…”",
+      "spokenText": "Uh...",
+      "reusedFrom": "shared/shao_en_uh"
+    },
+    "5383": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
     }
   }
 }

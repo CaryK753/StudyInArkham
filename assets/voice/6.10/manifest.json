@@ -1,0 +1,69 @@
+{
+  "chapterId": "6.10",
+  "title": "6.10（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1297": {
+      "file": "assets/voice/shared/charlie_mmhmm.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“嗯…”",
+      "spokenText": "Mm-hmm.",
+      "reusedFrom": "shared/charlie_mmhmm"
+    },
+    "1342": {
+      "file": "assets/voice/shared/charlie_yeah.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“是的。”",
+      "spokenText": "Yeah.",
+      "reusedFrom": "shared/charlie_yeah"
+    },
+    "1428": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "3339": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨？”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "7314": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "7370": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    }
+  }
+}

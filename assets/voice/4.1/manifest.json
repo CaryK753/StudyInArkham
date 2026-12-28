@@ -229,6 +229,16 @@
         "send_level": 0.12
       }
     },
+    "4761": {
+      "file": "assets/voice/shared/shao_en_hey_dan.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“丹学长？”",
+      "spokenText": "Hey, Dan.",
+      "reusedFrom": "shared/shao_en_hey_dan"
+    },
     "7241": {
       "file": "7241_stewart_en.mp3",
       "speaker": "stewart",

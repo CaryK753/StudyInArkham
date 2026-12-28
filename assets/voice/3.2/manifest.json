@@ -1,0 +1,19 @@
+{
+  "chapterId": "3.2",
+  "title": "3.2（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "3540": {
+      "file": "assets/voice/shared/shao_en_mm.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“嗯…”",
+      "spokenText": "Mm.",
+      "reusedFrom": "shared/shao_en_mm"
+    }
+  }
+}

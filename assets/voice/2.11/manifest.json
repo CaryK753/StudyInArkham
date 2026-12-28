@@ -1,0 +1,89 @@
+{
+  "chapterId": "2.11",
+  "title": "2.11（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1235": {
+      "file": "assets/voice/shared/shao_en_charlie.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“查理！”",
+      "spokenText": "Charlie,",
+      "reusedFrom": "shared/shao_en_charlie"
+    },
+    "1672": {
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“维瑞之印！”",
+      "spokenText": "Voorish Sign!",
+      "reusedFrom": "shared/shao_en_voorish"
+    },
+    "2427": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵…杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "3107": {
+      "file": "assets/voice/shared/shao_en_alright.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“好。”",
+      "spokenText": "Alright.",
+      "reusedFrom": "shared/shao_en_alright"
+    },
+    "3756": {
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“维瑞之印！”",
+      "spokenText": "Voorish Sign!",
+      "reusedFrom": "shared/shao_en_voorish"
+    },
+    "4533": {
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“维瑞之印！”",
+      "spokenText": "Voorish Sign!",
+      "reusedFrom": "shared/shao_en_voorish"
+    },
+    "4770": {
+      "file": "assets/voice/shared/shao_en_charlie.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“查理。”",
+      "spokenText": "Charlie,",
+      "reusedFrom": "shared/shao_en_charlie"
+    },
+    "5666": {
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“维瑞…之印！”",
+      "spokenText": "Voorish Sign!",
+      "reusedFrom": "shared/shao_en_voorish"
+    }
+  }
+}

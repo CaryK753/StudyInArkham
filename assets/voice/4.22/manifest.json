@@ -1,0 +1,49 @@
+{
+  "chapterId": "4.22",
+  "title": "4.22（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "994": {
+      "file": "assets/voice/shared/shao_en_right.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“没错。”",
+      "spokenText": "Right.",
+      "reusedFrom": "shared/shao_en_right"
+    },
+    "1208": {
+      "file": "assets/voice/shared/shao_en_mmm.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“唔…”",
+      "spokenText": "Mmm...",
+      "reusedFrom": "shared/shao_en_mmm"
+    },
+    "5936": {
+      "file": "assets/voice/1.13/1027_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“为什么？”",
+      "spokenText": "Why?",
+      "reusedFrom": "assets/voice/1.13/1027_shao_yang_en.mp3"
+    },
+    "8574": {
+      "file": "assets/voice/shared/shao_en_evil_begone.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“恶物不可侵。”",
+      "spokenText": "Evil, begone!",
+      "reusedFrom": "shared/shao_en_evil_begone"
+    }
+  }
+}

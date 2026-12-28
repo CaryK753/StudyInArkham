@@ -1,0 +1,19 @@
+{
+  "chapterId": "2.12",
+  "title": "2.12（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "2567": {
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“维瑞之印！”",
+      "spokenText": "Voorish Sign!",
+      "reusedFrom": "shared/shao_en_voorish"
+    }
+  }
+}

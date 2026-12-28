@@ -1,0 +1,59 @@
+{
+  "chapterId": "4.15",
+  "title": "4.15（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "3215": {
+      "file": "assets/voice/shared/charlie_mmhmm.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“嗯。”",
+      "spokenText": "Mm-hmm.",
+      "reusedFrom": "shared/charlie_mmhmm"
+    },
+    "5160": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨！”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "6588": {
+      "file": "assets/voice/shared/charlie_huh.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.95,
+      "subtitle": "“啊？”",
+      "spokenText": "Huh?",
+      "reusedFrom": "shared/charlie_huh"
+    },
+    "6715": {
+      "file": "assets/voice/shared/grace_why.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.92,
+      "subtitle": "“为什么？”",
+      "spokenText": "Why?",
+      "reusedFrom": "shared/grace_why"
+    },
+    "6997": {
+      "file": "assets/voice/shared/grace_why.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.92,
+      "subtitle": "“为什么？”",
+      "spokenText": "Why?",
+      "reusedFrom": "shared/grace_why"
+    }
+  }
+}

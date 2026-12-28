@@ -1,0 +1,39 @@
+{
+  "chapterId": "4.16",
+  "title": "4.16（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "2165": {
+      "file": "assets/voice/shared/charlie_yeah.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“是的。”",
+      "spokenText": "Yeah.",
+      "reusedFrom": "shared/charlie_yeah"
+    },
+    "2450": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生…”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    },
+    "5150": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生…”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "chapterId": "2.9",
+  "title": "2.9（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "5368": {
+      "file": "assets/voice/shared/shao_en_its_gone.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“消失了？！”",
+      "spokenText": "It's gone...",
+      "reusedFrom": "shared/shao_en_its_gone"
+    },
+    "5807": {
+      "file": "assets/voice/shared/shao_en_evil_begone.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“恶物—不可侵！”",
+      "spokenText": "Evil, begone!",
+      "reusedFrom": "shared/shao_en_evil_begone"
+    },
+    "6213": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵…杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "7056": {
+      "file": "assets/voice/shared/shao_en_grace.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“格蕾…”",
+      "spokenText": "Grace...",
+      "reusedFrom": "shared/shao_en_grace"
+    },
+    "9924": {
+      "file": "assets/voice/shared/shao_en_grace.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“格蕾？！”",
+      "spokenText": "Grace...",
+      "reusedFrom": "shared/shao_en_grace"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "chapterId": "2.4",
+  "title": "2.4（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "115": {
+      "file": "assets/voice/shared/grace_yang.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang.",
+      "reusedFrom": "shared/grace_yang"
+    },
+    "289": {
+      "file": "assets/voice/shared/grace_yang.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang.",
+      "reusedFrom": "shared/grace_yang"
+    },
+    "2868": {
+      "file": "assets/voice/shared/shao_en_charlie.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“查理…”",
+      "spokenText": "Charlie,",
+      "reusedFrom": "shared/shao_en_charlie"
+    },
+    "5613": {
+      "file": "assets/voice/shared/grace_not_bad.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“不错。”",
+      "spokenText": "Not bad.",
+      "reusedFrom": "shared/grace_not_bad"
+    }
+  }
+}

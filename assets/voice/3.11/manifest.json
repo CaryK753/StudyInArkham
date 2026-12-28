@@ -1,0 +1,29 @@
+{
+  "chapterId": "3.11",
+  "title": "3.11（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "3907": {
+      "file": "assets/voice/shared/shao_zh_laoyan.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“老闫…”",
+      "spokenText": "老闫！",
+      "reusedFrom": "shared/shao_zh_laoyan"
+    },
+    "4117": {
+      "file": "assets/voice/5.4/1024_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“恶物不可侵！”",
+      "spokenText": "恶物不可侵。",
+      "reusedFrom": "assets/voice/5.4/1024_shao_yang_zh.mp3"
+    }
+  }
+}

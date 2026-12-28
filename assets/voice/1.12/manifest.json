@@ -1,0 +1,709 @@
+{
+  "chapterId": "1.12",
+  "title": "寻龙法（70/70 精配版 · 5 复用 + 65 新录干声）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "全部为干声，运行时由 SceneAcoustics 按 dorm/science_class(room) 与 forest(outdoor) 自动叠加混响；称呼遵循熟人 Yang / 师长 Mr. Shao；@6157、@6262 林中独处切换中文；@1572、@5457 静音省略号跳过。",
+  "clips": {
+    "1076": {
+      "file": "1076_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“寻龙法？这是什么？”",
+      "spokenText": "[curious, slightly puzzled] Dragon-seeking? What's that?",
+      "note": "困惑轻念"
+    },
+    "1120": {
+      "file": "1120_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“寻龙法，我听皮克曼先生说过…”",
+      "spokenText": "[thoughtful] Dragon-seeking... I think Mr. Pickman mentioned that once.",
+      "note": "若有所思"
+    },
+    "1154": {
+      "file": "1154_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“古代人们为了寻找矿脉，发明了一种工具，只要握住一端，然后按照另一端的方向前进，就会被指引到矿脉的位置，这种工具叫寻龙尺，又被称作探测棒，探龙针。",
+      "spokenText": "Back in the old days, miners used a tool to find ore veins—you hold one end, follow where the other tip points, and it leads you right to the vein. A dowsing rod, or a divining rod.",
+      "note": "娓娓科普"
+    },
+    "1227": {
+      "file": "1227_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "寻龙法就是根据寻龙尺演变而来，但按皮克曼先生的说法，寻龙尺都是骗人的把戏，人们只是单纯地因为尺子重心的设计而没法拿稳，然后看着尺子指向哪里就去挖哪里，偶尔有一两个运气好的能真挖出东西。不过我想，密大教我们的应该是改进过的版本，不会那么靠运气。”",
+      "spokenText": "The dragon-seeking spell grew out of that. Though Mr. Pickman says ordinary dowsing rods are just a trick—the balance makes them wobble, people dig wherever they dip, and a lucky few strike something. Still, I bet Miskatonic teaches a real, improved version—not just guesswork.",
+      "note": "带点调侃后务实"
+    },
+    "1351": {
+      "file": "1351_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“有道理。”",
+      "spokenText": "Fair point.",
+      "note": "赞同点头"
+    },
+    "1377": {
+      "file": "1377_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“法术实践要等到明天…等等，今天居然有超维几何…”",
+      "spokenText": "[casual, then abruptly uneasy] Spell practice isn't until tomorrow... wait—we actually have Hyperdimensional Geometry today?",
+      "note": "翻课表突然卡壳"
+    },
+    "1474": {
+      "file": "1474_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.85,
+      "subtitle": "“超维几何…”",
+      "spokenText": "[uneasy, low] Hyperdimensional Geometry...",
+      "note": "脸色微变喃喃"
+    },
+    "1493": {
+      "file": "1493_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“皮克曼先生有说过什么吗？”",
+      "spokenText": "Did Mr. Pickman warn you about it?",
+      "note": "急忙追问"
+    },
+    "1516": {
+      "file": "1516_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“有…他说这门课很难，而且挂科率在50%以上，所以建议我不要选。”",
+      "spokenText": "[nervous chuckle] Yeah... he said it's brutal. Over half the class fails, so he told me to steer clear.",
+      "note": "压低声音实话实说"
+    },
+    "1562": {
+      "file": "1562_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“加油，邵杨。”",
+      "spokenText": "[sympathetic, warm] Good luck, Yang.",
+      "note": "充满同情拍肩"
+    },
+    "1813": {
+      "file": "1813_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“下午好啊，格蕾。”",
+      "spokenText": "Hey, Grace. Good afternoon.",
+      "note": "客气随和打招呼"
+    },
+    "1825": {
+      "file": "1825_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“下午好，邵杨。”",
+      "spokenText": "Good afternoon, Yang.",
+      "note": "淡然简短"
+    },
+    "1890": {
+      "file": "1890_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你是不是想问我怎么没去上法术原理？”",
+      "spokenText": "You wanted to ask why I skipped Principles of Magic, didn't you?",
+      "note": "波澜不惊直接点破"
+    },
+    "1934": {
+      "file": "1934_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“呃…我其实没有…”",
+      "spokenText": "[flustered, awkward] Uh... no, not really...",
+      "note": "被戳穿心虚含糊"
+    },
+    "1990": {
+      "file": "1990_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“但如果你愿意告诉我的话…”",
+      "spokenText": "[hesitant] Though... if you feel like telling me...",
+      "note": "小声试探"
+    },
+    "2006": {
+      "file": "2006_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“魔法会污染理智，伊斯认为它弊大于利，所以我们不会主动去学。”",
+      "spokenText": "Magic erodes sanity. The Yith believe the cost outweighs the benefit, so we avoid learning it.",
+      "note": "冷静干脆"
+    },
+    "2046": {
+      "file": "2046_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“还有别的问题吗？”",
+      "spokenText": "Any other questions?",
+      "note": "例行收尾"
+    },
+    "2058": {
+      "file": "2058_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“没了…”",
+      "spokenText": "[dry, awkward] No, none...",
+      "note": "干巴巴"
+    },
+    "2211": {
+      "file": "2211_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.88,
+      "subtitle": "“还不错嘛，比去年多了好几个。”",
+      "spokenText": "[sighs, wry] Not bad. A few more than last year.",
+      "note": "疲惫又自嘲叹气"
+    },
+    "2256": {
+      "file": "2256_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.92,
+      "subtitle": "“同学们好，我呢，是这门课的老师，你们叫我吉尔曼就成。看来你们都很有勇气嘛，居然敢选超维几何——克系最难的课程。”",
+      "spokenText": "[relaxed, then amused laugh] Morning, everyone. I'm your instructor—just call me Gilman. Looks like you've got nerve, signing up for Hyperdimensional Geometry. Hardest course in Mythos Studies.",
+      "note": "随性张狂开场"
+    },
+    "2323": {
+      "file": "2323_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.88,
+      "subtitle": "“不过，也有另外一种可能，你们中的有些人，很有野心吧？”",
+      "spokenText": "[grinning, intriguing] Then again, there's another possibility. Some of you are... ambitious.",
+      "note": "意味深长坏笑"
+    },
+    "2374": {
+      "file": "2374_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.95,
+      "subtitle": "“超维几何课，是一门从现代科学的角度去解释克系法术，神话生物，甚至是克系邪神的课程。你们知道这意味着什么吧？这是来自蚂蚁最大的傲慢与不敬，我们非但没有保持应有的谦卑和谨慎，反而狂妄地去研究那些不可名状的存在！愿犹格保佑我们，我们这些胆敢挑战神祗的渺小之人！",
+      "spokenText": "[passionate, building intensity] Hyperdimensional Geometry tries to explain Mythos sorcery, creatures—even the Outer Gods—through modern science. Do you realize what that is? The sheer arrogance of ants! Instead of bowing in humility, we dare dissect the unnamable! May Yog-Sothoth have mercy on us tiny fools who challenge gods!",
+      "note": "慷慨激昂带疯魔感"
+    },
+    "2504": {
+      "file": "2504_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.96,
+      "subtitle": "同学们，在这门课上，你们可以了解到阿撒托斯与宇宙起源的微妙联系，也可以学习如何测绘拉莱耶那样的高维空间，还可以洞悉绿色三角洲，他们那些特化武器的工作机理，甚至，一些逆法术，尤其是送神术的研究也扎根于超维几何的发展。",
+      "spokenText": "[excited, brisk] In this class, you'll glimpse Azathoth's link to cosmic origins, learn to map non-Euclidean spaces like R'lyeh, unpack how Delta Green's specialized weapons work—even counter-spells, especially dismissal spells, rest on hyperdimensional geometry.",
+      "note": "语速加快亢奋列举"
+    },
+    "2613": {
+      "file": "2613_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.95,
+      "subtitle": "但我希望你们永远不要明白超维几何之中的真义，也许你们之中已经有人注意到了，这门课没有法阵来维持你们的理性，因为那根本毫无必要，真正的超维几何，是超出人类理解能力的东西，我们其实什么都做不到，只能去模拟，去接近而已！”",
+      "spokenText": "[intense, fervent] Yet I pray you never truly understand it! Maybe you've noticed there's no sanity ward in this room. Pointless! True hyperdimensional geometry lies far beyond human reason. All we can do is simulate it—circle closer, and closer!",
+      "note": "转而狂热告诫"
+    },
+    "2771": {
+      "file": "2771_gilman_en.mp3",
+      "speaker": "gilman",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.82,
+      "subtitle": "“只有疯狂之人才会追寻真实之物，祝你们好运，孩子们。”",
+      "spokenText": "[low, eerie, faint smile] Only the mad chase what is real. Good luck, kids.",
+      "note": "声音骤沉神经质低笑"
+    },
+    "2936": {
+      "file": "2936_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你没有记错，吉尔曼教授就是那么讲的。”",
+      "spokenText": "You didn't miss anything. That's really how Professor Gilman lectures.",
+      "note": "平静习以为常"
+    },
+    "2986": {
+      "file": "2986_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“嗯…谢谢…”",
+      "spokenText": "[slightly stunned] Oh... thanks...",
+      "note": "略愣神道谢"
+    },
+    "3007": {
+      "file": "3007_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“格蕾，你不会都听懂了吧？”",
+      "spokenText": "Grace... don't tell me you actually understood all that?",
+      "note": "好奇又震惊"
+    },
+    "3023": {
+      "file": "3023_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“哦，这不是很难，伊斯文明有类似的研究。”",
+      "spokenText": "Oh, it isn't difficult. The Yith have similar studies.",
+      "note": "不以为意平淡"
+    },
+    "3053": {
+      "file": "3053_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.9,
+      "subtitle": "“但从人类的角度去看还是很有意思的，虽然我认为，对于人类现在的思维方式，超维几何的内容太超前了。”",
+      "spokenText": "Still, seeing it from a human angle is fascinating—even if the material is far ahead of how humans currently think.",
+      "note": "客观学者语气"
+    },
+    "3104": {
+      "file": "3104_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“呃…是吗…”",
+      "spokenText": "[awkward] Uh... really...?",
+      "note": "尴尬无言以对"
+    },
+    "3151": {
+      "file": "3151_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“这是件富有勇气的事情，不管怎样，人们都需要一个开始。”",
+      "spokenText": "It takes courage. Either way, humanity has to start somewhere.",
+      "note": "克制而带一丝敬意"
+    },
+    "3185": {
+      "file": "3185_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“尽管研究会付出疯狂的代价，但对文明整体是有利的。”",
+      "spokenText": "Even if madness is the price, the research benefits civilization as a whole.",
+      "note": "冷静客观"
+    },
+    "3213": {
+      "file": "3213_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.84,
+      "subtitle": "“疯狂的代价？”",
+      "spokenText": "[stunned, soft] The price... of madness?",
+      "note": "怔住喃喃"
+    },
+    "3230": {
+      "file": "3230_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "subtitle": "“你没发现吗？吉尔曼教授的理智已经完全崩溃，他现在完全是依靠信念行动的。”",
+      "spokenText": "Didn't you notice? Professor Gilman's sanity is already gone. He's running on pure conviction now.",
+      "note": "直白平实"
+    },
+    "3271": {
+      "file": "3271_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.86,
+      "subtitle": "“按人类的标准，他已经是疯子了。”",
+      "spokenText": "By human standards, he is already insane.",
+      "note": "波澜不惊补刀"
+    },
+    "3290": {
+      "file": "3290_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“什么？”",
+      "spokenText": "[shocked] What?",
+      "note": "吃惊"
+    },
+    "3333": {
+      "file": "3333_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.88,
+      "subtitle": "“他的信念应该就是把这些知识传承下去，让人类能够更好地在这个世界生存下去吧，这也是你们调查员的使命，不是吗？”",
+      "spokenText": "His conviction is passing this knowledge on so humanity has a better chance to survive. Isn't that an investigator's duty?",
+      "note": "平静反问发人深省"
+    },
+    "3426": {
+      "file": "assets/voice/shared/shao_en_grace.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“格蕾…”",
+      "spokenText": "Grace...",
+      "reusedFrom": "shared/shao_en_grace"
+    },
+    "3520": {
+      "file": "3520_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.84,
+      "subtitle": "“调查员的使命…”",
+      "spokenText": "[soft, echoing] An investigator's duty...",
+      "note": "回忆余音轻柔回荡"
+    },
+    "3768": {
+      "file": "3768_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“怎么了，邵杨，是超维几何课吗？你从回来后心情就一直不好。”",
+      "spokenText": "[worried, gentle] What's wrong, Yang? Was it Hyperdimensional Geometry? You've been off ever since you got back.",
+      "note": "忧心忡忡关切"
+    },
+    "3800": {
+      "file": "assets/voice/shared/shao_en_charlie.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“查理，”",
+      "spokenText": "Charlie,",
+      "reusedFrom": "shared/shao_en_charlie"
+    },
+    "3820": {
+      "file": "3820_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“你是为了什么才当调查员的？”",
+      "spokenText": "[quiet, earnest] Why did you become an investigator?",
+      "note": "沉默片刻认真问"
+    },
+    "3837": {
+      "file": "3837_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.82,
+      "subtitle": "“我…”",
+      "spokenText": "[hesitant] I...",
+      "note": "犹豫停顿"
+    },
+    "3849": {
+      "file": "3849_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "“…我是为了找到抑制食尸鬼化的方法，还有报答皮克曼先生的恩情。”",
+      "spokenText": "[sincere, quiet] ...I want to find a way to hold back the ghoul transformation. And repay Mr. Pickman for everything he did for me.",
+      "note": "诚恳略低落"
+    },
+    "3883": {
+      "file": "3883_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“这样啊…”",
+      "spokenText": "I see...",
+      "note": "轻声消化"
+    },
+    "3891": {
+      "file": "3891_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“呃，其实还有一点…不过…邵杨你听了可不要笑我。”",
+      "spokenText": "[shy, nervous] Uh, there's one more thing... promise you won't laugh at me, Yang.",
+      "note": "不好意思不安"
+    },
+    "3925": {
+      "file": "3925_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“我想弄清楚食尸鬼和人类的关系，我是说，如果食尸鬼能和人类光明正大地共存的话…我知道这很天真，你可以笑我了，邵杨。”",
+      "spokenText": "[earnest, vulnerable] I want to understand ghouls and humans—I mean, if ghouls could ever live beside people in the open... I know it sounds naive. Go ahead and laugh, Yang.",
+      "note": "坦诚小心又认真"
+    },
+    "3985": {
+      "file": "3985_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“不，这很厉害啊！查理！”",
+      "spokenText": "[warm, genuine] No—that's awesome, Charlie!",
+      "note": "由衷振奋赞赏"
+    },
+    "4007": {
+      "file": "assets/voice/shared/charlie_thanks.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“…谢谢…”",
+      "spokenText": "Thanks.",
+      "reusedFrom": "shared/charlie_thanks"
+    },
+    "4025": {
+      "file": "4025_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“那么，为了成为伟大的调查员，我们接着背咒语吧！”",
+      "spokenText": "[bright, determined] Alright then—to become great investigators, back to memorizing the chant!",
+      "note": "振作轻快"
+    },
+    "4060": {
+      "file": "4060_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“刚才是哪句来着，libra？”",
+      "spokenText": "Wait, which line was next—libra?",
+      "note": "积极翻笔记"
+    },
+    "4078": {
+      "file": "4078_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“应该是libro…”",
+      "spokenText": "I think it's libro...",
+      "note": "认真纠正"
+    },
+    "4091": {
+      "file": "4091_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“哦哦，那下一句是…”",
+      "spokenText": "Oh right, so the next word is...",
+      "note": "恍然接下去"
+    },
+    "4780": {
+      "file": "4780_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.91,
+      "subtitle": "“很好，看来你们都完成了最简单的一步。”",
+      "spokenText": "Good. Looks like you all managed the easy part.",
+      "note": "干练满意"
+    },
+    "4802": {
+      "file": "4802_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.91,
+      "subtitle": "“这节课我们学习的是寻龙法，根源是古代的探矿术以及风水术，这是一种民俗魔法，也即经过人们多年的改进，施展起来较为安全的魔法。它的效果十分有限且不稳定，但同时不需要消耗过多的魔力和理智，非常适合初学者练习。”",
+      "spokenText": "Today we practice the dragon-seeking art, rooted in ancient dowsing and feng shui. It is folk magic—refined over centuries to be relatively safe. Limited and unstable, yes, yet light on magic and sanity, making it ideal for beginners.",
+      "note": "条理清晰授课"
+    },
+    "4907": {
+      "file": "4907_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.9,
+      "subtitle": "“在一定范围和时间内，寻龙法可以对特定物质，比如金，银，地脉，甚至是神话物质进行搜索和追踪，前提是，你必须对你要追寻的物质有充分的了解，否则结果会出现偏差。",
+      "spokenText": "Within a set range and window, it can locate specific substances—gold, silver, ley lines, even Mythos materials—provided you thoroughly understand what you seek. Otherwise, the reading drifts.",
+      "note": "严谨讲授要点"
+    },
+    "4985": {
+      "file": "4985_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "好了，第一步，我们需要制作物神，你们应该都准备材料了吧，没有准备也没关系，随手掰一截树枝也可以，一般而言，物神的材质最好和你要找的物质相适应，但在我们今天的课程中是不必要的。”",
+      "spokenText": "Now, step one: craft a conduit. You should have brought materials, though a snapped twig works too. Ideally it matches what you're hunting, but that's unnecessary for today's lesson.",
+      "note": "利落布置第一步"
+    },
+    "5077": {
+      "file": "5077_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.87,
+      "subtitle": "“都准备好了吗？接下来，与你们准备当作物神的物质接触，集中注意力，念诵咒文，让你们的魔力流向咒文…”",
+      "spokenText": "Ready? Hold your chosen material, focus your mind, recite the incantation, and let your magic flow into the words...",
+      "note": "专注引导施法"
+    },
+    "5380": {
+      "file": "5380_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.91,
+      "subtitle": "“邵杨，你是完成了吗？”",
+      "spokenText": "Mr. Shao, are you finished already?",
+      "note": "走近自然询问"
+    },
+    "5394": {
+      "file": "5394_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“呃，我想没有…”",
+      "spokenText": "[awkward] Uh, I don't think so...",
+      "note": "尴尬挠头"
+    },
+    "5434": {
+      "file": "5434_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.9,
+      "subtitle": "“做的很好，邵杨，不愧是特殊入学的学生。”",
+      "spokenText": "[pleasantly surprised] Well done, Mr. Shao. Just as I'd expect from a special-admission student.",
+      "note": "略显惊讶由衷赞许"
+    },
+    "5549": {
+      "file": "5549_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“接下来是第二步，集中注意想着你们要找的东西，然后念出启动咒，这也是这堂课的考核内容——在这片森林里，埋有蕴藏魔力的矿物，你们需要做的就是找出其中最强者，但是与原理课上不同，这些矿物的魔力做了隐藏处理，不用寻龙法是难以辨别出来的。",
+      "spokenText": "Step two: hold the target in mind and speak the activation chant. This is today's test—magic-infused minerals are buried in these woods. Find the strongest one. Unlike in lecture, their signatures are masked; without dragon-seeking, you won't sense them.",
+      "note": "提高音量布置考核"
+    },
+    "5666": {
+      "file": "5666_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.93,
+      "subtitle": "记住，你需要对寻找之物有足够的了解，寻龙法才能为你指明正确的路径，这意味着如果上次法术原理关于魔力的内容你们没有认真听，那么这次考核的难度会提升一个量级。树林中的矿物有限，先到者先得，好了，让我们开始吧。”",
+      "spokenText": "Remember—the spell only guides you if you understand what you're seeking. If you slacked off during last lecture, this just got ten times harder. Supply is limited, first come first served. Now, begin.",
+      "note": "严厉提醒后宣布开始"
+    },
+    "5890": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨。”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "5942": {
+      "file": "5942_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“喔，成功了啊！查理你不用等我啦，我还要一会儿。”",
+      "spokenText": "[bright, cheerful] Oh, it worked! Don't wait up for me, Charlie—I'll need a minute.",
+      "note": "惊喜爽快挥手"
+    },
+    "5973": {
+      "file": "assets/voice/shared/charlie_sure.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "subtitle": "“好。”",
+      "spokenText": "Sure.",
+      "reusedFrom": "shared/charlie_sure"
+    },
+    "6157": {
+      "file": "6157_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“虽然是做了处理，但还能感觉到啊。”",
+      "spokenText": "虽然做了隐藏处理，但还是能感觉到啊。",
+      "note": "独自小声嘀咕（中文）"
+    },
+    "6262": {
+      "file": "6262_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“不过，还是试试看吧。”",
+      "spokenText": "不过，还是试试看吧。",
+      "note": "独自跃跃欲试（中文）"
+    },
+    "6892": {
+      "file": "6892_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“约书亚.沃特雷？！”",
+      "spokenText": "[shocked, breathless] Joshua Whateley?!",
+      "note": "猛然一惊脱口而出"
+    }
+  }
+}

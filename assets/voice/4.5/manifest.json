@@ -1,0 +1,29 @@
+{
+  "chapterId": "4.5",
+  "title": "4.5（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "2344": {
+      "file": "assets/voice/5.7/5937_shao_yang_zh.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“是的。”",
+      "spokenText": "是的……",
+      "reusedFrom": "assets/voice/5.7/5937_shao_yang_zh.mp3"
+    },
+    "2416": {
+      "file": "assets/voice/shared/shao_zh_thanks.mp3",
+      "speaker": "shao_yang",
+      "lang": "zh",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“谢谢。”",
+      "spokenText": "谢谢……",
+      "reusedFrom": "shared/shao_zh_thanks"
+    }
+  }
+}

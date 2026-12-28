@@ -1,0 +1,59 @@
+{
+  "chapterId": "4.23",
+  "title": "4.23（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "541": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生。”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    },
+    "2276": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生？”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    },
+    "3232": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生！”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    },
+    "3956": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生！”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    },
+    "6432": {
+      "file": "assets/voice/shared/charlie_mr_mather.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“马瑟先生！”",
+      "spokenText": "Mr. Mather...",
+      "reusedFrom": "shared/charlie_mr_mather"
+    }
+  }
+}

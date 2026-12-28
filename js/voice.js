@@ -29,8 +29,11 @@ class VoiceManager {
 
     // 章节级内存映射：nodeKey(chapterId:offset) -> { url, key }，在章节开场时一次性加载
     this.chapterClipUrls = new Map();
-    this.chapterManifests = new Map(); // chapterId -> map(offset -> url) | null
+    this.chapterManifests = new Map(); // chapterId -> map(offset -> { files, pauseMs, gaps }) | null
     this.batchAbort = null;
+    this._playSeq = 0;
+    this._gapTimer = null;
+    this._bufGainCache = new WeakMap();
   }
 
   defaultConfig() {
@@ -304,13 +307,27 @@ class VoiceManager {
         return null;
       }
       const json = await res.json();
+      const resolvePath = (p) => (p.startsWith('http') || p.startsWith('assets/')
+        ? p
+        : `assets/voice/${chapterId}/${p}`);
       const map = new Map();
       Object.entries(json?.clips || json || {}).forEach(([offset, entry]) => {
-        const path = typeof entry === 'string' ? entry : entry?.file;
-        if (typeof path === 'string' && path) {
-          map.set(String(offset), path.startsWith('http') || path.startsWith('assets/')
-            ? path
-            : `assets/voice/${chapterId}/${path}`);
+        let rawFiles = [];
+        let pauseMs = 90;
+        let gaps = null;
+        if (typeof entry === 'string') {
+          rawFiles = [entry];
+        } else if (Array.isArray(entry)) {
+          rawFiles = entry;
+        } else if (entry && typeof entry === 'object') {
+          if (Array.isArray(entry.files) && entry.files.length) rawFiles = entry.files;
+          else if (typeof entry.file === 'string' && entry.file) rawFiles = [entry.file];
+          if (Number.isFinite(Number(entry.pauseMs))) pauseMs = Math.max(0, Number(entry.pauseMs));
+          if (Array.isArray(entry.gaps)) gaps = entry.gaps.map((g) => Math.max(0, Number(g) || 0));
+        }
+        const files = rawFiles.filter((p) => typeof p === 'string' && p).map(resolvePath);
+        if (files.length) {
+          map.set(String(offset), { files, pauseMs, gaps });
         }
       });
       this.chapterManifests.set(chapterId, map);
@@ -329,10 +346,12 @@ class VoiceManager {
     const dialogueNodes = chapterNodes.filter((n) => this.isDialogueNode(n));
     if (!dialogueNodes.length) return { total: 0, loaded: 0 };
 
-    // 清理上一章旧的 blob URL，避免内存累积
+    // 清理上一章旧条目；仅 revoke 本类自建的 idb blob URL，避免误销毁 audioMgr 共享缓存的静态音频
     for (const [slot, entry] of this.chapterClipUrls.entries()) {
-      if (!slot.startsWith(`${chapterId}:`) && entry.url?.startsWith('blob:')) {
-        URL.revokeObjectURL(entry.url);
+      if (!slot.startsWith(`${chapterId}:`)) {
+        if (entry.source === 'idb' && entry.url?.startsWith('blob:')) {
+          URL.revokeObjectURL(entry.url);
+        }
         this.chapterClipUrls.delete(slot);
       }
     }
@@ -346,9 +365,9 @@ class VoiceManager {
     let loaded = 0;
     for (const node of dialogueNodes) {
       const slot = this.nodeSlotKey(chapterId, node.offset);
-      const staticUrl = staticMap?.get(String(node.offset));
-      if (staticUrl) {
-        staticQueue.push({ slot, staticUrl });
+      const staticEntry = staticMap?.get(String(node.offset));
+      if (staticEntry?.files?.length) {
+        staticQueue.push({ slot, staticEntry });
         continue;
       }
       if (this.config.mode !== 'elevenlabs' && this.config.mode !== 'custom') continue;
@@ -367,10 +386,22 @@ class VoiceManager {
       let cursor = 0;
       const workers = Array.from({ length: Math.min(6, staticQueue.length) }, async () => {
         while (cursor < staticQueue.length) {
-          const { slot, staticUrl } = staticQueue[cursor++];
-          if (audioMgr?.preloadAsset) await audioMgr.preloadAsset(staticUrl);
-          const resolved = audioMgr?.resolveSrc ? audioMgr.resolveSrc(staticUrl) : staticUrl;
-          this.chapterClipUrls.set(slot, { url: resolved, fallbackUrl: staticUrl, source: 'static' });
+          const { slot, staticEntry } = staticQueue[cursor++];
+          const fallbackUrls = staticEntry.files;
+          const urls = [];
+          for (const staticUrl of fallbackUrls) {
+            if (audioMgr?.preloadAsset) await audioMgr.preloadAsset(staticUrl);
+            urls.push(audioMgr?.resolveSrc ? audioMgr.resolveSrc(staticUrl) : staticUrl);
+          }
+          this.chapterClipUrls.set(slot, {
+            url: urls[0],
+            fallbackUrl: fallbackUrls[0],
+            urls,
+            fallbackUrls,
+            pauseMs: staticEntry.pauseMs ?? 90,
+            gaps: staticEntry.gaps || null,
+            source: 'static',
+          });
           loaded++;
         }
       });
@@ -632,6 +663,11 @@ class VoiceManager {
   }
 
   stop() {
+    this._playSeq++;
+    if (this._gapTimer) {
+      clearTimeout(this._gapTimer);
+      this._gapTimer = null;
+    }
     this.request?.abort();
     this.request = null;
     if (this.currentBufferSource) {
@@ -679,6 +715,9 @@ class VoiceManager {
 
     const slot = this.nodeSlotKey(node.chapterId, node.offset);
     const bound = this.chapterClipUrls.get(slot);
+    if (bound?.urls?.length > 1) {
+      return this.playAudioSequence(bound.urls, bound.fallbackUrls, bound.pauseMs, bound.gaps);
+    }
     if (bound?.url) {
       return this.playAudioUrl(bound.url, bound.fallbackUrl);
     }
@@ -776,7 +815,36 @@ class VoiceManager {
     });
   }
 
-  playAudioUrl(url, fallbackUrl = null) {
+  async playAudioSequence(urls, fallbackUrls = [], pauseMs = 90, gaps = null) {
+    if (!Array.isArray(urls) || !urls.length) return;
+    const seq = this._playSeq;
+    for (let i = 0; i < urls.length; i++) {
+      if (this._playSeq !== seq) return;
+      const url = urls[i];
+      const fb = Array.isArray(fallbackUrls) ? (fallbackUrls[i] || null) : null;
+      await this.playAudioUrl(url, fb, { keepSpeaking: i < urls.length - 1 });
+      if (this._playSeq !== seq) return;
+      if (i < urls.length - 1) {
+        const waitMs = Array.isArray(gaps) && gaps[i] !== undefined ? gaps[i] : pauseMs;
+        if (waitMs > 0) {
+          await new Promise((resolve) => {
+            this._gapTimer = setTimeout(() => {
+              this._gapTimer = null;
+              resolve();
+            }, waitMs);
+          });
+        }
+      }
+    }
+    if (this._playSeq === seq) {
+      this.isSpeaking = false;
+      this.speakingLevel = 0;
+      if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+    }
+  }
+
+  playAudioUrl(url, fallbackUrl = null, opts = {}) {
+    const keepSpeaking = Boolean(opts.keepSpeaking);
     const audioMgr = window.vnEngine?.audio;
     // 若 WebAudio AudioContext 已解锁且运行中，优先走 AudioBufferSourceNode 播放，杜绝“自动”模式定时器下 NotAllowedError 漏音
     if (audioMgr?.ctx && audioMgr.ctx.state === 'running' && audioMgr.getBuffer) {
@@ -799,9 +867,11 @@ class VoiceManager {
             clearInterval(this.synthPulseTimer);
             this.synthPulseTimer = null;
           }
-          this.isSpeaking = false;
-          this.speakingLevel = 0;
-          if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+          if (!keepSpeaking) {
+            this.isSpeaking = false;
+            this.speakingLevel = 0;
+            if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+          }
           resolve();
         };
         this.finishPlayback = done;
@@ -810,14 +880,16 @@ class VoiceManager {
           if (settled || this.finishPlayback !== done) return;
           if (!buf || !audioMgr.ctx || audioMgr.ctx.state !== 'running') {
             this.finishPlayback = null;
-            this._playAudioElement(url, fallbackUrl).then(resolve);
+            this._playAudioElement(url, fallbackUrl, opts).then(resolve);
             return;
           }
           try {
             source = audioMgr.ctx.createBufferSource();
             source.buffer = buf;
             gain = audioMgr.ctx.createGain();
-            gain.gain.value = Math.max(0, Math.min(1, Number(this.config.volume ?? 0.9)));
+            const userVol = Math.max(0, Math.min(1, Number(this.config.volume ?? 0.9)));
+            const normGain = this.getBufferNormalizeGain(buf);
+            gain.gain.value = userVol * normGain;
             source.connect(gain);
             if (!window.SceneAcoustics?.connectNode?.(gain, isRemote)) {
               gain.connect(audioMgr.ctx.destination);
@@ -829,15 +901,57 @@ class VoiceManager {
             source.start(0);
           } catch {
             this.finishPlayback = null;
-            this._playAudioElement(url, fallbackUrl).then(resolve);
+            this._playAudioElement(url, fallbackUrl, opts).then(resolve);
           }
         });
       });
     }
-    return this._playAudioElement(url, fallbackUrl);
+    return this._playAudioElement(url, fallbackUrl, opts);
   }
 
-  _playAudioElement(url, fallbackUrl = null) {
+  /**
+   * 按 AudioBuffer 实际 RMS 响度自动计算补偿增益（目标约 -20.5 dBFS），
+   * 解决不同 ElevenLabs 音色（如 Charlie 普遍偏轻约 8–10 dB）之间的音量落差；
+   * 使用峰值软限幅（<= 0.92）避免削波，并用 WeakMap 缓存以消除重复开销。
+   */
+  getBufferNormalizeGain(buf) {
+    if (!buf) return 1;
+    if (this._bufGainCache.has(buf)) return this._bufGainCache.get(buf);
+    let sum = 0;
+    let peak = 0;
+    let count = 0;
+    const chCount = Math.min(buf.numberOfChannels || 1, 2);
+    for (let c = 0; c < chCount; c++) {
+      const data = buf.getChannelData(c);
+      // 每 4 个采样抽样一次兼顾精度与速度
+      for (let i = 0; i < data.length; i += 4) {
+        const v = data[i];
+        const a = Math.abs(v);
+        if (a > peak) peak = a;
+        // 忽略极低静音底噪（< -55 dBFS），仅按有效人声计算 RMS
+        if (a > 0.0018) {
+          sum += v * v;
+          count++;
+        }
+      }
+    }
+    if (count < 32 || peak < 0.005) {
+      this._bufGainCache.set(buf, 1);
+      return 1;
+    }
+    const rms = Math.sqrt(sum / count);
+    const targetRms = 0.095; // ≈ -20.4 dBFS
+    let g = targetRms / rms;
+    g = Math.max(0.55, Math.min(3.5, g));
+    const maxSafe = 0.92 / peak;
+    if (g > maxSafe) g = maxSafe;
+    const finalGain = Number(g.toFixed(3));
+    this._bufGainCache.set(buf, finalGain);
+    return finalGain;
+  }
+
+  _playAudioElement(url, fallbackUrl = null, opts = {}) {
+    const keepSpeaking = Boolean(opts.keepSpeaking);
     return new Promise((resolve) => {
       const audio = new Audio(url);
       audio.preload = 'auto';
@@ -853,9 +967,11 @@ class VoiceManager {
           this.synthPulseTimer = null;
         }
         this.currentAudio = null;
-        this.isSpeaking = false;
-        this.speakingLevel = 0;
-        if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+        if (!keepSpeaking) {
+          this.isSpeaking = false;
+          this.speakingLevel = 0;
+          if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+        }
         resolve();
       };
 

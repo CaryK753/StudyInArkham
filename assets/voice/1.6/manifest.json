@@ -1,0 +1,49 @@
+{
+  "chapterId": "1.6",
+  "title": "1.6（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1228": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵…杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "1918": {
+      "file": "assets/voice/shared/charlie_thanks.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“谢谢。”",
+      "spokenText": "Thanks.",
+      "reusedFrom": "shared/charlie_thanks"
+    },
+    "2093": {
+      "file": "assets/voice/shared/charlie_sure.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "subtitle": "“好。”",
+      "spokenText": "Sure.",
+      "reusedFrom": "shared/charlie_sure"
+    },
+    "6093": {
+      "file": "assets/voice/shared/shao_en_coming.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“来了。”",
+      "spokenText": "Coming.",
+      "reusedFrom": "shared/shao_en_coming"
+    }
+  }
+}

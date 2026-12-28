@@ -1,0 +1,49 @@
+{
+  "chapterId": "2.6",
+  "title": "2.6（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "407": {
+      "file": "assets/voice/shared/shao_en_grace.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“格蕾？”",
+      "spokenText": "Grace...",
+      "reusedFrom": "shared/shao_en_grace"
+    },
+    "493": {
+      "file": "assets/voice/shared/shao_en_grace.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.88,
+      "subtitle": "“格蕾…”",
+      "spokenText": "Grace...",
+      "reusedFrom": "shared/shao_en_grace"
+    },
+    "1726": {
+      "file": "assets/voice/1.13/1027_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“为什么？”",
+      "spokenText": "Why?",
+      "reusedFrom": "assets/voice/1.13/1027_shao_yang_en.mp3"
+    },
+    "4333": {
+      "file": "assets/voice/shared/shao_en_mm.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“嗯。”",
+      "spokenText": "Mm.",
+      "reusedFrom": "shared/shao_en_mm"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "chapterId": "1.9",
+  "title": "1.9（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1600": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "3349": {
+      "file": "assets/voice/shared/charlie_sorry.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“抱歉…”",
+      "spokenText": "Sorry...",
+      "reusedFrom": "shared/charlie_sorry"
+    },
+    "3373": {
+      "file": "assets/voice/shared/charlie_sure.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "subtitle": "“好。”",
+      "spokenText": "Sure.",
+      "reusedFrom": "shared/charlie_sure"
+    }
+  }
+}

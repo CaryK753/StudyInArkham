@@ -1,0 +1,569 @@
+{
+  "chapterId": "1.11",
+  "title": "魔力考核（56/56 精配版 · 2 复用 + 54 新录干声）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "全部为干声，运行时由 SceneAcoustics 自动叠加房间混响，并由 VoiceManager 自动 RMS 响度均衡；跳过 @2422 静音省略号与 @3710 残缺引号片段。",
+  "clips": {
+    "211": {
+      "file": "assets/voice/shared/charlie_yang_q.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "subtitle": "“邵杨。”",
+      "spokenText": "Yang...?",
+      "reusedFrom": "shared/charlie_yang_q"
+    },
+    "218": {
+      "file": "218_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“嗯？怎么了？”",
+      "spokenText": "Mmm? What's up?",
+      "note": "咽下鸡肉含糊回应"
+    },
+    "249": {
+      "file": "249_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“关于我的种族，我好好想了一下，你说的对，邵杨，我太过在意食尸鬼的身份了。”",
+      "spokenText": "About what I am... I thought it over. You're right, Yang. I was way too hung up on being a ghoul.",
+      "note": "认真释怀"
+    },
+    "294": {
+      "file": "294_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“以后我不会那样失落了，谢谢你，邵杨。”",
+      "spokenText": "[warm, sincere] I won't let it get to me anymore. Thanks, Yang.",
+      "note": "真诚道谢"
+    },
+    "316": {
+      "file": "316_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“嗨，没什么好要谢的，我一直觉得种族不是什么大事儿。”",
+      "spokenText": "Hey, don't mention it. I never thought species was a big deal anyway.",
+      "note": "爽朗摆手"
+    },
+    "366": {
+      "file": "366_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“种族还要分成上级，下级，高级，低级，甚至还有伟大什么的，很违和吧，大家不都是碳基生物嘛，应该没什么大的差别。”",
+      "spokenText": "Ranking races as higher, lower, even 'Great'—isn't that weird? We're all carbon-based lifeforms, right?",
+      "note": "想起格蕾吐槽"
+    },
+    "424": {
+      "file": "424_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“邵杨，其实也不都是没差别。”",
+      "spokenText": "Actually, Yang, there really is a difference.",
+      "note": "温和纠正"
+    },
+    "443": {
+      "file": "443_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“有些神话生物并不是碳基，它们甚至没有存在于我们这个纬度的实体。而且，的确有一个种族，配得上伟大这个形容。”",
+      "spokenText": "Some Mythos beings aren't carbon-based—they don't even have bodies in our dimension. And one race truly earns the title 'Great.'",
+      "note": "科普语气"
+    },
+    "499": {
+      "file": "499_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“伟大？还有这样的神话生物吗？可以称得上伟大？我还以为只有英雄和神祗会被这么称呼呢。”",
+      "spokenText": "'Great'? A Mythos race? I thought only heroes and gods got called that.",
+      "note": "惊讶好奇"
+    },
+    "573": {
+      "file": "573_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“我听皮克曼先生说过，有一种神话生物，叫做伊斯之伟大种族，它们之所以被称作伟大种族，是因为它们一族完全征服了时间。”",
+      "spokenText": "Mr. Pickman told me about the Great Race of Yith. They're called that because they conquered time itself.",
+      "note": "娓娓道来"
+    },
+    "637": {
+      "file": "637_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“征服时间？”",
+      "spokenText": "[surprised] Conquered time?",
+      "note": "真心吃惊"
+    },
+    "658": {
+      "file": "658_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“是啊，据说伊斯可以通过特殊的技术，与任一时空的个体交换灵魂和心智。”",
+      "spokenText": "Yeah. Supposedly they can swap minds with any being, across any point in time and space.",
+      "note": "肯定解释"
+    },
+    "695": {
+      "file": "695_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "subtitle": "“喔，还有这种技术吗？那它们岂不是无敌了…我是说，如果打仗的时候，它们就可以和敌人交换身体，啊不对，如果能穿越时间的话，可以干脆把自己的灵魂送往未来或者过去嘛！”",
+      "spokenText": "Whoa—wouldn't that make them invincible? In a war they could swap into the enemy—or just send their minds straight into the past or future!",
+      "note": "兴奋脑洞"
+    },
+    "778": {
+      "file": "778_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“没错，不过伊斯人并不喜欢战斗，它们也不崇拜任何神祗，甚至连法术都很少接触，伊斯人生来的追求似乎就是探求知识和智能。”",
+      "spokenText": "Right—except Yithians hate fighting. They worship no gods, rarely touch magic, and live purely for knowledge.",
+      "note": "微笑摇头科普"
+    },
+    "839": {
+      "file": "839_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“全员科学家？听起来还挺有趣的。”",
+      "spokenText": "A whole race of scientists? Sounds kinda cool.",
+      "note": "觉得有趣"
+    },
+    "858": {
+      "file": "858_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“是啊，同样是神话生物，我想伊斯更时髦一点，肯定比食尸鬼更受欢迎……”",
+      "spokenText": "[slightly down] Yeah... way cooler than ghouls. Probably a lot more popular too...",
+      "note": "略郁闷嘀咕"
+    },
+    "904": {
+      "file": "904_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“不不，我还是觉得食尸鬼好一点。”",
+      "spokenText": "[muttering softly] Nah... I still think ghouls are better.",
+      "note": "小声嘟囔吐槽"
+    },
+    "931": {
+      "file": "931_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“你说什么？”",
+      "spokenText": "What was that?",
+      "note": "没听清反问"
+    },
+    "947": {
+      "file": "947_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "subtitle": "“没什么，查理，咱们下午是有法术原理课吧？”",
+      "spokenText": "[casual, brushing it off] Nothing! Hey Charlie, we've got Principles of Magic this afternoon, right?",
+      "note": "生硬转移话题"
+    },
+    "1002": {
+      "file": "1002_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“对，在天文楼，还挺远的。”",
+      "spokenText": "Yeah, in the Astronomy Building. Bit of a walk.",
+      "note": "自然接话"
+    },
+    "1018": {
+      "file": "1018_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“说到法术，魔法什么的…查理，你在皮克曼家的时候有没有…呃，我是说，学到过点什么…？”",
+      "spokenText": "[hesitant] Speaking of magic... did you pick up anything back at Mr. Pickman's? Uh, just curious...",
+      "note": "吞吞吐吐打听"
+    },
+    "1063": {
+      "file": "1063_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“没有，皮克曼先生说来密大学习法术是最安全的。邵杨，你其实不用担心，我想大部分同学，即使是巫师世家出身的那些人，对于法术也没有太多的了解，大家的基础都是差不多的。”",
+      "spokenText": "Nope. Mr. Pickman said Miskatonic's the safest place to learn. Don't worry, Yang—even kids from wizard families are starting from scratch.",
+      "note": "坦诚宽慰"
+    },
+    "1147": {
+      "file": "1147_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "subtitle": "“是嘛，谢谢你啦，查理。”",
+      "spokenText": "[relieved, warm] Oh, good. Thanks, Charlie.",
+      "note": "松口气笑"
+    },
+    "1422": {
+      "file": "assets/voice/shared/shao_en_its_gone.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.86,
+      "subtitle": "“消失了…”",
+      "spokenText": "It's gone...",
+      "reusedFrom": "shared/shao_en_its_gone"
+    },
+    "2031": {
+      "file": "2031_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.9,
+      "subtitle": "“我脸上有东西吗？”",
+      "spokenText": "[whispering] Do I have something on my face?",
+      "note": "小声凑近问"
+    },
+    "2059": {
+      "file": "2059_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.92,
+      "subtitle": "“没有。”",
+      "spokenText": "Nope.",
+      "note": "仔细看了摇头"
+    },
+    "2066": {
+      "file": "2066_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“我想也是。”",
+      "spokenText": "Didn't think so.",
+      "note": "补一句"
+    },
+    "2350": {
+      "file": "2350_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“你们怎么都坐在后面，往前坐。”",
+      "spokenText": "[stern, crisp] Why is everyone huddled in the back? Move forward.",
+      "note": "门口严肃发话"
+    },
+    "2517": {
+      "file": "2517_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“我姓威尔科克斯，是一名女巫，你们可以称呼我为威尔女士，这学期，由我来负责大家的法术原理课和法术实践课。”",
+      "spokenText": "I am Wilcox—a witch. Call me Ms. Will. I teach both Principles and Practice of Magic this term.",
+      "note": "冷静自我介绍"
+    },
+    "2623": {
+      "file": "2623_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“我不知道你们对于魔法有怎样的印象，是挥一挥魔杖就会有火花四溅，还是在法阵上拍拍手就可以改天换地，但如果你们对于魔法只有这种美好的想象，那么很抱歉，克系的魔法并不适合你。”",
+      "spokenText": "If you picture magic as sparks from a wand or clapping in a circle to reshape the world—sorry. Mythos magic isn't for you.",
+      "note": "锐利警告"
+    },
+    "2711": {
+      "file": "2711_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.9,
+      "subtitle": "“魔法，即借助神秘的力量，使现实的世界屈服于你的意志。可以说，魔法本身便是与现实，与理性完全对立的。在克苏鲁的世界中引发魔法的奇迹，需要付出足够的牺牲和代价，而且，这代价与回报往往并不对等。每次使用神话魔法，都会使你不可挽回地走向——”",
+      "spokenText": "Magic bends reality to your will—against reason itself. Every miracle demands a steep, uneven price. Every spell pulls you closer to—",
+      "note": "冷峻阐述本质"
+    },
+    "2847": {
+      "file": "2847_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.84,
+      "subtitle": "“堕落。”",
+      "spokenText": "[cold, sharp] Corruption.",
+      "note": "环顾教室一锤定音"
+    },
+    "2933": {
+      "file": "2933_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“大多数克系神话魔法的本质，是与那些不可名状的存在做交易，要知道，祂们对于我们从来不抱有什么友善的态度，当你借助祂们的力量达成奇迹，实质上也是在不知不觉中，让祂们的力量侵蚀灵魂，污染理智。如果没有有效的措施，你们终有一天会失去理智和道德，变成永久疯狂的，无人理解的怪物，事实上，那些教团的巫师大都如此。”",
+      "spokenText": "Most Mythos magic is a bargain with indifferent, unnamable things. Use their power, and they rot your soul and sanity. Without safeguards, you end up a mad monster—just like cultists.",
+      "note": "严厉道出代价"
+    },
+    "3087": {
+      "file": "3087_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“这并不是什么好玩，或者很酷的事情，如果你们有人到了那一步，那么你将会成为密大，甚至是大部分生灵的敌人，我想你们之中，应该没有希望世界被毁灭的吧？”",
+      "spokenText": "It isn't cool or fun. Reach that point, and you become an enemy of Miskatonic and all life. None of you want the world destroyed, do you?",
+      "note": "冷冷反问"
+    },
+    "3233": {
+      "file": "3233_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“没有人吗，希望如此，即便有，我也希望你们的想法能尽快改变。让我们回到魔法对心智的影响，尽管密大研究出了一些缓解的措施，但神话魔法带来的影响是不可逆的，可以说，一旦你施展了魔法，你的思维便会被永久改变。在此，我必须告诉大家，魔法对于调查员并不是必须的，掌握魔法的调查员有时更加危险。",
+      "spokenText": "Good. Even with Miskatonic's safeguards, the mark on your mind is permanent. Magic is not required for an investigator—and sometimes makes you more dangerous.",
+      "note": "冷静收紧"
+    },
+    "3378": {
+      "file": "3378_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.91,
+      "subtitle": "这绝非危言耸听，所以，如果有意志力薄弱，认为自己无法抵御诱惑的学生，你们最好放弃这门课。相信你们都有自己的才能，无需魔法也可以成为优秀的调查员。现在，有人愿意放弃吗？”",
+      "spokenText": "If your will is weak, drop this course now. You can still be fine investigators without magic. Anyone leaving?",
+      "note": "给最后退课机会"
+    },
+    "3562": {
+      "file": "3562_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.93,
+      "subtitle": "“希望你们都是认真思考后做出的决定，既然你们决意要学习魔法，那么就必须认真，因为不准确的残缺魔法，会带来不可预知，无法挽回的后果。相比其他课程，法术原理和法术实践课都会有更加频繁的考核，如果有人多次不合格，那很抱歉，你恐怕必须要离开法术课的课堂，这也是为了你们的安全着想，大家都听明白了吗？”",
+      "spokenText": "[sighs] Then take this seriously—flawed spells cause disasters. Expect frequent tests; fail repeatedly and you're out, for your own safety. Understood?",
+      "note": "叹气后立规矩"
+    },
+    "3736": {
+      "file": "3736_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.9,
+      "subtitle": "“如果你们做好了准备——”",
+      "spokenText": "If you're ready—",
+      "note": "略缓和开口"
+    },
+    "3778": {
+      "file": "3778_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.9,
+      "subtitle": "“首先，我们需要了解一个法术是如何构成的…”",
+      "spokenText": "First, let's examine how a spell is constructed...",
+      "note": "正式开课嘴角微扬"
+    },
+    "4418": {
+      "file": "4418_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“怎么样？”",
+      "spokenText": "[quiet, curious] How'd it go?",
+      "note": "小声急问"
+    },
+    "4436": {
+      "file": "4436_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“不怎么样…我只能感觉到有几块比较特别，但是…邵杨你可以看看2号和5号，呃，还有6号…”",
+      "spokenText": "[whispering, sheepish] Rough... a few felt strange. Yang, try numbers two, five... uh, and six.",
+      "note": "压低声音透题"
+    },
+    "4532": {
+      "file": "4532_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.93,
+      "subtitle": "“每个同学的测试内容都不一样，所以没有交流的必要。”",
+      "spokenText": "[sharp, stern] Every student's test is different. No talking.",
+      "note": "严厉打断"
+    },
+    "4567": {
+      "file": "4567_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“下一位同学。”",
+      "spokenText": "Next.",
+      "note": "冷淡点名"
+    },
+    "4940": {
+      "file": "4940_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“考核就到这里，记得在课上我说过的话吗？每次考核都会影响你们的学习，今天通过测试的同学将会收到简讯，通知法术实践课的内容和地点。”",
+      "spokenText": "That concludes the test. Those who passed will get a message with the time and place for Spell Practice.",
+      "note": "冷冷宣布结果规则"
+    },
+    "5024": {
+      "file": "5024_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.91,
+      "subtitle": "“而没有通过的同学，很遗憾，你们还需要进一步学习法术原理，暂时无法进行法术实践，这是为了你们的安全着想，希望你们理解。”",
+      "spokenText": "Those who didn't—keep studying theory. No practice yet, for your own safety.",
+      "note": "客观无情"
+    },
+    "5096": {
+      "file": "5096_will_en.mp3",
+      "speaker": "will",
+      "lang": "en",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "speed": 0.92,
+      "subtitle": "“今天的课程到此结束，大家可以离开了。”",
+      "spokenText": "Class dismissed.",
+      "note": "干脆下课"
+    },
+    "5248": {
+      "file": "5248_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "subtitle": "“唉，威尔女士也太严格了，我知道她是为了我们好，但是…那可是法术实践啊！”",
+      "spokenText": "[sighs, complaining] Ms. Will is so strict! I get why, but... it's Spell Practice!",
+      "note": "叹气抱怨"
+    },
+    "5304": {
+      "file": "5304_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“邵杨，你对法术很感兴趣吗？”",
+      "spokenText": "Are you really that into magic, Yang?",
+      "note": "略惊讶问"
+    },
+    "5330": {
+      "file": "5330_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“唔，呃…当然啦，我们要修够学分啊不是吗。”",
+      "spokenText": "[awkward laugh] Uh, well... we need the credits, right?",
+      "note": "含糊打哈哈"
+    },
+    "5424": {
+      "file": "5424_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“你说的对…还有学分，可威尔女士也是不想我们出意外吧，据我所知，魔法是很危险的东西，的确有很多巫师就像威尔女士说的那样…”",
+      "spokenText": "True... credits. Still, she doesn't want us hurt. Magic really is dangerous—plenty of witches turned out just like she said.",
+      "note": "实诚宽慰"
+    },
+    "5498": {
+      "file": "5498_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.88,
+      "subtitle": "“我听皮克曼先生说过一些事情，那些巫师为了研究魔法，有时会做出一些很…不好的事情。”",
+      "spokenText": "[uneasy, low] Mr. Pickman told me... some witches did pretty awful things for their research.",
+      "note": "找措辞略压抑"
+    },
+    "5542": {
+      "file": "5542_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“不好的事情？”",
+      "spokenText": "Awful things?",
+      "note": "装随口追问"
+    },
+    "5595": {
+      "file": "5595_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.87,
+      "subtitle": "“唉，邵杨你就别打听了。”",
+      "spokenText": "[sighs] Honestly, Yang, don't ask.",
+      "note": "罕见叹气刹住"
+    },
+    "5619": {
+      "file": "5619_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "subtitle": "“听了你会睡不着觉的，还好阿卡姆的女巫教团现在已经被清剿得差不多了，不然估计我们出门都需要严加戒备。”",
+      "spokenText": "You wouldn't sleep at night. Good thing Arkham's witch cult is mostly wiped out now.",
+      "note": "庆幸收住"
+    },
+    "5711": {
+      "file": "5711_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "subtitle": "“查理，那是什么时候的事情啊？”",
+      "spokenText": "Hey Charlie, when did that happen?",
+      "note": "故作随意套话"
+    },
+    "5740": {
+      "file": "5740_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "subtitle": "“是我到皮克曼家后两年的事情，那时候我的思维差不多接近人类了，所以对这事记得比较清楚。是在七年前，阿卡姆当局联合密大以及一些其他的组织，对当地的女巫教团发起了规模最大的一次清剿，在这之后，教团元气大伤，我想应该已经没有什么成员留存了。”",
+      "spokenText": "Two years after Mr. Pickman took me in—seven years ago. Arkham, Miskatonic, and a few others launched a huge purge. The cult never recovered.",
+      "note": "认真回忆讲述"
+    }
+  }
+}

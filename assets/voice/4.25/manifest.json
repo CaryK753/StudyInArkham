@@ -1,0 +1,29 @@
+{
+  "chapterId": "4.25",
+  "title": "4.25（高频复用短句包 · 零额度链接）",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "clips": {
+    "1006": {
+      "file": "assets/voice/shared/ellie_yang_ex.mp3",
+      "speaker": "ellie",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.95,
+      "subtitle": "“邵杨！”",
+      "spokenText": "Yang!",
+      "reusedFrom": "shared/ellie_yang_ex"
+    },
+    "1321": {
+      "file": "assets/voice/shared/ellie_yang_ex.mp3",
+      "speaker": "ellie",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.95,
+      "subtitle": "“邵杨…”",
+      "spokenText": "Yang!",
+      "reusedFrom": "shared/ellie_yang_ex"
+    }
+  }
+}
