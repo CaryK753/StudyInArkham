@@ -2159,13 +2159,36 @@ class VNEngine {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+  // 若用户在全卷文本尚在加载时提前点击书封面，记录目标分卷并给出提示，加载完自动打开沙盘
+  let pendingVol = null;
+  const earlyClick = (e) => {
+    if (window.vnEngine) return;
+    const card = e.target.closest?.('.book-card[data-volume]');
+    if (!card) return;
+    pendingVol = card.dataset.volume;
+    const toast = document.getElementById('shelf-toast');
+    if (toast) {
+      toast.textContent = '正在载入书卷与沙盘资源，请稍候…';
+      toast.hidden = false;
+    }
+  };
+  document.addEventListener('click', earlyClick, true);
   try {
     const story = await window.loadOriginalStory();
     window.vnEngine = new VNEngine(story);
+    document.removeEventListener('click', earlyClick, true);
+    const toast = document.getElementById('shelf-toast');
+    if (toast) toast.hidden = true;
     const startBtn = document.getElementById('btn-start');
     if (startBtn) startBtn.disabled = false;
     window.VNRouter?.init();
+    if (pendingVol && window.vnEngine.openAtlasRoute) {
+      const targetVol = window.NOVEL_VOLUMES?.find((v) => v.id === pendingVol);
+      if (targetVol) window.vnEngine.openAtlasRoute(targetVol.id, targetVol.firstChapterId, false, false);
+    }
+    window.dispatchEvent(new CustomEvent('vn:engine-ready'));
   } catch (error) {
+    document.removeEventListener('click', earlyClick, true);
     document.getElementById('story-load-error').hidden = false;
     console.error(error);
   }

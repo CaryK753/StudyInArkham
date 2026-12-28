@@ -256,11 +256,25 @@
       if (!hitTarget) return;
       if (idx + 1 >= STEPS.length) {
         finish(true);
-      } else {
-        advanceTimer = setTimeout(() => {
-          if (active && currentIdx === idx) showStep(idx + 1);
-        }, step.advanceDelay ?? 260);
+        return;
       }
+      // 第一步点击书封面时，等沙盘真实打开后再切到第二步（避免线上加载慢时提前错位）
+      if (step.id === 'book') {
+        const startedAt = Date.now();
+        const waitOpen = () => {
+          if (!active || currentIdx !== idx) return;
+          if (window.vnEngine?.atlas?.isOpen) {
+            showStep(idx + 1);
+          } else if (Date.now() - startedAt < 10000) {
+            advanceTimer = setTimeout(waitOpen, 80);
+          }
+        };
+        advanceTimer = setTimeout(waitOpen, 120);
+        return;
+      }
+      advanceTimer = setTimeout(() => {
+        if (active && currentIdx === idx) showStep(idx + 1);
+      }, step.advanceDelay ?? 260);
     };
     document.addEventListener('click', onDocClick, false);
     stepClickCleanup = () => document.removeEventListener('click', onDocClick, false);
@@ -318,9 +332,22 @@
   };
   window.ONBOARDING_STORAGE_KEY = STORAGE_KEY;
 
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-      if (shouldAutoStart()) showStep(0);
-    }, 650);
-  });
+  function tryStartWhenReady() {
+    if (!shouldAutoStart()) return;
+    if (window.vnEngine) {
+      setTimeout(() => {
+        if (shouldAutoStart() && !active) showStep(0);
+      }, 300);
+      return;
+    }
+    const onReady = () => {
+      window.removeEventListener('vn:engine-ready', onReady);
+      setTimeout(() => {
+        if (shouldAutoStart() && !active) showStep(0);
+      }, 300);
+    };
+    window.addEventListener('vn:engine-ready', onReady);
+  }
+
+  window.addEventListener('DOMContentLoaded', tryStartWhenReady);
 })();
