@@ -205,14 +205,28 @@
   color: #f6ecd7;
 }
 
+#scene-transition .trans-name-en {
+  display: block;
+  margin-top: 10px;
+  font: 400 italic clamp(13px, 1.55vw, 19px)/1.35 "Didot", "Palatino Linotype", Georgia, serif;
+  letter-spacing: 0.14em;
+  color: rgba(232, 212, 174, 0.82);
+}
+
 #scene-transition .trans-loader {
-  margin: 22px auto 0;
-  width: min(260px, 68vw);
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, 5vh);
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  width: min(320px, 72vw);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
 #scene-transition .trans-loader.is-ready {

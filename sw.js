@@ -3,17 +3,19 @@
  * - Cache-first (with runtime population) for static images, audio, and icons.
  * - Never intercepts external API requests (e.g. ElevenLabs / OpenAI / analytics).
  */
-const CACHE_VERSION = 'studyinarkham-v1';
+const BASE = new URL(self.registration.scope).pathname;
+const CACHE_PREFIX = 'studyinarkham:' + BASE + ':';
+const CACHE_VERSION = CACHE_PREFIX + 'v2';
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/404.html',
-  '/manifest.webmanifest',
-  '/assets/icons/favicon.svg',
-  '/assets/icons/favicon-32.png',
-  '/assets/icons/apple-touch-icon.png',
-  '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
+  './',
+  './index.html',
+  './404.html',
+  './manifest.webmanifest',
+  './assets/icons/favicon.svg',
+  './assets/icons/favicon-32.png',
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
 ];
 
 const MEDIA_EXT_RE = /\.(?:webp|png|jpg|jpeg|svg|gif|mp3|wav|ogg|m4a|woff2?|ttf|eot)$/i;
@@ -30,7 +32,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => (k.startsWith(CACHE_PREFIX) || BASE === '/' && k === 'studyinarkham-v1') && k !== CACHE_VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -40,9 +42,11 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (!url.pathname.startsWith(BASE)) return;
+  const appPath = '/' + url.pathname.slice(BASE.length);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/_vercel/')) return;
-  if (url.pathname === '/sw.js') return;
+  if (appPath.startsWith('/_vercel/')) return;
+  if (appPath === '/sw.js') return;
 
   // Range requests (streaming audio/video) go straight to network
   if (request.headers.has('range')) return;
@@ -52,25 +56,25 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok && (url.pathname === '/' || url.pathname === '/index.html' || SPA_ROUTE_RE.test(url.pathname))) {
+          if (res.ok && (appPath === '/' || appPath === '/index.html' || SPA_ROUTE_RE.test(appPath))) {
             const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put('/index.html', copy));
+            caches.open(CACHE_VERSION).then((c) => c.put(BASE + 'index.html', copy));
           }
           return res;
         })
         .catch(async () => {
           const cache = await caches.open(CACHE_VERSION);
-          if (url.pathname === '/' || SPA_ROUTE_RE.test(url.pathname)) {
-            return (await cache.match('/index.html')) || (await cache.match('/')) || Response.error();
+          if (appPath === '/' || SPA_ROUTE_RE.test(appPath)) {
+            return (await cache.match(BASE + 'index.html')) || (await cache.match(BASE)) || Response.error();
           }
-          return (await cache.match('/404.html')) || (await cache.match('/index.html')) || Response.error();
+          return (await cache.match(BASE + '404.html')) || (await cache.match(BASE + 'index.html')) || Response.error();
         })
     );
     return;
   }
 
   // Static art / audio / icons: cache-first for fast replay and offline reading
-  if (url.pathname.startsWith('/assets/') && MEDIA_EXT_RE.test(url.pathname)) {
+  if (appPath.startsWith('/assets/') && MEDIA_EXT_RE.test(appPath)) {
     event.respondWith(
       caches.open(CACHE_VERSION).then(async (cache) => {
         const cached = await cache.match(request);

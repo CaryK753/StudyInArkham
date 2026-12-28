@@ -5,7 +5,7 @@
     '1.4':['办公桌，办公椅'],
     '1.10':['格蕾说着，突然踮起脚','“唉，女生啊…”'],
     '2.6':['邵杨缓缓地贴着墙根蹲了下去','查理看了格蕾的情况之后','离开病房后，邵杨脸上温和的表情一下子消失了'],
-    '3.3':['和安交谈了一会儿','这节车厢里并没有什么异状','（让，他怎么会在这里？）'],
+    '3.3':['宛如来到了另一个世界','和安交谈了一会儿','这节车厢里并没有什么异状','（让，他怎么会在这里？）'],
     '4.1':['画面中心是一大块细腻'],
     '5.3':['他笑着摸摸我的头发','接着他的神情严肃起来'],
     '5.8':['“但有次陪朋友去江海艺术馆','…我拿起水杯喝了一口','邵杨似乎有些动摇，我们吃饱喝足'],
@@ -24,11 +24,12 @@
       if(n>=299 && n<2972) {p.bg='grace_ward_dawn';p.location='圣玛丽 · 黎明病房';}
       if(n>=2972 && n<4046) {p.bg='wardHall';p.location='圣玛丽 · 病房外走廊';p.reverb='hall';}
     }
+    if(key==='3.3' && n<729) {p.bg='knyan_goyan_hills';p.location='昆扬 · 戈扬山脉';}
     if(key==='3.3' && n>=4596 && n<5699) {p.bg='knyan_private_room';p.location='昆扬列车 · 包厢与通道';}
     if(key==='3.3' && n>=5207 && n<5313) {p.bg='knyan_train_shrine';p.location='昆扬列车 · 神像车厢';insert('prop','tuluAgateIdol');}
     if(key==='4.1' && n>=819 && n<920) insert('cutaway','whiteStoneVision');
     if(key==='5.3' && n>=123 && n<147) insert('cutaway','shaoTangComfort');
-    if(key==='5.8' && n<2909) {p.bg='jianghai_teahouse';p.location='江海 · 茶餐厅';}
+    if(key==='5.8' && n<2909) {p.bg='jianghai_teahouse_day';p.location='江海 · 日间茶餐厅';}
     if(key==='5.8' && n>=1151 && n<1233) insert('prop','eyeTentacleSculpture');
     if(key==='6.4' && n>=579 && n<591) insert('cutaway','classroomMaskWindow');
     if(p.speaker) {

@@ -70,7 +70,10 @@ function assembleChapter(chapter, source) {
     const position = source.indexOf(anchor);
     if (position < 0) throw new Error(`${chapter.id} 缺少演出锚点 ${anchor}`);
     const lineStart = source.lastIndexOf('\n', position - 1) + 1;
-    boundaries.set(lineStart, { ...boundaries.get(lineStart), ...patch });
+    // 少数同段落连续换景按句内锚点切页；旧标记继续按整行定位。
+    const { exact = false, ...stagePatch } = patch;
+    const boundary = exact ? position : lineStart;
+    boundaries.set(boundary, { ...boundaries.get(boundary), ...stagePatch });
   }
   for (const match of source.matchAll(/^————\n+/gm)) {
     const position = match.index + match[0].length;

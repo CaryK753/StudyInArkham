@@ -5,8 +5,8 @@
   "interpretation": "Portrait-only and no-insert counts are review candidates, not errors. Offscreen speech, recollections, embedded companions and plain dialogue can be intentional.",
   "registered": {
     "characters": 62,
-    "backgrounds": 187,
-    "illustrations": 97,
+    "backgrounds": 196,
+    "illustrations": 98,
     "props": 81,
     "portraits": 103
   },
@@ -67,11 +67,13 @@
     "assets/bg/bg-jianghai-station-summer.webp",
     "assets/bg/bg-jianghai-station.webp",
     "assets/bg/bg-jianghai-summer.webp",
+    "assets/bg/bg-jianghai-teahouse-day.webp",
     "assets/bg/bg-jianghai-teahouse.webp",
     "assets/bg/bg-jianghai-uni.webp",
     "assets/bg/bg-jianghai-ward.webp",
     "assets/bg/bg-jianghai-winter.webp",
     "assets/bg/bg-kadath-onyx-cliffs.webp",
+    "assets/bg/bg-knyan-goyan-hills.webp",
     "assets/bg/bg-knyan-train-shrine.webp",
     "assets/bg/bg-knyan-train.webp",
     "assets/bg/bg-knyan-tsath.webp",
@@ -117,11 +119,15 @@
     "assets/bg/bg-shen-warehouse-fire.webp",
     "assets/bg/bg-shen-warehouse.webp",
     "assets/bg/bg-st-mary-window.webp",
-    "assets/bg/bg-stewart-ordinary-office.webp",
+    "assets/bg/bg-stewart-office-after.webp",
+    "assets/bg/bg-stewart-office-marble.webp",
     "assets/bg/bg-sunset-city-terrace.webp",
     "assets/bg/bg-surface-night.webp",
+    "assets/bg/bg-train-letse-exterior.webp",
+    "assets/bg/bg-train-surface-exterior.webp",
     "assets/bg/bg-train-washroom.webp",
-    "assets/bg/bg-train-wreck.webp",
+    "assets/bg/bg-train-wreck-upright.webp",
+    "assets/bg/bg-train-yoth-exterior.webp",
     "assets/bg/bg-tsath-arena.webp",
     "assets/bg/bg-tsath-council.webp",
     "assets/bg/bg-tsath-palace.webp",
@@ -186,11 +192,14 @@
     "assets/bg/ward-hall.webp",
     "assets/bg/winter-river.webp",
     "assets/cg/alley-flash.webp",
-    "assets/cg/archive-surge.webp",
     "assets/cg/arrival.webp",
     "assets/cg/bar-call.webp",
     "assets/cg/carter-geometry.webp",
     "assets/cg/cg-1-grace-ruffles-hair.webp",
+    "assets/cg/cg-1-stewart-office-body.webp",
+    "assets/cg/cg-1-stewart-office-charge.webp",
+    "assets/cg/cg-1-stewart-office-melt.webp",
+    "assets/cg/cg-1-stewart-office-ward.webp",
     "assets/cg/cg-2-corridor-relief.webp",
     "assets/cg/cg-2-entanglement-offer.webp",
     "assets/cg/cg-3-gallery-anomaly.webp",
@@ -237,7 +246,7 @@
     "assets/cg/cg-6-blood-tap.webp",
     "assets/cg/cg-6-cat-bites-awake.webp",
     "assets/cg/cg-6-classroom-mask-window.webp",
-    "assets/cg/cg-6-fanfic-airport-promise.webp",
+    "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
     "assets/cg/cg-6-fanfic-blood-mirror.webp",
     "assets/cg/cg-6-fanfic-cat-leap.webp",
     "assets/cg/cg-6-fanfic-empty-steel-cell.webp",
@@ -272,7 +281,6 @@
     "assets/cg/ocean-tentacle.webp",
     "assets/cg/orrery.webp",
     "assets/cg/pickman.webp",
-    "assets/cg/shoggoth-wave.webp",
     "assets/cg/sky-window.webp",
     "assets/cg/slate-test.webp",
     "assets/cg/speakeasy-intel.webp",
@@ -280,7 +288,6 @@
     "assets/cg/time-break.webp",
     "assets/cg/town-phone.webp",
     "assets/cg/ward-bend.webp",
-    "assets/cg/ward.webp",
     "assets/cg/winter-promise.webp",
     "assets/portraits/annie.webp",
     "assets/portraits/aunt.webp",
@@ -1017,6 +1024,14 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-jianghai-teahouse-day.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-jianghai-teahouse.webp",
       "size": [
         1344,
@@ -1053,6 +1068,14 @@
       "size": [
         1344,
         756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-knyan-goyan-hills.webp",
+      "size": [
+        1440,
+        810
       ],
       "mode": "RGB"
     },
@@ -1417,7 +1440,15 @@
       "mode": "RGB"
     },
     {
-      "src": "assets/bg/bg-stewart-ordinary-office.webp",
+      "src": "assets/bg/bg-stewart-office-after.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-stewart-office-marble.webp",
       "size": [
         1440,
         810
@@ -1441,6 +1472,22 @@
       "mode": "RGB"
     },
     {
+      "src": "assets/bg/bg-train-letse-exterior.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-train-surface-exterior.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
       "src": "assets/bg/bg-train-washroom.webp",
       "size": [
         960,
@@ -1449,10 +1496,18 @@
       "mode": "RGB"
     },
     {
-      "src": "assets/bg/bg-train-wreck.webp",
+      "src": "assets/bg/bg-train-wreck-upright.webp",
       "size": [
-        960,
-        540
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-train-yoth-exterior.webp",
+      "size": [
+        1440,
+        810
       ],
       "mode": "RGB"
     },
@@ -1989,14 +2044,6 @@
       "mode": "RGB"
     },
     {
-      "src": "assets/cg/archive-surge.webp",
-      "size": [
-        800,
-        450
-      ],
-      "mode": "RGB"
-    },
-    {
       "src": "assets/cg/arrival.webp",
       "size": [
         1248,
@@ -2022,6 +2069,38 @@
     },
     {
       "src": "assets/cg/cg-1-grace-ruffles-hair.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-1-stewart-office-body.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-1-stewart-office-charge.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-1-stewart-office-melt.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-1-stewart-office-ward.webp",
       "size": [
         1440,
         810
@@ -2397,7 +2476,7 @@
       "mode": "RGB"
     },
     {
-      "src": "assets/cg/cg-6-fanfic-airport-promise.webp",
+      "src": "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
       "size": [
         1440,
         810
@@ -2677,14 +2756,6 @@
       "mode": "RGB"
     },
     {
-      "src": "assets/cg/shoggoth-wave.webp",
-      "size": [
-        1344,
-        756
-      ],
-      "mode": "RGB"
-    },
-    {
       "src": "assets/cg/sky-window.webp",
       "size": [
         800,
@@ -2737,14 +2808,6 @@
       "size": [
         800,
         450
-      ],
-      "mode": "RGB"
-    },
-    {
-      "src": "assets/cg/ward.webp",
-      "size": [
-        1344,
-        756
       ],
       "mode": "RGB"
     },
@@ -6083,9 +6146,16 @@
   ],
   "unregisteredRasterFiles": [
     "assets/bg/bg-abyss-wreck-deck.webp",
+    "assets/bg/bg-stewart-ordinary-office.webp",
+    "assets/bg/bg-train-wreck.webp",
+    "assets/cg/archive-surge.webp",
     "assets/cg/cg-4-1935-ruins.webp",
     "assets/cg/cg-4-cangshan-promise.webp",
+    "assets/cg/cg-6-fanfic-airport-promise-v2.webp",
+    "assets/cg/cg-6-fanfic-airport-promise.webp",
     "assets/cg/cg-6-necronomicon-wreck.webp",
+    "assets/cg/shoggoth-wave.webp",
+    "assets/cg/ward.webp",
     "assets/portraits/allen.webp",
     "assets/portraits/armitage.webp",
     "assets/portraits/carter.webp",
@@ -6137,6 +6207,7 @@
         "science_class",
         "sedan_town",
         "stewart_office",
+        "stewart_office_after",
         "tunnel",
         "underground_class"
       ],
@@ -6173,6 +6244,7 @@
         "shoggothWave",
         "sky-window",
         "slateTest",
+        "stewartMelt",
         "study-table",
         "ward"
       ],
@@ -6339,7 +6411,7 @@
       "id": "vol3",
       "canonChapters": 15,
       "fanficChapters": 0,
-      "textPages": 2384,
+      "textPages": 2386,
       "backgrounds": [
         "archive",
         "art_gallery",
@@ -6357,6 +6429,7 @@
         "jianghai_teahouse",
         "jianghai_ward",
         "jianghai_winter",
+        "knyan_goyan_hills",
         "knyan_private_room",
         "knyan_train_shrine",
         "knyan_tsath",
@@ -6369,6 +6442,9 @@
         "sedan_winter",
         "surface_night",
         "train_tsath",
+        "train_view_letse",
+        "train_view_surface",
+        "train_view_yoth",
         "train_washroom",
         "train_wreck",
         "tsath_arena",
@@ -6398,7 +6474,20 @@
         "tsathVista"
       ],
       "svgPortraitPages": {},
-      "namedPortraitOnlyCandidates": [],
+      "namedPortraitOnlyCandidates": [
+        {
+          "id": "3.3:5914",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "3.3:6092",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        }
+      ],
       "chaptersWithoutPropOrCg": [
         "3.5",
         "3.9",
@@ -6554,7 +6643,7 @@
         "jianghai_infected_grass",
         "jianghai_station_summer",
         "jianghai_summer",
-        "jianghai_teahouse",
+        "jianghai_teahouse_day",
         "jianghai_uni",
         "li_office",
         "sedan_jianghai",
@@ -6604,7 +6693,7 @@
       "id": "vol6",
       "canonChapters": 20,
       "fanficChapters": 10,
-      "textPages": 5134,
+      "textPages": 5135,
       "backgrounds": [
         "apartment_dining_empty",
         "apartment_dining_meal",
@@ -6689,7 +6778,6 @@
         "harvardBook",
         "inganokEmblem",
         "medicalKit",
-        "modified1911",
         "moonFruits",
         "necronomicon",
         "nyarlathotepKnife",
@@ -6706,7 +6794,6 @@
         "speciesWatchCode",
         "speciesWatchZero",
         "starSeedPlate",
-        "talisman",
         "trackingWatch"
       ],
       "cgs": [
@@ -6945,331 +7032,337 @@
           "feature": null
         },
         {
-          "id": "6.18:7530",
+          "id": "6.18:6649",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:325",
+          "id": "6.19:329",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:353",
+          "id": "6.19:357",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:501",
+          "id": "6.19:504",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:575",
+          "id": "6.19:578",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:1461",
+          "id": "6.19:1327",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:1492",
+          "id": "6.19:1365",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:1832",
+          "id": "6.19:1663",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:1702",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:2208",
+          "id": "6.19:1982",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.19:2010",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:2274",
+          "id": "6.19:2055",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:2663",
-          "speaker": "shao_yang",
+          "id": "6.19:2793",
+          "speaker": "ulthar_cat",
           "thought": false,
           "feature": "shantak"
         },
         {
-          "id": "6.19:2707",
-          "speaker": "shao_yang",
-          "thought": false,
-          "feature": "shantak"
-        },
-        {
-          "id": "6.19:2811",
-          "speaker": "shao_yang",
-          "thought": false,
-          "feature": "shantak"
-        },
-        {
-          "id": "6.19:4382",
+          "id": "6.19:3680",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5374",
+          "id": "6.19:4390",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5516",
+          "id": "6.19:4507",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5552",
+          "id": "6.19:4535",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5698",
+          "id": "6.19:4609",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5941",
+          "id": "6.19:4707",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:5974",
+          "id": "6.19:4760",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:6098",
+          "id": "6.19:4974",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:8230",
+          "id": "6.19:5125",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.19:8253",
+          "id": "6.19:6777",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:1690",
+          "id": "6.19:6800",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:1730",
+          "id": "6.20:1563",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:2042",
+          "id": "6.20:1588",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:2095",
+          "id": "6.20:1861",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:5229",
+          "id": "6.20:1907",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:5825",
+          "id": "6.20:4737",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:5860",
+          "id": "6.20:5228",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:6815",
+          "id": "6.20:5256",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.20:6862",
+          "id": "6.20:6560",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:1582",
+          "id": "6.20:6610",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2500",
+          "id": "6.21:1369",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:2571",
+          "id": "6.21:2028",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:3331",
+          "id": "6.21:2074",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:3465",
+          "id": "6.21:2746",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:3601",
+          "id": "6.21:2802",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:3652",
+          "id": "6.21:2991",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:4415",
+          "id": "6.21:3038",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:5598",
+          "id": "6.21:3653",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:5666",
+          "id": "6.21:4528",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.21:6885",
+          "id": "6.21:4587",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.23:5312",
+          "id": "6.21:5924",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.23:5336",
+          "id": "6.23:5466",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:495",
+          "id": "6.23:5487",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:551",
+          "id": "6.24:484",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:2208",
+          "id": "6.24:534",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:2243",
+          "id": "6.24:2101",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.24:5326",
+          "id": "6.24:2127",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:1105",
+          "id": "6.24:4867",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:1155",
+          "id": "6.26:981",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:2523",
+          "id": "6.26:1020",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:2584",
+          "id": "6.26:2276",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null
         },
         {
-          "id": "6.26:6594",
+          "id": "6.26:2332",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:5571",
           "speaker": "simon_doyle",
           "thought": true,
           "feature": null

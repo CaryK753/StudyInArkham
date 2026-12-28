@@ -74,3 +74,41 @@
 - **播放提示**：受浏览器自动播放策略限制，首次点击页面交互后方可解锁配乐与音效；阅读时可在右上角或「配音设置」随时独立开关配乐、音效与语音朗读。
 - **配乐署名**：**Kevin MacLeod**（incompetech.com）· [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，含 J. S. Bach / C. Saint-Saëns / E. Satie 等公共领域古典乐曲改编演奏，以及原创室内乐。完整清单见 [assets/bgm/ATTRIBUTION.md](assets/bgm/ATTRIBUTION.md)。
 - **音效署名**：主要取自 Freesound / ESC-50 / Wikimedia Commons / BigSoundBank 中明确标注 **CC0 1.0 / 公共领域** 的公开录音与本仓库原创合成 CC0 1.0 音效；另含 22 个通过 **ElevenLabs** AI 合成的氛围与剧情音效。完整清单见 [assets/sfx/ATTRIBUTION.md](assets/sfx/ATTRIBUTION.md)。
+
+## GitHub Pages 与 Vercel 部署
+
+Vercel 继续直接发布仓库根目录，保留 `vercel.json` 重写、History 路由及中间件，无需调整现有项目配置。
+
+GitHub Pages 使用 `.github/workflows/pages.yml`：推送 `main` 或手动触发后，生成独立 `_site/` 发布目录，采用 Hash 路由（如 `/StudyInArkham/#/play/vol1/1.1`）。首次部署前，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。默认项目地址为 `https://caryk753.github.io/StudyInArkham/`；构建会读取 Pages 提供的站点 URL，兼容自定义域名的根路径。Pages 不执行 Vercel 中间件，章节标题在浏览器内更新，分享抓取器通常只能看到首页元信息。
+
+本地生成 Pages 文件：
+
+```bash
+python3 tools/build_pages.py --base /StudyInArkham/
+# 根域名部署可使用 --base /
+```
+
+脚本只复制站点运行所需的 HTML、CSS、JS、assets、PWA 文件，不发布开发工具和 Git 配置；`_site/` 已加入忽略列表。预览时将 `_site/` 放在静态服务器的 `/StudyInArkham/` 路径下。
+
+## 本地自动更新服务
+
+```bash
+./start.sh                          # 8123 端口，每 60 秒检查 origin/main
+./start.sh 8123 --update-interval 30 # 自定义检查间隔
+./start.sh --no-update              # 仅启动阅读服务
+AUTO_UPDATE=0 ./start.sh            # 同上，适合开发时使用
+python3 tools/auto_update.py --once # 单次检查
+python3 tools/auto_update.py --interval 60 # 独立前台更新服务
+```
+
+自动更新随启动脚本运行，按 Ctrl+C 一并停止；独立运行时也保持前台，可交给已有进程管理工具托管。检查周期从每次检查结束后开始计算，Git 操作超时为 45 秒，日志输出到终端。每个工作区只允许一个更新进程。
+
+仅在当前分支为 `main`、工作区干净且没有未完成的 Git 操作时拉取，并通过 `git merge --ff-only` 快进合并。存在未提交文件（含未跟踪文件）、本地领先、分叉、鉴权或网络错误时跳过并记录日志；不会自动 stash、reset、切换分支或创建合并提交。处理本地改动后，下一轮自动重试。Git 使用已有凭据，服务不会弹出终端密码提示。
+
+更新成功后刷新浏览器即可加载新内容；不会主动打断当前阅读。`serve.py`、启动脚本及更新程序自身的代码变化需重启服务生效。请只对可信的远端启用自动更新。
+
+验证更新行为（在临时本地仓库中运行，不修改实际工作区）：
+
+```bash
+python3 tools/test_auto_update.py
+```

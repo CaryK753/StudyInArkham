@@ -40,7 +40,8 @@
   const form=window.expandedArtForm;
   window.expandedArtForm=(id,key,n)=>{
     if(id==='simon_doyle') {
-      if(['6.18','6.19','6.20','6.21','6.23','6.24','6.26'].includes(key)) return 'human_sign';
+      if(key==='6.18') return 'human_sign';
+      if(['6.19','6.20','6.21','6.22','6.23','6.24','6.25','6.26'].includes(key)) return 'default';
       if(key==='6.15.alt') return n<5725?'human_bound':'human_sign';
       if(key==='6.16.alt') return n<518 || n>=3752?'human_sign':'human';
       if(['6.5','6.6'].includes(key) || key==='6.7' && n<1905) return 'small';
@@ -49,7 +50,7 @@
     if(id==='shao_yang') {
       if(key==='6.15.alt' && n>=3372) return 'memory_shirt';
       if(key==='6.17' || key==='6.18' || key==='6.16.alt') return 'memory_shirt';
-      if(key==='6.19') return n<4600?'memory_shirt':'default';
+      if(key==='6.19') return n<3732?'memory_shirt':'default';
       if(key==='6.5' && n>=4352 || key==='6.6' || key==='6.7' && n<1905) return 'simon_wrist';
       if(key==='6.7') return n>=10384?'simon_shoulder':'simon_buds';
       if(key==='6.8' && n<855) return 'simon_buds';
@@ -96,7 +97,7 @@
     if(p.chapterId==='6.16.alt' && p.offset>=1208 && p.offset<1884) p.bg=null;
     if(p.chapterId==='6.16.alt' && p.offset>=538 && p.offset<918) {p.bg=null;p.location='邵杨 · 入睡前';}
     if(p.chapterId==='6.15.alt' && p.speaker==='simon_doyle') p.speakerLabel=p.offset<4001?'少年':'西蒙';
-    if(p.chapterId==='6.18' && p.speaker==='simon_doyle') p.speakerLabel=p.offset<3424?'少年':'西蒙·道尔';
+    if(p.chapterId==='6.18' && p.speaker==='simon_doyle') p.speakerLabel=p.offset<3190?'少年':'西蒙·道尔';
     if(['6.19','6.20','6.21','6.23','6.24','6.26'].includes(p.chapterId) && p.speaker==='simon_doyle') p.speakerLabel='西蒙·道尔';
     if(p.chapterId==='6.16.alt' && p.speaker==='simon_doyle') p.speakerLabel='西蒙';
   };
@@ -109,7 +110,7 @@
       for(const a of p.actors) a.form=window.expandedArtForm(a.id,p.chapterId,p.offset)||a.form;
       if(p.speaker) for(const a of p.actors) if(a.id!==(p.avatarSpeaker||p.speaker)) a.active=false;
       if(p.speaker==='shao_yang' || p.speaker==='simon_doyle') p.speakerForm=window.expandedArtForm(p.speaker,p.chapterId,p.offset)||p.speakerForm;
-      if(['6.19','6.20','6.21','6.23','6.24','6.26'].includes(p.chapterId) || (p.chapterId==='6.18' && p.offset>=7400)) {
+      if(['6.19','6.20','6.21','6.22','6.23','6.24','6.25','6.26'].includes(p.chapterId) || (p.chapterId==='6.18' && p.offset>=6613)) {
         const hadSimon=p.actors.some(a=>a.id==='simon_doyle');
         if(hadSimon) {
           p.actors=p.actors.filter(a=>a.id!=='simon_doyle');
@@ -118,7 +119,7 @@
         if(p.speaker==='simon_doyle') {
           p.speakerLabel='西蒙·道尔';
           p.avatarSpeaker='simon_doyle';
-          p.avatarForm='human_sign';
+          p.avatarForm=p.chapterId==='6.18'?'human_sign':'default';
           p.dialogue=true;
         }
       }

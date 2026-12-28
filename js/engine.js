@@ -155,6 +155,7 @@ class ParticleLayer {
 class VNEngine {
   constructor(script) {
     this.SAVE_KEY = 'vividnovel_original_v2';
+    this.AUTO_SAVE_KEY = 'vividnovel_autosave_v1';
     this.LEGACY_SAVE_KEY = 'vividnovel_save_v1';
     this.script = script;
     this.indexMap = new Map(script.map((node, i) => [node.id, i]));
@@ -219,6 +220,7 @@ class VNEngine {
           return;
         }
         this.audio.unlock();
+        this.audio.playSFX('chapter_enter', { preferWebAudio: true, keepOnStop: true });
         const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
         // 大章节开场动画仅在该大章节的第一个小章节（1.1 / 2.1 / 3.1 / 4.1）开始时显示
         if (vol && chapterId === vol.firstChapterId && this.opening) {
@@ -309,6 +311,7 @@ class VNEngine {
               return;
             }
             this.audio.unlock();
+            this.audio.playSFX('chapter_enter', { preferWebAudio: true, keepOnStop: true });
             const vol = window.getVolumeByChapterId ? window.getVolumeByChapterId(chapterId) : null;
             if (vol && chapterId === vol.firstChapterId && this.opening) {
               this.$dialogueShell.classList.add('hidden');
@@ -331,8 +334,8 @@ class VNEngine {
     };
     const openMap = (volumeId = null, chapterId = null, showDrawer = false, fromRoute = false) => {
       this.audio.unlock();
-      // 从书架翻开大章节进入沙盘地图时播放翻书音效
-      if (!fromRoute) this.audio.playSFX('page');
+      // 从书架翻开大章节进入沙盘地图时播放翻书音效（优先走 WebAudio，确保首击即可闻声）
+      if (!fromRoute) this.audio.playSFX('page', { preferWebAudio: true });
       const targetVol = volumeId
         ? window.NOVEL_VOLUMES?.find((v) => v.id === volumeId)
         : window.getVolumeByChapterId?.(chapterId || this.script[firstPage]?.chapterId);
@@ -410,7 +413,8 @@ class VNEngine {
 
     document.getElementById('btn-continue-title').addEventListener('click', () => {
       this.audio.unlock();
-      if (this.loadSave()) {
+      const slot = this.getLatestSaveSlot();
+      if (this.loadSave(slot)) {
         this.$title.classList.add('hidden');
       }
     });
@@ -588,6 +592,10 @@ class VNEngine {
       e.currentTarget.setAttribute('aria-pressed', String(!muted));
     });
 
+    // 预载书架翻书与抽屉「开始演绎」短促轻柔音效，避免首次点击因拉取 WAV 延迟漏声
+    this.audio.preloadAsset('assets/sfx/page.wav').catch(() => {});
+    this.audio.preloadAsset('assets/sfx/chapter_enter.wav').catch(() => {});
+
     document.getElementById('btn-blink')?.addEventListener('click', (e) => {
       window.LIVE2D_BLINK_ENABLED = !window.LIVE2D_BLINK_ENABLED;
       const enabled = window.LIVE2D_BLINK_ENABLED;
@@ -596,8 +604,35 @@ class VNEngine {
       e.currentTarget.setAttribute('aria-pressed', String(enabled));
     });
 
+    const hideHudBtn = document.getElementById('btn-hide-hud');
+    const hudRevealZone = document.getElementById('hud-reveal-zone');
+    const applyHudHidden = (hidden) => {
+      this.$root?.classList.toggle('hud-controls-hidden', hidden);
+      if (hudRevealZone) hudRevealZone.hidden = !hidden;
+      if (hideHudBtn) {
+        hideHudBtn.textContent = hidden ? '隐藏：开' : '隐藏：关';
+        hideHudBtn.classList.toggle('active', hidden);
+        hideHudBtn.setAttribute('aria-pressed', String(hidden));
+      }
+      try { localStorage.setItem('vividnovel_hide_hud_v1', hidden ? '1' : '0'); } catch { /* ignore */ }
+    };
+    let initialHudHidden = false;
+    try { initialHudHidden = localStorage.getItem('vividnovel_hide_hud_v1') === '1'; } catch { /* ignore */ }
+    applyHudHidden(initialHudHidden);
+    hideHudBtn?.addEventListener('click', () => {
+      const next = !this.$root?.classList.contains('hud-controls-hidden');
+      applyHudHidden(next);
+      if (next) this.closeAllModals();
+    });
+    hudRevealZone?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      applyHudHidden(false);
+    });
+
     document.getElementById('btn-atlas').addEventListener('click', () => {
       if (!this.atlas) return;
+      this.autoSaveProgress();
       this.closeAllModals();
       this.setPaused(false);
       this.voice.stop();
@@ -628,6 +663,13 @@ class VNEngine {
       this.closeAllModals();
       this.startNew(startIdx);
     });
+
+    // 离开页面或切到后台时立即写入自动存档，便于下次快速回档
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.autoSaveProgress();
+    });
+    window.addEventListener('pagehide', () => this.autoSaveProgress());
+    window.addEventListener('beforeunload', () => this.autoSaveProgress());
 
     document.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.closeAllModals());
@@ -689,6 +731,7 @@ class VNEngine {
   }
 
   returnToMap() {
+    this.autoSaveProgress();
     const chapterId = this.currentNode?.chapterId || '1.1';
     const volumeId = this.currentNode?.volumeId || window.getVolumeByChapterId?.(chapterId)?.id || 'vol1';
     this.closeAllModals(true);
@@ -1110,7 +1153,12 @@ class VNEngine {
         this.$hudLeft?.classList.remove('visible');
       }
       const completed = await this.transition.fade(
-        chapterChanged ? { id: displayId, name: node.chapterName, bgSrc: this.chapterDominantBg?.get(node.chapterId) || '' } : '',
+        chapterChanged ? {
+          id: displayId,
+          name: node.chapterName,
+          enName: window.CHAPTER_EN_TITLES?.[node.chapterId] || '',
+          bgSrc: this.chapterDominantBg?.get(node.chapterId) || '',
+        } : '',
         () => {
           this.$dialogueShell.classList.remove('hidden');
           return this.presentNode(idx, false, { suppressLocation: chapterChanged });
@@ -1208,7 +1256,21 @@ class VNEngine {
     const avatarForm = node.avatarForm || node.speakerForm;
     const portrait = this.avatar.show(node.dialogue && speaker && offscreen && !this.transmissionActive ? avatarId : null, node.emotion, label, avatarForm);
     if (speaker) {
-      this.$speakerName.textContent = label;
+      const enName = window.getSpeakerEnglishName?.(node.speaker, label) || '';
+      this.$speakerName.textContent = '';
+      const cnEl = document.createElement('span');
+      cnEl.className = 'speaker-cn';
+      cnEl.textContent = label;
+      this.$speakerName.append(cnEl);
+      if (enName) {
+        const sep = document.createElement('span');
+        sep.className = 'speaker-sep';
+        sep.textContent = ' / ';
+        const enEl = document.createElement('span');
+        enEl.className = 'speaker-en';
+        enEl.textContent = enName;
+        this.$speakerName.append(sep, enEl);
+      }
       this.$speakerDot.style.background = speaker.color;
     }
     this.applyTransmissionUI(txCfg, label, node);
@@ -1222,6 +1284,7 @@ class VNEngine {
           text: dialogueText(node),
         });
       }
+      this.scheduleAutoSave();
     }
     return Promise.all([background, picture, portrait]);
   }
@@ -1521,23 +1584,76 @@ class VNEngine {
     return this.renderNode(this.state.idx + 1);
   }
 
-  saveProgress(slot = 0) {
-    if (!this.currentNode || this.transition.busy) return;
+  scheduleAutoSave() {
+    clearTimeout(this.autoSaveTimer);
+    this.autoSaveTimer = setTimeout(() => this.autoSaveProgress(), 600);
+  }
+
+  autoSaveProgress() {
+    if (!this.currentNode || this.transition?.busy) return false;
+    if (this.$title && !this.$title.classList.contains('hidden')) return false;
+    if (this.atlas?.isOpen) return false;
     try {
-      localStorage.setItem(slot ? this.SAVE_KEY + "." + slot : this.SAVE_KEY, JSON.stringify({
+      localStorage.setItem(this.AUTO_SAVE_KEY, JSON.stringify({
         id: this.currentNode.id,
+        chapterId: this.currentNode.chapterId,
+        updatedAt: Date.now(),
         completedThrough: this.currentNode.ending ? this.script[this.state.idx - 1]?.chapterId : undefined,
-        backlog: this.state.backlog,
+        backlog: this.state.backlog.slice(-80),
       }));
-      const btn = document.getElementById('btn-save');
-      btn.textContent = '已保存进度';
-      clearTimeout(this.saveTimer);
-      this.saveTimer = setTimeout(() => { btn.textContent = "存取进度"; }, 1200);
       this.updateSaveIndicator();
       return true;
     } catch {
       return false;
     }
+  }
+
+  saveProgress(slot = 0) {
+    if (!this.currentNode || this.transition.busy) return;
+    try {
+      localStorage.setItem(slot ? this.SAVE_KEY + "." + slot : this.SAVE_KEY, JSON.stringify({
+        id: this.currentNode.id,
+        chapterId: this.currentNode.chapterId,
+        updatedAt: Date.now(),
+        completedThrough: this.currentNode.ending ? this.script[this.state.idx - 1]?.chapterId : undefined,
+        backlog: this.state.backlog,
+      }));
+      const btn = document.getElementById('btn-save');
+      const labelEl = btn?.querySelector('span');
+      if (labelEl) {
+        labelEl.textContent = '已保存';
+        clearTimeout(this.saveTimer);
+        this.saveTimer = setTimeout(() => { labelEl.textContent = '存档'; }, 1200);
+      } else if (btn) {
+        btn.textContent = '已保存';
+        clearTimeout(this.saveTimer);
+        this.saveTimer = setTimeout(() => { btn.textContent = '存档'; }, 1200);
+      }
+      this.updateSaveIndicator();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  getSaveStorageKey(slot = 0) {
+    if (slot === 'auto') return this.AUTO_SAVE_KEY;
+    return slot ? this.SAVE_KEY + '.' + slot : this.SAVE_KEY;
+  }
+
+  getLatestSaveSlot() {
+    try {
+      const autoRaw = localStorage.getItem(this.AUTO_SAVE_KEY);
+      const quickRaw = localStorage.getItem(this.SAVE_KEY);
+      if (autoRaw && !quickRaw) return 'auto';
+      if (!autoRaw && quickRaw) return 0;
+      if (autoRaw && quickRaw) {
+        const autoTs = Number(JSON.parse(autoRaw)?.updatedAt || 0);
+        const quickTs = Number(JSON.parse(quickRaw)?.updatedAt || 0);
+        return autoTs >= quickTs ? 'auto' : 0;
+      }
+    } catch { /* ignore */ }
+    return 0;
   }
 
   findSavedPage(id) {
@@ -1552,8 +1668,8 @@ class VNEngine {
 
   loadSave(slot = 0) {
     try {
-      const current = localStorage.getItem(slot ? this.SAVE_KEY + "." + slot : this.SAVE_KEY);
-      const legacy = slot ? null : localStorage.getItem(this.LEGACY_SAVE_KEY);
+      const current = localStorage.getItem(this.getSaveStorageKey(slot));
+      const legacy = slot === 0 ? localStorage.getItem(this.LEGACY_SAVE_KEY) : null;
       if (!current && !legacy) return false;
       const saved = JSON.parse(current || legacy);
       const oldChapters = { 一: '1.1', 二: '1.2', 三: '1.3', 四: '1.4', 五: '1.6', 六: '1.7' };
@@ -1580,11 +1696,13 @@ class VNEngine {
   }
 
   updateSaveIndicator() {
+    const auto = localStorage.getItem(this.AUTO_SAVE_KEY);
     const current = localStorage.getItem(this.SAVE_KEY);
     const legacy = localStorage.getItem(this.LEGACY_SAVE_KEY);
     const button = document.getElementById('btn-continue-title');
-    button.style.display = current || legacy ? 'inline-flex' : 'none';
-    button.textContent = current ? '继续进度' : '从旧档对应章开头继续';
+    if (!button) return;
+    button.style.display = auto || current || legacy ? 'inline-flex' : 'none';
+    button.textContent = (auto || current) ? '继续进度' : '从旧档对应章开头继续';
   }
 
   openBacklog() {

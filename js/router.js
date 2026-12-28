@@ -31,7 +31,7 @@
     },
 
     parse(raw) {
-      const normalized = this.normalizePath(raw ?? window.location.pathname);
+      const normalized = this.normalizePath(raw ?? window.VNDeployment.currentPath());
       const clean = normalized.replace(/^\/+/, '');
       if (!clean) return { view: 'bookshelf', parts: [] };
       const parts = clean.split('/').map((s) => decodeURIComponent(s)).filter(Boolean);
@@ -71,9 +71,9 @@
       const DEFAULT_DESC = '踏入被迷雾、古籍与星海低语笼罩的阿卡姆。基于原著改编的非商用互动视觉小说演绎，含第一至第六卷共 110 篇演出、3D 章节沙盘、480+ 美术资产、动态配音与古典声景。';
       const origin = window.location.origin || 'https://studyinarkham.vercel.app';
       const { view, parts } = this.parse(raw);
-      const norm = this.normalizePath(raw ?? window.location.pathname);
+      const norm = this.normalizePath(raw ?? window.VNDeployment.currentPath());
       const displayPath = norm === '/bookshelf' ? '/' : norm;
-      const fullUrl = `${origin}${displayPath}`;
+      const fullUrl = origin + window.VNDeployment.url(displayPath);
 
       let title = DEFAULT_TITLE;
       let description = DEFAULT_DESC;
@@ -131,24 +131,24 @@
       this._setMeta('meta[property="og:url"]', 'content', fullUrl);
       this._setMeta('meta[property="og:title"]', 'content', title);
       this._setMeta('meta[property="og:description"]', 'content', description);
-      this._setMeta('meta[property="og:image"]', 'content', `${origin}${ogPath}`);
+      this._setMeta('meta[property="og:image"]', 'content', origin + window.VNDeployment.asset(ogPath));
       this._setMeta('meta[name="twitter:title"]', 'content', title);
       this._setMeta('meta[name="twitter:description"]', 'content', description);
-      this._setMeta('meta[name="twitter:image"]', 'content', `${origin}${ogPath}`);
+      this._setMeta('meta[name="twitter:image"]', 'content', origin + window.VNDeployment.asset(ogPath));
       const canon = document.head?.querySelector('link[rel="canonical"]');
       if (canon) canon.setAttribute('href', fullUrl);
     },
 
     sync(path, replace = false) {
       const target = this.normalizePath(path);
-      const displayPath = target === '/bookshelf' ? '/' : target;
-      this.updateMeta(displayPath);
-      if (window.location.pathname === displayPath && !window.location.hash) {
-        this._lastPath = displayPath;
+      const displayPath = window.VNDeployment.url(target);
+      this.updateMeta(target);
+      if (window.location.pathname + window.location.hash === displayPath) {
+        this._lastPath = window.VNDeployment.currentPath();
         return;
       }
       this._silent = true;
-      this._lastPath = displayPath;
+      this._lastPath = window.VNDeployment.hash ? '#' + target : displayPath;
       try {
         if (replace && window.history?.replaceState) {
           window.history.replaceState({ vnPath: displayPath }, '', displayPath);
@@ -244,11 +244,14 @@
     init() {
       if (this._ready) return;
       this._ready = true;
-      window.addEventListener('popstate', () => {
-        if (this._silent || window.location.pathname === this._lastPath) return;
-        this._lastPath = window.location.pathname;
-        this.apply(window.location.pathname);
-      });
+      const onNavigate = () => {
+        const path = window.VNDeployment.currentPath();
+        if (this._silent || path === this._lastPath) return;
+        this._lastPath = path;
+        this.apply(path);
+      };
+      window.addEventListener('popstate', onNavigate);
+      if (window.VNDeployment.hash) window.addEventListener('hashchange', onNavigate);
       // 若用户通过旧版 #/... 书签进入，平滑重写为无 # 的规范路径
       if (window.location.hash && window.location.hash.startsWith('#/')) {
         const migrated = this.normalizePath(window.location.hash);
@@ -258,12 +261,12 @@
         }
         return;
       }
-      const initialPath = this.normalizePath(window.location.pathname);
+      const initialPath = this.normalizePath(window.VNDeployment.currentPath());
       this._lastPath = initialPath === '/bookshelf' ? '/' : initialPath;
       this.updateMeta(this._lastPath);
       if (initialPath !== '/bookshelf') {
         this.apply(initialPath);
-      } else if (window.location.pathname === '/bookshelf' || window.location.pathname === '/index.html') {
+      } else if (window.VNDeployment.currentPath() === '/bookshelf' || window.VNDeployment.currentPath() === '/index.html') {
         this.sync('bookshelf', true);
       }
     },

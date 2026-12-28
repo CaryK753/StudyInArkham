@@ -87,18 +87,32 @@
   {
     "chapter": "6.26",
     "key": "fanficAirportPromise",
-    "src": "assets/cg/cg-6-fanfic-airport-promise.webp",
+    "src": "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
     "label": "同人续写 · 铁丝网前的约定",
-    "start": "邵杨眼眶微微发热",
-    "end": "“少废话了，滚去登机吧",
-    "fromOffset": 4686,
-    "toOffset": 4798,
-    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4503957d-e523-45d1-8f59-a247148ad283.png",
+    "start": "他抬起右手，隔着微凉生锈的铁丝网",
+    "end": "“少废话，赶紧滚去登机吧",
+    "fromOffset": 4050,
+    "toOffset": 4185,
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-97bd6254-e09f-4994-b7fb-cb13063d8cfe.png",
     "size": [
       1440,
       810
     ],
     "mode": "RGB",
-    "chapterSha256": "5dd7fb2e68d7e0db24a95cc22017985389319e0b70357abcacfabd4a55f55f3b"
+    "chapterSha256": "c4942dbf8bf5984d3eb2cd626e31f65272fa9a952aaf9e19f7b73ead079b0c5c",
+    "previousSrc": "assets/cg/cg-6-fanfic-airport-promise.webp",
+    "previousSource": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4503957d-e523-45d1-8f59-a247148ad283.png",
+    "review": "改为侧视网面，两只拳头各在网面一侧，中间保留可见间隔；两条前臂不穿网、不穿柱，拇指自然包于食指外。",
+    "revisionHistory": [
+      {
+        "src": "assets/cg/cg-6-fanfic-airport-promise-v2.webp",
+        "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-24181c33-7b74-4cea-b35c-43c7706930c1.png",
+        "status": "rejected",
+        "reason": "用户指出邵杨拳头仍与网线穿模。"
+      }
+    ],
+    "repairPrompt": "重新绘制机场送别CG。参考图只用于保持两人的脸、服装、画风、深秋机场与运输机，绝对不要沿用参考图的手势、手臂、铁丝网透视。\n新构图：镜头从两人侧面观察。邵杨在左、丹在右，面对面。铁丝网在画面中央以近乎侧视的角度向远处延伸，是一张把两人分开的竖直平面；网不要横跨邵杨的身体和胳膊，支撑柱放在画面边缘。\n核心动作：两人用右手握拳，各把指关节抵在铁丝网自己这一侧。两只拳头的皮肤不直接接触，中间保留清楚可见的约一厘米间隔与细钢丝。没有任何皮肤或袖子进入网眼。邵杨的整个拳头、手腕、前臂都在网面左侧，丹的整个拳头、手腕、前臂都在网面右侧；两条右前臂各自从肩膀到拳头自然连续，不交叉、不穿网、不穿柱，不额外多出胳膊。每只手都是自然握拳、拇指包在自己食指外侧，禁止六指、手掌反折、拳头融合。邵杨左手握背包带，丹左手插风衣口袋。\n表情与角色：邵杨黑发黑瞳、眼下小痣、深蓝极地羽绒服与背包，笑着与学长告别。丹黑发蓝绿异色瞳、黑风衣西装与墨绿领带，略高于邵杨，微笑。保持参考图的个人面容与精致半写实干水粉画风，不要泛用动漫脸。\n构图让两只手与细小间隔处于画面上半部中央，可一眼确认网面在中间、双方前臂在各自一侧。先保证正确解剖和空间关系，再保留艺术感；没有血、字或水印。完整16:9横向，背景到底部无空白。",
+    "tool": "built-in image_gen",
+    "previousChapterSha256": "5dd7fb2e68d7e0db24a95cc22017985389319e0b70357abcacfabd4a55f55f3b"
   }
 ]

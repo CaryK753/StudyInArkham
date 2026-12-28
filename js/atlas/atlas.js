@@ -7,7 +7,7 @@ import { roomSlot } from './open-rooms.js?v=20261227o';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261228final1';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261228ch619';
 import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261228final1';
 import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270102simon';
 
@@ -598,6 +598,10 @@ class VolumeAtlas {
       mat.color.setHex(0xff7452);
       mat.size = 0.28;
       mat.opacity = 0.70;
+    } else if (this.weatherType === 'leaves') {
+      mat.color.setHex(0xd9924c);
+      mat.size = 0.36;
+      mat.opacity = 0.80;
     } else {
       this.weatherPoints.visible = false;
       return;

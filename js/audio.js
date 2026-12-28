@@ -247,7 +247,8 @@ const recordedCues = {
   hinge: { src: 'assets/sfx/hinge.wav', volume: 0.23 },
   sip: { src: 'assets/sfx/sip.wav', volume: 0.21 },
   knock: { src: 'assets/sfx/knock.wav', volume: 0.22 },
-  page: { src: 'assets/sfx/page.wav', volume: 0.21 },
+  page: { src: 'assets/sfx/page.wav', volume: 0.34 },
+  chapter_enter: { src: 'assets/sfx/chapter_enter.wav', volume: 0.28 },
   door: { src: 'assets/sfx/door.wav', volume: 0.21 },
   steps: { src: 'assets/sfx/steps.wav', volume: 0.22 },
   school: { src: 'assets/sfx/school.wav', volume: 0.20 },
@@ -332,9 +333,14 @@ class AudioManager {
     this.effectsMuted = false;
     this.activeCue = null;
     this._lastCue = null;
+    if (this.ctx && this.ctx.state === 'suspended' && this.userUnlocked) {
+      // 首次点击后 AudioContext 可能尚在异步 resume，略作等待即可走 WebAudio 立即出声
+      this.ctx.resume().catch(() => {});
+    }
     this.activeBufferSource = null;
     this.layeredCues = new Set();
     this.layeredBufferSources = new Set();
+    this.uiBufferSources = new Set();
     this.activeSfxFinish = null;
     this.sfxGen = 0;
     this.currentKey = null;
@@ -604,6 +610,10 @@ class AudioManager {
     this.activeCue?.pause();
     this.activeCue = null;
     this._lastCue = null;
+    if (this.ctx && this.ctx.state === 'suspended' && this.userUnlocked) {
+      // 首次点击后 AudioContext 可能尚在异步 resume，略作等待即可走 WebAudio 立即出声
+      this.ctx.resume().catch(() => {});
+    }
     if (this.activeBufferSource) {
       try { this.activeBufferSource.stop(); } catch { /* ignore */ }
       this.activeBufferSource = null;
@@ -625,9 +635,14 @@ class AudioManager {
     if (!cue || this.effectsMuted) return Promise.resolve();
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     const layered = Boolean(options.layer);
-    const gen = layered ? this.sfxGen : ++this.sfxGen;
+    const keepOnStop = Boolean(options.keepOnStop);
+    const gen = (layered || keepOnStop) ? this.sfxGen : ++this.sfxGen;
     this._lastCue = null;
-    if (!layered) {
+    if (this.ctx && this.ctx.state === 'suspended' && this.userUnlocked) {
+      // 首次点击后 AudioContext 可能尚在异步 resume，略作等待即可走 WebAudio 立即出声
+      this.ctx.resume().catch(() => {});
+    }
+    if (!layered && !keepOnStop) {
       this.activeCue?.pause();
       this.activeCue = null;
       if (this.activeBufferSource) {
@@ -641,7 +656,7 @@ class AudioManager {
     const maxWaitMs = 3500;
 
     // 优先使用已解锁的 WebAudio AudioContext 播放解码缓冲，彻底规避“自动”模式 setTimeout 下 new Audio().play() 被浏览器拦截导致的漏放
-    if (this.ctx && this.ctx.state === 'running') {
+    if (this.ctx && (this.ctx.state === 'running' || (options.preferWebAudio && this.userUnlocked))) {
       return new Promise((resolve) => {
         let settled = false;
         let capTimer = null;
@@ -654,10 +669,13 @@ class AudioManager {
         };
         if (!layered) this.activeSfxFinish = finish;
         capTimer = setTimeout(finish, maxWaitMs);
-        this.getBuffer(resolvedSrc, cue.src).then((buf) => {
-          if (settled || (!layered && gen !== this.sfxGen)) { finish(); return; }
+        const ready = this.ctx.state === 'running'
+          ? Promise.resolve()
+          : this.ctx.resume().catch(() => {});
+        ready.then(() => this.getBuffer(resolvedSrc, cue.src)).then((buf) => {
+          if (settled || (!layered && !keepOnStop && gen !== this.sfxGen)) { finish(); return; }
           if (!buf || !this.ctx || this.ctx.state !== 'running') {
-            this._playSFXElement(cue, resolvedSrc, layered, finish);
+            this._playSFXElement(cue, resolvedSrc, layered || keepOnStop, finish);
             return;
           }
           try {
@@ -671,12 +689,14 @@ class AudioManager {
             }
             const onEnd = () => {
               this.layeredBufferSources.delete(source);
+              this.uiBufferSources.delete(source);
               if (this.activeBufferSource === source) this.activeBufferSource = null;
               try { source.disconnect(); gain.disconnect(); } catch { /* ignore */ }
               finish();
             };
             source.onended = onEnd;
-            if (layered) this.layeredBufferSources.add(source);
+            if (keepOnStop) this.uiBufferSources.add(source);
+            else if (layered) this.layeredBufferSources.add(source);
             else this.activeBufferSource = source;
             source.start(0);
           } catch {

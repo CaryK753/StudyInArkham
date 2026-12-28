@@ -14,6 +14,7 @@ class SceneTransition {
     this.veil.hidden = true;
     this.veil.classList.remove('has-chapter-bg');
     this.veil.style.removeProperty('--trans-bg');
+    this.veil.querySelectorAll('.trans-loader').forEach((el) => el.remove());
     this.busy = false;
     this.showingChapter = false;
   }
@@ -42,6 +43,12 @@ class SceneTransition {
       name.className = 'trans-name';
       name.textContent = chapter.name || '';
       this.label.append(num, name);
+      if (chapter.enName) {
+        const en = document.createElement('span');
+        en.className = 'trans-name-en';
+        en.textContent = chapter.enName;
+        this.label.append(en);
+      }
       if (typeof preloadTask === 'function') {
         loaderWrap = document.createElement('div');
         loaderWrap.className = 'trans-loader';
@@ -54,7 +61,7 @@ class SceneTransition {
         statusEl.className = 'trans-status';
         statusEl.textContent = '正在预载本章美术与音频…';
         loaderWrap.append(bar, statusEl);
-        this.label.append(loaderWrap);
+        this.veil.append(loaderWrap);
       }
     } else {
       this.label.textContent = chapter || '';

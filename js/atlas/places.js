@@ -907,60 +907,60 @@ export const sixthVolume = {
       id: '6.1', title: '猫与南极', date: '2026.09',
       summary: '返校日的流浪猫、南极科考的邀约、闯入梦境的乌撒黑猫——醒来时镜子里竟是一只灰毛黑纹的狸花猫。',
       stops: [
-        { key: 'square', label: '密斯卡托尼克大学 · 校园', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
-        { key: 'office', label: '地质学系 · 办公室', cast: [[scholar, -0.7, 0.4], [mentor, 0.8, 0.3]] },
-        { key: 'room', label: '密大 · 男生宿舍', cast: [[scholar, -0.5, 0.5, 'cat'], [friend, 1.1, 0.5]] },
+        { key: 'square', label: '密斯卡托尼克大学 · 校园', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -0.8, 2.0]] },
+        { key: 'office', label: '地质学系 · 办公室', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.7, 0.4], [mentor, 0.8, 0.3]] },
+        { key: 'room', label: '密大 · 男生宿舍', lighting: 'indoor_dim', weather: 'none', cast: [[scholar, -0.5, 0.5, 'cat'], [friend, 1.1, 0.5]] },
       ],
     },
     {
       id: '6.2', title: '新变形记', date: '2026.09',
       summary: '顶开盥洗室门、在哈尔西广场狂奔，却在记忆的裂隙里跌回江海中学的高二教室。',
       stops: [
-        { key: 'room', label: '密大 · 男生宿舍', cast: [[scholar, -0.5, 0.5, 'cat']] },
-        { key: 'square', label: '哈尔西广场 · 草坪', cast: [[scholar, -0.8, 2.0, 'cat'], [friend, 0.7, 2.0], [grace, 1.8, 1.9]] },
+        { key: 'room', label: '密大 · 男生宿舍', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.5, 0.5, 'cat']] },
+        { key: 'square', label: '哈尔西广场 · 草坪', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -0.8, 2.0, 'cat'], [friend, 0.7, 2.0], [grace, 1.8, 1.9]] },
       ],
     },
     {
       id: '6.3', title: '心城与记忆教室', date: '████.██.██',
       summary: '虚空中逐阶浮现的大理石石板，乌撒小黑猫依偎脚边，记忆中的粉笔黑板悄然重现。',
       stops: [
-        { key: 'dreamSteps', label: '浅梦 · 虚空台阶', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.4, 2.1, 'blackCat']] },
-        { key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', cast: [[scholar, -0.6, -2.5], ['乌撒黑猫', 0.6, -2.2, 'blackCat']] },
+        { key: 'dreamSteps', label: '浅梦 · 虚空台阶', lighting: 'starry_night', season: 'winter', weather: 'fog', cast: [[scholar, -0.6, 1.8], ['乌撒黑猫', 0.4, 2.1, 'blackCat']] },
+        { key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', season: 'summer', weather: 'none', cast: [[scholar, -0.6, -2.5], ['乌撒黑猫', 0.6, -2.2, 'blackCat']] },
       ],
     },
     {
       id: '6.4', title: '十三人仪式', date: '████.██.██',
       summary: '闪烁灯管下的旧教室与十二名黑袍人，邵杨踏入队列，迎接未知的十三人仪式。',
-      stops: [{ key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', cast: [[scholar, -0.6, -2.5], ['乌撒黑猫', 0.6, -2.2, 'blackCat']] }],
+      stops: [{ key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_dim', season: 'summer', weather: 'spores', cast: [[scholar, -0.6, -2.5], ['乌撒黑猫', 0.6, -2.2, 'blackCat']] }],
     },
     {
       id: '6.5', title: '误入奥拉索尔', date: '████.██.██',
       summary: '幽暗湿热的洞穴尽头并非火焰洞穴，而是风雪覆盖的洛玛人之城——奥拉索尔。',
       stops: [
-        { key: 'tunnel', label: '幻梦境 · 通道尽头', cast: [[scholar, -0.6, 0.5], ['乌撒黑猫', 0.4, 0.7, 'blackCat']] },
-        { key: 'olathoeRuins', label: '奥拉索尔 · 白色废墟', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -0.8, 7.5, 'simonWrist'], ['乌撒黑猫', 0.8, 7.5, 'blackCat']] },
+        { key: 'tunnel', label: '幻梦境 · 通道尽头', lighting: 'indoor_dim', weather: 'fog', cast: [[scholar, -0.6, 0.5], ['乌撒黑猫', 0.4, 0.7, 'blackCat']] },
+        { key: 'olathoeRuins', label: '奥拉索尔 · 白色废墟', lighting: 'winter_day', season: 'winter', weather: 'snow_fog', cast: [[scholar, -0.8, 7.5, 'simonWrist'], ['乌撒黑猫', 0.8, 7.5, 'blackCat']] },
       ],
     },
     {
       id: '6.6', title: '避风神庙', date: '████.██.██',
       summary: '指尖第一次燃起的橘色火焰，避风白色神庙中的活火焰，以及与乌撒黑猫的拌嘴取暖。',
-      stops: [{ key: 'olathoeTemple', label: '奥拉索尔 · 白色神庙', lighting: 'winter_night', season: 'winter', weather: 'snow', cast: [[scholar, -1.6, 1.4, 'simonWrist'], ['乌撒黑猫', 1.4, 1.4, 'blackCat']] }],
+      stops: [{ key: 'olathoeTemple', label: '奥拉索尔 · 白色神庙', lighting: 'winter_night', season: 'winter', weather: 'snow_fog', cast: [[scholar, -1.6, 1.4, 'simonWrist'], ['乌撒黑猫', 1.4, 1.4, 'blackCat']] }],
     },
     {
       id: '6.7', title: '雪原黑帆商船', date: '████.██.██',
       summary: '白色废墟广场上坠落着因伽诺克的黑帆桨帆船，阴影中隐藏着沉眠的夏塔克鸟与巨蛋。',
       stops: [
-        { key: 'olathoeWreck', label: '奥拉索尔 · 商船残骸', lighting: 'winter_day', season: 'winter', weather: 'snow', cast: [[scholar, -1.2, 6.2, 'simonBuds'], ['乌撒黑猫', 0.6, 6.2, 'blackCat']] },
-        { key: 'shipGalley', label: '因伽诺克商船 · 厨房', lighting: 'indoor_warm', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
-        { key: 'shipCabin', label: '因伽诺克商船 · 客舱', lighting: 'indoor_warm', cast: [[scholar, -1.8, 1.5, 'simonShoulder'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
+        { key: 'olathoeWreck', label: '奥拉索尔 · 商船残骸', lighting: 'winter_dusk', season: 'winter', weather: 'snow_fog', cast: [[scholar, -1.2, 6.2, 'simonBuds'], ['乌撒黑猫', 0.6, 6.2, 'blackCat']] },
+        { key: 'shipGalley', label: '因伽诺克商船 · 厨房', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
+        { key: 'shipCabin', label: '因伽诺克商船 · 客舱', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -1.8, 1.5, 'simonShoulder'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
       ],
     },
     {
       id: '6.8', title: '月亮果与往事', date: '████.██.██',
       summary: '商船厨房里的月亮果与黄金螺旋床柱的客舱，梦境与往事的边界逐渐松动。',
       stops: [
-        { key: 'shipGalley', label: '因伽诺克商船 · 厨房', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
-        { key: 'shipCabin', label: '因伽诺克商船 · 客舱', cast: [[scholar, -1.8, 1.5, 'simonBuds'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
+        { key: 'shipGalley', label: '因伽诺克商船 · 厨房', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
+        { key: 'shipCabin', label: '因伽诺克商船 · 客舱', lighting: 'dusk', weather: 'none', cast: [[scholar, -1.8, 1.5, 'simonBuds'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
         { key: 'jhSchool', label: '江海中学 · 校园', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
       ],
     },
@@ -968,63 +968,63 @@ export const sixthVolume = {
       id: '6.9', title: '飞越奥拉索尔', date: '████.██.██',
       summary: '装上鞍具的幼年夏塔克鸟夜航遭夜魇追逐，冲入玄武岩海洞后切回现世——阿米蒂奇闯入戴尔办公室，哈佛死灵书失窃。',
       stops: [
-        { key: 'dreamSky', label: '幻梦境 · 高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.4, 2.0, 'blackCat']] },
-        { key: 'basaltAbyss', label: '西部海面 · 玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.5, 2.0, 'blackCat']] },
-        { key: 'office', label: '地质学系 · 办公室', cast: [[mentor, -0.7, 0.4], [friend, 0.6, 0.3], [grace, 1.4, 0.3]] },
+        { key: 'dreamSky', label: '幻梦境 · 高空', lighting: 'starry_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.4, 2.0, 'blackCat']] },
+        { key: 'basaltAbyss', label: '西部海面 · 玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'fog', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.5, 2.0, 'blackCat']] },
+        { key: 'office', label: '地质学系 · 办公室', lighting: 'indoor_warm', weather: 'none', cast: [[mentor, -0.7, 0.4], [friend, 0.6, 0.3], [grace, 1.4, 0.3]] },
       ],
     },
     {
       id: '6.10', title: '原初之水', date: '████.██.██',
       summary: '滞留现世的西蒙·道尔借邵杨之身在食堂暴食、课堂狂言与野外夜谈，面对查理追问后将其击晕独自离开。',
       stops: [
-        { key: 'practice', label: '阿卡姆郊外 · 野外营地', lighting: 'night', season: 'autumn', weather: 'none', cast: [[scholar, -0.6, 1.8], [friend, 0.7, 1.8]] },
-        { key: 'square', label: '密大 · 食堂与课堂', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -0.7, 2.0], [friend, 0.6, 2.0]] },
+        { key: 'practice', label: '阿卡姆郊外 · 野外营地', lighting: 'night', season: 'autumn', weather: 'fog', cast: [[scholar, -0.6, 1.8], [friend, 0.7, 1.8]] },
+        { key: 'square', label: '密大 · 食堂与课堂', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -0.7, 2.0], [friend, 0.6, 2.0]] },
       ],
     },
     {
       id: '6.11', title: '乌撒与死灵', date: '2026.09',
       summary: '查理与格蕾拨通正在练车的西蒙·道尔电话；另一线邵杨醒来致电顾玄寒核对高中人数，复盘情况 A 与 B。',
       stops: [
-        { key: 'winterCampus', label: '密斯卡托尼克大学 · 校园', lighting: 'day', season: 'autumn', weather: 'none', cast: [[friend, -0.7, 2.0], [grace, 0.7, 1.8]] },
-        { key: 'office', label: '地质学系 · 办公室', cast: [[scholar, -0.6, 0.4], [mentor, 0.8, 0.3]] },
+        { key: 'winterCampus', label: '密斯卡托尼克大学 · 校园', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[friend, -0.7, 2.0], [grace, 0.7, 1.8]] },
+        { key: 'office', label: '地质学系 · 办公室', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.4], [mentor, 0.8, 0.3]] },
       ],
     },
     {
       id: '6.12', title: '心理咨询室', date: '2026.09',
       summary: '圣玛丽心理咨询室里值班的约书亚给出两条建议；查理与格蕾赴哈佛大学调查威德纳图书馆地下的死灵书修复室；绿眸袭击者踏入芝加哥律所。',
       stops: [
-        { key: 'ward', label: '圣玛丽 · 心理咨询室', cast: [[scholar, -0.7, 0.4], [seer, 0.8, 0.3]] },
-        { key: 'harvardQuad', label: '哈佛大学 · 威德纳图书馆', lighting: 'day', season: 'autumn', weather: 'none', cast: [[friend,-1.5,5],[grace,0,5],['朱诺',1.5,5]] },
-        { key:'harvardVault',label:'哈佛 · 地下书库',lighting:'indoor_dim',cast:[[friend,-2,3.4],[grace,0,3.4],['朱诺',2,3.4]] },
-        { key: 'harvardLab', label: '哈佛 · 死灵书修复室', lighting: 'indoor_dim', cast: [[friend,-2.2,3.3],[grace,0,3.3],['朱诺',2.2,3.3]] },
-        { key: 'aspinwallFirm', label: '芝加哥 · 阿斯平沃尔律所', lighting: 'day', season: 'autumn', weather: 'none', cast: [['奥萝拉', 0.6, 1.8]] },
+        { key: 'ward', label: '圣玛丽 · 心理咨询室', lighting: 'dusk', weather: 'none', cast: [[scholar, -0.7, 0.4], [seer, 0.8, 0.3]] },
+        { key: 'harvardQuad', label: '哈佛大学 · 威德纳图书馆', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[friend,-1.5,5],[grace,0,5],['朱诺',1.5,5]] },
+        { key:'harvardVault',label:'哈佛 · 地下书库',lighting:'indoor_dim',weather:'none',cast:[[friend,-2,3.4],[grace,0,3.4],['朱诺',2,3.4]] },
+        { key: 'harvardLab', label: '哈佛 · 死灵书修复室', lighting: 'indoor_dim', weather: 'none', cast: [[friend,-2.2,3.3],[grace,0,3.3],['朱诺',2.2,3.3]] },
+        { key: 'aspinwallFirm', label: '芝加哥 · 阿斯平沃尔律所', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [['奥萝拉', 0.6, 1.8]] },
       ],
     },
     {
       id: '6.13', title: '奥萝拉与律所', date: '2026.09',
       summary: '阿斯平沃尔律所遇袭后，西蒙·道尔载着奥萝拉驶向夕阳城区，拆解死灵书调包诡计并向她发出“诱饵”邀约。',
       stops: [
-        { key: 'chicagoHighway', label: '芝加哥 · 城际公路', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -0.7, 2.0], ['奥萝拉', 0.8, 1.9]] },
-        { key: 'aspinwallFirm', label: '芝加哥 · 律所外', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[friend, -0.6, 2.0], [grace, 0.7, 1.8]] },
+        { key: 'chicagoHighway', label: '芝加哥 · 城际公路', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -0.7, 2.0], ['奥萝拉', 0.8, 1.9]] },
+        { key: 'aspinwallFirm', label: '芝加哥 · 律所外', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[friend, -0.6, 2.0], [grace, 0.7, 1.8]] },
       ],
     },
     {
       id: '6.interlude104', title: '幕间 · 芝加哥晚餐', date: '2026.09',
       summary: '芝加哥西班牙餐厅的试探与暗巷突围、混沌元素质询戴尔教授，以及北荒市宿舍楼下李华与钟辰的正面交锋。',
       stops: [
-        { key: 'chicagoRestaurant', label: '芝加哥 · 西班牙餐厅二楼', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 2.2], ['奥萝拉', 1.8, 2.0]] },
+        { key: 'chicagoRestaurant', label: '芝加哥 · 西班牙餐厅二楼', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -1.2, 2.2], ['奥萝拉', 1.8, 2.0]] },
         { key: 'chicagoAlley', label: '芝加哥 · 餐厅后巷', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'office', label: '地质学系 · 办公室', cast: [[mentor, -0.6, 0.4], ['混沌元素调查员', 0.8, 0.4]] },
-        { key: 'jianghaiUni', label: '北荒市 · 宿舍楼下', lighting: 'night', season: 'autumn', weather: 'none', cast: [['李华', -0.6, 1.8], ['宿管大爷', 0.8, 1.8]] },
+        { key: 'office', label: '地质学系 · 办公室', lighting: 'indoor_dim', weather: 'none', cast: [[mentor, -0.6, 0.4], ['混沌元素调查员', 0.8, 0.4]] },
+        { key: 'jianghaiUni', label: '北荒市 · 宿舍楼下', lighting: 'night', season: 'autumn', weather: 'fog', cast: [['李华', -0.6, 1.8], ['宿管大爷', 0.8, 1.8]] },
       ],
     },
     {
       id: '6.14', title: '夕阳之城', date: '████.██.██',
       summary: '副楼空病房的苹果、奥恩图书馆《怪物之锤》中的“星之种”，以及阿卡姆车站夕阳下咬醒邵杨的乌撒黑猫。',
       stops: [
-        { key: 'ward', label: '圣玛丽 · 副楼空病房', cast: [[scholar, -0.6, 0.4]] },
-        { key: 'library', label: '奥恩图书馆 · 古籍区', cast: [[scholar, -0.6, 0.5]] },
-        { key: 'ryStation', label: '阿卡姆 · 汽车站与旧站幻视', lighting: 'dusk', season: 'autumn', weather: 'none', floorY: 0.43, cast: [[scholar, -0.6, 1.6], ['乌撒黑猫', 0.5, 1.6, 'blackCat']] },
+        { key: 'ward', label: '圣玛丽 · 副楼空病房', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.4]] },
+        { key: 'library', label: '奥恩图书馆 · 古籍区', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.5]] },
+        { key: 'ryStation', label: '阿卡姆 · 汽车站与旧站幻视', lighting: 'dusk', season: 'autumn', weather: 'fog', floorY: 0.43, cast: [[scholar, -0.6, 1.6], ['乌撒黑猫', 0.5, 1.6, 'blackCat']] },
         { key:'sunsetTerrace',label:'幻梦境 · 夕阳之城',canonSunset:true,lighting:'dusk',weather:'none',cast:[['伦道夫·卡特',-.5,-2.8]] },
       ],
     },
@@ -1034,7 +1034,7 @@ export const sixthVolume = {
       stops: [
         { key: 'jhClassroom', label: '江海中学 · 记忆教室', lighting: 'indoor_warm', season: 'summer', weather: 'none', cast: [[scholar, -0.6, -2.5]] },
         { key: 'jhSchool', label: '江海中学 · 校园球场', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'jhMountain', label: '江海郊外 · 山林巨石', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.7, 1.6]] },
+        { key: 'jhMountain', label: '江海郊外 · 山林巨石', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [[scholar, -0.7, 1.6]] },
       ],
     },
     {
@@ -1062,7 +1062,7 @@ export const sixthVolume = {
       summary: '水龙头流出粘稠血色、黑暗中的血红圆日、反复重写的日记与 SPECIES 病历——门口传来邵杨冷声：“看够了吗？”',
       stops: [
         { key: 'altApartment', label: '江海 · 公寓', lighting: 'indoor_warm', season: 'summer', weather: 'none', cast: [[scholar, 2.0, 0.6], ['西蒙', -1.2, 0.8]] },
-        { key: 'altIronCorridor', label: '江海 · 铁门长廊', lighting: 'yoth_crimson', season: 'summer', weather: 'none', cast: [['西蒙', -8.0, 4.2]] },
+        { key: 'altIronCorridor', label: '江海 · 铁门长廊', lighting: 'yoth_crimson', season: 'summer', weather: 'ash', cast: [['西蒙', -8.0, 4.2]] },
       ],
     },
     {
@@ -1070,47 +1070,47 @@ export const sixthVolume = {
       summary: '乌撒黑猫咬破假阿卡姆迷梦，邵杨跌入夕阳之城露台，遇见伦道夫·卡特的一缕回响，惊悉双锁死局与银之匙共鸣。',
       stops: [
         { key: 'sunsetTerrace', label: '夕阳之城 · 露台与卡特', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.6, 3.5], ['乌撒黑猫', 1.4, 3.5, 'blackCat']] },
-        { key: 'kadathCastle', label: '远眺 · 秘境卡达斯', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, 0, 3.5]] },
-        { key: 'sunsetFountain', label: '中央喷泉 · 血色镜面', lighting: 'yoth_crimson', season: 'summer', weather: 'none', cast: [[scholar, -4.6, 0.5], ['乌撒黑猫', 4.6, 0.5, 'blackCat']] },
+        { key: 'kadathCastle', label: '远眺 · 秘境卡达斯', lighting: 'abyss_indigo', season: 'winter', weather: 'snow', cast: [[scholar, 0, 3.5]] },
+        { key: 'sunsetFountain', label: '中央喷泉 · 血色镜面', lighting: 'yoth_crimson', season: 'summer', weather: 'ash', cast: [[scholar, -4.6, 0.5], ['乌撒黑猫', 4.6, 0.5, 'blackCat']] },
       ],
     },
     {
       id: '6.18', title: '你好，西蒙', date: '████.██.██', fanfic: true,
       summary: '坠入血水走廊与平行私人图书室，直面腹中负伤的星之种少年西蒙·道尔；拒绝驱逐咒，与其达成合流。',
       stops: [
-        { key: 'mirrorCorridor', label: '镜面夹层 · 血水走廊', lighting: 'yoth_crimson', season: 'summer', weather: 'none', cast: [[scholar, -1.2, 0.24], ['乌撒黑猫', 1.4, 0.24, 'blackCat']] },
+        { key: 'mirrorCorridor', label: '镜面夹层 · 血水走廊', lighting: 'yoth_crimson', season: 'summer', weather: 'ash', cast: [[scholar, -1.2, 0.24], ['乌撒黑猫', 1.4, 0.24, 'blackCat']] },
         { key: 'mirrorLibrary', label: '平行夹层 · 私人图书室', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.8, 0.24], ['西蒙', 1.8, 0.24]] },
       ],
     },
     {
-      id: '6.19', title: '不要回头', date: '2026.09', fanfic: true,
+      id: '6.19', title: '逃离兔子洞', date: '2026.09', fanfic: true,
       summary: '走调口哨唤来夏塔克鸟破围，乌撒猫解除诅咒架起星尘阶梯；邵杨于芝加哥暴雨夜越野车中重伤惊醒，与奥萝拉驶向老松树汽车旅馆。',
       stops: [
-        { key: 'catStardustBridge', label: '虚空 · 猫的星尘阶梯', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -2.0, 0.5], ['乌撒黑猫', 1.2, 0.5, 'blackCat']] },
-        { key: 'chicagoHighway', label: '芝加哥西郊 · 暴雨公路', lighting: 'salem_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.5, 0.16], ['奥萝拉', -1.5, 0.16]] },
+        { key: 'catStardustBridge', label: '虚空 · 猫的星尘阶梯', lighting: 'starry_night', season: 'winter', weather: 'spores', cast: [[scholar, -2.0, 0.5], ['乌撒黑猫', 1.2, 0.5, 'blackCat']] },
+        { key: 'chicagoHighway', label: '芝加哥西郊 · 暴雨公路', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.5, 0.16], ['奥萝拉', -1.5, 0.16]] },
       ],
     },
     {
       id: '6.20', title: '老松树旅馆', date: '2026.09', fanfic: true,
       summary: '204 室盘点家当、拆穿阿斯平沃尔家族内鬼与银之匙半钥阴谋；察觉超维折光追踪术逼近，邵杨与西蒙布下暴雨伏击。',
       stops: [
-        { key: 'pineMotelLot', label: '老松树汽车旅馆 · 暴雨夜', lighting: 'salem_night', season: 'autumn', weather: 'rain', cast: [[scholar, 2.2, 0.24], ['奥萝拉', -1.8, 0.24]] },
-        { key: 'pineMotel204', label: '旅馆二楼 · 204/205 室', lighting: 'indoor_warm', season: 'autumn', weather: 'rain', cast: [[scholar, -6.0, 3.38], ['奥萝拉', -14.0, 3.38]] },
+        { key: 'pineMotelLot', label: '老松树汽车旅馆 · 暴雨夜', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, 2.2, 0.24], ['奥萝拉', -1.8, 0.24]] },
+        { key: 'pineMotel204', label: '旅馆二楼 · 204/205 室', lighting: 'indoor_warm', season: 'autumn', weather: 'drizzle', cast: [[scholar, -6.0, 3.38], ['奥萝拉', -14.0, 3.38]] },
       ],
     },
     {
       id: '6.21', title: '雨夜伏击', date: '2026.09', fanfic: true,
       summary: '诱饵伏击高压套餐重创傀儡，高维感知切频配合极乐术生擒莫里斯；缴获带银灰几何封缄的契约残片，连夜联络皮克曼零号专线。',
       stops: [
-        { key: 'pineMotelHall', label: '二楼走廊 · 暴雨反杀', lighting: 'salem_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.4, 3.38], ['奥萝拉', -13.8, 3.38]] },
-        { key: 'pineMotelLot', label: '旅馆外 · 破晓前联络专线', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, 1.6, 0.24], ['奥萝拉', -2.0, 0.24]] },
+        { key: 'pineMotelHall', label: '二楼走廊 · 暴雨反杀', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.4, 3.38], ['奥萝拉', -13.8, 3.38]] },
+        { key: 'pineMotelLot', label: '旅馆外 · 破晓前联络专线', lighting: 'misty_morning', season: 'autumn', weather: 'fog', cast: [[scholar, 1.6, 0.24], ['奥萝拉', -2.0, 0.24]] },
       ],
     },
     {
       id: '6.22', title: '不速之客', date: '2026.09', fanfic: true,
       summary: '混沌元素里德借蛇人证词与瑟蕾娜之言施压密大；年轻校长韦恩斯科特携史都华强硬归来，零号专线传来专机返航捷报。',
       stops: [
-        { key: 'science', label: '密大行政楼 · 秘密会议室', lighting: 'indoor_warm', season: 'autumn', weather: 'rain', cast: [[mentor, -1.6, 0.1], [friend, 0.4, 0.1], [grace, 1.8, 0.1]] },
+        { key: 'science', label: '密大行政楼 · 秘密会议室', lighting: 'indoor_warm', season: 'autumn', weather: 'drizzle', cast: [[mentor, -1.6, 0.1], [friend, 0.4, 0.1], [grace, 1.8, 0.1]] },
       ],
     },
     {
@@ -1118,7 +1118,7 @@ export const sixthVolume = {
       summary: '地下听证室当堂打脸里德，蛇人维茜娜却被旧配方秘封蜡印悄然放走；阿米蒂奇施展三秒隔音术，瑟蕾娜趁评估暗中套取银行编号。',
       stops: [
         { key: 'archive', label: '行政楼地下 · 秘密听证室', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, -1.4, 0.1], [friend, 0.2, 0.1], [grace, 1.6, 0.1]] },
-        { key: 'tunnel', label: '地下关押室 · 空锁链', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 0.1], [mentor, 1.2, 0.1]] },
+        { key: 'tunnel', label: '地下关押室 · 空锁链', lighting: 'indoor_dim', season: 'autumn', weather: 'fog', cast: [[scholar, -1.2, 0.1], [mentor, 1.2, 0.1]] },
       ],
     },
     {
@@ -1127,7 +1127,7 @@ export const sixthVolume = {
       stops: [
         { key: 'ward', label: '圣玛丽医院 · 特护病房', lighting: 'indoor_warm', season: 'autumn', weather: 'none', cast: [[scholar, -1.0, 0.1], [friend, 0.8, 0.1], [grace, 2.0, 0.1]] },
         { key: 'quietHall', label: '圣玛丽 · 简森空病房', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, 0, 0.1]] },
-        { key: 'clinic', label: '圣玛丽 · 暮光连廊', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.5, 0.1], [seer, 0.6, 0.1], ['安妮', 1.8, 0.1]] },
+        { key: 'clinic', label: '圣玛丽 · 暮光连廊', lighting: 'dusk', season: 'autumn', weather: 'fog', cast: [[scholar, -1.5, 0.1], [seer, 0.6, 0.1], ['安妮', 1.8, 0.1]] },
       ],
     },
     {
@@ -1135,18 +1135,18 @@ export const sixthVolume = {
       summary: '北荒安全屋里，顾玄寒恢复两年前江海盛夏记忆——被抹去的第四十八号同学、白花盆地发光溶洞与跨国绝密封存戳。',
       stops: [
         { key: 'beihuangSafeHouse', label: '北荒市 · 异常局安全屋', lighting: 'indoor_warm', season: 'autumn', weather: 'none', cast: [['李华', 2.0, 0.46], ['顾玄寒', -6.0, 0.46]] },
-        { key: 'jhClassroom', label: '回忆 · 江海一中高二教室', lighting: 'indoor_dim', season: 'summer', weather: 'none', cast: [[scholar, -1.2, 0.3], ['顾玄寒', 1.0, 0.3]] },
-        { key: 'jhMountain', label: '回忆 · 白花盆地溶洞', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.4, 0.1], ['顾玄寒', 1.2, 0.1]] },
+        { key: 'jhClassroom', label: '回忆 · 江海一中高二教室', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -1.2, 0.3], ['顾玄寒', 1.0, 0.3]] },
+        { key: 'jhMountain', label: '回忆 · 白花盆地溶洞', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [[scholar, -1.4, 0.1], ['顾玄寒', 1.2, 0.1]] },
       ],
     },
     {
       id: '6.26', title: '南行', date: '2026.10', fanfic: true,
       summary: '阿米蒂奇暗赠备用护符，丹在阿卡姆机场铁丝网前击拳道别；皮克曼留声机悄然停转，邵杨、查理与格蕾飞向南极疯狂山脉。',
       stops: [
-        { key: 'square', label: '密大 · 地质系广场', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -1.6, 0.1], [mentor, 0.2, 0.1], [friend, 1.5, 0.1], [grace, 2.5, 0.1]] },
+        { key: 'square', label: '密大 · 地质系广场', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -1.6, 0.1], [mentor, 0.2, 0.1], [friend, 1.5, 0.1], [grace, 2.5, 0.1]] },
         { key: 'arkhamAirfieldFence', label: '阿卡姆机场 · 铁丝网告别', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, 5.2, 0.25], [dan, 8.2, 0.25]] },
-        { key: 'arkhamAirfieldPlane', label: '极地运输机 · 启程南极', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 0.25], [friend, 1.0, 0.25], [grace, 2.8, 0.25]] },
-        { key: 'flight', label: '万米高空 · 飞往南极', lighting: 'night', season: 'winter', weather: 'none', cast: [[scholar, 0, 0.1]] },
+        { key: 'arkhamAirfieldPlane', label: '极地运输机 · 启程南极', lighting: 'winter_dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -1.2, 0.25], [friend, 1.0, 0.25], [grace, 2.8, 0.25]] },
+        { key: 'flight', label: '万米高空 · 飞往南极', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, 0, 0.1]] },
       ],
     },
   ],

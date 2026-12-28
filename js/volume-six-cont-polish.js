@@ -6,77 +6,77 @@
   // 逐章补充高光动作节拍的音效、特效与道具分页锚点
   const extraCues = {
     '6.17': [
-      ['街市上的欢笑与汽车轰鸣仿佛被人瞬间按下了静音键', { bgm: 'unseen_horrors', sfx: 'hall_dread_drone', effect: 'omen' }],
-      ['是夜魇！！', {}],
-      ['冲在最前方的三只夜魇撞在银弧上', { sfx: 'shimmer_swell', effect: 'flash' }],
-      ['快下台阶，去中央喷泉！', {}],
-      ['一团炽烈耀眼的克图格亚系活火焰轰然炸开', { sfx: 'burst', effect: 'flash' }],
+      ['街市上的欢笑与老式汽车声像被人按下了静音键，整', { bgm: 'unseen_horrors', sfx: 'hall_dread_drone', effect: 'omen' }],
+      ['“是夜魇！”小黑猫毛都炸', {}],
+      ['冲在最前面的三只夜魇撞在银弧上', { sfx: 'shimmer_swell', effect: 'flash' }],
+      ['“快下台阶，去中央喷泉。', {}],
+      ['邵杨一把捞起小黑猫夹在腋下，左手掐诀，', { sfx: 'burst', effect: 'flash' }],
     ],
     '6.18': [
       ['“咪呜”', { sfx: 'cat' }],
       ['“啪嗒、啪嗒”', { sfx: 'hall_steps' }],
       ['今天遇到了件奇怪的事……到了明天一切会恢复正常。', {}],
       ['三面顶天立地的书架开始发出细微的“咯吱”', { sfx: 'wooden_creak', effect: 'omen' }],
-      ['窗外，厚重的落地玻璃骤然发出不堪重负的“咔嚓”龟裂声！', { sfx: 'glass', effect: 'shake' }],
-      ['犹如决堤的洪水', { sfx: 'mind_surge', effect: 'flash' }],
+      ['窗外，厚重的落地玻璃发出不堪重负的“咔嚓”龟裂声', { sfx: 'glass', effect: 'shake' }],
+      ['像开闸的水一样涌进了邵杨的脑海', { sfx: 'mind_surge', effect: 'flash' }],
     ],
     '6.19': [
-      ['炽白耀眼的克图格亚系活火焰猛然脱手甩出！', { sfx: 'burst', effect: 'flash' }],
-      ['“左边！打左！别踩死急刹', { sfx: 'horn', effect: 'shake' }],
+      ['炽白耀眼的克图格亚系活火焰脱手甩出。', { sfx: 'burst', effect: 'flash' }],
+      ['“往左打，别踩死刹车，松', { sfx: 'horn', effect: 'shake' }],
       ['扶手箱里有急救包', {}],
-      ['这东西是刚才从袭击我们的那具肉傀儡身上搜出来的。', {}],
+      ['“这东西是刚才在西班牙餐厅洗手间那个大块头身上搜', {}],
     ],
     '6.20': [
       ['奈亚银小刀', {}],
       ['蓝墨水色稀释原初之水', {}],
-      ['那把装了四发子弹的手枪塞进奥萝拉发凉的掌心', {}],
-      ['咔哒。浴室门推开了。', { sfx: 'door', cast: ['shao_yang', 'aurora'] }],
+      ['那把装了四发子弹的手枪放进奥萝拉发凉的掌心。', {}],
+      ['咔哒。浴室门开了。', { sfx: 'door', cast: ['shao_yang', 'aurora'] }],
       ['拿起茶几上那枚刻着阿斯平沃尔族徽的银质钥匙印章', {}],
-      ['反手“啪”地一声按灭了床头台灯！', { sfx: 'tape_click', effect: 'omen', location: '204室 · 熄灯窥视' }],
-      ['咔哒一声轻响，连通门从内侧反锁合拢。', { sfx: 'door' }],
+      ['邵杨浑身一紧，想也没想，反手啪的', { sfx: 'tape_click', effect: 'omen', location: '204室 · 熄灯窥视' }],
+      ['咔哒一声轻响，连通门从 205 内侧', { sfx: 'door' }],
     ],
     '6.21': [
       ['老旧的黄铜门锁像饼干一样', { sfx: 'door', effect: 'shake' }],
-      ['团炽白耀眼的克图格亚系活火焰擦着 204 室门框', { sfx: 'burst', effect: 'flash' }],
-      ['噼里啪啦——轰！！', { sfx: 'lightning_gun', effect: 'flash' }],
-      ['奈亚银小刀无视一切常规防御', { sfx: 'wax_crack' }],
-      ['最后三分之一瓶稀释原初之水一口全灌进了喉咙！', { sfx: 'pour' }],
-      ['寻龙法民俗物神纸符精准甩了出去！', { sfx: 'burst', effect: 'shake' }],
-      ['（就是现在！低头右倾三十度！', { sfx: 'yith_swap', effect: 'warp' }],
-      ['伴随着刺耳的诡异枪响', { sfx: 'burst', effect: 'flash' }],
-      ['手里的刻纹左轮“哐当”一声掉在地上。', { sfx: 'table_slam' }],
-      ['205 室的房门小心翼翼地推开一条缝', { sfx: 'door' }],
-      ['仅仅响了两声，听筒那头便立刻接通', { sfx: 'phone_ring_vintage' }],
+      ['哗啦两声脆响，玻璃在第一个进门的血肉傀儡头顶碎开', { sfx: 'burst', effect: 'flash' }],
+      ['噼里啪啦一串爆响。', { sfx: 'lightning_gun', effect: 'flash' }],
+      ['奈亚银小刀专破法术与异常躯', { sfx: 'wax_crack' }],
+      ['最后三分之一瓶稀释原初之水一口全灌了下去。', { sfx: 'pour' }],
+      ['邵杨脚步没顿，奔跑中左手屈指一弹', { sfx: 'burst', effect: 'shake' }],
+      ['（现在，低头右倾三十度，别停', { sfx: 'yith_swap', effect: 'warp' }],
+      ['砰的一声枪响。', { sfx: 'burst', effect: 'flash' }],
+      ['莫里斯眼里的凶光很快散了，整个人像是', { sfx: 'table_slam' }],
+      ['205 室的门小心翼翼地推开了一条缝', { sfx: 'door' }],
+      ['只响了两声，听筒里便立刻接通，传', { sfx: 'phone_ring_vintage' }],
     ],
     '6.22': [
-      ['会议室那扇厚重得足有十厘米', { sfx: 'door', effect: 'shake' }],
-      ['“哐当”一声狠狠砸在了长条橡木桌正中央！', { sfx: 'table_slam', effect: 'quake' }],
-      ['白金校徽“啪”地拍在桌面咖啡渍上', { sfx: 'table_slam' }],
-      ['韦恩斯科特“啪”地一声干脆利落地扣上听筒', { sfx: 'phone_hangup' }],
+      ['那扇厚重得足有十厘米、刻着', { sfx: 'door', effect: 'shake' }],
+      ['年轻男人嗤笑了一声，大步跨进屋，胳膊一抡', { sfx: 'table_slam', effect: 'quake' }],
+      ['他单手摸进脏兮兮的冲锋衣内袋，掏', { sfx: 'table_slam' }],
+      ['啪地一声扣上听筒，韦恩斯科特站起身，慢条', { sfx: 'phone_hangup' }],
     ],
     '6.23': [
-      ['厚重的双开防爆铁门伴随着机括轻响', { sfx: 'door' }],
-      ['格蕾没有急着说话，她蹲下身', { sfx: 'page', effect: 'omen' }],
-      ['评估室的磨砂玻璃门准时推开', { sfx: 'door' }],
+      ['沉重的双开防爆铁门伴着机括轻响向', { sfx: 'door' }],
+      ['格蕾没有急着开口，蹲下身，', { sfx: 'page', effect: 'omen' }],
+      ['评估室的磨砂玻璃门准时打开，瑟蕾娜微笑', { sfx: 'door' }],
     ],
     '6.24': [
-      ['随手把不锈钢镊子“哐当”一声丢进银色托盘里', { sfx: 'table_slam' }],
-      ['格蕾把那摞沉重的笔记本“咚”地一声', { sfx: 'table_slam' }],
-      ['电梯门“叮”地一声合拢', { sfx: 'chimes' }],
-      ['推开了那扇半掩着的特护病房门！', { sfx: 'door', effect: 'omen' }],
+      ['圣玛丽医院住院部三楼的单人特护病房里，碘伏', { sfx: 'table_slam' }],
+      ['格蕾把那摞沉重的笔记本咚一声放上床头柜，叠腿坐', { sfx: 'table_slam' }],
+      ['听着两人的脚步声沿着走廊', { sfx: 'chimes' }],
+      ['邵杨顾不上小腹的缝合线，松开输', { sfx: 'door', effect: 'omen' }],
       ['邵杨飞快按下快门把床板背面的指甲刻痕清晰拍进手机', { sfx: 'camera_shutter_vintage' }],
     ],
     '6.25': [
-      ['黑色便携录音笔按下开关摆在茶几中央', { sfx: 'tape_click' }],
-      ['“他叫……唔！嘶……不行！', { sfx: 'mind_surge', effect: 'shake' }],
-      ['一个燃烧着熊熊烈焰的扭曲五芒星', {}],
-      ['我脑子里那层封存了两年的认知黑雾就像被重锤砸碎的玻璃', { sfx: 'glass', effect: 'flash' }],
-      ['李华猛地合上沉重的加密笔记本电脑', { sfx: 'table_slam' }],
+      ['李华坐直了身子，从风衣内袋摸出一支', { sfx: 'tape_click' }],
+      ['“她叫……唔，嘶……不行。', { sfx: 'mind_surge', effect: 'shake' }],
+      ['那枚燃烧之眼五芒星项链', {}],
+      ['“千真万确，就是他。”顾玄寒语气没有半分犹疑，“', { sfx: 'glass', effect: 'flash' }],
+      ['啪的一声，李华合上沉重的加密笔记', { sfx: 'table_slam' }],
     ],
     '6.26': [
-      ['三辆极地越野车引擎咆哮', { sfx: 'engine' }],
-      ['安让我顺手转交给你的', {}],
-      ['手里端着的热咖啡瓷杯“啪”地一声脱手跌碎', { sfx: 'porcelain_shatter', effect: 'shock' }],
+      ['重型越野车正低声轰鸣着预热', { sfx: 'engine' }],
+      ['“安让我顺手捎给你的。', {}],
+      ['一道身披老派深褐羊绒大衣', { bgm: 'ossuary_rest', sfx: 'clock' }],
     ],
   };
 
@@ -112,7 +112,7 @@
         p.bg = 'sunset_city_vista';
       }
       if (t.includes('The Star Seed……星之种')) show('prop', 'starSeedPlate');
-      if (n >= 6860 && n < 7060 && !p.cutaway && !p.prop) show('cutaway', 'nightgauntRing');
+      if (n >= 6816 && n < 7068 && !p.cutaway && !p.prop) show('cutaway', 'nightgauntRing');
     }
 
     // 6.18：无尽铁门血水走廊 + 书房背景 + SPECIES 病历与循环日记道具
@@ -134,27 +134,27 @@
 
     // 6.20：旅馆盘点装备（奈亚银小刀）、阿斯平沃尔钥匙印章与交托手枪（四发子弹）
     if (id === '6.20') {
-      if (t.includes('那把装了四发子弹的手枪塞进奥萝拉发凉的掌心')) show('prop', 'modified1911');
+      if (t.includes('四发子弹的手枪放进奥萝拉发凉的掌心')) show('prop', 'modified1911');
       else if (t.includes('拿起茶几上那枚刻着阿斯平沃尔族徽的银质钥匙印章')) show('prop', 'aspinwallSeal');
       else if (t.includes('奈亚银小刀')) show('prop', 'nyarlathotepKnife');
     }
 
     // 6.21：雨夜激战核心道具特写（银刀破魔、饮用原初之水、寻龙纸符绊倒火人）
     if (id === '6.21') {
-      if (t.includes('奈亚银小刀无视一切常规防御')) show('prop', 'nyarlathotepKnife');
-      else if (t.includes('最后三分之一瓶稀释原初之水一口全灌进了喉咙！')) show('prop', 'primalWater');
-      else if (t.includes('寻龙法民俗物神纸符精准甩了出去！')) show('prop', 'talisman');
+      if (t.includes('奈亚银小刀专破法术')) show('prop', 'nyarlathotepKnife');
+      else if (t.includes('最后三分之一瓶稀释原初之水一口全灌了下去')) show('prop', 'primalWater');
+      else if (t.includes('寻龙法物神纸符甩了出去')) show('prop', 'talisman');
     }
 
     // 6.22–6.23 说话者署名与头像统一交由 volume-six-cast-art.js / volume-six-scene-art.js 管理
 
     // 6.25：高中 A 素描本上歪扭五芒星与燃烧竖瞳
-    if (id === '6.25' && t.includes('一个燃烧着熊熊烈焰的扭曲五芒星')) {
+    if (id === '6.25' && t.includes('燃烧之眼五芒星项链')) {
       show('prop', 'schoolSignNotebook');
     }
 
     // 6.26：安转交的御寒物神符牌铁盒
-    if (id === '6.26' && t.includes('安让我顺手转交给你的')) {
+    if (id === '6.26' && t.includes('给你新刻的备用护符')) {
       show('prop', 'talisman');
     }
   };
@@ -172,7 +172,7 @@
       // 6.17：伦道夫·卡特正式登场至冲下喷泉前，同台展示卡特与邵杨（需要时含乌撒黑猫）
       if (p.chapterId === '6.17' && !p.cutaway && !p.prop && !p.cinema) {
         const n = p.offset;
-        if (n >= 2070 && n < 7420) {
+        if (n >= 2220 && n < 7203) {
           const withCat = p.speaker === 'ulthar_cat' || /黑猫|小家伙|乌撒/.test(p.text || '');
           const ids = withCat ? ['shao_yang', 'ulthar_cat', 'randolph_carter'] : ['shao_yang', 'randolph_carter'];
           p.actors = ids.map((id, i) => ({

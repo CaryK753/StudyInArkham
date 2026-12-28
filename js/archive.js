@@ -34,6 +34,13 @@ function heading(title, kicker = '') {
   archive.scrollTop = 0;
 }
 
+function formatSaveTime(ts) {
+  if (!ts || !Number.isFinite(Number(ts))) return '';
+  const d = new Date(Number(ts));
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 function openArchive(engine, writing, fromRoute = false) {
   archive.dataset.view = 'save';
   archive._lightboxNav = null;
@@ -41,24 +48,44 @@ function openArchive(engine, writing, fromRoute = false) {
   if (!writing && !fromRoute) window.VNRouter?.sync('saves');
   heading(writing ? '保存阅读位置' : '读取存档', 'ARKHAM ARCHIVE · BOOKMARKS');
   if (writing) archive.append(action('切换到读取', () => openArchive(engine, false)));
-  for (let slot = 0; slot <= 5; slot++) {
-    const key = slot ? engine.SAVE_KEY + '.' + slot : engine.SAVE_KEY;
+  const slots = ['auto', 0, 1, 2, 3, 4, 5];
+  for (const slot of slots) {
+    const isAuto = slot === 'auto';
+    const key = engine.getSaveStorageKey ? engine.getSaveStorageKey(slot) : (isAuto ? engine.AUTO_SAVE_KEY : (slot ? engine.SAVE_KEY + '.' + slot : engine.SAVE_KEY));
     const row = document.createElement('section');
+    if (isAuto) row.classList.add('save-row-auto');
     const name = document.createElement('span');
     name.className = 'save-row-label';
     let data;
+    let parsed;
     let legacyData;
     let node;
     try {
       data = localStorage.getItem(key);
-      legacyData = slot ? null : localStorage.getItem(engine.LEGACY_SAVE_KEY);
-      if (data) node = engine.script[engine.findSavedPage(JSON.parse(data).id)];
+      legacyData = slot === 0 ? localStorage.getItem(engine.LEGACY_SAVE_KEY) : null;
+      if (data) {
+        parsed = JSON.parse(data);
+        node = engine.script[engine.findSavedPage(parsed.id)];
+      }
     } catch {
       // 保留损坏的记录，用户仍可显式覆盖或删除。
     }
     const hasRecord = Boolean(data || legacyData);
-    name.textContent = (slot ? '书签 ' + slot : '快捷档') + '　' +
-      (node ? node.chapterId + ' · ' + (node.text?.trim().slice(0, 20) || '已读完') : data ? '存档不可用' : legacyData ? '旧版存档' : '空');
+    const slotLabel = isAuto ? '自动档' : (slot ? '书签 ' + slot : '快捷档');
+    const tsText = formatSaveTime(parsed?.updatedAt);
+    const snippet = node
+      ? node.chapterId + ' · ' + (node.text?.trim().slice(0, 20) || '已读完')
+      : data ? '存档不可用' : legacyData ? '旧版存档' : '空';
+    const prefix = document.createElement('strong');
+    prefix.className = isAuto ? 'save-auto-badge' : 'save-slot-badge';
+    prefix.textContent = slotLabel;
+    name.append(prefix, document.createTextNode('　' + snippet));
+    if (tsText) {
+      const timeEl = document.createElement('span');
+      timeEl.className = 'save-time';
+      timeEl.textContent = ' · ' + tsText;
+      name.append(timeEl);
+    }
     row.append(name);
     if (data === undefined) {
       name.textContent = '此浏览器无法访问存档';
@@ -68,14 +95,21 @@ function openArchive(engine, writing, fromRoute = false) {
     const actions = document.createElement('div');
     actions.className = 'save-row-actions';
     if (writing) {
-      actions.append(action(data ? '覆盖' : '保存', () => {
-        if (data && !confirm('覆盖这个位置的存档？')) return;
-        if (!engine.saveProgress(slot)) {
-          name.textContent = '保存失败，请检查本地存储空间。';
-          return;
-        }
-        archive.close();
-      }));
+      if (isAuto) {
+        const tag = document.createElement('span');
+        tag.className = 'save-auto-hint';
+        tag.textContent = '离开时自动更新';
+        actions.append(tag);
+      } else {
+        actions.append(action(data ? '覆盖' : '保存', () => {
+          if (data && !confirm('覆盖这个位置的存档？')) return;
+          if (!engine.saveProgress(slot)) {
+            name.textContent = '保存失败，请检查本地存储空间。';
+            return;
+          }
+          archive.close();
+        }));
+      }
     } else if (node || legacyData) {
       actions.append(action('读取', () => {
         engine.audio.unlock();
@@ -90,11 +124,10 @@ function openArchive(engine, writing, fromRoute = false) {
     }
     if (hasRecord) {
       const delBtn = action('删除', () => {
-        const label = slot ? '书签 ' + slot : '快捷档';
-        if (!confirm(`确定删除“${label}”？删除后无法恢复。`)) return;
+        if (!confirm(`确定删除“${slotLabel}”？删除后无法恢复。`)) return;
         try {
           localStorage.removeItem(key);
-          if (!slot) localStorage.removeItem(engine.LEGACY_SAVE_KEY);
+          if (slot === 0) localStorage.removeItem(engine.LEGACY_SAVE_KEY);
           engine.updateSaveIndicator();
           openArchive(engine, writing, true);
         } catch {

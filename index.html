@@ -33,8 +33,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="阿卡姆读大学" />
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
-  <link rel="stylesheet" href="css/interface.css?v=20270102a" />
-  <link rel="stylesheet" href="css/panels.css?v=20261231v6m" />
+  <link rel="stylesheet" href="css/interface.css?v=20261228b" />
+  <link rel="stylesheet" href="css/panels.css?v=20261228a" />
   <link rel="stylesheet" href="css/book.css?v=20270102a" />
   <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
   <link rel="stylesheet" href="css/atlas.css?v=20270102fanfic1" />
@@ -127,6 +127,14 @@
           </svg>
           <span>回顾</span>
         </button>
+        <button class="hud-btn" id="btn-save" title="存取进度">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>存档</span>
+        </button>
         <button class="hud-btn" id="btn-settings" title="设置">
           <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
@@ -144,6 +152,7 @@
         </button>
       </nav>
     </header>
+    <div id="hud-reveal-zone" aria-label="显示控制栏" title="点击显示控制栏" hidden></div>
 
     <!-- 特殊剧场排版动画层（隐藏对话框，文字按剧情风格直接浮现于背景之上） -->
     <section id="cinema-text-layer" hidden aria-live="polite">
@@ -421,9 +430,15 @@
             </div>
             <button type="button" class="inspector-chip" id="btn-blink" aria-pressed="false">眨眼：关</button>
           </div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">隐藏控制栏</div>
+              <div class="settings-hint">隐藏右上角按钮栏，点击右上角区域可重新显示</div>
+            </div>
+            <button type="button" class="inspector-chip" id="btn-hide-hud" aria-pressed="false">隐藏：关</button>
+          </div>
         </div>
         <div class="settings-actions-grid">
-          <button type="button" class="btn-ghost" id="btn-save">存取进度</button>
           <button type="button" class="btn-ghost" id="btn-hide-ui">隐去对话框</button>
           <button type="button" class="btn-ghost" id="btn-atlas">返回卷地图</button>
           <button type="button" class="btn-ghost" id="btn-inspector">角色立绘预览</button>
@@ -727,7 +742,7 @@
 
   <script src="js/characters.js?v=20270101t"></script>
   <script src="js/data/volume-two-art.js?v=20261226c"></script>
-  <script src="js/audio.js?v=20270102f"></script>
+  <script src="js/audio.js?v=20261228b"></script>
   <script src="js/data/voice-cast.js?v=20270101e"></script>
   <script src="js/voice.js?v=20270102f"></script>
   <script src="js/live2d-pose.js?v=20261231v6e"></script>
@@ -748,8 +763,8 @@
   <script src="js/volume4-thoughts.js?v=20261228h"></script>
   <script src="js/story-cues-volume5.js?v=20270102b"></script>
   <script src="js/volume5-speakers.js?v=20261231v5r"></script>
-  <script src="js/story-cues-volume6.js?v=20261228p3"></script>
-  <script src="js/volume6-speakers.js?v=20270102cont2"></script>
+  <script src="js/story-cues-volume6.js?v=20261228rev2"></script>
+  <script src="js/volume6-speakers.js?v=20261228rev2"></script>
   <script src="js/register-volumes.js?v=20270102a"></script>
   <script src="js/story-dialogue.js?v=20261228e"></script>
   <script src="js/story-direction.js?v=20270102kadath4"></script>
@@ -758,8 +773,8 @@
   <script src="js/stage-cues.js?v=20270102a"></script>
   <script src="js/volume-two-scenes.js?v=20261230s"></script>
   <script src="js/volume-three-scenes.js?v=20270101h"></script>
-  <script src="js/script.js?v=20270102a"></script>
-  <script src="js/scene-transition.js?v=20261230p"></script>
+  <script src="js/script.js?v=20261228precise1"></script>
+  <script src="js/scene-transition.js?v=20261228a"></script>
   <script src="js/scene-effects.js?v=20270102a"></script>
   <script src="js/story-visuals.js?v=20270101s"></script>
   <script src="js/volume-four-art.js?v=20270102l"></script>
@@ -774,34 +789,22 @@
   <script src="js/scene-acoustics.js?v=20270102d"></script>
   <script src="js/early-inserts.js?v=20261230s"></script>
   <script src="js/ch43-art.js?v=20270102b"></script>
-  <script src="js/simon-allen-art.js?v=20270102cont2"></script>
+  <script src="js/simon-allen-art.js?v=20261228rev2"></script>
   <script src="js/volume-six-canon-art.js?v=20261228a"></script>
   <script src="js/volume-six-support-art.js?v=20261228a"></script>
-  <script src="js/volume-six-cont-polish.js?v=20261228final1"></script>
-  <script src="js/volume-six-fanfic-cgs.js?v=20261228a"></script>
-  <script src="js/volume-six-cast-art.js?v=20261228a"></script>
-  <script src="js/volume-six-scene-art.js?v=20261228a"></script>
+  <script src="js/volume-six-cont-polish.js?v=20261228rev3"></script>
+  <script src="js/volume-six-fanfic-cgs.js?v=20261228rev2"></script>
+  <script src="js/volume-six-cast-art.js?v=20261228rev2"></script>
+  <script src="js/volume-six-scene-art.js?v=20261228rev2"></script>
   <script src="js/six-volume-review-art.js?v=20261228a"></script>
   <script src="js/six-volume-review-scenes.js?v=20261228a"></script>
+  <script src="js/office-train-art.js?v=20261228a"></script>
   <script src="js/volume-opening.js?v=20270102v6b"></script>
-  <script type="module" src="js/atlas/atlas.js?v=20261228final1"></script>
-  <script src="js/archive.js?v=20270102a"></script>
+  <script type="module" src="js/atlas/atlas.js?v=20261228ch619"></script>
+  <script src="js/archive.js?v=20261228b"></script>
+  <script src="js/deployment.js"></script>
   <script src="js/router.js?v=20270102a"></script>
-  <script src="js/engine.js?v=20270102i"></script>
-  <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
-          console.warn('Service Worker registration failed:', err);
-        });
-      });
-    }
-    if (location.protocol.startsWith('http') && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
-      const s = document.createElement('script');
-      s.defer = true;
-      s.src = '/_vercel/insights/script.js';
-      document.head.appendChild(s);
-    }
-  </script>
+  <script src="js/data/english-meta.js?v=20261228ch619"></script>
+  <script src="js/engine.js?v=20261228c"></script>
 </body>
 </html>

@@ -161,7 +161,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: rgba(24, 34, 38, 0.9);
   border: 1px solid #d7be8f6e;
   backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
+
+#vn-root.hud-controls-hidden #hud-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#hud-reveal-zone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(260px, 55vw);
+  height: 64px;
+  z-index: 30;
+  background: transparent;
+  cursor: pointer;
+}
+#hud-reveal-zone[hidden] { display: none; }
 
 .hud-btn {
   display: inline-flex;
@@ -217,6 +236,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 #speaker-tag.narrator { display: none; }
 .speaker-dot { width: 5px; height: 9px; }
+#speaker-name {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+}
+#speaker-name .speaker-sep {
+  font-size: 0.78em;
+  font-weight: 400;
+  opacity: 0.65;
+  margin: 0 0.3em;
+}
+#speaker-name .speaker-en {
+  font-family: "Palatino Linotype", Georgia, serif;
+  font-size: 0.76em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(246, 236, 215, 0.88);
+}
 #dialogue-box {
   height: 148px;
   min-height: 148px;
@@ -709,6 +747,29 @@ dialog#archive[data-view="save"] .save-row-label {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+dialog#archive[data-view="save"] section.save-row-auto {
+  border-color: rgba(112, 178, 224, 0.36);
+  border-left: 3px solid #6eb2e0;
+  background: rgba(74, 134, 176, 0.08);
+}
+dialog#archive[data-view="save"] .save-auto-badge {
+  color: #9ad0f5;
+  font-weight: 700;
+}
+dialog#archive[data-view="save"] .save-slot-badge {
+  color: #e6d1a4;
+  font-weight: 600;
+}
+dialog#archive[data-view="save"] .save-time {
+  color: rgba(214, 200, 172, 0.62);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+dialog#archive[data-view="save"] .save-auto-hint {
+  color: rgba(154, 208, 245, 0.78);
+  font-size: 12px;
   white-space: nowrap;
 }
 dialog#archive[data-view="save"] .save-row-actions {

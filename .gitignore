@@ -6,3 +6,7 @@ node_modules/
 akam的替身
 
 .workbuddy/
+
+_site/
+output/
+.playwright-cli/

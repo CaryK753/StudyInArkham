@@ -16,9 +16,11 @@
     },
     {
       "file": "assets/bg/bg-grace-ward-dawn.webp",
-      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-93b6dbb8-b02e-483d-bf08-f4e36f3ac5e4.png",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-823a4fef-a23d-4787-b042-f0c3ff6dbf3d.png",
       "chapter": "2.6",
-      "transparent": false
+      "transparent": false,
+      "previousSource": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-93b6dbb8-b02e-483d-bf08-f4e36f3ac5e4.png",
+      "review": "Removed empty background bed to avoid duplicate bed behind reclining sprite."
     },
     {
       "file": "assets/cg/cg-2-corridor-relief.webp",
@@ -77,6 +79,19 @@
     {
       "file": "assets/bg/bg-knyan-train-shrine.webp",
       "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-1caa874e-f7ba-4892-b8a9-89985dd27df2.png",
+      "chapter": "3.3",
+      "transparent": false
+    },
+    {
+      "file": "assets/bg/bg-jianghai-teahouse-day.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4c1e1b4a-865a-4e94-bbf6-eb89fb281b32.png",
+      "chapter": "5.8",
+      "transparent": false,
+      "review": "Summer daylight, separate from the existing rainy-night tea room."
+    },
+    {
+      "file": "assets/bg/bg-knyan-goyan-hills.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-596fdad7-9f8b-471a-9267-bfb85d7e7372.png",
       "chapter": "3.3",
       "transparent": false
     }
