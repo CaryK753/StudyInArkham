@@ -7,7 +7,8 @@ function tube(root,points,r=.026) {
   const mesh=new T.Mesh(new T.TubeGeometry(curve,24,r,6,false),dark);
   root.add(mesh);return mesh;
 }
-export function addSimonCompanion(pawn,pose) {
+export function addSimonCompanion(pawn,pose,name) {
+  if(name==='西蒙') block(pawn,.06,1.49,.02,.12,.1,.16,0x1d2226).rotation.z=-.35;
   if(!['simonWrist','simonBuds','simonShoulder'].includes(pose)) return;
   const g=new T.Group();g.name='simon-companion';g.userData.form=pose;pawn.add(g);
   const shoulder=pose==='simonShoulder';
@@ -28,4 +29,12 @@ export function addSimonCompanion(pawn,pose) {
     tube(g,[[.35,.59,.22],[.4,.59,.21],[.46,.61,.2]],.012);
     if(pose==='simonBuds') for(const s of [-1,1]) orb(g,.28+s*.015,.82,.305,.01,0x242a31);
   }
+}
+
+// 同一张公寓沙盘复用：面条和厨房异象按剧情进度显示，避免倒椅时提前摆好晚餐。
+export function syncSimonApartment(root,chapterId,stop) {
+  root.traverse(object=>{
+    if(object.name==='apartment-noodles') object.visible=stop.meal===true || chapterId==='6.16.alt' && stop.key==='altApartment';
+    if(object.name==='apartment-blood') object.visible=chapterId==='6.16.alt' && stop.key!=='altApartment';
+  });
 }

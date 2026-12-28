@@ -1,0 +1,65 @@
+[
+  {
+    "asset": "assets/sprites/chaosium-field-investigator.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-15dea02b-6872-4985-bb8b-f98128307687.png",
+    "size": [
+      860,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/beihuang-dorm-keeper.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4d38eda2-7668-4eeb-a757-29bee5195865.png",
+    "size": [
+      922,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-aspinwall-key-seal.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-531a02f6-6f99-4f81-aad4-4bb50fb9ae74.png",
+    "size": [
+      1200,
+      807
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-school-oldsign-notebook.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4b672ff0-b46e-47a0-952f-549fbb807970.png",
+    "size": [
+      1200,
+      790
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/cg/cg-6-nightgaunt-encirclement.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-851f4678-c059-43e4-9bf0-bf7951e1e60e.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-chicago-car-side-window.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-365456dd-14d8-4d5d-87c0-494709af97bf.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/interior-chicago-side-window-alpha.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c9d43047-0311-4a5a-9d2c-1cf858a2db46.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGBA"
+  }
+]

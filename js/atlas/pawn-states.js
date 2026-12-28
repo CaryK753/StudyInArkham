@@ -113,7 +113,7 @@ export function storyPawn(root,name,x,z,scale,pose) {
   if (pose==='cat') return catPawn(root,x,z,scale,false);
   if (pose==='blackCat') return catPawn(root,x,z,scale,true);
   const g=buildCharacterPawn(root,name,x,z,scale);
-  addSimonCompanion(g,pose);
+  addSimonCompanion(g,pose,name);
   if (pose==='bound') {
     for(const y of [.44,.56,.68]) drum(g,0,y,0,.31,.31,.066,0xc09859,16);
     block(g,0,1.21,.227,.32,.105,.052,chalk);

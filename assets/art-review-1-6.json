@@ -1,0 +1,7287 @@
+{
+  "version": 1,
+  "author": "wwj",
+  "scope": "Volumes 1-6; canon and continuation counted separately",
+  "interpretation": "Portrait-only and no-insert counts are review candidates, not errors. Offscreen speech, recollections, embedded companions and plain dialogue can be intentional.",
+  "registered": {
+    "characters": 62,
+    "backgrounds": 187,
+    "illustrations": 97,
+    "props": 81,
+    "portraits": 103
+  },
+  "uniqueImageRefs": [
+    "assets/bg/auditorium.webp",
+    "assets/bg/bg-ancient-yan-shao.webp",
+    "assets/bg/bg-apartment-dining-empty.webp",
+    "assets/bg/bg-apartment-dining-meal.webp",
+    "assets/bg/bg-arkham-bus-day.webp",
+    "assets/bg/bg-arkham-bus-sunset.webp",
+    "assets/bg/bg-arkham-rose-camp.webp",
+    "assets/bg/bg-art-gallery-night.webp",
+    "assets/bg/bg-art-gallery.webp",
+    "assets/bg/bg-aspinwall-law-lobby.webp",
+    "assets/bg/bg-australia-1935.webp",
+    "assets/bg/bg-beihuang-dorm-night.webp",
+    "assets/bg/bg-binger-town.webp",
+    "assets/bg/bg-boardgame-shop.webp",
+    "assets/bg/bg-campus-early-spring.webp",
+    "assets/bg/bg-campus-early-summer.webp",
+    "assets/bg/bg-cangshan-farmhouse.webp",
+    "assets/bg/bg-cangshan-temple.webp",
+    "assets/bg/bg-cangshan-trail.webp",
+    "assets/bg/bg-chicago-car-side-window.webp",
+    "assets/bg/bg-chicago-restaurant-washroom.webp",
+    "assets/bg/bg-chicago-spanish-restaurant.webp",
+    "assets/bg/bg-colour-departure.webp",
+    "assets/bg/bg-cretaceous-fieldcamp.webp",
+    "assets/bg/bg-cretaceous-night.webp",
+    "assets/bg/bg-cretaceous-storm.webp",
+    "assets/bg/bg-dream-marble-steps.webp",
+    "assets/bg/bg-dream-water-tunnel.webp",
+    "assets/bg/bg-dreamlands-abyss-sea.webp",
+    "assets/bg/bg-dreamlands-moon.webp",
+    "assets/bg/bg-dreamlands-sky.webp",
+    "assets/bg/bg-elder-city.webp",
+    "assets/bg/bg-exhibition-hall.webp",
+    "assets/bg/bg-forest-rescue-light.webp",
+    "assets/bg/bg-gallery-clock.webp",
+    "assets/bg/bg-gallery-dark.webp",
+    "assets/bg/bg-gallery-fire-private.webp",
+    "assets/bg/bg-garden-cafe.webp",
+    "assets/bg/bg-gondwana-lake.webp",
+    "assets/bg/bg-grace-ward-dawn.webp",
+    "assets/bg/bg-harvard-conservation-room.webp",
+    "assets/bg/bg-harvard-secure-vault.webp",
+    "assets/bg/bg-highway-rear-seat.webp",
+    "assets/bg/bg-hospital-consultation.webp",
+    "assets/bg/bg-hunting-horrors-dome.webp",
+    "assets/bg/bg-inganok-guest-cabin.webp",
+    "assets/bg/bg-inganok-kitchen.webp",
+    "assets/bg/bg-inganok-snow-wreck.webp",
+    "assets/bg/bg-iron-door-corridor.webp",
+    "assets/bg/bg-jianghai-billiards.webp",
+    "assets/bg/bg-jianghai-infected-grass.webp",
+    "assets/bg/bg-jianghai-memory-classroom.webp",
+    "assets/bg/bg-jianghai-roof.webp",
+    "assets/bg/bg-jianghai-station-summer.webp",
+    "assets/bg/bg-jianghai-station.webp",
+    "assets/bg/bg-jianghai-summer.webp",
+    "assets/bg/bg-jianghai-teahouse.webp",
+    "assets/bg/bg-jianghai-uni.webp",
+    "assets/bg/bg-jianghai-ward.webp",
+    "assets/bg/bg-jianghai-winter.webp",
+    "assets/bg/bg-kadath-onyx-cliffs.webp",
+    "assets/bg/bg-knyan-train-shrine.webp",
+    "assets/bg/bg-knyan-train.webp",
+    "assets/bg/bg-knyan-tsath.webp",
+    "assets/bg/bg-li-office.webp",
+    "assets/bg/bg-meadow-hill.webp",
+    "assets/bg/bg-meadow-june.webp",
+    "assets/bg/bg-mirror-apartment-corridor.webp",
+    "assets/bg/bg-mirror-private-library.webp",
+    "assets/bg/bg-miskatonic-winter.webp",
+    "assets/bg/bg-nkai-temple.webp",
+    "assets/bg/bg-olathoe-snow-ruins.webp",
+    "assets/bg/bg-olathoe-temple-interior.webp",
+    "assets/bg/bg-pickman-hall.webp",
+    "assets/bg/bg-pickman-manor.webp",
+    "assets/bg/bg-pine-corridor-breached.webp",
+    "assets/bg/bg-pine-corridor-burnt.webp",
+    "assets/bg/bg-pine-corridor-intact.webp",
+    "assets/bg/bg-pine-motel-rain.webp",
+    "assets/bg/bg-pine-room-dark.webp",
+    "assets/bg/bg-pine-room-lit.webp",
+    "assets/bg/bg-pnakotus-citadel.webp",
+    "assets/bg/bg-pnakotus-library.webp",
+    "assets/bg/bg-pnakotus-siege.webp",
+    "assets/bg/bg-polyp-ruins.webp",
+    "assets/bg/bg-private-study-clear.webp",
+    "assets/bg/bg-private-study-oldsign.webp",
+    "assets/bg/bg-road-golden-fields.webp",
+    "assets/bg/bg-road-night.webp",
+    "assets/bg/bg-road-spring.webp",
+    "assets/bg/bg-road-town.webp",
+    "assets/bg/bg-road-winter.webp",
+    "assets/bg/bg-salem-1692.webp",
+    "assets/bg/bg-salem-cellar.webp",
+    "assets/bg/bg-salem-dungeon.webp",
+    "assets/bg/bg-sealed-observation-room.webp",
+    "assets/bg/bg-secret-council-room.webp",
+    "assets/bg/bg-secret-hearing-room.webp",
+    "assets/bg/bg-security-room.webp",
+    "assets/bg/bg-shao-apartment-night.webp",
+    "assets/bg/bg-shen-ashes-night.webp",
+    "assets/bg/bg-shen-living-corner.webp",
+    "assets/bg/bg-shen-studio.webp",
+    "assets/bg/bg-shen-warehouse-fire.webp",
+    "assets/bg/bg-shen-warehouse.webp",
+    "assets/bg/bg-st-mary-window.webp",
+    "assets/bg/bg-stewart-ordinary-office.webp",
+    "assets/bg/bg-sunset-city-terrace.webp",
+    "assets/bg/bg-surface-night.webp",
+    "assets/bg/bg-train-washroom.webp",
+    "assets/bg/bg-train-wreck.webp",
+    "assets/bg/bg-tsath-arena.webp",
+    "assets/bg/bg-tsath-council.webp",
+    "assets/bg/bg-tsath-palace.webp",
+    "assets/bg/bg-walpurgis-night.webp",
+    "assets/bg/bg-widener-library-front.webp",
+    "assets/bg/bg-witch-attic.webp",
+    "assets/bg/bg-yith-chamber.webp",
+    "assets/bg/bg-yith-exchange.webp",
+    "assets/bg/bg-yith-library-interior.webp",
+    "assets/bg/bg-yith-medical-ruined.webp",
+    "assets/bg/bg-yith-medical.webp",
+    "assets/bg/bg-yith-yan-tomb.webp",
+    "assets/bg/bg-yog-cosmos.webp",
+    "assets/bg/bg-yoth-wasteland.webp",
+    "assets/bg/bg_archive-wiki.webp",
+    "assets/bg/bg_archive_horror-wiki.webp",
+    "assets/bg/bg_arkham_gate-wiki.webp",
+    "assets/bg/bg_astronomy_class.webp",
+    "assets/bg/bg_cafeteria.webp",
+    "assets/bg/bg_campus-wiki.webp",
+    "assets/bg/bg_car.webp",
+    "assets/bg/bg_dorm-wiki.webp",
+    "assets/bg/bg_dream_cosmos-wiki.webp",
+    "assets/bg/bg_fair-wiki.webp",
+    "assets/bg/bg_forest.webp",
+    "assets/bg/bg_home.webp",
+    "assets/bg/bg_hospital.webp",
+    "assets/bg/bg_library.webp",
+    "assets/bg/bg_library_night.webp",
+    "assets/bg/bg_plane-wiki.webp",
+    "assets/bg/bg_science_class.webp",
+    "assets/bg/bg_tunnel.webp",
+    "assets/bg/bg_underground_class.webp",
+    "assets/bg/broken-lobby.webp",
+    "assets/bg/car-night.webp",
+    "assets/bg/carter.webp",
+    "assets/bg/chalk-room.webp",
+    "assets/bg/consulting.webp",
+    "assets/bg/corridor.webp",
+    "assets/bg/cramped.webp",
+    "assets/bg/douglas.webp",
+    "assets/bg/geology.webp",
+    "assets/bg/interior-bus-alpha.webp",
+    "assets/bg/interior-chicago-side-window-alpha.webp",
+    "assets/bg/interior-rail-alpha.webp",
+    "assets/bg/interior-sedan-alpha.webp",
+    "assets/bg/interior-train-alpha.webp",
+    "assets/bg/manor-hall.webp",
+    "assets/bg/mansion-lit.webp",
+    "assets/bg/press.webp",
+    "assets/bg/private-bar.webp",
+    "assets/bg/quail.webp",
+    "assets/bg/quay-night.webp",
+    "assets/bg/red-hill.webp",
+    "assets/bg/river-lamp.webp",
+    "assets/bg/round-hall.webp",
+    "assets/bg/rowing.webp",
+    "assets/bg/shelter.webp",
+    "assets/bg/simpson.webp",
+    "assets/bg/south-alley.webp",
+    "assets/bg/speakeasy.webp",
+    "assets/bg/ward-hall.webp",
+    "assets/bg/winter-river.webp",
+    "assets/cg/alley-flash.webp",
+    "assets/cg/archive-surge.webp",
+    "assets/cg/arrival.webp",
+    "assets/cg/bar-call.webp",
+    "assets/cg/carter-geometry.webp",
+    "assets/cg/cg-1-grace-ruffles-hair.webp",
+    "assets/cg/cg-2-corridor-relief.webp",
+    "assets/cg/cg-2-entanglement-offer.webp",
+    "assets/cg/cg-3-gallery-anomaly.webp",
+    "assets/cg/cg-3-jean-care.webp",
+    "assets/cg/cg-3-lang-tergos.webp",
+    "assets/cg/cg-3-nkai-rift.webp",
+    "assets/cg/cg-3-nyarlathotep.webp",
+    "assets/cg/cg-3-tsath-vista.webp",
+    "assets/cg/cg-4-1935-underground.webp",
+    "assets/cg/cg-4-born-1925.webp",
+    "assets/cg/cg-4-cangshan-promise-v2.webp",
+    "assets/cg/cg-4-cocoon-return.webp",
+    "assets/cg/cg-4-dan-toxic-dust.webp",
+    "assets/cg/cg-4-dexter-bargain.webp",
+    "assets/cg/cg-4-elder-negotiation.webp",
+    "assets/cg/cg-4-empty-gun.webp",
+    "assets/cg/cg-4-field-study.webp",
+    "assets/cg/cg-4-hotel-hypergeometry.webp",
+    "assets/cg/cg-4-jean-hospital.webp",
+    "assets/cg/cg-4-jensen-attic-oberon.webp",
+    "assets/cg/cg-4-jensen-cult-trio.webp",
+    "assets/cg/cg-4-jensen-window.webp",
+    "assets/cg/cg-4-nakotus-departure.webp",
+    "assets/cg/cg-4-night-haunter-arrival.webp",
+    "assets/cg/cg-4-pickman-hotel-purple.webp",
+    "assets/cg/cg-4-pnakotus-sunset.webp",
+    "assets/cg/cg-4-polyp-ambush.webp",
+    "assets/cg/cg-4-prophecy-painting.webp",
+    "assets/cg/cg-4-pterosaur-flight.webp",
+    "assets/cg/cg-4-recorded-farewell.webp",
+    "assets/cg/cg-4-salem-trial.webp",
+    "assets/cg/cg-4-vicena-purple-eyes.webp",
+    "assets/cg/cg-4-white-stone-vision.webp",
+    "assets/cg/cg-4-wilmarth-fire.webp",
+    "assets/cg/cg-4-yith-conclave.webp",
+    "assets/cg/cg-4-yith-jenkin-duel.webp",
+    "assets/cg/cg-5-cangshan-mist.webp",
+    "assets/cg/cg-5-coffin-shelter.webp",
+    "assets/cg/cg-5-shao-tang-comfort.webp",
+    "assets/cg/cg-5-shen-rescue.webp",
+    "assets/cg/cg-5-tomb-mechanism.webp",
+    "assets/cg/cg-5-yith-mountain-tomb.webp",
+    "assets/cg/cg-6-apples-empty-ward.webp",
+    "assets/cg/cg-6-blood-tap.webp",
+    "assets/cg/cg-6-cat-bites-awake.webp",
+    "assets/cg/cg-6-classroom-mask-window.webp",
+    "assets/cg/cg-6-fanfic-airport-promise.webp",
+    "assets/cg/cg-6-fanfic-blood-mirror.webp",
+    "assets/cg/cg-6-fanfic-cat-leap.webp",
+    "assets/cg/cg-6-fanfic-empty-steel-cell.webp",
+    "assets/cg/cg-6-fanfic-hello-simon.webp",
+    "assets/cg/cg-6-fanfic-shared-sight.webp",
+    "assets/cg/cg-6-fanfic-soup-notes.webp",
+    "assets/cg/cg-6-nightgaunt-chase.webp",
+    "assets/cg/cg-6-nightgaunt-encirclement.webp",
+    "assets/cg/cg-6-shantak-flight.webp",
+    "assets/cg/cg-6-simon-gentle-touch.webp",
+    "assets/cg/cg-6-tabby-mirror.webp",
+    "assets/cg/cg-6-temple-warmth.webp",
+    "assets/cg/cg-garden-cafe-ann.webp",
+    "assets/cg/cg-garden-cafe-trio.webp",
+    "assets/cg/chalk-light.webp",
+    "assets/cg/chandelier.webp",
+    "assets/cg/charlie-confession-profile.webp",
+    "assets/cg/copper-pass.webp",
+    "assets/cg/dexter-encounter.webp",
+    "assets/cg/dorm-night.webp",
+    "assets/cg/empty-deck.webp",
+    "assets/cg/forest-practice.webp",
+    "assets/cg/forest-test.webp",
+    "assets/cg/geometry-note.webp",
+    "assets/cg/grace-truth-profile.webp",
+    "assets/cg/hound-angle.webp",
+    "assets/cg/iris-light.webp",
+    "assets/cg/jean-unmask.webp",
+    "assets/cg/joshua-warning-profile.webp",
+    "assets/cg/mineral-test.webp",
+    "assets/cg/night-library.webp",
+    "assets/cg/ocean-tentacle.webp",
+    "assets/cg/orrery.webp",
+    "assets/cg/pickman.webp",
+    "assets/cg/shoggoth-wave.webp",
+    "assets/cg/sky-window.webp",
+    "assets/cg/slate-test.webp",
+    "assets/cg/speakeasy-intel.webp",
+    "assets/cg/study-table.webp",
+    "assets/cg/time-break.webp",
+    "assets/cg/town-phone.webp",
+    "assets/cg/ward-bend.webp",
+    "assets/cg/ward.webp",
+    "assets/cg/winter-promise.webp",
+    "assets/portraits/annie.webp",
+    "assets/portraits/aunt.webp",
+    "assets/portraits/benniu.webp",
+    "assets/portraits/cthulhu.webp",
+    "assets/portraits/extra.svg",
+    "assets/portraits/flight-attendant.webp",
+    "assets/portraits/gien-agen.webp",
+    "assets/portraits/gilman.webp",
+    "assets/portraits/gu-xuanhan.webp",
+    "assets/portraits/mother.webp",
+    "assets/portraits/nelson-pickman.webp",
+    "assets/portraits/night-hunger.webp",
+    "assets/portraits/pickman-butler.webp",
+    "assets/portraits/piloson.webp",
+    "assets/portraits/serpent-man.webp",
+    "assets/portraits/shao-father.webp",
+    "assets/portraits/system.webp",
+    "assets/portraits/team.webp",
+    "assets/portraits/v1-classmate.webp",
+    "assets/portraits/v1-clerk.webp",
+    "assets/portraits/v1-editor.webp",
+    "assets/portraits/v1-parent.webp",
+    "assets/portraits/v1-shade.webp",
+    "assets/portraits/v1-students.webp",
+    "assets/portraits/v1-teacher.webp",
+    "assets/portraits/v2-landlady.webp",
+    "assets/portraits/v2-larry.webp",
+    "assets/portraits/v2-lucia.webp",
+    "assets/portraits/v2-mona.webp",
+    "assets/portraits/v2-nurse.webp",
+    "assets/portraits/v2-pottero.webp",
+    "assets/portraits/v2-pursuer.webp",
+    "assets/portraits/v2-shade.webp",
+    "assets/portraits/v2-traveller.webp",
+    "assets/portraits/v2-west.webp",
+    "assets/portraits/v4-ancient_girl.webp",
+    "assets/portraits/v4-black_man.webp",
+    "assets/portraits/v4-brown_jenkin.webp",
+    "assets/portraits/v4-cotton_mather.webp",
+    "assets/portraits/v4-elder_thing.webp",
+    "assets/portraits/v4-ellie.webp",
+    "assets/portraits/v4-flying_polyp.webp",
+    "assets/portraits/v4-freeborn.webp",
+    "assets/portraits/v4-jensen.webp",
+    "assets/portraits/v4-kasha.webp",
+    "assets/portraits/v4-keziah.webp",
+    "assets/portraits/v4-mazurewicz.webp",
+    "assets/portraits/v4-miskatonic_boy.webp",
+    "assets/portraits/v4-oberon.webp",
+    "assets/portraits/v4-outsider.webp",
+    "assets/portraits/v4-salem_guard.webp",
+    "assets/portraits/v4-salem_mather.webp",
+    "assets/portraits/v4-shoggoth.webp",
+    "assets/portraits/v4-taxi_driver.webp",
+    "assets/portraits/v4-tv_anchor.webp",
+    "assets/portraits/v4-wilmarth.webp",
+    "assets/portraits/v4-xiaowei.webp",
+    "assets/portraits/v4-yith_broadcast.webp",
+    "assets/portraits/village-chief.webp",
+    "assets/portraits/will.webp",
+    "assets/portraits/yog-sothoth.webp",
+    "assets/portraits/younger.webp",
+    "assets/props/alert.webp",
+    "assets/props/alley-photo.webp",
+    "assets/props/bestiary.webp",
+    "assets/props/brochure.webp",
+    "assets/props/chalk.webp",
+    "assets/props/club-band.webp",
+    "assets/props/dan-log.webp",
+    "assets/props/dowsing-pen.webp",
+    "assets/props/elder-sign.webp",
+    "assets/props/flat-key.webp",
+    "assets/props/fortune.webp",
+    "assets/props/honey-mead.webp",
+    "assets/props/letter.webp",
+    "assets/props/margin-notes.webp",
+    "assets/props/minerals.webp",
+    "assets/props/notice.webp",
+    "assets/props/pickman-book.webp",
+    "assets/props/pill-case.webp",
+    "assets/props/primordial-water.webp",
+    "assets/props/prop-ancient-cannon.webp",
+    "assets/props/prop-aspinwall-key-seal.webp",
+    "assets/props/prop-bookbinding-tools.webp",
+    "assets/props/prop-butterfly-weight.webp",
+    "assets/props/prop-cangshan-fragment.webp",
+    "assets/props/prop-cangshan-talisman.webp",
+    "assets/props/prop-colour-embryos.webp",
+    "assets/props/prop-cyaegha-wax.webp",
+    "assets/props/prop-daxia-seals.webp",
+    "assets/props/prop-entanglement-wafer.webp",
+    "assets/props/prop-eye-tentacle-sculpture.webp",
+    "assets/props/prop-harvard-restored-book.webp",
+    "assets/props/prop-inganok-emblem.webp",
+    "assets/props/prop-knyan-coin.webp",
+    "assets/props/prop-knyan-pass.webp",
+    "assets/props/prop-luoyu-jar.webp",
+    "assets/props/prop-medical-kit.webp",
+    "assets/props/prop-modified-1911.webp",
+    "assets/props/prop-moon-fruits.webp",
+    "assets/props/prop-necronomicon.webp",
+    "assets/props/prop-nyarlathotep-knife.webp",
+    "assets/props/prop-plasma-drone.webp",
+    "assets/props/prop-pnakotic-manuscript.webp",
+    "assets/props/prop-pocket-cannon.webp",
+    "assets/props/prop-primal-water.webp",
+    "assets/props/prop-prohibition-newspaper.webp",
+    "assets/props/prop-recording-tape.webp",
+    "assets/props/prop-repeated-diary.webp",
+    "assets/props/prop-salem-geometry.webp",
+    "assets/props/prop-school-oldsign-notebook.webp",
+    "assets/props/prop-secret-seal-wax.webp",
+    "assets/props/prop-shantak-egg.webp",
+    "assets/props/prop-species-record.webp",
+    "assets/props/prop-species-watch-back.webp",
+    "assets/props/prop-species-watch-code.webp",
+    "assets/props/prop-species-watch-zero.webp",
+    "assets/props/prop-star-seed-textbook.webp",
+    "assets/props/prop-stasis-cube.webp",
+    "assets/props/prop-summer-dossier.webp",
+    "assets/props/prop-tabletop-kit.webp",
+    "assets/props/prop-talisman.webp",
+    "assets/props/prop-tracking-pocket-watch.webp",
+    "assets/props/prop-trapezohedron.webp",
+    "assets/props/prop-tulu-agate-idol.webp",
+    "assets/props/prop-tzetza-bell.webp",
+    "assets/props/prop-witch-ritual-bowl.webp",
+    "assets/props/prop-witch-ritual-dagger.webp",
+    "assets/props/prop-yith-tablet.webp",
+    "assets/props/quartz.webp",
+    "assets/props/recording.webp",
+    "assets/props/red-vial.webp",
+    "assets/props/relics.webp",
+    "assets/props/ritual-book.webp",
+    "assets/props/scrap.webp",
+    "assets/props/silver-band.webp",
+    "assets/props/slate.webp",
+    "assets/props/stun-gun.webp",
+    "assets/props/torn-label.webp",
+    "assets/props/wall-safe.webp",
+    "assets/sprites/allen-student.webp",
+    "assets/sprites/ann-explorer.webp",
+    "assets/sprites/ann-knyan.webp",
+    "assets/sprites/ann-profile.webp",
+    "assets/sprites/ann-winter.webp",
+    "assets/sprites/annie-profile.webp",
+    "assets/sprites/armitage-profile.webp",
+    "assets/sprites/aurora-aspinwall.webp",
+    "assets/sprites/bartender.webp",
+    "assets/sprites/beihuang-dorm-keeper.webp",
+    "assets/sprites/cangshan-uncle.webp",
+    "assets/sprites/carter-profile.webp",
+    "assets/sprites/cast-duraji.webp",
+    "assets/sprites/cast-gilman.webp",
+    "assets/sprites/cast-lucia.webp",
+    "assets/sprites/cast-mona.webp",
+    "assets/sprites/cast-mother.webp",
+    "assets/sprites/cast-piloson.webp",
+    "assets/sprites/cast-will.webp",
+    "assets/sprites/chaos-female-investigator.webp",
+    "assets/sprites/chaosium-field-investigator.webp",
+    "assets/sprites/charlie-arm.webp",
+    "assets/sprites/charlie-ghoul.webp",
+    "assets/sprites/charlie-profile.webp",
+    "assets/sprites/charlie-salem-torn.webp",
+    "assets/sprites/charlie-winter.webp",
+    "assets/sprites/charlie-worn.webp",
+    "assets/sprites/colony.webp",
+    "assets/sprites/cone.webp",
+    "assets/sprites/cotton-mather.webp",
+    "assets/sprites/dan-composed.webp",
+    "assets/sprites/dan-crystal.webp",
+    "assets/sprites/dan-grin.webp",
+    "assets/sprites/dan-guard.webp",
+    "assets/sprites/dan-offer.webp",
+    "assets/sprites/dan-skeptic.webp",
+    "assets/sprites/dan-tindalos.webp",
+    "assets/sprites/dexter-profile.webp",
+    "assets/sprites/douglas-profile.webp",
+    "assets/sprites/dyer-profile.webp",
+    "assets/sprites/editor.webp",
+    "assets/sprites/ghoul.webp",
+    "assets/sprites/grace-aim.webp",
+    "assets/sprites/grace-profile.webp",
+    "assets/sprites/grace-unarmed.webp",
+    "assets/sprites/grace-ward-rest.webp",
+    "assets/sprites/grace-ward.webp",
+    "assets/sprites/grace-winter.webp",
+    "assets/sprites/grace-yith.webp",
+    "assets/sprites/gu-daxia-human.webp",
+    "assets/sprites/hills-profile.webp",
+    "assets/sprites/hound.webp",
+    "assets/sprites/jean-confession.webp",
+    "assets/sprites/jean-defensive.webp",
+    "assets/sprites/jean-hopeful.webp",
+    "assets/sprites/jean-imobihuo-bandaged.webp",
+    "assets/sprites/jean-imobihuo.webp",
+    "assets/sprites/jean-profile.webp",
+    "assets/sprites/joe-profile.webp",
+    "assets/sprites/joe-shoggoth.webp",
+    "assets/sprites/joshua-cassock.webp",
+    "assets/sprites/joshua-profile.webp",
+    "assets/sprites/juno-conservator.webp",
+    "assets/sprites/kasha-injured.webp",
+    "assets/sprites/keziah-serpent.webp",
+    "assets/sprites/keziah.webp",
+    "assets/sprites/kp-masked.webp",
+    "assets/sprites/landlady.webp",
+    "assets/sprites/larry.webp",
+    "assets/sprites/li-hua-field.webp",
+    "assets/sprites/li-hua-profile.webp",
+    "assets/sprites/li-hua-worn.webp",
+    "assets/sprites/lin-xian-home.webp",
+    "assets/sprites/lin-xian-profile.webp",
+    "assets/sprites/mass.webp",
+    "assets/sprites/morris-bare.webp",
+    "assets/sprites/morris-cap.webp",
+    "assets/sprites/morris-detained.webp",
+    "assets/sprites/nurse.webp",
+    "assets/sprites/oberon-attic-memory.webp",
+    "assets/sprites/oberon-casting.webp",
+    "assets/sprites/oberon.webp",
+    "assets/sprites/patient.webp",
+    "assets/sprites/pottero.webp",
+    "assets/sprites/pterosaur.webp",
+    "assets/sprites/pursuer.webp",
+    "assets/sprites/qi-yan.webp",
+    "assets/sprites/randolph-carter.webp",
+    "assets/sprites/reed-senior.webp",
+    "assets/sprites/shantak-saddled.webp",
+    "assets/sprites/shao-academy.webp",
+    "assets/sprites/shao-dream-consciousness.webp",
+    "assets/sprites/shao-dream-flight.webp",
+    "assets/sprites/shao-hearing-hoodie.webp",
+    "assets/sprites/shao-heart.webp",
+    "assets/sprites/shao-memory-shirt.webp",
+    "assets/sprites/shao-motel-white.webp",
+    "assets/sprites/shao-ritual-robe.webp",
+    "assets/sprites/shao-seed-repair.webp",
+    "assets/sprites/shao-simon-robe.webp",
+    "assets/sprites/shao-simon-shoulder.webp",
+    "assets/sprites/shao-simon-wrist-buds.webp",
+    "assets/sprites/shao-simon-wrist.webp",
+    "assets/sprites/shao-summer.webp",
+    "assets/sprites/shao-tabby.webp",
+    "assets/sprites/shao-tang-profile.webp",
+    "assets/sprites/shao-tang-worried.webp",
+    "assets/sprites/shao-tired.webp",
+    "assets/sprites/shao-ward.webp",
+    "assets/sprites/shao-winter.webp",
+    "assets/sprites/shao-yith-coat.webp",
+    "assets/sprites/shao-yith-combat.webp",
+    "assets/sprites/shao-yith-laststand.webp",
+    "assets/sprites/shao-yith.webp",
+    "assets/sprites/shen-shan-profile.webp",
+    "assets/sprites/shen-shan-weary.webp",
+    "assets/sprites/simon-serpent-buds.webp",
+    "assets/sprites/simon-serpent.webp",
+    "assets/sprites/simon-shao-echo-bound.webp",
+    "assets/sprites/simon-shao-echo-oldsign.webp",
+    "assets/sprites/simon-shao-echo.webp",
+    "assets/sprites/simon-small-serpent.webp",
+    "assets/sprites/stewart-profile.webp",
+    "assets/sprites/stewart-shoggoth.webp",
+    "assets/sprites/traveller.webp",
+    "assets/sprites/ulthar-black-cat.webp",
+    "assets/sprites/wainscott-expedition.webp",
+    "assets/sprites/wainscott-hearing.webp",
+    "assets/sprites/walters-profile.webp",
+    "assets/sprites/west.webp",
+    "assets/sprites/yan-liang-cultist.webp",
+    "assets/sprites/yan-liang-profile.webp",
+    "assets/sprites/yan-liang-summer.webp",
+    "assets/sprites/yith-1096-injured.webp",
+    "assets/sprites/yith-1096.webp",
+    "assets/sprites/yith-1219.webp",
+    "assets/sprites/yith-1925-ancient.webp",
+    "assets/sprites/yith-1925.webp",
+    "assets/sprites/yith-admin.webp",
+    "assets/sprites/yith-cone.webp",
+    "assets/sprites/yith-envoy-human.webp",
+    "assets/sprites/yith-soldier.webp",
+    "assets/sprites/zhong-chen-kneel.webp",
+    "assets/sprites/zhong-chen.webp"
+  ],
+  "rasterImages": [
+    {
+      "src": "assets/bg/auditorium.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-ancient-yan-shao.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-apartment-dining-empty.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-apartment-dining-meal.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-arkham-bus-day.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-arkham-bus-sunset.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-arkham-rose-camp.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-art-gallery-night.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-art-gallery.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-aspinwall-law-lobby.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-australia-1935.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-beihuang-dorm-night.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-binger-town.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-boardgame-shop.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-campus-early-spring.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-campus-early-summer.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-cangshan-farmhouse.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-cangshan-temple.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-cangshan-trail.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-chicago-car-side-window.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-chicago-restaurant-washroom.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-chicago-spanish-restaurant.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-colour-departure.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-cretaceous-fieldcamp.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-cretaceous-night.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-cretaceous-storm.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-dream-marble-steps.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-dream-water-tunnel.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-dreamlands-abyss-sea.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-dreamlands-moon.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-dreamlands-sky.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-elder-city.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-exhibition-hall.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-forest-rescue-light.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-gallery-clock.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-gallery-dark.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-gallery-fire-private.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-garden-cafe.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-gondwana-lake.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-grace-ward-dawn.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-harvard-conservation-room.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-harvard-secure-vault.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-highway-rear-seat.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-hospital-consultation.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-hunting-horrors-dome.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-inganok-guest-cabin.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-inganok-kitchen.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-inganok-snow-wreck.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-iron-door-corridor.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-billiards.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-infected-grass.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-memory-classroom.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-roof.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-station-summer.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-station.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-summer.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-teahouse.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-uni.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-ward.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-jianghai-winter.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-kadath-onyx-cliffs.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-knyan-train-shrine.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-knyan-train.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-knyan-tsath.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-li-office.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-meadow-hill.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-meadow-june.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-mirror-apartment-corridor.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-mirror-private-library.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-miskatonic-winter.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-nkai-temple.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-olathoe-snow-ruins.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-olathoe-temple-interior.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pickman-hall.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pickman-manor.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-corridor-breached.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-corridor-burnt.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-corridor-intact.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-motel-rain.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-room-dark.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pine-room-lit.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pnakotus-citadel.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pnakotus-library.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-pnakotus-siege.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-polyp-ruins.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-private-study-clear.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-private-study-oldsign.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-road-golden-fields.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-road-night.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-road-spring.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-road-town.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-road-winter.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-salem-1692.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-salem-cellar.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-salem-dungeon.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-sealed-observation-room.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-secret-council-room.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-secret-hearing-room.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-security-room.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-shao-apartment-night.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-shen-ashes-night.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-shen-living-corner.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-shen-studio.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-shen-warehouse-fire.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-shen-warehouse.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-st-mary-window.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-stewart-ordinary-office.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-sunset-city-terrace.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-surface-night.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-train-washroom.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-train-wreck.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-tsath-arena.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-tsath-council.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-tsath-palace.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-walpurgis-night.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-widener-library-front.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-witch-attic.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yith-chamber.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yith-exchange.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yith-library-interior.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yith-medical-ruined.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yith-medical.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yith-yan-tomb.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yog-cosmos.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg-yoth-wasteland.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_archive-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_archive_horror-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_arkham_gate-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_astronomy_class.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_cafeteria.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_campus-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_car.webp",
+      "size": [
+        1664,
+        936
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_dorm-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_dream_cosmos-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_fair-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_forest.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_home.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_hospital.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_library.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_library_night.webp",
+      "size": [
+        1184,
+        666
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_plane-wiki.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_science_class.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_tunnel.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/bg_underground_class.webp",
+      "size": [
+        1232,
+        693
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/broken-lobby.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/car-night.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/carter.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/chalk-room.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/consulting.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/corridor.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/cramped.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/douglas.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/geology.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/interior-bus-alpha.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/bg/interior-chicago-side-window-alpha.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/bg/interior-rail-alpha.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/bg/interior-sedan-alpha.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/bg/interior-train-alpha.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/bg/manor-hall.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/mansion-lit.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/press.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/private-bar.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/quail.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/quay-night.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/red-hill.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/river-lamp.webp",
+      "size": [
+        830,
+        464
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/round-hall.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/rowing.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/shelter.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/simpson.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/south-alley.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/speakeasy.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/ward-hall.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/bg/winter-river.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/alley-flash.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/archive-surge.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/arrival.webp",
+      "size": [
+        1248,
+        702
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/bar-call.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/carter-geometry.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-1-grace-ruffles-hair.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-2-corridor-relief.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-2-entanglement-offer.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-3-gallery-anomaly.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-3-jean-care.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-3-lang-tergos.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-3-nkai-rift.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-3-nyarlathotep.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-3-tsath-vista.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-1935-underground.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-born-1925.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-cangshan-promise-v2.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-cocoon-return.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-dan-toxic-dust.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-dexter-bargain.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-elder-negotiation.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-empty-gun.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-field-study.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-hotel-hypergeometry.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-jean-hospital.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-jensen-attic-oberon.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-jensen-cult-trio.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-jensen-window.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-nakotus-departure.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-night-haunter-arrival.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-pickman-hotel-purple.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-pnakotus-sunset.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-polyp-ambush.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-prophecy-painting.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-pterosaur-flight.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-recorded-farewell.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-salem-trial.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-vicena-purple-eyes.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-white-stone-vision.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-wilmarth-fire.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-yith-conclave.webp",
+      "size": [
+        960,
+        540
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-4-yith-jenkin-duel.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-5-cangshan-mist.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-5-coffin-shelter.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-5-shao-tang-comfort.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-5-shen-rescue.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-5-tomb-mechanism.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-5-yith-mountain-tomb.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-apples-empty-ward.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-blood-tap.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-cat-bites-awake.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-classroom-mask-window.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-airport-promise.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-blood-mirror.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-cat-leap.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-empty-steel-cell.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-hello-simon.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-shared-sight.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-fanfic-soup-notes.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-nightgaunt-chase.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-nightgaunt-encirclement.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-shantak-flight.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-simon-gentle-touch.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-tabby-mirror.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-6-temple-warmth.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-garden-cafe-ann.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/cg-garden-cafe-trio.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/chalk-light.webp",
+      "size": [
+        830,
+        464
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/chandelier.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/charlie-confession-profile.webp",
+      "size": [
+        1664,
+        936
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/copper-pass.webp",
+      "size": [
+        830,
+        464
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/dexter-encounter.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/dorm-night.webp",
+      "size": [
+        1248,
+        702
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/empty-deck.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/forest-practice.webp",
+      "size": [
+        1664,
+        936
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/forest-test.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/geometry-note.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/grace-truth-profile.webp",
+      "size": [
+        1664,
+        936
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/hound-angle.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/iris-light.webp",
+      "size": [
+        830,
+        464
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/jean-unmask.webp",
+      "size": [
+        1440,
+        810
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/joshua-warning-profile.webp",
+      "size": [
+        1664,
+        936
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/mineral-test.webp",
+      "size": [
+        1248,
+        702
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/night-library.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/ocean-tentacle.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/orrery.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/pickman.webp",
+      "size": [
+        1664,
+        936
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/shoggoth-wave.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/sky-window.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/slate-test.webp",
+      "size": [
+        1248,
+        702
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/speakeasy-intel.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/study-table.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/time-break.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/town-phone.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/ward-bend.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/ward.webp",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/cg/winter-promise.webp",
+      "size": [
+        816,
+        459
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/annie.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/aunt.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/benniu.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/cthulhu.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/flight-attendant.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/gien-agen.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/gilman.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/gu-xuanhan.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/mother.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/nelson-pickman.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/night-hunger.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/pickman-butler.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/piloson.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/serpent-man.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/shao-father.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/system.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/team.webp",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-classmate.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-clerk.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-editor.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-parent.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-shade.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-students.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v1-teacher.webp",
+      "size": [
+        284,
+        284
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-landlady.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-larry.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-lucia.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-mona.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-nurse.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-pottero.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-pursuer.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-shade.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-traveller.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v2-west.webp",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-ancient_girl.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-black_man.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-brown_jenkin.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        197,
+        249
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-cotton_mather.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        191,
+        251
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-elder_thing.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        188,
+        250
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-ellie.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-flying_polyp.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-freeborn.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-jensen.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        193,
+        250
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-kasha.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        192,
+        249
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-keziah.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        200,
+        250
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-mazurewicz.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-miskatonic_boy.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-oberon.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        194,
+        250
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-outsider.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-salem_guard.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-salem_mather.webp",
+      "size": [
+        435,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        198,
+        249
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-shoggoth.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-taxi_driver.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-tv_anchor.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-wilmarth.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-xiaowei.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/v4-yith_broadcast.webp",
+      "size": [
+        443,
+        443
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/village-chief.webp",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/will.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/portraits/yog-sothoth.webp",
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/portraits/younger.webp",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/props/alert.webp",
+      "size": [
+        298,
+        423
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        5,
+        253
+      ]
+    },
+    {
+      "src": "assets/props/alley-photo.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/props/bestiary.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/brochure.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/chalk.webp",
+      "size": [
+        383,
+        249
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        2,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/club-band.webp",
+      "size": [
+        402,
+        248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        22,
+        252
+      ]
+    },
+    {
+      "src": "assets/props/dan-log.webp",
+      "size": [
+        600,
+        516
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/dowsing-pen.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/elder-sign.webp",
+      "size": [
+        937,
+        1149
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/flat-key.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/props/fortune.webp",
+      "size": [
+        887,
+        1773
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/honey-mead.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/letter.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/margin-notes.webp",
+      "size": [
+        585,
+        490
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/minerals.webp",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/notice.webp",
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/pickman-book.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/pill-case.webp",
+      "size": [
+        437,
+        434
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/primordial-water.webp",
+      "size": [
+        1315,
+        1197
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-ancient-cannon.webp",
+      "size": [
+        1100,
+        860
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-aspinwall-key-seal.webp",
+      "size": [
+        1200,
+        807
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-bookbinding-tools.webp",
+      "size": [
+        1000,
+        667
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-butterfly-weight.webp",
+      "size": [
+        564,
+        520
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-cangshan-fragment.webp",
+      "size": [
+        985,
+        861
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/prop-cangshan-talisman.webp",
+      "size": [
+        543,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-colour-embryos.webp",
+      "size": [
+        1033,
+        953
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/prop-cyaegha-wax.webp",
+      "size": [
+        1100,
+        1074
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-daxia-seals.webp",
+      "size": [
+        788,
+        629
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-entanglement-wafer.webp",
+      "size": [
+        582,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-eye-tentacle-sculpture.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-harvard-restored-book.webp",
+      "size": [
+        1000,
+        667
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-inganok-emblem.webp",
+      "size": [
+        1100,
+        709
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-knyan-coin.webp",
+      "size": [
+        1024,
+        503
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-knyan-pass.webp",
+      "size": [
+        591,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-luoyu-jar.webp",
+      "size": [
+        600,
+        870
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-medical-kit.webp",
+      "size": [
+        536,
+        585
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-modified-1911.webp",
+      "size": [
+        592,
+        480
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-moon-fruits.webp",
+      "size": [
+        1100,
+        795
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-necronomicon.webp",
+      "size": [
+        1024,
+        934
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-nyarlathotep-knife.webp",
+      "size": [
+        1024,
+        889
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-plasma-drone.webp",
+      "size": [
+        1035,
+        858
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/prop-pnakotic-manuscript.webp",
+      "size": [
+        600,
+        615
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-pocket-cannon.webp",
+      "size": [
+        512,
+        476
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-primal-water.webp",
+      "size": [
+        520,
+        1317
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/prop-prohibition-newspaper.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-recording-tape.webp",
+      "size": [
+        609,
+        612
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-repeated-diary.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-salem-geometry.webp",
+      "size": [
+        813,
+        684
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-school-oldsign-notebook.webp",
+      "size": [
+        1200,
+        790
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-secret-seal-wax.webp",
+      "size": [
+        1200,
+        636
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-shantak-egg.webp",
+      "size": [
+        895,
+        1233
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-species-record.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-species-watch-back.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-species-watch-code.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-species-watch-zero.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-star-seed-textbook.webp",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-stasis-cube.webp",
+      "size": [
+        922,
+        927
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/prop-summer-dossier.webp",
+      "size": [
+        579,
+        569
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-tabletop-kit.webp",
+      "size": [
+        1100,
+        731
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-talisman.webp",
+      "size": [
+        645,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-tracking-pocket-watch.webp",
+      "size": [
+        1200,
+        805
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-trapezohedron.webp",
+      "size": [
+        367,
+        579
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-tulu-agate-idol.webp",
+      "size": [
+        1200,
+        1097
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-tzetza-bell.webp",
+      "size": [
+        425,
+        504
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-witch-ritual-bowl.webp",
+      "size": [
+        1000,
+        667
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-witch-ritual-dagger.webp",
+      "size": [
+        1000,
+        333
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/prop-yith-tablet.webp",
+      "size": [
+        737,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/quartz.webp",
+      "size": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/recording.webp",
+      "size": [
+        299,
+        428
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        6,
+        253
+      ]
+    },
+    {
+      "src": "assets/props/red-vial.webp",
+      "size": [
+        190,
+        457
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/relics.webp",
+      "size": [
+        408,
+        415
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        1,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/ritual-book.webp",
+      "size": [
+        432,
+        361
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        6,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/scrap.webp",
+      "size": [
+        401,
+        342
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        7,
+        253
+      ]
+    },
+    {
+      "src": "assets/props/silver-band.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/props/slate.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/stun-gun.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/props/torn-label.webp",
+      "size": [
+        210,
+        412
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/props/wall-safe.webp",
+      "size": [
+        800,
+        450
+      ],
+      "mode": "RGB"
+    },
+    {
+      "src": "assets/sprites/allen-student.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/ann-explorer.webp",
+      "size": [
+        795,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/ann-knyan.webp",
+      "size": [
+        740,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/ann-profile.webp",
+      "size": [
+        721,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/ann-winter.webp",
+      "size": [
+        706,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/annie-profile.webp",
+      "size": [
+        778,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/armitage-profile.webp",
+      "size": [
+        445,
+        744
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/aurora-aspinwall.webp",
+      "size": [
+        793,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/bartender.webp",
+      "size": [
+        440,
+        821
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/beihuang-dorm-keeper.webp",
+      "size": [
+        922,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cangshan-uncle.webp",
+      "size": [
+        1074,
+        1361
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/carter-profile.webp",
+      "size": [
+        407,
+        831
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-duraji.webp",
+      "size": [
+        286,
+        435
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-gilman.webp",
+      "size": [
+        285,
+        433
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-lucia.webp",
+      "size": [
+        260,
+        424
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-mona.webp",
+      "size": [
+        248,
+        434
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-mother.webp",
+      "size": [
+        251,
+        438
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-piloson.webp",
+      "size": [
+        305,
+        430
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cast-will.webp",
+      "size": [
+        221,
+        430
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/chaos-female-investigator.webp",
+      "size": [
+        890,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/chaosium-field-investigator.webp",
+      "size": [
+        860,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/charlie-arm.webp",
+      "size": [
+        390,
+        808
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/charlie-ghoul.webp",
+      "size": [
+        461,
+        781
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/charlie-profile.webp",
+      "size": [
+        1103,
+        1426
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/charlie-salem-torn.webp",
+      "size": [
+        435,
+        699
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/charlie-winter.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/charlie-worn.webp",
+      "size": [
+        375,
+        849
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/colony.webp",
+      "size": [
+        470,
+        783
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/cone.webp",
+      "size": [
+        724,
+        520
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/cotton-mather.webp",
+      "size": [
+        282,
+        672
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-composed.webp",
+      "size": [
+        484,
+        717
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-crystal.webp",
+      "size": [
+        378,
+        806
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-grin.webp",
+      "size": [
+        385,
+        842
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-guard.webp",
+      "size": [
+        448,
+        717
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-offer.webp",
+      "size": [
+        398,
+        718
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-skeptic.webp",
+      "size": [
+        372,
+        716
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dan-tindalos.webp",
+      "size": [
+        432,
+        772
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dexter-profile.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/douglas-profile.webp",
+      "size": [
+        801,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/dyer-profile.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/editor.webp",
+      "size": [
+        364,
+        663
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/ghoul.webp",
+      "size": [
+        635,
+        487
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-aim.webp",
+      "size": [
+        371,
+        794
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-profile.webp",
+      "size": [
+        1051,
+        1496
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-unarmed.webp",
+      "size": [
+        510,
+        698
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-ward-rest.webp",
+      "size": [
+        1156,
+        1361
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-ward.webp",
+      "size": [
+        354,
+        837
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-winter.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/grace-yith.webp",
+      "size": [
+        444,
+        756
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/gu-daxia-human.webp",
+      "size": [
+        672,
+        1015
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/hills-profile.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/hound.webp",
+      "size": [
+        730,
+        490
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        253
+      ]
+    },
+    {
+      "src": "assets/sprites/jean-confession.webp",
+      "size": [
+        355,
+        714
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/jean-defensive.webp",
+      "size": [
+        351,
+        707
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/jean-hopeful.webp",
+      "size": [
+        350,
+        719
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/jean-imobihuo-bandaged.webp",
+      "size": [
+        644,
+        725
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/jean-imobihuo.webp",
+      "size": [
+        553,
+        992
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/jean-profile.webp",
+      "size": [
+        345,
+        711
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/joe-profile.webp",
+      "size": [
+        376,
+        744
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/joe-shoggoth.webp",
+      "size": [
+        574,
+        980
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/joshua-cassock.webp",
+      "size": [
+        750,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/joshua-profile.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/juno-conservator.webp",
+      "size": [
+        932,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/kasha-injured.webp",
+      "size": [
+        778,
+        830
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/keziah-serpent.webp",
+      "size": [
+        632,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/keziah.webp",
+      "size": [
+        335,
+        723
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/kp-masked.webp",
+      "size": [
+        966,
+        1377
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/landlady.webp",
+      "size": [
+        356,
+        480
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        253
+      ]
+    },
+    {
+      "src": "assets/sprites/larry.webp",
+      "size": [
+        326,
+        671
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/li-hua-field.webp",
+      "size": [
+        491,
+        698
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/li-hua-profile.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/li-hua-worn.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/lin-xian-home.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/lin-xian-profile.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/mass.webp",
+      "size": [
+        755,
+        507
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/morris-bare.webp",
+      "size": [
+        1050,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/morris-cap.webp",
+      "size": [
+        1075,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/morris-detained.webp",
+      "size": [
+        1061,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/nurse.webp",
+      "size": [
+        329,
+        491
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        253
+      ]
+    },
+    {
+      "src": "assets/sprites/oberon-attic-memory.webp",
+      "size": [
+        1169,
+        1345
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/oberon-casting.webp",
+      "size": [
+        1100,
+        1181
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/oberon.webp",
+      "size": [
+        1100,
+        1265
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/patient.webp",
+      "size": [
+        366,
+        470
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/pottero.webp",
+      "size": [
+        422,
+        654
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/pterosaur.webp",
+      "size": [
+        1400,
+        433
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/pursuer.webp",
+      "size": [
+        511,
+        821
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/qi-yan.webp",
+      "size": [
+        344,
+        601
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/randolph-carter.webp",
+      "size": [
+        933,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/reed-senior.webp",
+      "size": [
+        933,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shantak-saddled.webp",
+      "size": [
+        1100,
+        721
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-academy.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-dream-consciousness.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-dream-flight.webp",
+      "size": [
+        920,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-hearing-hoodie.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-heart.webp",
+      "size": [
+        394,
+        674
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-memory-shirt.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-motel-white.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-ritual-robe.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-seed-repair.webp",
+      "size": [
+        727,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-simon-robe.webp",
+      "size": [
+        885,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-simon-shoulder.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-simon-wrist-buds.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-simon-wrist.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-summer.webp",
+      "size": [
+        404,
+        632
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-tabby.webp",
+      "size": [
+        738,
+        1162
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-tang-profile.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-tang-worried.webp",
+      "size": [
+        287,
+        623
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-tired.webp",
+      "size": [
+        385,
+        811
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-ward.webp",
+      "size": [
+        358,
+        849
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-winter.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-yith-coat.webp",
+      "size": [
+        608,
+        1092
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-yith-combat.webp",
+      "size": [
+        1100,
+        1375
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-yith-laststand.webp",
+      "size": [
+        579,
+        1093
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shao-yith.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/shen-shan-profile.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/shen-shan-weary.webp",
+      "size": [
+        351,
+        623
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/simon-serpent-buds.webp",
+      "size": [
+        1400,
+        933
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/simon-serpent.webp",
+      "size": [
+        1100,
+        1212
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/simon-shao-echo-bound.webp",
+      "size": [
+        850,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/simon-shao-echo-oldsign.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/simon-shao-echo.webp",
+      "size": [
+        747,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/simon-small-serpent.webp",
+      "size": [
+        1400,
+        933
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/stewart-profile.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/stewart-shoggoth.webp",
+      "size": [
+        474,
+        804
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/traveller.webp",
+      "size": [
+        450,
+        821
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/ulthar-black-cat.webp",
+      "size": [
+        1075,
+        992
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/wainscott-expedition.webp",
+      "size": [
+        920,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/wainscott-hearing.webp",
+      "size": [
+        928,
+        1400
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/walters-profile.webp",
+      "size": [
+        458,
+        836
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/west.webp",
+      "size": [
+        369,
+        478
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/yan-liang-cultist.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yan-liang-profile.webp",
+      "size": [
+        832,
+        1248
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yan-liang-summer.webp",
+      "size": [
+        385,
+        701
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-1096-injured.webp",
+      "size": [
+        785,
+        866
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-1096.webp",
+      "size": [
+        397,
+        511
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-1219.webp",
+      "size": [
+        380,
+        516
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-1925-ancient.webp",
+      "size": [
+        705,
+        1300
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-1925.webp",
+      "size": [
+        415,
+        621
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-admin.webp",
+      "size": [
+        517,
+        623
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-cone.webp",
+      "size": [
+        590,
+        770
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-envoy-human.webp",
+      "size": [
+        609,
+        1016
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "assets/sprites/yith-soldier.webp",
+      "size": [
+        1106,
+        1422
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/zhong-chen-kneel.webp",
+      "size": [
+        451,
+        1012
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "src": "assets/sprites/zhong-chen.webp",
+      "size": [
+        642,
+        1078
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ],
+  "missingFiles": [],
+  "nonWideBackgroundCandidates": [],
+  "registeredUnusedProps": [
+    "cangshanTalisman",
+    "margin-notes",
+    "stunGun",
+    "summerDossier"
+  ],
+  "unregisteredRasterFiles": [
+    "assets/bg/bg-abyss-wreck-deck.webp",
+    "assets/cg/cg-4-1935-ruins.webp",
+    "assets/cg/cg-4-cangshan-promise.webp",
+    "assets/cg/cg-6-necronomicon-wreck.webp",
+    "assets/portraits/allen.webp",
+    "assets/portraits/armitage.webp",
+    "assets/portraits/carter.webp",
+    "assets/portraits/v1-studentWhite.webp",
+    "assets/portraits/v2-bartender.webp",
+    "assets/portraits/v2-editor.webp",
+    "assets/portraits/v2-patient.webp",
+    "assets/portraits/v4-simon_doyle.webp",
+    "assets/props/prop-abyss-compass.webp",
+    "assets/sprites/cast-allen.webp",
+    "assets/sprites/dan-profile.webp",
+    "assets/sprites/jean-resonance.webp",
+    "assets/sprites/lucia.webp",
+    "assets/sprites/mona.webp",
+    "assets/sprites/shade.webp",
+    "assets/sprites/shao-dream-robe.webp",
+    "assets/sprites/simon-human-amber-oldsign.webp",
+    "assets/sprites/simon-human-amber.webp",
+    "assets/sprites/simon-human-bound.webp",
+    "assets/sprites/simon-human-oldsign.webp",
+    "assets/sprites/simon-human-teen.webp",
+    "assets/sprites/station.webp"
+  ],
+  "unregisteredNote": "May include superseded versions or deliberate prototypes; do not delete automatically.",
+  "volumes": [
+    {
+      "id": "vol1",
+      "canonChapters": 13,
+      "fanficChapters": 0,
+      "textPages": 2038,
+      "backgrounds": [
+        "archive",
+        "arkham_gate",
+        "astronomy_class",
+        "bus_fields",
+        "cafeteria",
+        "campus",
+        "dorm",
+        "dream",
+        "fair",
+        "forest",
+        "garden_cafe",
+        "home",
+        "hospital_consultation",
+        "library",
+        "library_night",
+        "plane",
+        "roundHall",
+        "science_class",
+        "sedan_town",
+        "stewart_office",
+        "tunnel",
+        "underground_class"
+      ],
+      "props": [
+        "bestiary",
+        "brochure",
+        "dowsingPen",
+        "elderSign",
+        "fortune",
+        "letter",
+        "notice",
+        "pickmanBook",
+        "primordialWater",
+        "quartz",
+        "testMinerals",
+        "testSlate"
+      ],
+      "cgs": [
+        "archive-surge",
+        "arrival",
+        "charlieConfession",
+        "dexterEncounter",
+        "dormNight",
+        "forestPractice",
+        "forestTest",
+        "graceHairRuffle",
+        "graceTruth",
+        "joshuaWarning",
+        "mineralTest",
+        "nightLibrary",
+        "oceanTentacle",
+        "orrery",
+        "pickman",
+        "shoggothWave",
+        "sky-window",
+        "slateTest",
+        "study-table",
+        "ward"
+      ],
+      "svgPortraitPages": {
+        "consultation": 4
+      },
+      "namedPortraitOnlyCandidates": [
+        {
+          "id": "1.1:2337",
+          "speaker": "dexter",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.4:965",
+          "speaker": "stewart",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.5:7343",
+          "speaker": "armitage",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.8:1853",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.8:5886",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.11:2854",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "1.11:3186",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "1.11:3489",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "1.12:3520",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.13:2408",
+          "speaker": "annie",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "1.13:2430",
+          "speaker": "joshua",
+          "thought": false,
+          "feature": null
+        }
+      ],
+      "chaptersWithoutPropOrCg": []
+    },
+    {
+      "id": "vol2",
+      "canonChapters": 17,
+      "fanficChapters": 0,
+      "textPages": 4084,
+      "backgrounds": [
+        "archive",
+        "auditorium",
+        "brokenLobby",
+        "campus",
+        "chalkRoom",
+        "consulting",
+        "corridor",
+        "cramped",
+        "dream",
+        "familyParlor",
+        "geology",
+        "grace_ward_dawn",
+        "hospital",
+        "library",
+        "mansionLit",
+        "miskatonic_winter",
+        "press",
+        "privateBar",
+        "quail",
+        "rail_fields",
+        "redHill",
+        "riverWalk",
+        "road_town",
+        "rowing",
+        "sedan_night",
+        "sedan_town",
+        "simpson",
+        "snowRiverBank",
+        "southAlley",
+        "speakeasy",
+        "wardHall",
+        "winterQuay",
+        "yog_cosmos"
+      ],
+      "props": [
+        "alert",
+        "alley-photo",
+        "chalk",
+        "club-band",
+        "dan-log",
+        "elderSign",
+        "entanglementWafer",
+        "flat-key",
+        "honeyMead",
+        "knyanPass",
+        "notice",
+        "pill-case",
+        "primordialWater",
+        "red-vial",
+        "relics",
+        "ritual-book",
+        "scrap",
+        "silver-band",
+        "torn-label",
+        "wall-safe"
+      ],
+      "cgs": [
+        "alleyFlash",
+        "barCall",
+        "carterGeometry",
+        "chalk-light",
+        "chandelier",
+        "copper-pass",
+        "corridorRelief",
+        "emptyDeck",
+        "entanglementOffer",
+        "gardenCafeAnn",
+        "geometry-note",
+        "hound-angle",
+        "iris-light",
+        "speakeasyIntel",
+        "time-break",
+        "townPhone",
+        "ward-bend",
+        "winterPromise"
+      ],
+      "svgPortraitPages": {},
+      "namedPortraitOnlyCandidates": [],
+      "chaptersWithoutPropOrCg": []
+    },
+    {
+      "id": "vol3",
+      "canonChapters": 15,
+      "fanficChapters": 0,
+      "textPages": 2384,
+      "backgrounds": [
+        "archive",
+        "art_gallery",
+        "art_gallery_night",
+        "binger_town",
+        "dorm",
+        "dream",
+        "gallery_clock",
+        "gallery_dark",
+        "gallery_fire_private",
+        "garden_cafe",
+        "home",
+        "jianghai_roof",
+        "jianghai_station",
+        "jianghai_teahouse",
+        "jianghai_ward",
+        "jianghai_winter",
+        "knyan_private_room",
+        "knyan_train_shrine",
+        "knyan_tsath",
+        "library",
+        "miskatonic_winter",
+        "nkai_temple",
+        "pickman_hall",
+        "pickman_manor",
+        "security_room",
+        "sedan_winter",
+        "surface_night",
+        "train_tsath",
+        "train_washroom",
+        "train_wreck",
+        "tsath_arena",
+        "tsath_council",
+        "tsath_palace",
+        "tunnel",
+        "yoth_wasteland"
+      ],
+      "props": [
+        "knyanCoin",
+        "knyanPass",
+        "letter",
+        "medicalKit",
+        "nyarlathotepKnife",
+        "phoneCall",
+        "talisman",
+        "tuluAgateIdol"
+      ],
+      "cgs": [
+        "galleryAnomaly",
+        "gardenCafeTrio",
+        "jeanCare",
+        "jeanUnmask",
+        "langTergos",
+        "nkaiRift",
+        "nyarlathotep",
+        "tsathVista"
+      ],
+      "svgPortraitPages": {},
+      "namedPortraitOnlyCandidates": [],
+      "chaptersWithoutPropOrCg": [
+        "3.5",
+        "3.9",
+        "3.interlude40",
+        "3.10",
+        "3.14"
+      ]
+    },
+    {
+      "id": "vol4",
+      "canonChapters": 31,
+      "fanficChapters": 0,
+      "textPages": 4618,
+      "backgrounds": [
+        "ancient_yan_shao",
+        "archive",
+        "australia_1935",
+        "campus_spring",
+        "cretaceous_fieldcamp",
+        "cretaceous_night",
+        "cretaceous_storm",
+        "dorm",
+        "elder_city",
+        "exhibition_battle",
+        "forest_rescue_light",
+        "garden_cafe",
+        "gondwana_lake",
+        "hospital",
+        "hotel_room_memory",
+        "hunting_horrors_dome",
+        "li_office",
+        "library",
+        "meadow_hill",
+        "meadow_june",
+        "pickman_hotel_memory",
+        "pnakotus_citadel",
+        "pnakotus_siege",
+        "polyp_ruins",
+        "road_spring",
+        "road_town",
+        "salem_1692",
+        "salem_cellar",
+        "salem_dungeon",
+        "science_class",
+        "sedan_night",
+        "sedan_spring",
+        "st_mary_window",
+        "walpurgis_night",
+        "wardHall",
+        "witch_attic",
+        "yith_chamber",
+        "yith_exchange",
+        "yith_library_interior",
+        "yith_medical",
+        "yith_medical_ruined"
+      ],
+      "props": [
+        "elderSign",
+        "modified1911",
+        "plasmaDrone",
+        "pnakoticPage",
+        "pocketCannon",
+        "salemGeometry",
+        "silverBell",
+        "timeRecording",
+        "trapezohedron",
+        "witchBowl",
+        "witchDagger",
+        "yithTablet"
+      ],
+      "cgs": [
+        "australianRuins",
+        "cangshanPromise",
+        "cocoonReturn",
+        "danToxicDust",
+        "dexterBargain",
+        "elderNegotiation",
+        "emptyGun",
+        "fieldStudy",
+        "hotelHypergeometry",
+        "jeanWard",
+        "jensenAtticOberon",
+        "jensenCultTrio",
+        "jensenWindow",
+        "nakotusDeparture",
+        "nightHaunterArrival",
+        "pickmanPurple",
+        "pnakotusSunset",
+        "polypAmbush",
+        "prophecyPainting",
+        "pterosaurFlight",
+        "recordedFarewell",
+        "salemEscape",
+        "vicenaPurpleEyes",
+        "whiteStoneVision",
+        "wilmarthFire",
+        "yithBirth",
+        "yithConclave",
+        "yithJenkinDuel"
+      ],
+      "svgPortraitPages": {},
+      "namedPortraitOnlyCandidates": [
+        {
+          "id": "4.3:1227",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "4.3:3327",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "4.3:5503",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        }
+      ],
+      "chaptersWithoutPropOrCg": [
+        "4.interlude51",
+        "4.7",
+        "4.9",
+        "4.10",
+        "4.11",
+        "4.12",
+        "4.14",
+        "4.15",
+        "4.16",
+        "4.17",
+        "4.18",
+        "4.26"
+      ]
+    },
+    {
+      "id": "vol5",
+      "canonChapters": 14,
+      "fanficChapters": 0,
+      "textPages": 2149,
+      "backgrounds": [
+        "archive",
+        "boardgame_shop",
+        "campus_summer",
+        "cangshan_farmhouse",
+        "cangshan_trail",
+        "colour_departure",
+        "dorm",
+        "home",
+        "hospital",
+        "jianghai_billiards",
+        "jianghai_infected_grass",
+        "jianghai_station_summer",
+        "jianghai_summer",
+        "jianghai_teahouse",
+        "jianghai_uni",
+        "li_office",
+        "sedan_jianghai",
+        "shen_ashes_night",
+        "shen_fire",
+        "shen_living",
+        "shen_studio",
+        "shen_warehouse",
+        "yith_yan_tomb"
+      ],
+      "props": [
+        "ancientCameraCannon",
+        "butterflyWeight",
+        "cangshanFragment",
+        "colourEmbryos",
+        "cyaeghaWax",
+        "daxiaSeals",
+        "elderSign",
+        "eyeTentacleSculpture",
+        "luoyuJar",
+        "stasisCube",
+        "studioMead",
+        "tabletopKit",
+        "talisman"
+      ],
+      "cgs": [
+        "ancientCannon",
+        "cangshanMist",
+        "coffinShelter",
+        "mountainTomb",
+        "shaoTangComfort",
+        "shenRescue"
+      ],
+      "svgPortraitPages": {
+        "doctor": 3,
+        "villager": 6,
+        "reporter": 5
+      },
+      "namedPortraitOnlyCandidates": [],
+      "chaptersWithoutPropOrCg": [
+        "5.9",
+        "5.interlude86",
+        "5.11"
+      ]
+    },
+    {
+      "id": "vol6",
+      "canonChapters": 20,
+      "fanficChapters": 10,
+      "textPages": 5134,
+      "backgrounds": [
+        "apartment_dining_empty",
+        "apartment_dining_meal",
+        "arkham_bus_day",
+        "arkham_bus_sunset",
+        "arkham_gate",
+        "arkham_rose_camp",
+        "aspinwall_lobby",
+        "beihuang_dorm_night",
+        "cafeteria",
+        "campus",
+        "campus_summer",
+        "cangshan_temple",
+        "cangshan_trail",
+        "chicago_car_window",
+        "chicago_spanish",
+        "chicago_washroom",
+        "corridor",
+        "cretaceous_storm",
+        "derelict_ward",
+        "dorm",
+        "dream",
+        "dream_abyss_sea",
+        "dream_marble_steps",
+        "dream_water_tunnel",
+        "dreamlands_moon",
+        "dreamlands_sky",
+        "empty_steel_cell",
+        "geology",
+        "harvard_conservation",
+        "harvard_vault",
+        "highway_rear_seat",
+        "home",
+        "hospital",
+        "hospital_consultation",
+        "inganok_cabin",
+        "inganok_kitchen",
+        "inganok_wreck",
+        "iron_door_corridor",
+        "jianghai_infected_grass",
+        "jianghai_station_summer",
+        "jianghai_summer",
+        "jianghai_uni",
+        "jianghai_ward",
+        "kadath_onyx_cliffs",
+        "li_office",
+        "library",
+        "memory_classroom",
+        "mirror_apartment_corridor",
+        "mirror_private_library",
+        "olathoe_ruins",
+        "olathoe_temple",
+        "pickman_manor",
+        "pine_corridor_breached",
+        "pine_corridor_burnt",
+        "pine_corridor_intact",
+        "pine_motel_rain",
+        "pine_room_dark",
+        "pine_room_lit",
+        "plane",
+        "private_study_clear",
+        "private_study_sign",
+        "road_night",
+        "road_town",
+        "science_class",
+        "sealed_observation_room",
+        "secret_council_room",
+        "secret_hearing_room",
+        "sedan_night",
+        "sedan_town",
+        "southAlley",
+        "sunset_city_vista",
+        "tunnel",
+        "wardHall",
+        "widener_front"
+      ],
+      "props": [
+        "aspinwallSeal",
+        "bestiary",
+        "bindingTools",
+        "elderSign",
+        "harvardBook",
+        "inganokEmblem",
+        "medicalKit",
+        "modified1911",
+        "moonFruits",
+        "necronomicon",
+        "nyarlathotepKnife",
+        "primalWater",
+        "prohibitionPaper",
+        "repeatedDiary",
+        "schoolSignNotebook",
+        "secretSealWax",
+        "shantakEgg",
+        "simonBuds",
+        "simonSmall",
+        "speciesRecord",
+        "speciesWatchBack",
+        "speciesWatchCode",
+        "speciesWatchZero",
+        "starSeedPlate",
+        "talisman",
+        "trackingWatch"
+      ],
+      "cgs": [
+        "appleWard",
+        "bloodTap",
+        "catBitesAwake",
+        "classroomMaskWindow",
+        "fanficAirportPromise",
+        "fanficBloodMirror",
+        "fanficCatLeap",
+        "fanficEmptyCell",
+        "fanficHelloSimon",
+        "fanficSharedSight",
+        "fanficSoupNotes",
+        "nightgauntChase",
+        "nightgauntRing",
+        "shantakFlight",
+        "simonTouch",
+        "tabbyMirror",
+        "templeWarmth"
+      ],
+      "svgPortraitPages": {
+        "girl": 2,
+        "pickman_dispatch": 2,
+        "chaos_deputy": 1
+      },
+      "namedPortraitOnlyCandidates": [
+        {
+          "id": "6.1:stray-meow",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:351",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:4465",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:5838",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:6064",
+          "speaker": "shao_yang",
+          "thought": true,
+          "feature": "simon_buds"
+        },
+        {
+          "id": "6.9:6141",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:6754",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:6815",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:6928",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:7034",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:7122",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:7280",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:7289",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:8334",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.9:8654",
+          "speaker": "ulthar_cat",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.11:2180",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.11:2584",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:5657",
+          "speaker": "charlie",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:5710",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:5746",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:5821",
+          "speaker": "charlie",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:5926",
+          "speaker": "charlie",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.interlude104:5931",
+          "speaker": "grace",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4812",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4843",
+          "speaker": "simon_doyle",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4856",
+          "speaker": "simon_doyle",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4901",
+          "speaker": "simon_doyle",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4924",
+          "speaker": "simon_doyle",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4936",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:4955",
+          "speaker": "simon_doyle",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:5027",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:5040",
+          "speaker": "simon_doyle",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.15.alt:5065",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.16.alt:918",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.16.alt:1003",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": null
+        },
+        {
+          "id": "6.18:7530",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:325",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:353",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:501",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:575",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:1461",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:1492",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:1832",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:2208",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:2274",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:2663",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:2707",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:2811",
+          "speaker": "shao_yang",
+          "thought": false,
+          "feature": "shantak"
+        },
+        {
+          "id": "6.19:4382",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5374",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5516",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5552",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5698",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5941",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:5974",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:6098",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:8230",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.19:8253",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:1690",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:1730",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:2042",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:2095",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:5229",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:5825",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:5860",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:6815",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.20:6862",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:1582",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:2500",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:2571",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:3331",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:3465",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:3601",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:3652",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:4415",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:5598",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:5666",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.21:6885",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.23:5312",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.23:5336",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:495",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:551",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:2208",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:2243",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.24:5326",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:1105",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:1155",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:2523",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:2584",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        },
+        {
+          "id": "6.26:6594",
+          "speaker": "simon_doyle",
+          "thought": true,
+          "feature": null
+        }
+      ],
+      "chaptersWithoutPropOrCg": [
+        "6.2",
+        "6.3",
+        "6.15",
+        "6.ne1",
+        "6.22"
+      ]
+    }
+  ]
+}

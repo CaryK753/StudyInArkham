@@ -2844,7 +2844,7 @@ function buildHarvard() {
 // 6) 特殊江海市 · 玻璃城夕阳大道/海风病房、密封暗室、公寓与血色铁门长廊（6.extra / 6.ne1 / 6.15.alt / 6.16.alt）
 function buildJianghaiAlt() {
   const g = new T.Group();
-  slab(g, 104, 72, 0x222832);
+  slab(g, 112, 98, 0x222832);
 
   // ——— 西北：海风洁白病房（开放剖面）与笔直宽阔的蓝黑玻璃幕墙大道 + 燃烧落日（6.15.alt） ———
   const cityZone = cluster(g, -22, -14);
@@ -2927,14 +2927,14 @@ function buildJianghaiAlt() {
   block(apt, -7.0, 0.2, -1.8, 7.2, 0.26, 10.6, 0x1e1d20);
   block(apt, -7.4, 0.85, -5.8, 4.8, 1.2, 1.7, 0x454a4e);
   block(apt, -9.2, 1.9, -2.6, 1.8, 3.2, 1.8, 0xd8d6d2); // 白色冰箱
-  block(apt, -8.2, 0.36, -2.6, 2.4, 0.08, 2.8, 0x8f161b); // 涌出的血水
-  block(apt, -6.2, 0.36, -4.6, 2.2, 0.08, 1.8, 0x7c1015);
+  block(apt, -8.2, 0.36, -2.6, 2.4, 0.08, 2.8, 0x8f161b).name='apartment-blood'; // 涌出的血水
+  block(apt, -6.2, 0.36, -4.6, 2.2, 0.08, 1.8, 0x7c1015).name='apartment-blood';
   addEmissiveOrb(apt, -8.25, 2.0, -2.6, 0.24, 0xfff0c4, 0xe8a852, 1.0); // 冰箱冷光
   // 中央客厅：餐桌碗筷与沙发
   block(apt, 0.8, 0.92, -2.4, 3.6, 0.16, 2.2, 0x5c3c28);
   for (const lx of [-0.6, 2.2]) block(apt, lx, 0.56, -2.4, 0.14, 0.68, 1.6, 0x3b2618);
-  orb(apt, 0.3, 1.12, -2.4, 0.22, 0xebe4d4);
-  orb(apt, 1.3, 1.12, -2.4, 0.22, 0xebe4d4);
+  orb(apt, 0.3, 1.12, -2.4, 0.22, 0xebe4d4).name='apartment-noodles';
+  orb(apt, 1.3, 1.12, -2.4, 0.22, 0xebe4d4).name='apartment-noodles';
   block(apt, 0.8, 0.68, 3.2, 5.2, 0.72, 1.8, 0x465258); // 沙发
   // 右侧卧室：床铺与药片床头柜
   block(apt, 8.0, 0.66, -3.4, 3.4, 0.62, 4.2, 0x5c463c);
@@ -2975,6 +2975,81 @@ function buildJianghaiAlt() {
   const redSunGlow = new T.PointLight(0xff3028, 4.6, 36);
   redSunGlow.position.set(14.5, 3.2, 0);
   corr.add(redSunGlow);
+
+  // ——— 正南延伸翼（与 6.16.alt 铁门长廊相连）：6.18 血水走廊与平行私人图书室 ———
+  // 血色通道连接桥（铁门长廊南侧 -> 6.18 血水走廊）
+  block(g, 11, 0.14, 26.0, 6.4, 0.16, 7.6, 0x281318);
+  const linkBlood = new T.Mesh(
+    new T.BoxGeometry(5.6, 0.08, 7.2),
+    new T.MeshStandardMaterial({ color: 0x6c1119, emissive: 0x2b0508, emissiveIntensity: 0.65, roughness: 0.14, metalness: 0.5 }),
+  );
+  linkBlood.position.set(11, 0.24, 26.0);
+  g.add(linkBlood);
+
+  const rift = cluster(g, 14, 33);
+  const wallAged = 0x5c5042;
+  const woodDark = 0x3b261b;
+  const woodWarm = 0x523424;
+  // 西侧：逼仄血水公寓走廊（x: -22 -> 0，局部坐标）
+  block(rift, -11, 0.08, 0, 22.8, 0.16, 7.6, 0x2a1416);
+  const bloodFloor = new T.Mesh(
+    new T.BoxGeometry(22.0, 0.08, 6.8),
+    new T.MeshStandardMaterial({ color: 0x6c1119, emissive: 0x2b0508, emissiveIntensity: 0.65, roughness: 0.14, metalness: 0.5 }),
+  );
+  bloodFloor.position.set(-11, 0.20, 0);
+  rift.add(bloodFloor);
+  block(rift, -11, 2.25, -3.7, 22.8, 4.2, 0.36, wallAged);
+  block(rift, -22.2, 2.25, 0, 0.36, 4.2, 7.6, wallAged);
+  for (const dx of [-18.5, -14.0, -9.5, -5.0]) {
+    block(rift, dx, 1.45, -3.46, 1.65, 2.7, 0.12, woodDark);
+    addEmissiveOrb(rift, dx + 0.58, 1.38, -3.36, 0.06, 0xd4b072, 0x806030, 0.9);
+  }
+  block(rift, -21.9, 2.0, 0, 0.2, 3.2, 2.6, 0x321018);
+  const portal = new T.Mesh(
+    new T.BoxGeometry(0.14, 2.8, 2.2),
+    new T.MeshStandardMaterial({ color: 0xd02636, emissive: 0xa01824, emissiveIntensity: 0.95, roughness: 0.1, metalness: 0.6 }),
+  );
+  portal.position.set(-21.75, 1.95, 0);
+  rift.add(portal);
+  for (const lx of [-16.5, -10.5, -4.5]) {
+    block(rift, lx, 3.65, -2.1, 2.2, 0.12, 0.22, 0xe8f0e4);
+  }
+  for (const [px, pz, rot] of [[-15.2, 1.2, 0.3], [-12.6, -0.8, -0.4], [-7.8, 1.5, 0.2]]) {
+    block(rift, px, 0.26, pz, 0.72, 0.03, 0.92, 0xe8dcc2).rotation.y = rot;
+  }
+  // 东侧：平行夹层 · 血红落日私人图书室（x: 0.5 -> 16.5，局部坐标）
+  block(rift, 8.5, 0.12, 0, 16.4, 0.24, 11.4, 0x452d20);
+  block(rift, 8.5, 2.6, -5.55, 16.4, 4.9, 0.38, woodDark);
+  block(rift, 16.55, 2.6, 0, 0.38, 4.9, 11.4, woodDark);
+  block(rift, 0.4, 2.6, -3.4, 0.36, 4.9, 4.5, woodDark);
+  block(rift, 0.4, 2.6, 3.6, 0.36, 4.9, 4.0, woodDark);
+  const sunsetWin = new T.Mesh(
+    new T.BoxGeometry(5.6, 3.9, 0.16),
+    new T.MeshStandardMaterial({ color: 0xff6232, emissive: 0xd83218, emissiveIntensity: 0.92, roughness: 0.2 }),
+  );
+  sunsetWin.position.set(8.5, 2.65, -5.3);
+  rift.add(sunsetWin);
+  addEmissiveOrb(rift, 8.5, 2.45, -6.9, 1.65, 0xffa058, 0xc82c18, 1.25);
+  for (const sx of [3.2, 13.8]) {
+    block(rift, sx, 2.3, -4.9, 3.6, 4.3, 0.78, woodDark);
+    for (let r = 0; r < 5; r++) {
+      for (let k = -3; k <= 3; k++) {
+        block(rift, sx + k * 0.44, 0.85 + r * 0.78, -4.68, 0.34, 0.56, 0.52, k % 2 === 0 ? 0xe5d9c4 : 0xcfc2aa);
+      }
+    }
+  }
+  block(rift, 8.5, 0.92, -1.0, 4.4, 0.18, 2.2, woodWarm);
+  for (const [lx, lz] of [[6.6, -1.8], [10.4, -1.8], [6.6, -0.2], [10.4, -0.2]]) {
+    block(rift, lx, 0.48, lz, 0.24, 0.88, 0.24, woodDark);
+  }
+  block(rift, 8.5, 1.04, -1.0, 1.15, 0.04, 0.82, chalk);
+  addEmissiveOrb(rift, 10.0, 1.48, -1.45, 0.18, 0xffc876, 0xd87c24, 1.35);
+  const riftCorrLight = new T.PointLight(0xf05252, 4.6, 32);
+  riftCorrLight.position.set(-12, 3.8, 1.8);
+  rift.add(riftCorrLight);
+  const riftLibLight = new T.PointLight(0xff7838, 4.2, 30);
+  riftLibLight.position.set(8.5, 3.4, -2.5);
+  rift.add(riftLibLight);
   return g;
 }
 
@@ -3048,12 +3123,424 @@ function buildBoardGameShop() {
   return g;
 }
 
+// 8) 6.17 / 6.19 夕阳之城 · 秘境卡达斯与猫的星尘阶梯（同人续写专属沙盘）
+function buildKadathSunset() {
+  const g = new T.Group();
+  const rand = mulberry32(6160);
+  const marble = 0xdfd5c3;
+  const marbleShade = 0xc5b8a2;
+  const onyx = 0x262638;
+  const onyxMid = 0x35354c;
+  const onyxTrim = 0x525474;
+  const gold = 0xd6ae62;
+  const sunsetRed = 0xff7b42;
+
+  // 浮空云海底座与金色星轨环
+  drum(g, 0, -0.5, 2, 34, 38, 0.7, 0x1c1e2a, 24);
+  addGlowRing(g, 0, -0.82, 2, 35.5, 0.14, gold, 0x7a5020, 0.45);
+  addGlowRing(g, 0, -0.95, 2, 41.0, 0.08, 0x7da4d4, 0x284068, 0.30);
+
+  // ——— 南侧/中央：夕阳之城大理石广场、阶梯与伦道夫·卡特露台 ———
+  block(g, 0, 0.15, 11, 28, 0.5, 22, marble);
+  block(g, 0, 0.42, 11, 26.4, 0.08, 20.4, marbleShade);
+  // 中央黄金喷泉（映出暗红血色镜面水池）
+  drum(g, 0, 0.68, 12.5, 4.4, 4.8, 0.48, marble, 24);
+  drum(g, 0, 0.96, 12.5, 3.85, 3.85, 0.12, gold, 24);
+  const bloodMirror = new T.Mesh(
+    new T.CylinderGeometry(3.48, 3.48, 0.08, 24),
+    new T.MeshStandardMaterial({ color: 0x7c1420, emissive: 0x3b0810, emissiveIntensity: 0.75, roughness: 0.12, metalness: 0.55 }),
+  );
+  bloodMirror.name='sunset-fountain-water';
+  bloodMirror.position.set(0, 1.01, 12.5);
+  g.add(bloodMirror);
+  drum(g, 0, 1.55, 12.5, 0.55, 0.82, 1.15, gold, 16);
+  addEmissiveOrb(g, 0, 2.25, 12.5, 0.34, 0xffb27a, 0xc84020, 1.1);
+  // 四角喷泉暖金街灯与花圃
+  for (const [lx, lz] of [[-7.2, 8.2], [7.2, 8.2], [-7.2, 16.8], [7.2, 16.8]]) {
+    drum(g, lx, 1.5, lz, 0.11, 0.16, 2.2, 0x383430, 8);
+    addEmissiveOrb(g, lx, 2.75, lz, 0.22, 0xffd288, 0xd87c24, 1.25);
+    block(g, lx * 1.18, 0.68, lz, 1.9, 0.48, 1.9, marbleShade);
+    drum(g, lx * 1.18, 1.05, lz, 0.75, 0.55, 0.45, 0x3d6844, 8);
+  }
+  // 宽阔阶梯爬升至卡特的夕阳露台（z: 4 -> -4）
+  for (let i = 0; i < 8; i++) {
+    block(g, 0, 0.55 + i * 0.36, 4.4 - i * 0.85, 12.4 - i * 0.12, 0.36, 0.92, i % 2 === 0 ? marble : marbleShade);
+  }
+  // 露台本体与雕花围栏
+  block(g, 0, 3.25, -4.4, 21.0, 0.48, 7.6, marble);
+  for (let x = -9.6; x <= 9.6; x += 2.4) {
+    drum(g, x, 4.05, -0.85, 0.18, 0.22, 1.2, marbleShade, 8);
+    if (Math.abs(x) >= 6.8) {
+      drum(g, x, 5.65, -7.2, 0.36, 0.42, 4.4, marble, 10);
+      drum(g, x, 7.95, -7.2, 0.52, 0.38, 0.32, gold, 10);
+    }
+  }
+  block(g, 0, 4.65, -0.85, 20.4, 0.22, 0.34, gold);
+  // 露台两侧夕阳之城镀金尖塔与新英格兰山墙
+  for (const side of [-1, 1]) {
+    const bx = side * 14.2;
+    block(g, bx, 2.5, 6.5, 5.8, 4.8, 6.2, 0x9b5a42);
+    const roof = new T.Mesh(new T.ConeGeometry(4.4, 3.6, 4), new T.MeshStandardMaterial({ color: 0x3b6058, roughness: 0.65, metalness: 0.2 }));
+    roof.position.set(bx, 6.7, 6.5);
+    roof.rotation.y = Math.PI / 4;
+    g.add(roof);
+    drum(g, side * 12.2, 4.8, -1.8, 1.45, 1.9, 8.8, marble, 12);
+    const spire = new T.Mesh(new T.ConeGeometry(1.65, 5.4, 12), new T.MeshStandardMaterial({ color: gold, roughness: 0.32, metalness: 0.72 }));
+    spire.position.set(side * 12.2, 11.8, -1.8);
+    g.add(spire);
+    addEmissiveOrb(g, side * 12.2, 14.6, -1.8, 0.28, 0xffdf9a, 0xd8882c, 1.2);
+  }
+  // 夕阳巨日（悬于露台远方左后侧，避免与尖塔穿插）
+  addEmissiveOrb(g, -22, 13.5, -20, 4.4, 0xff8c48, 0xc8321c, 1.15);
+  addGlowRing(g, -22, 13.5, -20, 5.7, 0.16, 0xffba78, 0xc85828, 0.48);
+
+  // ——— 北侧核心：秘境卡达斯 · 缟玛瑙峭壁与巍峨黑石巨城 ———
+  const kadath = new T.Group();
+  kadath.position.set(0, 0, -21.5);
+  // 锯齿状缟玛瑙山体底座
+  for (let i = 0; i < 11; i++) {
+    const px = (i - 5) * 3.1 + (rand() - 0.5) * 1.4;
+    const pz = (rand() - 0.5) * 6.5;
+    const ph = 7.5 + (5 - Math.abs(i - 5)) * 1.9 + rand() * 3.2;
+    const pr = 2.6 + rand() * 2.2;
+    const peak = new T.Mesh(
+      new T.ConeGeometry(pr, ph, 6),
+      new T.MeshStandardMaterial({ color: i % 2 === 0 ? onyx : onyxMid, roughness: 0.42, metalness: 0.38 }),
+    );
+    peak.position.set(px, ph * 0.42, pz);
+    peak.rotation.y = rand() * Math.PI;
+    kadath.add(peak);
+  }
+  // 卡达斯巨型阶梯黑曜石城墙与主堡
+  block(kadath, 0, 5.8, 0, 18.5, 4.8, 10.6, onyx);
+  block(kadath, 0, 9.2, -0.6, 13.6, 3.8, 8.2, onyxMid);
+  block(kadath, 0, 12.2, -1.0, 9.4, 3.6, 6.4, onyx);
+  // 城堡正中微光拱门
+  block(kadath, 0, 5.0, 5.38, 3.2, 3.2, 0.3, 0x2b2236);
+  addEmissiveOrb(kadath, 0, 5.2, 5.55, 0.55, 0xffe0a8, 0xb86820, 1.3);
+  // 九座耸入星海的缟玛瑙与银顶尖塔
+  const turretSpecs = [
+    [0, 18.2, -1.2, 1.75, 11.2, 0x9eb8f0],
+    [-4.2, 15.6, -1.4, 1.25, 8.6, gold],
+    [4.2, 15.6, -1.4, 1.25, 8.6, gold],
+    [-7.6, 11.6, 1.6, 1.15, 7.2, 0x9eb8f0],
+    [7.6, 11.6, 1.6, 1.15, 7.2, 0x9eb8f0],
+    [-8.6, 10.8, -3.4, 1.05, 6.4, gold],
+    [8.6, 10.8, -3.4, 1.05, 6.4, gold],
+  ];
+  for (const [tx, ty, tz, tr, th, tipCol] of turretSpecs) {
+    drum(kadath, tx, ty - th * 0.45, tz, tr * 0.85, tr, th * 0.65, onyx, 8);
+    const roof = new T.Mesh(
+      new T.ConeGeometry(tr * 1.15, th * 0.55, 8),
+      new T.MeshStandardMaterial({ color: onyxTrim, roughness: 0.28, metalness: 0.68 }),
+    );
+    roof.position.set(tx, ty + th * 0.1, tz);
+    kadath.add(roof);
+    addEmissiveOrb(kadath, tx, ty + th * 0.38, tz, 0.22, tipCol, 0x3b4880, 1.35);
+    // 城堡暗窗中的点点琥珀灯火
+    block(kadath, tx, ty - th * 0.35, tz + tr * 0.92, 0.28, 0.52, 0.08, 0xffd07a);
+  }
+  for (const wx of [-6.0, -3.0, 0, 3.0, 6.0]) {
+    block(kadath, wx, 6.8, 5.36, 0.32, 0.62, 0.08, 0xffd07a);
+  }
+  for (const wx of [-4.2, -1.6, 1.6, 4.2]) {
+    block(kadath, wx, 9.8, 3.55, 0.28, 0.56, 0.08, 0xffd07a);
+  }
+  // 环绕卡达斯主塔的幽蓝星环
+  addGlowRing(kadath, 0, 19.6, -1.2, 6.2, 0.12, 0x96b8f2, 0x385090, 0.52);
+  addGlowRing(kadath, 0, 17.0, -1.2, 8.8, 0.08, gold, 0x805020, 0.35);
+  // 城堡周围盘旋的细小黑翼剪影（夜魇/夏塔克）
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const bx = Math.cos(a) * 12.5, bz = -1.0 + Math.sin(a) * 7.5, by = 14.5 + (i % 3) * 2.2;
+    block(kadath, bx, by, bz, 1.5, 0.14, 0.45, 0x0a0b10).rotation.z = Math.sin(a) * 0.35;
+  }
+  g.add(kadath);
+
+  // ——— 东南侧：6.19 乌撒猫群架起的金色星尘阶梯（弧形伸向虚空） ———
+  for (let i = 0; i < 14; i++) {
+    const t = i / 13;
+    const sx = 9.5 + t * 14.5;
+    const sy = 0.8 + Math.sin(t * Math.PI) * 3.8 - t * 2.6;
+    const sz = 14.5 + t * 10.5;
+    const step = block(g, sx, sy, sz, 2.2, 0.14, 1.15, 0xf2d48c);
+    step.rotation.y = -0.6;
+    if (i % 2 === 0) {
+      addEmissiveOrb(g, sx + (i % 4 === 0 ? 0.9 : -0.9), sy + 0.55, sz, 0.12, 0xffe8a6, 0xd8a038, 1.3);
+    }
+  }
+  addGlowRing(g, 24.5, -1.2, 25.5, 2.4, 0.14, 0x9ec6f2, 0x3b66a8, 0.65);
+
+  // 氛围暖冷多光源（照亮卡达斯缟玛瑙棱面与银顶轮廓）
+  const sunLight = new T.PointLight(sunsetRed, 4.8, 62);
+  sunLight.position.set(-14, 14, -6);
+  g.add(sunLight);
+  const kadathFront = new T.PointLight(0x98bdf5, 6.2, 58);
+  kadathFront.position.set(2, 16, -6);
+  g.add(kadathFront);
+  const kadathRim = new T.PointLight(0x8cb4f5, 4.4, 52);
+  kadathRim.position.set(6, 20, -28);
+  g.add(kadathRim);
+  const fountainLight = new T.PointLight(0xffb86c, 2.8, 22);
+  fountainLight.position.set(0, 3.8, 12.5);
+  g.add(fountainLight);
+  return g;
+}
+
+// 9) 6.20 / 6.21 芝加哥城郊 · 老松树汽车旅馆（含二楼 204/205 剖面与幽暗走廊）
+function glowBox(g, x, y, z, w, h, d, color, emissiveIntensity = 0.9) {
+  const m = new T.Mesh(
+    new T.BoxGeometry(w, h, d),
+    new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity, roughness: 0.35 })
+  );
+  m.position.set(x, y, z);
+  g.add(m);
+  return m;
+}
+function pineTree(g, x, y, z, s = 1.0) {
+  const tr = new T.Group();
+  tr.position.set(x, y, z);
+  drum(tr, 0, 1.1 * s, 0, 0.24 * s, 0.32 * s, 2.2 * s, 0x3b2c22, 8);
+  const c1 = new T.Mesh(new T.ConeGeometry(1.8 * s, 3.6 * s, 7), new T.MeshStandardMaterial({ color: 0x1d342b, roughness: 0.9 }));
+  c1.position.y = 3.2 * s;
+  tr.add(c1);
+  const c2 = new T.Mesh(new T.ConeGeometry(1.35 * s, 2.8 * s, 7), new T.MeshStandardMaterial({ color: 0x244236, roughness: 0.9 }));
+  c2.position.y = 4.8 * s;
+  tr.add(c2);
+  g.add(tr);
+  return tr;
+}
+function buildPineMotel() {
+  const g = new T.Group();
+  // 湿润沥青停车场底座
+  slab(g, 56, 42, 0x2c3340);
+  block(g, 0, 0.14, 1.5, 50, 0.14, 34, 0x343c4b);
+  // 停车位黄线（含一号显眼车位）
+  for (let i = -3; i <= 3; i++) {
+    block(g, i * 4.4 - 4, 0.22, 8.2, 0.14, 0.04, 6.2, 0xa89248);
+  }
+  // 停在一号车位的深色越野车（车灯微亮）
+  const suv = new T.Group();
+  suv.position.set(-1.8, 0.24, 8.2);
+  block(suv, 0, 0.65, 0, 2.4, 0.85, 4.9, 0x2b3440);
+  block(suv, 0, 1.28, -0.3, 2.15, 0.68, 2.9, 0x364150);
+  block(suv, 0, 1.32, 0.9, 1.98, 0.48, 0.12, 0x8fb2cf);
+  for (const wx of [-1.15, 1.15]) {
+    for (const wz of [-1.45, 1.45]) {
+      const wheel = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.28, 12), new T.MeshStandardMaterial({ color: 0x121418, roughness: 0.9 }));
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(wx, 0.42, wz);
+      suv.add(wheel);
+    }
+  }
+  addEmissiveOrb(suv, -0.78, 0.72, 2.48, 0.18, 0xffe4a0, 0xd8a23e, 1.4);
+  addEmissiveOrb(suv, 0.78, 0.72, 2.48, 0.18, 0xffe4a0, 0xd8a23e, 1.4);
+  addEmissiveOrb(suv, -0.82, 0.78, -2.48, 0.13, 0xff4c4c, 0xa01e1e, 1.1);
+  addEmissiveOrb(suv, 0.82, 0.78, -2.48, 0.13, 0xff4c4c, 0xa01e1e, 1.1);
+  g.add(suv);
+
+  // ——— 主楼（L 型两层，二楼面向读者剖开展示 204/205 与走廊！） ———
+  const wallDark = 0x3a3e48;
+  const trimWood = 0x5c4434;
+  // 一楼底座与前台玻璃窗
+  block(g, -4.5, 1.6, -7.5, 28, 3.0, 9.5, wallDark);
+  glowBox(g, -13.5, 1.5, -2.6, 5.2, 1.6, 0.2, 0xe8b96a, 0.75); // 前台暖光窗
+  block(g, -4.5, 3.15, -6.2, 30, 0.34, 12.2, 0x2c303a); // 二楼楼板与外走廊地面
+  // 一楼走廊柱子
+  for (let i = -3; i <= 3; i++) {
+    block(g, i * 4.4 - 4.5, 1.6, -1.6, 0.28, 2.9, 0.28, trimWood);
+  }
+  // 东侧铁皮消防楼梯（莫里斯与肉傀儡登楼处）
+  for (let i = 0; i < 8; i++) {
+    block(g, 11.2, 0.4 + i * 0.36, -1.2 - i * 0.65, 2.0, 0.12, 0.62, 0x454c58);
+  }
+  block(g, 11.2, 3.15, -6.8, 2.4, 0.22, 2.8, 0x3a404c);
+
+  // 二楼开放剖面：面向读者的前墙拆除，保留后墙、隔墙与顶部边缘线
+  const floor2Y = 3.32;
+  block(g, -4.5, floor2Y + 1.55, -12.0, 28, 3.1, 0.36, 0x434854); // 后墙
+  block(g, -18.3, floor2Y + 1.55, -7.4, 0.36, 3.1, 9.2, 0x434854); // 西墙
+  block(g, 9.3, floor2Y + 1.55, -7.4, 0.36, 3.1, 9.2, 0x434854); // 东墙
+  // 205 与 204 室隔墙 + 走廊隔墙
+  block(g, -9.8, floor2Y + 1.5, -8.8, 0.24, 3.0, 6.2, 0x525663); // 205/204 隔墙（留连通门）
+  block(g, -1.8, floor2Y + 1.5, -8.8, 0.24, 3.0, 6.2, 0x525663); // 204 东隔墙
+  block(g, -4.5, floor2Y + 0.05, -3.5, 27.6, 0.12, 4.4, 0x4a453c); // 泛黄旧走廊地毯
+  // 204 室家具：双人床、床头暖灯、诱饵枕头、水桶
+  block(g, -6.0, floor2Y + 0.42, -9.5, 3.4, 0.56, 2.6, 0xe8e0d2); // 204 床
+  block(g, -6.0, floor2Y + 0.78, -10.3, 2.8, 0.28, 0.85, 0xcfd6de); // 诱饵被卷
+  block(g, -3.5, floor2Y + 0.65, -10.6, 1.0, 1.1, 0.9, 0x5a4030); // 床头柜
+  addEmissiveOrb(g, -3.5, floor2Y + 1.38, -10.6, 0.2, 0xffd17e, 0xd89238, 1.3);
+  drum(g, -7.9, floor2Y + 0.42, -6.8, 0.28, 0.34, 0.62, 0x708ca8, 10); // 电击水桶
+  // 205 室家具（奥萝拉避难处）
+  block(g, -14.2, floor2Y + 0.42, -9.5, 3.2, 0.56, 2.5, 0xd9e0e8);
+  addEmissiveOrb(g, -12.0, floor2Y + 1.32, -10.6, 0.18, 0xffdf9e, 0xc89a48, 1.1);
+  // 走廊红色消防栓柜（邵杨伏击盲区）+ 幽绿安全出口灯
+  block(g, 1.4, floor2Y + 1.1, -5.6, 0.9, 1.5, 0.45, 0xa82e2e);
+  addEmissiveOrb(g, 8.6, floor2Y + 2.4, -3.4, 0.24, 0x54e08a, 0x208048, 1.4);
+
+  // 老松树立式红蓝霓虹招牌（用四根竖向霓虹边框盒子，避免水平光环错误）
+  const sign = new T.Group();
+  sign.position.set(-12.6, 0.2, 7.6);
+  block(sign, 0, 3.6, 0, 0.38, 7.2, 0.38, 0x353b46);
+  block(sign, 0, 7.0, 0, 2.4, 4.2, 0.45, 0x20242c);
+  glowBox(sign, -1.24, 7.0, 0.24, 0.12, 4.3, 0.12, 0xff5a66, 1.1);
+  glowBox(sign, 1.24, 7.0, 0.24, 0.12, 4.3, 0.12, 0xff5a66, 1.1);
+  glowBox(sign, 0, 9.16, 0.24, 2.6, 0.12, 0.12, 0x5ec2ff, 1.1);
+  glowBox(sign, 0, 4.84, 0.24, 2.6, 0.12, 0.12, 0x5ec2ff, 1.1);
+  for (let i = 0; i < 3; i++) {
+    glowBox(sign, 0, 8.0 - i * 1.0, 0.26, 1.5, 0.34, 0.08, i === 2 ? 0x62bfff : 0xff6b72, 1.0);
+  }
+  g.add(sign);
+
+  // 后方松树林（避开前景视线）
+  for (const [tx, tz, s] of [[-21, -13, 1.3], [-16, -15, 1.0], [-4, -15.5, 1.4], [8, -14.5, 1.2], [18, -12, 1.5], [21, -5, 1.1]]) {
+    pineTree(g, tx, 0.2, tz, s);
+  }
+
+  // 月光与霓虹补光，避免雨夜过暗
+  const moonFill = new T.PointLight(0xa4c4f0, 9.5, 78);
+  moonFill.position.set(-14, 20, 20);
+  g.add(moonFill);
+  const skyFill = new T.PointLight(0x88a8d8, 6.5, 75);
+  skyFill.position.set(14, 18, 12);
+  g.add(skyFill);
+  const neonGlow = new T.PointLight(0xff5e72, 4.8, 28);
+  neonGlow.position.set(-12.6, 7.6, 9.6);
+  g.add(neonGlow);
+  const roomGlow = new T.PointLight(0xffcf82, 5.2, 26);
+  roomGlow.position.set(-5.8, 5.6, -7.2);
+  g.add(roomGlow);
+  return g;
+}
+
+// 10) 6.25 炎国北荒市 · 异常事务局临时安全屋（悬浮剖面沙盘）
+function buildBeihuangSafeHouse() {
+  const g = new T.Group();
+  // 基地浮岛与厚木地板
+  slab(g, 38, 28, 0x1b2028);
+  block(g, 0, 0.28, 0, 26, 0.36, 18, 0x6f533a);
+  // 墙体（前向拆除，保留后墙与左右侧墙）
+  block(g, 0, 2.7, -8.8, 26.4, 4.8, 0.48, 0x2f3844);
+  block(g, -13.0, 2.7, 0, 0.48, 4.8, 18, 0x2f3844);
+  block(g, 13.0, 2.7, 0, 0.48, 4.8, 18, 0x2f3844);
+  // 后墙防弹百叶窗（北荒冷蓝夜色透光）
+  glowBox(g, -2.5, 3.0, -8.48, 11.2, 2.7, 0.16, 0x5c7ca8, 0.65);
+  for (let i = 0; i < 6; i++) {
+    block(g, -2.5, 2.0 + i * 0.42, -8.38, 11.0, 0.08, 0.14, 0x2c3642);
+  }
+  // 门口与两侧明黄隔绝符纸
+  block(g, 9.2, 2.1, -8.48, 2.4, 3.8, 0.16, 0x4a382c);
+  for (const fx of [7.6, 10.8, -12.68]) {
+    glowBox(g, fx, 2.8, fx < 0 ? 1.5 : -8.42, 0.14, 0.9, 0.42, 0xe8c448, 0.6);
+  }
+  // 中央沙发茶几与冒泡的普洱玻璃壶
+  block(g, -2.0, 0.92, -3.8, 6.2, 0.95, 2.1, 0x3b2c25);
+  block(g, -2.0, 1.45, -4.65, 6.2, 1.15, 0.55, 0x48352c);
+  block(g, -2.0, 0.72, 0.4, 4.4, 0.42, 2.2, 0x8a6d4f);
+  drum(g, -2.2, 1.18, 0.4, 0.34, 0.42, 0.55, 0xe59c44, 12); // 玻璃养生壶
+  addEmissiveOrb(g, -2.2, 1.25, 0.4, 0.24, 0xffb854, 0xc87420, 1.3);
+  // 便携录音笔与红点指示灯
+  block(g, -0.9, 1.0, 0.55, 0.48, 0.14, 0.24, 0x1c2026);
+  addEmissiveOrb(g, -0.78, 1.1, 0.55, 0.06, 0xff3b3b, 0xc01818, 1.6);
+  // 两侧扶手椅（顾玄寒、李华分坐茶几两侧，留出棋子站位空间）
+  for (const sx of [-7.8, 3.8]) {
+    block(g, sx, 0.85, 1.4, 1.8, 0.9, 1.8, 0x3b2c25);
+  }
+  // 右侧书桌与三防加密笔记本（幽蓝屏幕光）
+  block(g, 7.8, 1.05, -0.5, 4.6, 0.2, 2.4, 0x5c422c);
+  for (const [lx, lz] of [[5.8, -1.5], [9.8, -1.5], [5.8, 0.5], [9.8, 0.5]]) {
+    block(g, lx, 0.6, lz, 0.22, 0.9, 0.22, 0x443020);
+  }
+  block(g, 7.8, 1.25, -0.4, 1.35, 0.14, 0.95, 0x2a3038);
+  glowBox(g, 7.8, 1.65, -0.82, 1.35, 0.82, 0.12, 0x4ea8e8, 1.0);
+
+  // 暖室灯光 + 电脑冷光
+  const warm = new T.PointLight(0xffd28e, 6.8, 38);
+  warm.position.set(-2.0, 5.6, 2.0);
+  g.add(warm);
+  const screenLight = new T.PointLight(0x5eb2ff, 2.6, 14);
+  screenLight.position.set(7.8, 2.4, 0.4);
+  g.add(screenLight);
+  return g;
+}
+
+// 11) 6.26 阿卡姆郊外 · 极地科考机场停机坪与南极运输机
+function buildArkhamAirfield() {
+  const g = new T.Group();
+  // 深秋冷风混凝土停机坪
+  slab(g, 82, 56, 0x39424e);
+  block(g, 0, 0.16, 0, 74, 0.18, 48, 0x4b5462);
+  // 跑道中心虚线与两侧琥珀色引航灯
+  for (let i = -5; i <= 5; i++) {
+    block(g, i * 6.0, 0.27, -14.5, 3.0, 0.04, 0.55, 0xd8c994);
+    addEmissiveOrb(g, i * 6.0, 0.42, -19.5, 0.18, 0xffb854, 0xc87c24, 1.2);
+    addEmissiveOrb(g, i * 6.0, 0.42, -9.5, 0.18, 0xffb854, 0xc87c24, 1.2);
+  }
+  // 白色双发极地运输机（尾翼、宽翼、登机舷梯与旋转螺旋桨）
+  const plane = new T.Group();
+  plane.position.set(-4.5, 0.25, -4.5);
+  plane.rotation.y = 0.22;
+  block(plane, 0, 2.8, 0, 17.5, 2.6, 3.2, 0xe8edf2); // 机身
+  block(plane, 9.6, 2.5, 0, 2.6, 1.9, 2.5, 0xdce3ea); // 机头
+  block(plane, 8.8, 3.2, 0, 1.3, 0.72, 2.05, 0x46637e); // 驾驶舱窗
+  block(plane, -1.0, 3.6, 0, 3.6, 0.36, 20.5, 0xdce3ea); // 高置主翼
+  block(plane, -7.8, 5.2, 0, 2.8, 4.2, 0.36, 0xd8e0e8); // 垂直尾翼
+  block(plane, -7.8, 3.6, 0, 2.0, 0.26, 7.6, 0xdce3ea); // 水平尾翼
+  // 机身红橙极地条纹
+  block(plane, -0.5, 2.6, 1.62, 16.5, 0.42, 0.08, 0xd15d3e);
+  block(plane, -0.5, 2.6, -1.62, 16.5, 0.42, 0.08, 0xd15d3e);
+  // 双发引擎舱与螺旋桨
+  for (const ez of [-4.6, 4.6]) {
+    drum(plane, 1.2, 3.1, ez, 0.65, 0.65, 2.8, 0x48525e, 10).rotation.z = Math.PI / 2;
+    block(plane, 2.75, 3.1, ez, 0.12, 3.0, 0.24, 0x1c2026);
+    block(plane, 2.75, 3.1, ez, 0.12, 0.24, 3.0, 0x1c2026);
+  }
+  // 机腹登机舷梯
+  block(plane, 3.2, 1.2, 3.6, 1.4, 0.18, 3.8, 0x626b78).rotation.x = 0.48;
+  g.add(plane);
+
+  // 停机坪南侧铁丝网（丹与邵杨隔网击拳告别处）
+  for (let i = -4; i <= 4; i++) {
+    block(g, i * 4.2 + 8, 2.0, 12.2, 0.2, 3.6, 0.2, 0x626c78);
+  }
+  block(g, 8, 3.6, 12.2, 34, 0.14, 0.14, 0x768290);
+  block(g, 8, 2.0, 12.2, 34, 0.1, 0.1, 0x5c6672);
+
+  // 两辆极地白色重型越野车 + 物资木箱
+  for (const [vx, vz] of [[-13.5, 11.5], [-6.2, 13.5]]) {
+    const car = new T.Group();
+    car.position.set(vx, 0.24, vz);
+    block(car, 0, 0.72, 0, 4.6, 0.9, 2.3, 0xeaeef2);
+    block(car, -0.3, 1.38, 0, 2.8, 0.72, 2.08, 0xd8e0e8);
+    block(car, 0.9, 1.4, 0, 0.12, 0.48, 1.9, 0x4b6a86);
+    addEmissiveOrb(car, 2.32, 0.78, -0.72, 0.16, 0xffe4a0, 0xd8a23e, 1.2);
+    addEmissiveOrb(car, 2.32, 0.78, 0.72, 0.16, 0xffe4a0, 0xd8a23e, 1.2);
+    g.add(car);
+  }
+  for (const [cx, cz] of [[-17.5, 6.2], [-15.2, 6.8], [-16.0, 4.4]]) {
+    block(g, cx, 0.75, cz, 1.6, 1.0, 1.2, 0x3b444e);
+  }
+
+  // 秋暮天光与停机坪泛光灯
+  const duskKey = new T.PointLight(0xffd8a8, 8.8, 105);
+  duskKey.position.set(-22, 24, 20);
+  g.add(duskKey);
+  const coldFill = new T.PointLight(0x9bc4f0, 7.0, 105);
+  coldFill.position.set(22, 22, -16);
+  g.add(coldFill);
+  return g;
+}
+
 export function buildRegionMap(regionId) {
   if (regionId === 'depths') return buildDepths();
   if (regionId === 'jianghai') return buildJianghai();
   if (regionId === 'jianghaiSchool') return buildJianghaiSchool();
   if (regionId === 'jianghaiAlt') return buildJianghaiAlt();
   if (regionId === 'boardGameShop') return buildBoardGameShop();
+  if (regionId === 'kadathSunset') return buildKadathSunset();
+  if (regionId === 'pineMotel') return buildPineMotel();
+  if (regionId === 'beihuangSafeHouse') return buildBeihuangSafeHouse();
+  if (regionId === 'arkhamAirfield') return buildArkhamAirfield();
   if (regionId === 'shallowDream') return buildShallowDream();
   if (regionId === 'dreamlands') return buildDreamlands();
   if (regionId === 'chicago') return buildChicago();

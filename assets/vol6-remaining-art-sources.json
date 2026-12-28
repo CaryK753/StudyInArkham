@@ -1,0 +1,232 @@
+[
+  {
+    "asset": "assets/sprites/reed-senior.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-dbc7ea74-38e8-44cb-9535-c521ee6c12ac.png",
+    "size": [
+      933,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/morris-cap.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-321f5481-c414-431d-820e-7f9f2e6be9d2.png",
+    "size": [
+      1075,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/chaos-female-investigator.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-b4217402-8aa6-4371-a5cc-42be5ab5690f.png",
+    "size": [
+      890,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/wainscott-expedition.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-537206e5-08ad-495a-8264-44cafcd2d53c.png",
+    "size": [
+      920,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/wainscott-hearing.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-fa4ae68c-b24b-49da-9389-0a5e07000c5a.png",
+    "size": [
+      928,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/morris-bare.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-060e24e7-6de8-4f3f-acac-fe1d45d29850.png",
+    "size": [
+      1050,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/morris-detained.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8989efc8-920e-42ba-86c0-07d03820ba99.png",
+    "size": [
+      1061,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/shao-motel-white.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-300f055c-2b8b-42d9-8455-66d7386639d6.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-pine-motel-rain.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c6823fad-7f72-4500-b712-c83ebb04e35c.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-pine-room-lit.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-196847a4-c5a9-4563-9789-084d39bf385c.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-pine-corridor-intact.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-feb5e55b-fb4c-4f9c-8029-818a01438af2.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-pine-corridor-breached.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c0efc8db-b0cb-4342-8b25-92f706babe3e.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-pine-corridor-burnt.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-9db7d94d-5703-48a9-a98c-4142557af4f9.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-mirror-apartment-corridor.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-e3f6c9c5-e710-4fd4-a562-db0463a7207c.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-secret-council-room.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-b69553a6-5c82-456f-bb95-4ca26071ec0d.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-secret-hearing-room.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c9a859c5-12c3-4969-a94b-f1ffe0f0ce3c.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/props/prop-tracking-pocket-watch.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-7fa32f2a-76b2-452b-9ffd-3bfe3fc02fa1.png",
+    "size": [
+      1200,
+      805
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/cg/cg-6-fanfic-empty-steel-cell.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-febff810-2902-4281-8788-e6319622891c.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-mirror-private-library.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-5fcba231-6ad4-41ef-8bb2-27e796ccf9a7.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/bg/bg-pine-room-dark.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-5e974299-d307-4f50-846d-57ca7096c94b.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/shao-dream-consciousness.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4e912575-7162-4f03-8c5a-9c417c2d0978.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/sprites/shao-hearing-hoodie.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-99a753c3-119c-4f4e-801b-4ead1830f139.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  },
+  {
+    "asset": "assets/props/prop-secret-seal-wax.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-85a81be3-9e30-4d62-b320-9a4252ba9b1e.png",
+    "size": [
+      1200,
+      636
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷同人续写"
+  }
+]

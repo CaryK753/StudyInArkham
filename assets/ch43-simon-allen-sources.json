@@ -18,15 +18,6 @@
     "mode": "RGBA"
   },
   {
-    "asset": "assets/sprites/simon-human-teen.webp",
-    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-8872606c-30da-4d12-a7fd-01ea02e22f5f.png",
-    "size": [
-      747,
-      1400
-    ],
-    "mode": "RGBA"
-  },
-  {
     "asset": "assets/sprites/shao-simon-wrist.webp",
     "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-6629f450-34ac-46b1-a2b1-8b6f4ce7f184.png",
     "size": [
@@ -153,8 +144,8 @@
     "mode": "RGB"
   },
   {
-    "asset": "assets/sprites/simon-human-oldsign.webp",
-    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0f535eb0-af1d-45c7-91e2-af11ca7a9ec1.png",
+    "asset": "assets/sprites/shao-simon-shoulder.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-7919a299-f74e-409d-916b-9318845ec6e0.png",
     "size": [
       747,
       1400
@@ -162,8 +153,44 @@
     "mode": "RGBA"
   },
   {
-    "asset": "assets/sprites/shao-simon-shoulder.webp",
-    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-7919a299-f74e-409d-916b-9318845ec6e0.png",
+    "asset": "assets/props/prop-witch-ritual-dagger.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-356ca2d4-5808-44ab-a077-05106e1706c9.png",
+    "size": [
+      1000,
+      333
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/bg/bg-shao-apartment-night.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-fa34be7d-fb39-4b07-80e3-5b1506c9839f.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/sprites/simon-human-amber.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-bd53df63-c22a-44a4-b795-23264a82ece1.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/simon-human-amber-oldsign.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-13c7675d-7887-4ac8-8174-c0d607f799c3.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/simon-human-bound.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-623c1a4e-99e9-41c7-8340-7a2ce0fed3fd.png",
     "size": [
       747,
       1400

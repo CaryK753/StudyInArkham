@@ -349,7 +349,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
     const base = data[state.mode] || [];
     return base.filter((item) => {
       if (state.filter === '多形态' && !item.hasForms) return false;
-      if (state.filter !== '全部' && state.filter !== '多形态' && item.volTag !== state.filter) return false;
+      if (state.filter !== '全部' && state.filter !== '多形态' && item.volTag !== state.filter && !item.forms?.some(f=>f.label.includes(state.filter))) return false;
       if (state.query && !item.search.includes(state.query)) return false;
       return true;
     });

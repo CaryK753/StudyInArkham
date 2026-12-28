@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="css/panels.css?v=20261231v6m" />
   <link rel="stylesheet" href="css/book.css?v=20270102a" />
   <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
-  <link rel="stylesheet" href="css/atlas.css?v=20261231v5n" />
+  <link rel="stylesheet" href="css/atlas.css?v=20270102fanfic1" />
   <link rel="stylesheet" href="css/vehicle-interior.css?v=20270101o" />
   <link rel="stylesheet" href="css/opening.css?v=20261226b" />
 </head>
@@ -308,7 +308,10 @@
       <!-- 右侧小节档案抽屉（点击小节弹出，点击空白处关闭） -->
       <aside id="atlas-drawer" class="hidden" aria-label="章节详情">
         <div class="drawer-head">
-          <span class="drawer-id" id="atlas-drawer-id">1.1</span>
+          <div class="drawer-id-wrap">
+            <span class="drawer-id" id="atlas-drawer-id">1.1</span>
+            <span class="drawer-fanfic-badge" id="atlas-drawer-fanfic-badge" hidden>同人续写</span>
+          </div>
           <span class="drawer-date" id="atlas-drawer-date">2025.06.27</span>
         </div>
         <h2 class="drawer-title" id="atlas-drawer-title">特殊名额</h2>
@@ -663,6 +666,10 @@
             <p style="margin:3px 0 0;color:#4f4032;font-size:12px;">原作文字及相关设定版权归原作者所有。本项目仅作个人学习、致敬与非商用阅读体验分享，严禁任何商业用途。代码仓库：<a href="https://github.com/CaryK753/StudyInArkham" target="_blank" rel="noopener" style="color:#8b3d26;text-decoration:underline;">github.com/CaryK753/StudyInArkham</a></p>
           </section>
           <section>
+            <div class="field-label" style="margin-bottom:2px;color:#5c442c;">原著与同人续写说明</div>
+            <p style="margin:0;">第一卷至第六卷 <code>6.16.alt</code> 改编自原著 <code>main</code> 分支；<strong>第六卷 <code>6.16.alt</code> 之后的章节以及后续分卷均为同人续写内容</strong>，非原作者撰写。沙盘底部导航栏中，同人续写章节统一以<span style="color:#366a9c;font-weight:600;">蓝色</span>标识（原著章节为金色），首次点击时会弹出提示弹窗。</p>
+          </section>
+          <section>
             <div class="field-label" style="margin-bottom:2px;color:#5c442c;">美术资源与 AI 配音说明</div>
             <p style="margin:0;">本项目所使用的角色立绘、场景背景、事件 CG、道具图及分卷封面等<strong>美术资源均由 AI 生成</strong>；角色预生成<strong>配音与部分合成音效同样由 AI 生成（ElevenLabs）</strong>，仅作非商用阅读演绎展示。</p>
           </section>
@@ -682,6 +689,24 @@
         </div>
         <div style="margin-top:14px;display:flex;justify-content:flex-end;">
           <button class="btn-primary" data-close>知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 同人续写首次点击提示模态框 -->
+    <div class="modal-backdrop hidden" id="modal-fanfic-notice" role="dialog" aria-modal="true" aria-labelledby="fanfic-notice-title">
+      <div class="modal-card" style="max-width:480px;padding:22px 26px;border-top:3px solid #5c92c4;">
+        <div class="modal-header" style="margin-bottom:10px;">
+          <div class="modal-title" id="fanfic-notice-title" style="color:#244869;">同人续写内容提示</div>
+        </div>
+        <div style="font-size:13px;line-height:1.75;color:#2b231c;display:flex;flex-direction:column;gap:8px;">
+          <p style="margin:0;">你即将进入的章节在沙盘底部导航栏中以<strong style="color:#366a9c;">蓝色</strong>标记。</p>
+          <p style="margin:0;">自第六卷 <code>6.16.alt</code> 之后的全部章节及后续分卷均属于<strong>同人续写内容</strong>（非原著 <code>main</code> 分支），仅作延展阅读与互动演绎体验，与原作作者官方后续剧情无关。</p>
+          <p style="margin:0;color:#5c5042;font-size:12px;">确认后本浏览器将不再重复弹出此提示，你也可以随时在书架「关于」中查看说明。</p>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-ghost" id="btn-fanfic-cancel">暂不查看</button>
+          <button type="button" class="btn-primary" id="btn-fanfic-continue" style="background:#386b99;border-color:#2b547a;">知道了，继续阅读</button>
         </div>
       </div>
     </div>
@@ -708,13 +733,13 @@
   <script src="js/live2d-pose.js?v=20261231v6e"></script>
   <script src="js/live2d.js?v=20270102c"></script>
   <script src="js/dialogue-avatar.js?v=20261231v5p"></script>
-  <script src="js/data/volumes.js?v=20270102b"></script>
+  <script src="js/data/volumes.js?v=20270102cont2"></script>
   <script src="js/story-cues.js?v=20270102b"></script>
   <script src="js/story-cues-volume1-tail.js?v=20261231v5r"></script>
   <script src="js/story-cues-volume2.js?v=20270102a"></script>
   <script src="js/volume-speakers.js?v=20270101b"></script>
   <script src="js/volume2-speakers.js?v=20261227r"></script>
-  <script src="js/later-volumes.js?v=20270101r"></script>
+  <script src="js/later-volumes.js?v=20270102np1"></script>
   <script src="js/story-cues-volume3.js?v=20270102a"></script>
   <script src="js/volume3-speakers.js?v=20261227n"></script>
   <script src="js/volume3-thoughts.js?v=20261227n"></script>
@@ -723,11 +748,11 @@
   <script src="js/volume4-thoughts.js?v=20261228h"></script>
   <script src="js/story-cues-volume5.js?v=20270102b"></script>
   <script src="js/volume5-speakers.js?v=20261231v5r"></script>
-  <script src="js/story-cues-volume6.js?v=20270102p"></script>
-  <script src="js/volume6-speakers.js?v=20270102f"></script>
+  <script src="js/story-cues-volume6.js?v=20261228p3"></script>
+  <script src="js/volume6-speakers.js?v=20270102cont2"></script>
   <script src="js/register-volumes.js?v=20270102a"></script>
   <script src="js/story-dialogue.js?v=20261228e"></script>
-  <script src="js/story-direction.js?v=20270101m"></script>
+  <script src="js/story-direction.js?v=20270102kadath4"></script>
   <script src="js/data/repertoire.js?v=20270101r"></script>
   <script src="js/performance.js?v=20261231a"></script>
   <script src="js/stage-cues.js?v=20270102a"></script>
@@ -744,14 +769,22 @@
   <script src="js/battle-object-art.js?v=20261231d"></script>
   <script src="js/volume56-art.js?v=20270102p"></script>
   <script src="js/volume-six-art-voices.js?v=20270102f"></script>
-  <script src="js/volume-six-late-art.js?v=20270102e"></script>
+  <script src="js/volume-six-late-art.js?v=20270102cont4"></script>
   <script src="js/season-vehicle-scenes.js?v=20270101b"></script>
   <script src="js/scene-acoustics.js?v=20270102d"></script>
   <script src="js/early-inserts.js?v=20261230s"></script>
   <script src="js/ch43-art.js?v=20270102b"></script>
-  <script src="js/simon-allen-art.js?v=20270102c"></script>
+  <script src="js/simon-allen-art.js?v=20270102cont2"></script>
+  <script src="js/volume-six-canon-art.js?v=20261228a"></script>
+  <script src="js/volume-six-support-art.js?v=20261228a"></script>
+  <script src="js/volume-six-cont-polish.js?v=20261228final1"></script>
+  <script src="js/volume-six-fanfic-cgs.js?v=20261228a"></script>
+  <script src="js/volume-six-cast-art.js?v=20261228a"></script>
+  <script src="js/volume-six-scene-art.js?v=20261228a"></script>
+  <script src="js/six-volume-review-art.js?v=20261228a"></script>
+  <script src="js/six-volume-review-scenes.js?v=20261228a"></script>
   <script src="js/volume-opening.js?v=20270102v6b"></script>
-  <script type="module" src="js/atlas/atlas.js?v=20270102ship4"></script>
+  <script type="module" src="js/atlas/atlas.js?v=20261228final1"></script>
   <script src="js/archive.js?v=20270102a"></script>
   <script src="js/router.js?v=20270102a"></script>
   <script src="js/engine.js?v=20270102i"></script>

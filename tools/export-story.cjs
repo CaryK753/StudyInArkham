@@ -39,7 +39,8 @@ async function exportStory() {
       if (actor.form && actor.form !== 'default') {
         assert(sandbox.CHARACTERS[actor.id].forms?.[actor.form]?.sprite,page.id);
       }
-      if (page.speaker && actor.id !== page.speaker) assert.equal(actor.active,false,page.id);
+      const visibleSpeaker = page.avatarSpeaker || page.speaker;
+      if (page.speaker && actor.id !== visibleSpeaker) assert.equal(actor.active,false,page.id);
     }
     ids.add(page.id);
     for (const [field, registry] of Object.entries({
@@ -59,7 +60,8 @@ async function exportStory() {
     const nodes = script.filter(p => p.volumeId === vol.id);
     for (const chapter of vol.chaptersSource()) {
       assert(ids.has(chapter.id + ':0'),chapter.id);
-      const pages = nodes.filter(p => p.chapterId === chapter.id && p.text);
+      // 独立演出页仍校验资源和唯一ID，但不加入原文区间拼接。
+      const pages = nodes.filter(p => p.chapterId === chapter.id && p.text && p.sourceSpan !== false);
       const original = read('assets/story/' + chapter.id + '.txt');
       let offset = 0;
       for (const page of pages) {

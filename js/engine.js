@@ -1338,11 +1338,8 @@ class VNEngine {
   fitDialogueBox(text) {
     if (!this.$dialogueBox || !this.$text) return;
     const isMobile = window.innerWidth <= 760;
-    const isPortrait = isMobile && window.innerHeight > window.innerWidth;
     const maxH = Math.min(Math.round(window.innerHeight * 0.46), isMobile ? 340 : 380);
-    const baseH = isPortrait
-      ? Math.min(maxH, Math.round(Math.min(188, Math.max(148, window.innerHeight * 0.20))))
-      : isMobile ? 108 : 52;
+    const baseH = isMobile ? 48 : 52;
     // 完整文本一次性预估高度，兼顾头像；短句不留大块空白，逐字显示期间不改变高度。
     const boxCs = getComputedStyle(this.$dialogueBox);
     const padY = (parseFloat(boxCs.paddingTop) || 0) + (parseFloat(boxCs.paddingBottom) || 0);

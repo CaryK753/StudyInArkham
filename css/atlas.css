@@ -204,6 +204,31 @@
   color: #e2be7d;
 }
 
+.drawer-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-fanfic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font: 600 10px/1.2 var(--font-serif);
+  letter-spacing: 0.08em;
+  color: #cfe6fa;
+  background: rgba(68, 124, 178, 0.28);
+  border: 1px solid rgba(127, 182, 230, 0.58);
+  border-radius: 2px;
+}
+
+.drawer-fanfic-badge[hidden] { display: none; }
+
+#atlas-drawer.is-fanfic .drawer-id { color: #8ec1ec; }
+#atlas-drawer.is-fanfic .drawer-rule {
+  background: linear-gradient(90deg, rgba(108, 166, 216, 0.78), rgba(108, 166, 216, 0.16));
+}
+
 .drawer-date {
   font: 500 11px/1 "Didot", Georgia, serif;
   letter-spacing: 0.12em;
@@ -360,6 +385,37 @@
 }
 
 .atlas-chapter-btn.active .atlas-chapter-id { color: #f3d596; }
+
+/* 同人续写章节（第六卷 6.16.alt 之后及后续分卷）：底部导航栏统一改用复古雾蓝 */
+.atlas-chapter-btn.is-fanfic::after {
+  background: repeating-linear-gradient(90deg, rgba(108, 166, 216, 0.58) 0 6px, transparent 6px 12px);
+}
+
+.atlas-chapter-btn.is-fanfic {
+  border-bottom-color: rgba(108, 166, 216, 0.24);
+}
+
+.atlas-chapter-btn.is-fanfic::before {
+  border-color: rgba(127, 182, 230, 0.78);
+}
+
+.atlas-chapter-btn.is-fanfic:hover {
+  border-bottom-color: rgba(127, 182, 230, 0.65);
+}
+
+.atlas-chapter-btn.is-fanfic.active {
+  background: linear-gradient(to top, rgba(96, 156, 212, 0.22), transparent);
+  border-bottom: 2px solid #6ca6d8;
+}
+
+.atlas-chapter-btn.is-fanfic.active::before {
+  background: #6ca6d8;
+  border-color: #e8f3fd;
+  box-shadow: 0 0 10px rgba(108, 166, 216, 0.78);
+}
+
+.atlas-chapter-btn.is-fanfic .atlas-chapter-id { color: #7fb6e6; }
+.atlas-chapter-btn.is-fanfic.active .atlas-chapter-id { color: #add4f5; }
 
 .atlas-chapter-name {
   font: 700 14px/1.3 var(--font-serif);

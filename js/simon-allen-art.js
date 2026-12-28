@@ -16,10 +16,11 @@
       face:{eyes:.24,mouth:.28},avatar:{x:.65,span:.36}},
     buds: {sprite:sprite('simon-serpent-buds'),label:'第六卷 · 成长与角芽',scale:.38,build:1,offsetY:-.04,creature:true,
       face:{eyes:.24,mouth:.28},avatar:{x:.65,span:.36}},
-    human:human('simon-human-teen','第六卷末 · 人形少年',.94),
-    human_sign:human('simon-human-oldsign','第六卷末 · 戴旧印的少年',.94),
+    human:human('simon-human-amber','第六卷末 · 人形少年',.94),
+    human_bound:{...human('simon-human-bound','第六卷末 · 餐椅受缚',1.03),offsetY:.21,face:{eyes:.11,mouth:.157}},
+    human_sign:human('simon-human-amber-oldsign','第六卷末 · 戴旧印的少年',.94),
   });
-  simon.bio+=' 第六卷初期化作约30厘米黑色小蛇，黑珠般的眼睛，随后长大并生角芽；6.16.alt为穿人类衣服的十六七岁少年。少年五官、发色与便装为改编设计。';
+  simon.bio+=' 第六卷初期化作约30厘米黑色小蛇，黑珠般的眼睛，随后长大并生角芽；6.15.alt后半篇与6.16.alt为穿人类衣服的十六七岁少年。少年浅琥珀色眼瞳来自6.15番外原文；具体五官、发色与便装为改编设计。';
   Object.assign(CHARACTERS.shao_yang.forms,{
     simon_wrist:human('shao-simon-wrist','第六卷 · 无角小蛇缠腕'),
     simon_buds:human('shao-simon-wrist-buds','第六卷 · 腕上的角芽小蛇'),
@@ -27,6 +28,7 @@
     dream_robe:human('shao-simon-robe','第六卷 · 丝绸袍与腕上小蛇'),
   });
   storyIllustrations.simonTouch={src:'assets/cg/cg-6-simon-gentle-touch.webp',label:'避风神庙 · 指尖与小蛇'};
+  BACKGROUNDS.shao_apartment_night={src:'assets/bg/bg-shao-apartment-night.webp',label:'江海公寓 · 夜灯与两碗面',particle:'dust',audio:{bgm:'night_prowl',reverb:'room'}};
   storyProps.simonSmall={src:sprite('simon-small-serpent'),label:'祭坛上救下的黑色小蛇 · 无角'};
   storyProps.simonBuds={src:sprite('simon-serpent-buds'),label:'小蛇额上的两枚角芽'};
   const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
@@ -38,13 +40,16 @@
   const form=window.expandedArtForm;
   window.expandedArtForm=(id,key,n)=>{
     if(id==='simon_doyle') {
-      if(key==='6.15.alt') return 'human_sign';
+      if(['6.18','6.19','6.20','6.21','6.23','6.24','6.26'].includes(key)) return 'human_sign';
+      if(key==='6.15.alt') return n<5725?'human_bound':'human_sign';
       if(key==='6.16.alt') return n<518 || n>=3752?'human_sign':'human';
       if(['6.5','6.6'].includes(key) || key==='6.7' && n<1905) return 'small';
       if(['6.7','6.8','6.9'].includes(key)) return 'buds';
     }
     if(id==='shao_yang') {
-      if(key==='6.16.alt') return 'memory_shirt';
+      if(key==='6.15.alt' && n>=3372) return 'memory_shirt';
+      if(key==='6.17' || key==='6.18' || key==='6.16.alt') return 'memory_shirt';
+      if(key==='6.19') return n<4600?'memory_shirt':'default';
       if(key==='6.5' && n>=4352 || key==='6.6' || key==='6.7' && n<1905) return 'simon_wrist';
       if(key==='6.7') return n>=10384?'simon_shoulder':'simon_buds';
       if(key==='6.8' && n<855) return 'simon_buds';
@@ -82,8 +87,17 @@
     if(p.chapterId==='6.5' && p.text.includes('眼前的景物清晰之后')) show('prop','simonSmall');
     if(p.chapterId==='6.6' && p.text.includes('小蛇的脑袋昂了昂')) show('cutaway','simonTouch');
     if(p.chapterId==='6.7' && p.text.includes('而且它头上还长了角')) show('prop','simonBuds');
+    if(p.chapterId==='6.15.alt' && p.offset>=3372) {
+      p.bg=p.offset>=5540?'shao_apartment_night':null;
+      p.location='江海公寓 · 夜间餐厅';
+      if(p.speaker==='simon_doyle' && p.offset<3968) p.speakerLabel='少年';
+    }
+    if(p.chapterId==='6.16.alt' && (p.offset<538 || p.offset>=918 && p.offset<1208)) p.bg='shao_apartment_night';
+    if(p.chapterId==='6.16.alt' && p.offset>=1208 && p.offset<1884) p.bg=null;
     if(p.chapterId==='6.16.alt' && p.offset>=538 && p.offset<918) {p.bg=null;p.location='邵杨 · 入睡前';}
     if(p.chapterId==='6.15.alt' && p.speaker==='simon_doyle') p.speakerLabel=p.offset<4001?'少年':'西蒙';
+    if(p.chapterId==='6.18' && p.speaker==='simon_doyle') p.speakerLabel=p.offset<3424?'少年':'西蒙·道尔';
+    if(['6.19','6.20','6.21','6.23','6.24','6.26'].includes(p.chapterId) && p.speaker==='simon_doyle') p.speakerLabel='西蒙·道尔';
     if(p.chapterId==='6.16.alt' && p.speaker==='simon_doyle') p.speakerLabel='西蒙';
   };
   const blocking=window.expandedArtBlocking;
@@ -93,7 +107,34 @@
       if(['simonSmall','simonBuds'].includes(p.prop) || p.cutaway==='simonTouch') {p.actors=[];p.shot=null;}
       if(!p.chapterId.startsWith('6.')) continue;
       for(const a of p.actors) a.form=window.expandedArtForm(a.id,p.chapterId,p.offset)||a.form;
+      if(p.speaker) for(const a of p.actors) if(a.id!==(p.avatarSpeaker||p.speaker)) a.active=false;
       if(p.speaker==='shao_yang' || p.speaker==='simon_doyle') p.speakerForm=window.expandedArtForm(p.speaker,p.chapterId,p.offset)||p.speakerForm;
+      if(['6.19','6.20','6.21','6.23','6.24','6.26'].includes(p.chapterId) || (p.chapterId==='6.18' && p.offset>=7400)) {
+        const hadSimon=p.actors.some(a=>a.id==='simon_doyle');
+        if(hadSimon) {
+          p.actors=p.actors.filter(a=>a.id!=='simon_doyle');
+          if(p.actors.length===1) p.actors[0].x=0;
+        }
+        if(p.speaker==='simon_doyle') {
+          p.speakerLabel='西蒙·道尔';
+          p.avatarSpeaker='simon_doyle';
+          p.avatarForm='human_sign';
+          p.dialogue=true;
+        }
+      }
+      if(p.chapterId==='6.15.alt') {
+        const n=p.offset;
+        p.actors=p.actors.filter(a=>a.id!=='simon_doyle');
+        if(n>=3777 && !p.cutaway && !p.prop && !p.cinema && !p.stageOnly) {
+          // 倒椅期间使用冲击空镜与沙盘倒下状态，不让正坐立绘在摔倒后继续悬站。
+          const ids=n>=4733 && n<5132?[]:n>=4672 && n<4733?['shao_yang']:
+            p.dialogue || /西蒙|少年/.test(p.text)?['shao_yang','simon_doyle']:[];
+          p.actors=ids.map((id,i)=>({id,x:ids.length===1?0:(i-.5)*1.1,
+            form:window.expandedArtForm(id,p.chapterId,n)||'default',
+            active:!p.speaker || p.speaker===id,emotion:p.speaker===id?p.emotion:'neutral'}));
+          p.shot=null;
+        }
+      }
       if(p.chapterId!=='6.16.alt' || p.cutaway || p.prop || p.cinema || p.stageOnly) continue;
       // 生活场景、卧室的独处与西蒙自己的行动分别处理；旁白空镜不滞留人物。
       const n=p.offset;
@@ -110,5 +151,5 @@
     return pages;
   };
   const artVolume=window.artResourceVolume;
-  window.artResourceVolume=(key,src,label)=>/allen-student/.test(src||'')?'第一卷':/simon-(small|serpent-buds|human|wrist|robe|shoulder|gentle)/.test(src||'')?'第六卷':artVolume?.(key,src,label);
+  window.artResourceVolume=(key,src,label)=>/allen-student/.test(src||'')?'第一卷':/simon-(small|serpent-buds|human|wrist|robe|shoulder|gentle)|shao-apartment-night/.test(src||'')?'第六卷':artVolume?.(key,src,label);
 })();

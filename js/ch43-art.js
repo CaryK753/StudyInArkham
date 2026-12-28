@@ -8,13 +8,14 @@
   add('jensenAtticOberon','cg-4-jensen-attic-oberon','七年前 · 摘下面罩的奥伯伦');
   add('vicenaPurpleEyes','cg-4-vicena-purple-eyes','紫雾中的维茜娜 · 蛇人真身');
   storyProps.witchBowl={src:'assets/props/prop-witch-ritual-bowl.webp',label:'阁楼祭祀碗 · 碗口干涸的痕迹'};
+  storyProps.witchDagger={src:'assets/props/prop-witch-ritual-dagger.webp',label:'阁楼祭祀匕首 · 冷光中的钢刃'};
   BACKGROUNDS.st_mary_window={src:'assets/bg/bg-st-mary-window.webp',label:'圣玛丽 · 初春僻静的病房窗外',particle:'dust',audio:{bgm:'noir_investigation',reverb:'outdoor'}};
   BACKGROUNDS.witch_attic={src:'assets/bg/bg-witch-attic.webp',label:'七年前 · 木质夹层与三角深坑',particle:'dust',audio:{bgm:'tense_horror',reverb:'room'}};
   for(const [bg,id,label] of [['pickman_hotel_memory','pickmanPurple','七年前 · 皮克曼旅馆'],['hotel_room_memory','hotelHypergeometry','七年前 · 旅馆标间']]) {
     BACKGROUNDS[bg]={src:storyIllustrations[id].src,label,particle:'dust',audio:{bgm:'tense_horror',reverb:bg==='pickman_hotel_memory'?'outdoor':'room'}};
   }
   const ch=STORY_CHAPTERS_VOL4.find(c=>c.id==='4.3');
-  for(const anchor of ['接着他稍微仰起头','昆扬交流术是通过眼神传递画面','视角切换，邵杨看见了一幢华丽的旅馆','打开门后，出现在视野里的是一间普通的旅馆标间','画面突然一黑，再次切换之后','在他眼前站着一个披着斗篷的人','邵杨看到“自己”急匆匆地感到一个人']) ch.cues.push([anchor,{}]);
+  for(const anchor of ['接着他稍微仰起头','昆扬交流术是通过眼神传递画面','视角切换，邵杨看见了一幢华丽的旅馆','打开门后，出现在视野里的是一间普通的旅馆标间','画面突然一黑，再次切换之后','在他眼前站着一个披着斗篷的人','邵杨看到“自己”急匆匆地感到一个人','下一刻，邵杨看见“自己”的手里握着一把匕首']) ch.cues.push([anchor,{}]);
   const previous=window.expandedArtPage;
   window.expandedArtPage=p=>{
     previous?.(p);
@@ -35,6 +36,7 @@
     if(t.includes('视角切换，邵杨看见了一幢华丽的旅馆')) show('cutaway','pickmanPurple');
     if(t.includes('打开门后，出现在视野里的是一间普通的旅馆标间')) show('cutaway','hotelHypergeometry');
     if(t.includes('画面突然一黑，再次切换之后')) show('prop','witchBowl');
+    if(t.includes('下一刻，邵杨看见“自己”的手里握着一把匕首')) show('prop','witchDagger');
     if(t.includes('在他眼前站着一个披着斗篷的人')) show('cutaway','jensenAtticOberon');
     if(t.includes('邵杨看到“自己”急匆匆地感到一个人')) show('cutaway','vicenaPurpleEyes');
   };

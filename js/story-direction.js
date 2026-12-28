@@ -13,7 +13,7 @@ const innerCues = {
 
 function innerSpeech(source, id, dialogue) {
   const thoughts = [];
-  const manualThoughts = window.volume3Thoughts?.[id] || window.volume4Thoughts?.[id];
+  const manualThoughts = window.volume3Thoughts?.[id] || window.volume4Thoughts?.[id] || window.volume6Thoughts?.[id];
   function add(start, end, override) {
     const night = id === '1.7' && start > 5570;
     const speaker = override || (night ? 'hunger' : 'shao_yang');

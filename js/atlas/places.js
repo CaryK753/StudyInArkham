@@ -3,7 +3,7 @@ import { connectRooms } from './district-rooms.js?v=20261227o';
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270102d';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270102cont4';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -110,6 +110,18 @@ export const STOP_ANCHORS = {
   altSunsetWard:    { region: 'jianghaiAlt',    cx: -22,  cz: -2,   dist: 38.0, fy: 4.0,  floorY: 0.32, pitch: 0.42, lighting: 'dusk',          weather: 'none', season: 'summer', interior: false },
   altApartment:     { region: 'jianghaiAlt',    cx: 24,   cz: -14,  dist: 27.0, fy: 1.6,  floorY: 0.32, pitch: 0.56, lighting: 'indoor_warm',   weather: 'none', season: 'summer', interior: false },
   altIronCorridor:  { region: 'jianghaiAlt',    cx: 30,   cz: 14,   dist: 42.0, fy: 2.4,  floorY: 0.32, pitch: 0.46, lighting: 'yoth_crimson',  weather: 'none', season: 'summer', interior: false },
+  sunsetTerrace:    { region: 'kadathSunset',   cx: 0,    cz: -2,   dist: 46.0, fy: 5.5,  floorY: 3.49, yaw: 0.14, pitch: 0.42, lighting: 'dusk', weather: 'none', season: 'summer', interior: false },
+  kadathCastle:     { region: 'kadathSunset',   cx: 0,    cz: -18,  dist: 52.0, fy: 11.0, floorY: 3.49, yaw: -0.18, pitch: 0.34, lighting: 'abyss_indigo', weather: 'none', season: 'winter', interior: false },
+  sunsetFountain:   { region: 'kadathSunset',   cx: 0,    cz: 12.5, dist: 28.0, fy: 1.8,  floorY: 0.46, yaw: 0.08, pitch: 0.56, lighting: 'yoth_crimson', weather: 'none', season: 'summer', interior: false },
+  catStardustBridge:{ region: 'kadathSunset',   cx: 15,   cz: 17,   dist: 34.0, fy: 2.5,  floorY: 0.46, yaw: -0.45, pitch: 0.42, lighting: 'starry_night', weather: 'none', season: 'winter', interior: false },
+  mirrorCorridor:   { region: 'jianghaiAlt',    cx: 3,    cz: 33,   dist: 30.0, fy: 1.8,  floorY: 0.24, yaw: 0.16, pitch: 0.48, lighting: 'yoth_crimson', weather: 'none', season: 'summer', interior: false },
+  mirrorLibrary:    { region: 'jianghaiAlt',    cx: 22.5, cz: 32,   dist: 25.0, fy: 1.8,  floorY: 0.24, yaw: -0.12, pitch: 0.50, lighting: 'dusk', weather: 'none', season: 'summer', interior: false },
+  pineMotelLot:     { region: 'pineMotel',      cx: 0,    cz: 1,    dist: 34.0, fy: 2.2,  floorY: 0.10, yaw: 0.24, pitch: 0.46, lighting: 'salem_night', weather: 'rain', season: 'autumn', interior: false },
+  pineMotel204:     { region: 'pineMotel',      cx: -6.2, cz: -7.5, dist: 20.0, fy: 4.5,  floorY: 3.38, yaw: 0.10, pitch: 0.44, lighting: 'indoor_warm', weather: 'rain', season: 'autumn', interior: false },
+  pineMotelHall:    { region: 'pineMotel',      cx: 0.2,  cz: -4.2, dist: 23.0, fy: 4.3,  floorY: 3.38, yaw: -0.14, pitch: 0.42, lighting: 'salem_night', weather: 'rain', season: 'autumn', interior: false },
+  beihuangSafeHouse:{ region: 'beihuangSafeHouse', cx: 0, cz: -1.0, dist: 26.0, fy: 2.0,  floorY: 0.46, yaw: 0.08, pitch: 0.48, lighting: 'indoor_warm', weather: 'none', season: 'autumn', interior: false },
+  arkhamAirfieldFence:{ region: 'arkhamAirfield', cx: 6.2, cz: 10.6, dist: 26.0, fy: 2.0, floorY: 0.25, yaw: -0.10, pitch: 0.36, lighting: 'dusk', weather: 'none', season: 'autumn', interior: false },
+  arkhamAirfieldPlane:{ region: 'arkhamAirfield', cx: -4.5, cz: 3.5, dist: 48.0, fy: 3.8, floorY: 0.25, yaw: 0.22, pitch: 0.42, lighting: 'dusk', weather: 'none', season: 'autumn', interior: false },
   wreck:       { region: 'wreck',       cx: 0, cz: 0.5, dist: 23.0, lighting: 'abyss_indigo',      interior: false },
   // —— 炎国 · 江海连续大地图（六月盛夏） ——
   fair: { region: 'shanghai', cx: -7.8, cz: 0.5, dist: 16.5, lighting: 'day', season: 'summer', weather: 'none', interior: false },
@@ -1002,8 +1014,8 @@ export const sixthVolume = {
       stops: [
         { key: 'chicagoRestaurant', label: '芝加哥 · 西班牙餐厅二楼', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 2.2], ['奥萝拉', 1.8, 2.0]] },
         { key: 'chicagoAlley', label: '芝加哥 · 餐厅后巷', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'office', label: '地质学系 · 办公室', cast: [[mentor, -0.6, 0.4]] },
-        { key: 'jianghaiUni', label: '北荒市 · 宿舍楼下', lighting: 'night', season: 'autumn', weather: 'none', cast: [['李华', -0.6, 1.8]] },
+        { key: 'office', label: '地质学系 · 办公室', cast: [[mentor, -0.6, 0.4], ['混沌元素调查员', 0.8, 0.4]] },
+        { key: 'jianghaiUni', label: '北荒市 · 宿舍楼下', lighting: 'night', season: 'autumn', weather: 'none', cast: [['李华', -0.6, 1.8], ['宿管大爷', 0.8, 1.8]] },
       ],
     },
     {
@@ -1012,7 +1024,8 @@ export const sixthVolume = {
       stops: [
         { key: 'ward', label: '圣玛丽 · 副楼空病房', cast: [[scholar, -0.6, 0.4]] },
         { key: 'library', label: '奥恩图书馆 · 古籍区', cast: [[scholar, -0.6, 0.5]] },
-        { key: 'ryStation', label: '阿卡姆 · 火车站', lighting: 'dusk', season: 'autumn', weather: 'none', floorY: 0.43, cast: [[scholar, -0.6, 1.6], ['乌撒黑猫', 0.5, 1.6, 'blackCat']] },
+        { key: 'ryStation', label: '阿卡姆 · 汽车站与旧站幻视', lighting: 'dusk', season: 'autumn', weather: 'none', floorY: 0.43, cast: [[scholar, -0.6, 1.6], ['乌撒黑猫', 0.5, 1.6, 'blackCat']] },
+        { key:'sunsetTerrace',label:'幻梦境 · 夕阳之城',canonSunset:true,lighting:'dusk',weather:'none',cast:[['伦道夫·卡特',-.5,-2.8]] },
       ],
     },
     {
@@ -1039,6 +1052,9 @@ export const sixthVolume = {
       summary: '夕阳金红的晚霞归途，邵杨回到江海家中，向久候的父母微笑道“我回来了”。',
       stops: [
         { key: 'altSunsetWard', label: '江海 · 玻璃城大道与医院', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -0.4, 4.4], ['邵父', 2.0, 4.2], ['邵母', 3.4, 4.2]] },
+        { key:'altApartment',label:'江海公寓 · 人形少年受缚',lighting:'indoor_warm',cast:[[scholar,2,.6],['西蒙',-1.2,.8,'bound']] },
+        { key:'altApartment',label:'江海公寓 · 连人带椅倒下',lighting:'indoor_warm',cast:[[scholar,2,.6],['西蒙',-1.2,.8,'fallen']] },
+        { key:'altApartment',label:'江海公寓 · 解绳后的长寿面',meal:true,lighting:'indoor_warm',cast:[[scholar,2,.6],['西蒙',-1.2,.8]] },
       ],
     },
     {
@@ -1047,6 +1063,90 @@ export const sixthVolume = {
       stops: [
         { key: 'altApartment', label: '江海 · 公寓', lighting: 'indoor_warm', season: 'summer', weather: 'none', cast: [[scholar, 2.0, 0.6], ['西蒙', -1.2, 0.8]] },
         { key: 'altIronCorridor', label: '江海 · 铁门长廊', lighting: 'yoth_crimson', season: 'summer', weather: 'none', cast: [['西蒙', -8.0, 4.2]] },
+      ],
+    },
+    {
+      id: '6.17', title: '“梦寻秘境卡达斯”', date: '████.██.██', fanfic: true,
+      summary: '乌撒黑猫咬破假阿卡姆迷梦，邵杨跌入夕阳之城露台，遇见伦道夫·卡特的一缕回响，惊悉双锁死局与银之匙共鸣。',
+      stops: [
+        { key: 'sunsetTerrace', label: '夕阳之城 · 露台与卡特', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.6, 3.5], ['乌撒黑猫', 1.4, 3.5, 'blackCat']] },
+        { key: 'kadathCastle', label: '远眺 · 秘境卡达斯', lighting: 'abyss_indigo', season: 'winter', weather: 'none', cast: [[scholar, 0, 3.5]] },
+        { key: 'sunsetFountain', label: '中央喷泉 · 血色镜面', lighting: 'yoth_crimson', season: 'summer', weather: 'none', cast: [[scholar, -4.6, 0.5], ['乌撒黑猫', 4.6, 0.5, 'blackCat']] },
+      ],
+    },
+    {
+      id: '6.18', title: '你好，西蒙', date: '████.██.██', fanfic: true,
+      summary: '坠入血水走廊与平行私人图书室，直面腹中负伤的星之种少年西蒙·道尔；拒绝驱逐咒，与其达成合流。',
+      stops: [
+        { key: 'mirrorCorridor', label: '镜面夹层 · 血水走廊', lighting: 'yoth_crimson', season: 'summer', weather: 'none', cast: [[scholar, -1.2, 0.24], ['乌撒黑猫', 1.4, 0.24, 'blackCat']] },
+        { key: 'mirrorLibrary', label: '平行夹层 · 私人图书室', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.8, 0.24], ['西蒙', 1.8, 0.24]] },
+      ],
+    },
+    {
+      id: '6.19', title: '不要回头', date: '2026.09', fanfic: true,
+      summary: '走调口哨唤来夏塔克鸟破围，乌撒猫解除诅咒架起星尘阶梯；邵杨于芝加哥暴雨夜越野车中重伤惊醒，与奥萝拉驶向老松树汽车旅馆。',
+      stops: [
+        { key: 'catStardustBridge', label: '虚空 · 猫的星尘阶梯', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, -2.0, 0.5], ['乌撒黑猫', 1.2, 0.5, 'blackCat']] },
+        { key: 'chicagoHighway', label: '芝加哥西郊 · 暴雨公路', lighting: 'salem_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.5, 0.16], ['奥萝拉', -1.5, 0.16]] },
+      ],
+    },
+    {
+      id: '6.20', title: '老松树旅馆', date: '2026.09', fanfic: true,
+      summary: '204 室盘点家当、拆穿阿斯平沃尔家族内鬼与银之匙半钥阴谋；察觉超维折光追踪术逼近，邵杨与西蒙布下暴雨伏击。',
+      stops: [
+        { key: 'pineMotelLot', label: '老松树汽车旅馆 · 暴雨夜', lighting: 'salem_night', season: 'autumn', weather: 'rain', cast: [[scholar, 2.2, 0.24], ['奥萝拉', -1.8, 0.24]] },
+        { key: 'pineMotel204', label: '旅馆二楼 · 204/205 室', lighting: 'indoor_warm', season: 'autumn', weather: 'rain', cast: [[scholar, -6.0, 3.38], ['奥萝拉', -14.0, 3.38]] },
+      ],
+    },
+    {
+      id: '6.21', title: '雨夜伏击', date: '2026.09', fanfic: true,
+      summary: '诱饵伏击高压套餐重创傀儡，高维感知切频配合极乐术生擒莫里斯；缴获带银灰几何封缄的契约残片，连夜联络皮克曼零号专线。',
+      stops: [
+        { key: 'pineMotelHall', label: '二楼走廊 · 暴雨反杀', lighting: 'salem_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.4, 3.38], ['奥萝拉', -13.8, 3.38]] },
+        { key: 'pineMotelLot', label: '旅馆外 · 破晓前联络专线', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, 1.6, 0.24], ['奥萝拉', -2.0, 0.24]] },
+      ],
+    },
+    {
+      id: '6.22', title: '不速之客', date: '2026.09', fanfic: true,
+      summary: '混沌元素里德借蛇人证词与瑟蕾娜之言施压密大；年轻校长韦恩斯科特携史都华强硬归来，零号专线传来专机返航捷报。',
+      stops: [
+        { key: 'science', label: '密大行政楼 · 秘密会议室', lighting: 'indoor_warm', season: 'autumn', weather: 'rain', cast: [[mentor, -1.6, 0.1], [friend, 0.4, 0.1], [grace, 1.8, 0.1]] },
+      ],
+    },
+    {
+      id: '6.23', title: '旧配方', date: '2026.09', fanfic: true,
+      summary: '地下听证室当堂打脸里德，蛇人维茜娜却被旧配方秘封蜡印悄然放走；阿米蒂奇施展三秒隔音术，瑟蕾娜趁评估暗中套取银行编号。',
+      stops: [
+        { key: 'archive', label: '行政楼地下 · 秘密听证室', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, -1.4, 0.1], [friend, 0.2, 0.1], [grace, 1.6, 0.1]] },
+        { key: 'tunnel', label: '地下关押室 · 空锁链', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 0.1], [mentor, 1.2, 0.1]] },
+      ],
+    },
+    {
+      id: '6.24', title: '空病房', date: '2026.09', fanfic: true,
+      summary: '病床上与查理、格蕾复盘三十天黑历史并坦白合流；独探简森空病房发现圣诞苹果与“小心万圣节”刻痕，暮光连廊重逢约书亚与安妮。',
+      stops: [
+        { key: 'ward', label: '圣玛丽医院 · 特护病房', lighting: 'indoor_warm', season: 'autumn', weather: 'none', cast: [[scholar, -1.0, 0.1], [friend, 0.8, 0.1], [grace, 2.0, 0.1]] },
+        { key: 'quietHall', label: '圣玛丽 · 简森空病房', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, 0, 0.1]] },
+        { key: 'clinic', label: '圣玛丽 · 暮光连廊', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.5, 0.1], [seer, 0.6, 0.1], ['安妮', 1.8, 0.1]] },
+      ],
+    },
+    {
+      id: '6.25', title: '第四十八人', date: '2026.09', fanfic: true,
+      summary: '北荒安全屋里，顾玄寒恢复两年前江海盛夏记忆——被抹去的第四十八号同学、白花盆地发光溶洞与跨国绝密封存戳。',
+      stops: [
+        { key: 'beihuangSafeHouse', label: '北荒市 · 异常局安全屋', lighting: 'indoor_warm', season: 'autumn', weather: 'none', cast: [['李华', 2.0, 0.46], ['顾玄寒', -6.0, 0.46]] },
+        { key: 'jhClassroom', label: '回忆 · 江海一中高二教室', lighting: 'indoor_dim', season: 'summer', weather: 'none', cast: [[scholar, -1.2, 0.3], ['顾玄寒', 1.0, 0.3]] },
+        { key: 'jhMountain', label: '回忆 · 白花盆地溶洞', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.4, 0.1], ['顾玄寒', 1.2, 0.1]] },
+      ],
+    },
+    {
+      id: '6.26', title: '南行', date: '2026.10', fanfic: true,
+      summary: '阿米蒂奇暗赠备用护符，丹在阿卡姆机场铁丝网前击拳道别；皮克曼留声机悄然停转，邵杨、查理与格蕾飞向南极疯狂山脉。',
+      stops: [
+        { key: 'square', label: '密大 · 地质系广场', lighting: 'day', season: 'autumn', weather: 'none', cast: [[scholar, -1.6, 0.1], [mentor, 0.2, 0.1], [friend, 1.5, 0.1], [grace, 2.5, 0.1]] },
+        { key: 'arkhamAirfieldFence', label: '阿卡姆机场 · 铁丝网告别', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, 5.2, 0.25], [dan, 8.2, 0.25]] },
+        { key: 'arkhamAirfieldPlane', label: '极地运输机 · 启程南极', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 0.25], [friend, 1.0, 0.25], [grace, 2.8, 0.25]] },
+        { key: 'flight', label: '万米高空 · 飞往南极', lighting: 'night', season: 'winter', weather: 'none', cast: [[scholar, 0, 0.1]] },
       ],
     },
   ],

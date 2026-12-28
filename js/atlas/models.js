@@ -3,6 +3,7 @@
  * 不依赖头顶姓名牌，仅通过配色、帽饰、发廓与胸前/底座特征辨识角色。
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
+import { SUPPORT_PAWNS } from './volume-six-support-pawns.js?v=20261228a';
 
 const shapes = new Map();
 const paints = new Map();
@@ -51,6 +52,7 @@ export function cluster(root, x, z, angle = 0, size = 1) {
 
 // 专属角色棋子外观表：配色、身高、身宽、特征配件
 export const PAWN_DESIGNS = {
+  ...SUPPORT_PAWNS,
   邵杨:   { body: 0xd99b38, accent: 0x263136, hair: 0x1d2226, skin: 0xebd3b3, scale: 1.06, width: 1.0,  trait: 'elder_sign' },
   '“伊斯1219”': { body: 0xc29348, accent: 0x2a363c, hair: 0x1d2226, skin: 0xebd3b3, scale: 1.06, width: 1.0, trait: 'elder_sign' },
   '伊斯1925':   { body: 0xc29348, accent: 0x2a363c, hair: 0x1d2226, skin: 0xebd3b3, scale: 1.06, width: 1.0, trait: 'elder_sign' },
@@ -80,7 +82,8 @@ export const PAWN_DESIGNS = {
   道格拉斯:{ body: 0x38464d, accent: 0xc9a86c, hair: 0x9a968e, skin: 0xe0c4a6, scale: 1.08, width: 1.08, trait: 'spectacles' },
   奥萝拉: { body: 0x2c5c4b, accent: 0xe0bc6e, hair: 0x8f5932, skin: 0xf2e1ce, scale: 1.01, width: 0.92, trait: 'bun' },
   李华:   { body: 0x2c3844, accent: 0xd0a252, hair: 0x1b1e22, skin: 0xe5caab, scale: 1.10, width: 1.02, trait: 'spectacles' },
-  西蒙:   { body: 0x404449, accent: 0xdedbd2, hair: 0x322c29, skin: 0xe7d4c8, scale: 0.94, width: 0.86 },
+  '伦道夫·卡特': { body:0xd6cbb2,accent:0x93816c,hair:0x78614e,skin:0xe6c6ab,scale:1.10,width:.98 },
+  西蒙:   { body: 0x657077, accent: 0x353c40, hair: 0x1d2226, skin: 0xe7d4c8, scale: 0.94, width: 0.86 },
 };
 
 /**

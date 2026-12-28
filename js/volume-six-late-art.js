@@ -21,6 +21,13 @@
     forms:{default:form},artVolume:'第六卷',tag:'第六卷 · 原著角色',
     bio:'参与哈佛《死灵之书》修复，微笑接待查理和格蕾。具体年龄、五官、盘发和工作围裙为改编设计。'};
   DIALOGUE_PORTRAITS.juno={name:'朱诺',color:'#708b87',src:sprite};
+  DIALOGUE_PORTRAITS.randolph_carter={name:'伦道夫·卡特',color:'#d4b072',src:'assets/portraits/extra.svg'};
+  DIALOGUE_PORTRAITS.wainscott={name:'韦恩斯科特',color:'#c4a66d',src:'assets/portraits/extra.svg'};
+  DIALOGUE_PORTRAITS.reed={name:'亚历山大·里德',color:'#6b7785',src:'assets/portraits/extra.svg'};
+  DIALOGUE_PORTRAITS.morris={name:'莫里斯',color:'#8f6b58',src:'assets/portraits/extra.svg'};
+  DIALOGUE_PORTRAITS.chaos_investigator={name:'混沌元素调查员',color:'#6b7d85',src:'assets/portraits/extra.svg'};
+  DIALOGUE_PORTRAITS.chaos_deputy={name:'混沌元素副手',color:'#78848c',src:'assets/portraits/extra.svg'};
+  DIALOGUE_PORTRAITS.pickman_dispatch={name:'皮克曼零号专线',color:'#9c896a',src:'assets/portraits/extra.svg'};
   storyProps.harvardBook={src:'assets/props/prop-harvard-restored-book.webp',label:'哈佛复本 · 修复后的暗色羊皮封面'};
   storyProps.bindingTools={src:'assets/props/prop-bookbinding-tools.webp',label:'监控记录 · 装订胶、薄膜与修复工具'};
   storyIllustrations.appleWard={src:'assets/cg/cg-6-apples-empty-ward.webp',label:'圣玛丽副楼 · 滚来的苹果与空病房'};
@@ -77,12 +84,30 @@
       if (page.prop==='necronomicon' || text.includes('暗色羊皮制成的封面')) show('prop','harvardBook');
     }
     if (id==='6.13' && page.prop==='necronomicon') show('prop','harvardBook');
+    if (id==='6.17' && text.includes('The Star Seed……星之种')) show('prop','bestiary');
+    if (id==='6.18' && text.includes('挂着一枚邵杨再熟悉不过的图鲁金属旧印')) show('prop','elderSign');
+    if (id==='6.19' && n>=2400 && n<2820) {page.feature='shantak';page.prop=page.cutaway=page.cinema=null;}
+    if (id==='6.20' && text.includes('阿米蒂奇亲手升级过的图鲁金属旧印')) show('prop','elderSign');
+    if (id==='6.21' && text.includes('恶物——不可侵！！')) show('prop','elderSign');
+    if (id==='6.21' && page.speaker==='pickman_dispatch') page.remote=true;
+    if (id==='6.24' && text.includes('（不是梦！！真他妈不是梦！！）')) show('cutaway','appleWard');
+    if (id==='6.26' && text.includes('用库房里仅剩的一点昆扬图鲁金属边角料')) show('prop','elderSign');
   };
   const blocking=window.expandedArtBlocking;
   window.expandedArtBlocking=pages=>{
     blocking?.(pages);
     for (const p of pages) {
       if (['appleWard','nightgauntChase'].includes(p.cutaway)) {p.actors=[];p.shot=null;}
+      if (p.chapterId==='6.19' && p.feature==='shantak' && !p.cutaway && !p.prop) {
+        p.actors=[{id:'shantak',form:'default',x:0,active:true,emotion:'neutral'}];p.shot=null;
+      }
+      if (p.chapterId==='6.19' && p.bg==='sedan_night' && !p.cutaway && !p.prop && !p.cinema) {
+        p.actors=[
+          {id:'aurora',form:'default',x:-0.44,active:p.speaker==='aurora',emotion:p.speaker==='aurora'?p.emotion:'neutral'},
+          {id:'shao_yang',form:'default',x:0.44,active:p.speaker!=='aurora',emotion:p.speaker==='shao_yang'?p.emotion:'neutral'},
+        ];
+        p.shot=null;
+      }
       if (p.chapterId==='6.12' && p.offset>=5714 && p.offset<9832 && !p.remote && !p.prop && !p.cutaway && !p.cinema) {
         p.actors=['charlie','grace','juno'].map((id,i)=>({id,x:(i-1)*.65,
           form:window.expandedArtForm?.(id,p.chapterId,p.offset)||'default',
@@ -96,6 +121,7 @@
       pages.splice(meowAt,0,{
         ...ref,
         id:'6.1:stray-meow',
+        sourceSpan:false, // 独立拟声演出页，不占用原著文本区间。
         offset:Math.max(0,(ref.offset||0)-1),
         text:'“喵呜～”',
         dialogue:true,

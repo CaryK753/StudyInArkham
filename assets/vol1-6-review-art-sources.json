@@ -1,0 +1,84 @@
+{
+  "author": "wwj",
+  "canonRef": "main@36f1fbb",
+  "assets": [
+    {
+      "file": "assets/bg/bg-stewart-ordinary-office.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-55a37ee5-a40a-497c-a7d7-8ee522c25b80.png",
+      "chapter": "1.4",
+      "transparent": false
+    },
+    {
+      "file": "assets/cg/cg-1-grace-ruffles-hair.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-9b3d531a-1467-4bf7-a648-6a1ddf87f512.png",
+      "chapter": "1.10",
+      "transparent": false
+    },
+    {
+      "file": "assets/bg/bg-grace-ward-dawn.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-93b6dbb8-b02e-483d-bf08-f4e36f3ac5e4.png",
+      "chapter": "2.6",
+      "transparent": false
+    },
+    {
+      "file": "assets/cg/cg-2-corridor-relief.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-9e1a672b-202a-4f3c-aa9d-ce2fb63066a8.png",
+      "chapter": "2.6",
+      "transparent": false
+    },
+    {
+      "file": "assets/sprites/grace-ward-rest.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-df1ace33-0643-48dd-9c07-7aac0735e7e7.png",
+      "chapter": "2.6",
+      "transparent": true
+    },
+    {
+      "file": "assets/props/prop-tulu-agate-idol.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c6ef647c-bdea-46f1-938e-ed45c4ea905f.png",
+      "chapter": "3.3",
+      "transparent": true
+    },
+    {
+      "file": "assets/cg/cg-4-white-stone-vision.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-edc44139-247e-4252-8e2c-6de60ca55ba3.png",
+      "chapter": "4.1",
+      "transparent": false
+    },
+    {
+      "file": "assets/sprites/oberon-attic-memory.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-6d7b3372-5c6c-43da-919e-88e692e77aca.png",
+      "chapter": "4.3",
+      "transparent": true
+    },
+    {
+      "file": "assets/props/prop-eye-tentacle-sculpture.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-7c8362c4-4ab2-4d33-b05f-e47be78bbd10.png",
+      "chapter": "5.8",
+      "transparent": true
+    },
+    {
+      "file": "assets/cg/cg-6-classroom-mask-window.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-b8b852d5-241c-4d8d-8ab8-952dac2a2d69.png",
+      "chapter": "6.4",
+      "transparent": false
+    },
+    {
+      "file": "assets/sprites/shao-ritual-robe.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-c13e3b6e-2a15-41ed-af7d-2bc83f6ba4ee.png",
+      "chapter": "6.4",
+      "transparent": true
+    },
+    {
+      "file": "assets/cg/cg-5-shao-tang-comfort.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-93f41310-cdbb-4e63-a528-a13c8d27eb84.png",
+      "chapter": "5.3",
+      "transparent": false
+    },
+    {
+      "file": "assets/bg/bg-knyan-train-shrine.webp",
+      "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-1caa874e-f7ba-4892-b8a9-89985dd27df2.png",
+      "chapter": "3.3",
+      "transparent": false
+    }
+  ]
+}

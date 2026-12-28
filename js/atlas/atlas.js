@@ -1,3 +1,5 @@
+import {syncCanonSunset} from './canon-art-states.js?v=20261228a';
+import {syncSimonApartment} from './simon-companion.js?v=20270102final';
 import { storyPawn, settlePawn } from './pawn-states.js?v=20270102simon';
 import { districtSlot } from './district-rooms.js?v=20261227o';
 import { roomSlot } from './open-rooms.js?v=20261227o';
@@ -5,8 +7,8 @@ import { roomSlot } from './open-rooms.js?v=20261227o';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270102ship4';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270102ship3';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261228final1';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261228final1';
 import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270102simon';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
@@ -31,12 +33,17 @@ class VolumeAtlas {
     this.$fallback = document.getElementById('atlas-fallback');
     this.$drawer = document.getElementById('atlas-drawer');
     this.$drawerId = document.getElementById('atlas-drawer-id');
+    this.$drawerFanficBadge = document.getElementById('atlas-drawer-fanfic-badge');
     this.$drawerDate = document.getElementById('atlas-drawer-date');
     this.$drawerTitle = document.getElementById('atlas-drawer-title');
     this.$drawerSummary = document.getElementById('atlas-drawer-summary');
     this.$stops = document.getElementById('atlas-stops');
     this.$chapters = document.getElementById('atlas-chapters');
     this.$mapRefModal = document.getElementById('modal-map-ref');
+    this.$fanficModal = document.getElementById('modal-fanfic-notice');
+    this.$fanficContinue = document.getElementById('btn-fanfic-continue');
+    this.$fanficCancel = document.getElementById('btn-fanfic-cancel');
+    this._pendingFanficAction = null;
 
     this.volumeId = 'vol1';
     this.volumeData = VOLUMES_ATLAS.vol1;
@@ -672,34 +679,73 @@ class VolumeAtlas {
     this.buildChapterStrip();
   }
 
+  isChapterFanfic(ch) {
+    return Boolean(window.isFanficChapter?.(ch, this.volumeId, this.volumeData?.chapters));
+  }
+
+  confirmFanficNotice(onConfirm) {
+    if (window.hasAcknowledgedFanficNotice?.() || !this.$fanficModal) {
+      onConfirm();
+      return;
+    }
+    this._pendingFanficAction = onConfirm;
+    this.$fanficModal.classList.remove('hidden');
+  }
+
+  closeFanficNotice(accepted = false) {
+    this.$fanficModal?.classList.add('hidden');
+    const action = this._pendingFanficAction;
+    this._pendingFanficAction = null;
+    if (accepted) {
+      window.acknowledgeFanficNotice?.();
+      action?.();
+    }
+  }
+
   buildChapterStrip() {
     this.$chapters.innerHTML = '';
     this.$chapters.setAttribute('aria-label', `${this.volumeData.title}各小节`);
     this.volumeData.chapters.forEach((ch, idx) => {
       const btn = document.createElement('button');
+      const isFanfic = this.isChapterFanfic(ch);
       btn.type = 'button';
-      btn.className = 'atlas-chapter-btn';
+      btn.className = isFanfic ? 'atlas-chapter-btn is-fanfic' : 'atlas-chapter-btn';
       btn.dataset.idx = String(idx);
       btn.dataset.id = ch.id;
+      if (isFanfic) btn.dataset.fanfic = 'true';
       btn.innerHTML = `
         <div class="atlas-chapter-id">${shortChapterLabel(ch)}</div>
         <div class="atlas-chapter-name">${ch.title}</div>
         <div class="atlas-chapter-time">${ch.date}</div>
       `;
       btn.addEventListener('click', () => {
-        this.selectChapter(idx, 0, false, true);
-        window.VNRouter?.sync(`atlas/${this.volumeId}/${ch.id}`, true);
+        const proceed = () => {
+          this.selectChapter(idx, 0, false, true);
+          window.VNRouter?.sync(`atlas/${this.volumeId}/${ch.id}`, true);
+        };
+        if (isFanfic) this.confirmFanficNotice(proceed);
+        else proceed();
       });
       this.$chapters.appendChild(btn);
     });
   }
 
   bindUI() {
+    this.$fanficContinue?.addEventListener('click', () => this.closeFanficNotice(true));
+    this.$fanficCancel?.addEventListener('click', () => this.closeFanficNotice(false));
+    this.$fanficModal?.addEventListener('click', (e) => {
+      if (e.target === this.$fanficModal) this.closeFanficNotice(false);
+    });
+
     document.getElementById('btn-atlas-enter').addEventListener('click', () => {
       const chapter = this.volumeData.chapters[this.chapterIdx];
       if (!chapter) return;
-      this.close();
-      this.onEnterChapter(chapter.id, this.volumeId);
+      const enter = () => {
+        this.close();
+        this.onEnterChapter(chapter.id, this.volumeId);
+      };
+      if (this.isChapterFanfic(chapter)) this.confirmFanficNotice(enter);
+      else enter();
     });
 
     document.getElementById('btn-atlas-back').addEventListener('click', () => {
@@ -723,6 +769,10 @@ class VolumeAtlas {
 
     window.addEventListener('keydown', (e) => {
       if (!this.isOpen) return;
+      if (this.$fanficModal && !this.$fanficModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') this.closeFanficNotice(false);
+        return;
+      }
       if (this.$mapRefModal && !this.$mapRefModal.classList.contains('hidden')) {
         if (e.key === 'Escape') this.$mapRefModal.classList.add('hidden');
         return;
@@ -916,6 +966,26 @@ class VolumeAtlas {
       this.targetYaw = 0.06;
       this.targetPitch = 0.56;
       this.targetDist = 22;
+    } else if (this.currentRegion === 'kadathSunset') {
+      this.targetFocus.set(0, 6.0, -2);
+      this.targetYaw = 0.16;
+      this.targetPitch = 0.38;
+      this.targetDist = 72;
+    } else if (this.currentRegion === 'pineMotel') {
+      this.targetFocus.set(-2, 2.6, -2);
+      this.targetYaw = 0.20;
+      this.targetPitch = 0.44;
+      this.targetDist = 42;
+    } else if (this.currentRegion === 'beihuangSafeHouse') {
+      this.targetFocus.set(0, 1.8, -1.0);
+      this.targetYaw = 0.08;
+      this.targetPitch = 0.48;
+      this.targetDist = 30;
+    } else if (this.currentRegion === 'arkhamAirfield') {
+      this.targetFocus.set(-2, 2.5, 0);
+      this.targetYaw = 0.22;
+      this.targetPitch = 0.42;
+      this.targetDist = 56;
     } else if (['jianghaiUni', 'wreck', 'quail'].includes(this.currentRegion)) {
       this.targetFocus.set(0, 0.8, 0);
       this.targetYaw = 0.06;
@@ -961,6 +1031,9 @@ class VolumeAtlas {
       if (active) this.scrollChapterToCenterLeft(btn);
     });
 
+    const isFanfic = this.isChapterFanfic(chapter);
+    this.$drawer.classList.toggle('is-fanfic', isFanfic);
+    if (this.$drawerFanficBadge) this.$drawerFanficBadge.hidden = !isFanfic;
     this.$drawerId.textContent = shortChapterLabel(chapter);
     this.$drawerDate.textContent = chapter.date;
     this.$drawerTitle.textContent = chapter.title;
@@ -1053,6 +1126,8 @@ class VolumeAtlas {
         debris.visible = ['wreck','passage','study'].includes(anchor.layout);
         this.activeGroup.userData.hallLamp.visible = !debris.visible;
       }
+      syncSimonApartment(this.activeGroup,chapter.id,stop);
+      syncCanonSunset(this.activeGroup,stop);
       stop.cast.forEach(([name, dx, dz, state = 'standing']) => {
         const [x,z,height,pose] = anchor.openRoom
           ? anchor.layout ? districtSlot(anchor.layout,dx,dz,state) : roomSlot(dx,dz,state)

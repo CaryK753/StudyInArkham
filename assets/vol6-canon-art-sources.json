@@ -1,0 +1,218 @@
+[
+  {
+    "asset": "assets/sprites/simon-shao-echo.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-de30be69-8616-4de4-a3e1-5f2b49982204.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/simon-shao-echo-oldsign.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-d1cb7b83-8df2-4c9f-bf49-736a30a21d77.png",
+    "size": [
+      747,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/simon-shao-echo-bound.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0dbb8b3b-0731-4f6b-9e81-bae18b7ea1e4.png",
+    "size": [
+      850,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/sprites/randolph-carter.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-e8c62710-1dd2-48fe-9796-9eb8cc3bdc13.png",
+    "size": [
+      933,
+      1400
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/bg/bg-arkham-bus-sunset.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-33e2e14c-f2e8-4753-a760-4aae76f4bb53.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-arkham-rose-camp.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-e09f5dbf-51d6-4523-80a4-a4ccb0d095f3.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-sunset-city-terrace.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-24cd6764-cd62-43e9-bd33-bccc01c82129.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-iron-door-corridor.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-90197cbd-3416-42f9-937c-36f27a4977d9.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-private-study-oldsign.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ec955ad8-30b2-424a-8dc5-fb9070da495b.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-dream-water-tunnel.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-ac1f1554-fc76-47b0-ac3f-7b670f0d2977.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-apartment-dining-empty.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4155bcd1-261a-4f09-8a94-46788bd07bfd.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/props/prop-species-watch-zero.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-186bdcbe-31ce-471e-a4aa-cec1a3c9b1b0.png",
+    "size": [
+      1200,
+      1097
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-species-record.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-186179ab-5e69-46ce-8142-b035b7891332.png",
+    "size": [
+      1200,
+      800
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-prohibition-newspaper.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-0a1d9fb5-bc98-47e1-8a98-a09ea449f500.png",
+    "size": [
+      1200,
+      800
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-star-seed-textbook.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-79e13e03-4fce-4541-8d05-555533e62dc4.png",
+    "size": [
+      1200,
+      800
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/cg/cg-6-cat-bites-awake.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-10e1a704-8913-4c04-8708-85381dcf4e48.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-sealed-observation-room.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-4d6bef87-4d32-4379-a378-5c961fe2f081.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-private-study-clear.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-3ef1e0c3-1abe-48fc-bf2c-9d107e254b5a.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-arkham-bus-day.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-6cda343d-ddfa-4964-8854-225b451cb555.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/bg/bg-apartment-dining-meal.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-a3c392c7-41ca-47cb-bb4d-496080510214.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  },
+  {
+    "asset": "assets/props/prop-species-watch-back.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-72c4c8ba-af63-44bb-908f-019dc53a3ef0.png",
+    "size": [
+      1200,
+      1097
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-species-watch-code.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-1c27c6af-cfeb-40bf-91c8-42350bdf3367.png",
+    "size": [
+      1200,
+      1097
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/props/prop-repeated-diary.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-a9d7691d-39e0-44c7-8c9a-eb7879b4b683.png",
+    "size": [
+      1200,
+      800
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "asset": "assets/cg/cg-6-blood-tap.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2acc9-05ac-7b72-a777-c346db8106bf/exec-fa2d8e91-841a-46bd-9ea2-928a992177de.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB"
+  }
+]

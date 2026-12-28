@@ -115,11 +115,11 @@ window.NOVEL_VOLUMES = [
     openingKey: 'vol6',
     mapBgm: 'floating_cities',
     firstChapterId: '6.1',
-    subtitle: '原著第六卷 · 6.1–6.16、幕间与番外全文演出',
+    subtitle: '原著第六卷 · 6.1–6.16.alt（含同人续写 6.17–6.26）',
     ending: {
       title: '第六卷 · 猫与死灵之书',
       subtitle: '《我在阿卡姆读大学[克苏鲁]》',
-      note: '已读完原著第六卷（含幕间与番外，共 20 篇）。',
+      note: '已读完第六卷（原著 20 篇 + 同人续写 6.17–6.26，共 30 篇）。',
     },
     chaptersSource: () => window.STORY_CHAPTERS_VOL6 || [],
   },
@@ -129,4 +129,44 @@ window.getVolumeByChapterId = (chapterId) => {
   if (!chapterId) return window.NOVEL_VOLUMES[0];
   const prefix = String(chapterId).split('.')[0];
   return window.NOVEL_VOLUMES.find((v) => v.prefix === prefix) || window.NOVEL_VOLUMES[0];
+};
+
+window.FANFIC_NOTICE_KEY = 'vividnovel_fanfic_notice_ack_v1';
+
+window.hasAcknowledgedFanficNotice = () => {
+  try { return localStorage.getItem(window.FANFIC_NOTICE_KEY) === '1'; }
+  catch { return false; }
+};
+
+window.acknowledgeFanficNotice = () => {
+  try { localStorage.setItem(window.FANFIC_NOTICE_KEY, '1'); }
+  catch { /* ignore storage errors */ }
+};
+
+/**
+ * 判断某章节/分卷是否属于「同人续写内容」：
+ * - 显式声明 fanfic: true/false 时以显式标记为准；
+ * - 第七卷及后续分卷（number > 6 或 volume.fanfic === true）全部视为同人续写；
+ * - 第六卷内位于 6.16.alt（含）之后的章节（如 6.17+）视为同人续写。
+ */
+window.isFanficChapter = (chapterOrId, volumeId = null, chapterList = null) => {
+  const obj = typeof chapterOrId === 'object' && chapterOrId ? chapterOrId : null;
+  if (typeof obj?.fanfic === 'boolean') return obj.fanfic;
+  const id = String(obj?.id || chapterOrId || '');
+  const vol = volumeId
+    ? window.NOVEL_VOLUMES.find((v) => v.id === volumeId)
+    : (id ? window.getVolumeByChapterId(id) : null);
+  if (vol && (vol.fanfic === true || Number(vol.number) > 6)) return true;
+  if (!id) return false;
+  const volNum = Number(id.split('.')[0]);
+  if (Number.isFinite(volNum) && volNum > 6) return true;
+  if (volNum !== 6) return false;
+  const list = Array.isArray(chapterList) && chapterList.length
+    ? chapterList
+    : (window.STORY_CHAPTERS_VOL6 || []);
+  const anchorIdx = list.findIndex((c) => c.id === '6.16.alt');
+  const curIdx = list.findIndex((c) => c.id === id);
+  if (anchorIdx >= 0 && curIdx >= 0) return curIdx > anchorIdx;
+  const m = /^6\.(\d+)/.exec(id);
+  return Boolean(m && Number(m[1]) > 16);
 };
