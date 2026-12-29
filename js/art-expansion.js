@@ -177,12 +177,13 @@ window.expandedArtPage = page => {
   const inserts={
     '3.8:5174':['prop','medicalKit'],
     '3.8:5207':['cutaway','jeanCare'],
-    '3.8:5338':['cutaway','jeanCare'],
     '4.19:3950':['prop','pocketCannon'],
   };
-  if(inserts[k]) {
+  const insert=inserts[k] || (page.chapterId==='3.8' && page.text.includes('安徒劳地为让绑好绷带')
+    ? ['cutaway','jeanCare'] : null);
+  if(insert) {
     page.prop=page.cutaway=page.cinema=null;
-    page[inserts[k][0]]=inserts[k][1];
+    page[insert[0]]=insert[1];
   }
 };
 

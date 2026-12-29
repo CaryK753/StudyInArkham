@@ -134,12 +134,19 @@ function assembleChapter(chapter, source) {
     if (target && !target.sfx) target.sfx = sound;
   }
   const readable = [];
+  let leadingText = '';
   for (const page of pages) {
     const clean = readingText(window.stripContinuationHeading
       ? window.stripContinuationHeading(page.text, chapter.id, page.offset)
       : page.text);
     // 跳过同人续写章节开头独立的“章节编号 章节名称”空页（保留原始文本与偏移）
-    if (!clean && !readable.length) continue;
+    if (!clean && !readable.length) { leadingText += page.text; continue; }
+    if (leadingText) {
+      page.text = leadingText + page.text;
+      page.offset = 0;
+      page.id = `${chapter.id}:0`;
+      leadingText = '';
+    }
     // 跳过仅含分隔符或空白的无意义空页（避免出现空对话框）
     if (!clean && readable.length) {
       readable.at(-1).text += page.text;

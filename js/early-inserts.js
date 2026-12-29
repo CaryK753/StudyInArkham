@@ -30,12 +30,12 @@ for (const [id,label] of Object.entries({
 
 const evidence = {
   '2.3': {3781:'torn-label',5614:'flat-key'},
-  '2.4': {7933:'margin-notes',9858:'pill-case'},
+  '2.4': {9858:'pill-case'},
   '2.interlude': {69:'dan-log',3752:'dan-log'},
   '2.5': {4359:'club-band',4849:'club-band'},
   '2.7': {6352:'silver-band'},
-  '2.9': {3588:'alert',3808:'alert',4843:'elderSign',7002:'alert',9421:'red-vial'},
-  '2.12': {3415:'scrap',3734:'scrap',4285:'ritual-book',5038:'scrap',5926:'chalk',7070:'chalk'},
+  '2.9': {3588:'alert',4843:'elderSign',7002:'alert',9421:'red-vial'},
+  '2.12': {3415:'scrap',3734:'scrap',4285:'ritual-book',5038:'scrap',5926:'chalk'},
   '2.15': {8079:'knyanPass'},
   '2.16': {10133:'relics'}
 };
@@ -57,7 +57,12 @@ function earlyInsert(p) {
   if (p.chapterId === '2.16' && p.offset === 12807) p.sfx = 'wind';
   if (p.chapterId === '2.12' && p.offset === 4713) p.sfx = 'page';
   if (p.chapterId === '2.13' && p.offset === 3600) p.sfx = null;
-  const prop = evidence[p.chapterId]?.[p.offset];
+  // 文稿分段会改变页起点；道具按原文动作定位，不再依赖旧偏移。
+  const anchored = p.chapterId === '2.4'
+    ? (p.text.includes('我把电击炮的功能转移到了手机上') ? 'stunGun'
+      : p.text.includes('在丹的批注中，') ? 'margin-notes' : null)
+    : p.chapterId === '2.9' && p.text.includes('[上楼，我在正厅等你。]') ? 'alert' : null;
+  const prop = anchored || evidence[p.chapterId]?.[p.offset];
   const frame = closeups[p.chapterId+':'+p.offset];
   if (!prop && !frame) return;
   p.prop = prop || null;

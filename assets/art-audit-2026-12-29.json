@@ -1,0 +1,550 @@
+{
+  "author": "wwj",
+  "scope": "当前全部120章；110篇原著及10篇续写分开统计；生产bg/cg/props/sprites/portraits，非原始生成目录。",
+  "summary": {
+    "chapters": 120,
+    "canonChapters": 110,
+    "continuationChapters": 10,
+    "textPages": 20658,
+    "imageReferences": 613,
+    "decodedRasterFiles": 612,
+    "missing": [],
+    "unusedRegisteredCGs": [],
+    "unregisteredRetained": 42
+  },
+  "fixes": [
+    {
+      "chapter": "2.4",
+      "resource": "stunGun",
+      "reason": "场景重置清掉道具，现按手机电击炮说明句恢复特写。"
+    },
+    {
+      "chapter": "2.4",
+      "resource": "margin-notes",
+      "reason": "旧7933偏移与实际7931页起点不同，改按原文句子触发。"
+    },
+    {
+      "chapter": "2.9",
+      "resource": "alert",
+      "reason": "旧3808偏移已落入3810页，改按短信原文触发。"
+    },
+    {
+      "chapter": "3.8",
+      "resource": "jeanCare",
+      "reason": "旧5338偏移已落入5336页，按绑好绷带原文恢复CG。"
+    },
+    {
+      "chapter": "2.12",
+      "resource": "chalk",
+      "reason": "移除旧7070无效配置；实际画法阵的5926粉笔落点保留，不在普通心理描写中重复插图。"
+    },
+    {
+      "chapter": "6.24",
+      "resource": "source text",
+      "reason": "合并被隐藏的章节标题到首个可读页，原始区间与正文完整保全；显示继续去标题。"
+    }
+  ],
+  "retainedUnregisteredFiles": [
+    {
+      "file": "assets/bg/bg-abyss-wreck-deck.webp",
+      "decision": "retain_not_register",
+      "reason": "原著不采用海底沉船概念；已显式撤销登记。",
+      "evidence": "js/volume56-art.js"
+    },
+    {
+      "file": "assets/bg/bg-arkham-airport-apron.webp",
+      "decision": "retain_not_register",
+      "reason": "停机坪使用v2生产版。",
+      "evidence": "js/continuation-art-catalog.js"
+    },
+    {
+      "file": "assets/bg/bg-jensen-empty-room.webp",
+      "decision": "retain_not_register",
+      "reason": "空病房使用v2生产版。",
+      "evidence": "js/continuation-art-catalog.js"
+    },
+    {
+      "file": "assets/bg/bg-stewart-ordinary-office.webp",
+      "decision": "retain_not_register",
+      "reason": "已由大理石地面的普通办公室版本替代。",
+      "evidence": "js/office-train-art.js"
+    },
+    {
+      "file": "assets/bg/bg-train-wreck.webp",
+      "decision": "retain_not_register",
+      "reason": "已由正面朝上的事故包厢替代。",
+      "evidence": "js/office-train-art.js"
+    },
+    {
+      "file": "assets/bg/bg-whiteflower-basin.webp",
+      "decision": "retain_not_register",
+      "reason": "白花盆地使用v2生产版。",
+      "evidence": "js/continuation-art-catalog.js"
+    },
+    {
+      "file": "assets/cg/archive-surge.webp",
+      "decision": "retain_not_register",
+      "reason": "办公室黑潮改用连续场景CG。",
+      "evidence": "js/office-train-art.js"
+    },
+    {
+      "file": "assets/cg/cg-4-1935-ruins.webp",
+      "decision": "retain_not_register",
+      "reason": "已由1935地下遗迹与风墙版替代。",
+      "evidence": "js/knyan-epilogue-art.js"
+    },
+    {
+      "file": "assets/cg/cg-4-cangshan-promise.webp",
+      "decision": "retain_not_register",
+      "reason": "已由苍山约定v2替代。",
+      "evidence": "js/knyan-epilogue-art.js"
+    },
+    {
+      "file": "assets/cg/cg-6-doorway-blood-moon.webp",
+      "decision": "retain_not_register",
+      "reason": "书房结尾已使用年龄校准火球v3，保留旧图用于回退。",
+      "evidence": "js/volume-six-canon-art.js"
+    },
+    {
+      "file": "assets/cg/cg-6-doorway-fireball-v2.webp",
+      "decision": "retain_not_register",
+      "reason": "书房结尾已使用年龄校准火球v3，保留旧图用于回退。",
+      "evidence": "js/volume-six-canon-art.js"
+    },
+    {
+      "file": "assets/cg/cg-6-fanfic-airport-promise-v2.webp",
+      "decision": "retain_not_register",
+      "reason": "机场送别已使用网面侧视v3，避免旧版穿模。",
+      "evidence": "js/volume-six-fanfic-cgs.js"
+    },
+    {
+      "file": "assets/cg/cg-6-fanfic-airport-promise.webp",
+      "decision": "retain_not_register",
+      "reason": "机场送别已使用网面侧视v3，避免旧版穿模。",
+      "evidence": "js/volume-six-fanfic-cgs.js"
+    },
+    {
+      "file": "assets/cg/cg-6-necronomicon-wreck.webp",
+      "decision": "retain_not_register",
+      "reason": "原著不采用海底沉船中发现死灵书；已显式撤销登记。",
+      "evidence": "js/volume56-art.js"
+    },
+    {
+      "file": "assets/cg/shoggoth-wave.webp",
+      "decision": "retain_not_register",
+      "reason": "办公室变形改用普通办公室连续CG。",
+      "evidence": "js/office-train-art.js"
+    },
+    {
+      "file": "assets/cg/ward.webp",
+      "decision": "retain_not_register",
+      "reason": "旧印迎战改用普通办公室连续CG。",
+      "evidence": "js/office-train-art.js"
+    },
+    {
+      "file": "assets/portraits/allen.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/armitage.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/carter.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/v1-studentWhite.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/v2-bartender.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/v2-editor.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/v2-patient.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/portraits/v4-simon_doyle.webp",
+      "decision": "retain_not_register",
+      "reason": "早期头像被当前独立头像/立绘替代；不恢复旧图覆盖当前角色。",
+      "evidence": "js/dialogue-avatar.js; js/simon-allen-art.js; js/data/volume-two-art.js"
+    },
+    {
+      "file": "assets/props/prop-abyss-compass.webp",
+      "decision": "retain_not_register",
+      "reason": "与已撤销的海底沉船概念同批，不接入原著。",
+      "evidence": "js/volume56-art.js"
+    },
+    {
+      "file": "assets/props/prop-silver-halfkey.webp",
+      "decision": "retain_not_register",
+      "reason": "已标记rejected：把星图银质底座残片误读为断钥匙；现使用silverHalfBase。",
+      "evidence": "assets/vol6-continuation-art-sources.json"
+    },
+    {
+      "file": "assets/sprites/cast-allen.webp",
+      "decision": "retain_not_register",
+      "reason": "艾伦已换成独立白人男大学生版本。",
+      "evidence": "js/simon-allen-art.js"
+    },
+    {
+      "file": "assets/sprites/dan-profile.webp",
+      "decision": "retain_not_register",
+      "reason": "常态改用dan-composed；寒季另有专属立绘。",
+      "evidence": "js/art-refinement.js"
+    },
+    {
+      "file": "assets/sprites/jean-resonance.webp",
+      "decision": "retain_not_register",
+      "reason": "祭坛前形态已明确指向jean-hopeful。",
+      "evidence": "js/knyan-epilogue-art.js"
+    },
+    {
+      "file": "assets/sprites/lucia.webp",
+      "decision": "retain_not_register",
+      "reason": "早期人物稿；露希娅已使用cast-lucia。",
+      "evidence": "js/early-inserts.js"
+    },
+    {
+      "file": "assets/sprites/mona.webp",
+      "decision": "retain_not_register",
+      "reason": "早期人物稿；莫娜已使用cast-mona。",
+      "evidence": "js/early-inserts.js"
+    },
+    {
+      "file": "assets/sprites/shade.webp",
+      "decision": "retain_not_register",
+      "reason": "早期阴影人物稿；对应黑暗声音使用头像，未强加实体站场。",
+      "evidence": "js/later-volumes.js"
+    },
+    {
+      "file": "assets/sprites/shao-dream-robe.webp",
+      "decision": "retain_not_register",
+      "reason": "丝绸袍状态已换成带腕上小蛇的shao-simon-robe。",
+      "evidence": "js/simon-allen-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-human-amber-oldsign.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-human-amber.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-human-bound.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-human-oldsign.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-human-teen.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-shao-echo-bound.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-shao-echo-oldsign.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/simon-shao-echo.webp",
+      "decision": "retain_not_register",
+      "reason": "西蒙人形旧稿；当前使用十六七岁少年三状态。",
+      "evidence": "js/alt-character-art.js"
+    },
+    {
+      "file": "assets/sprites/station.webp",
+      "decision": "retain_not_register",
+      "reason": "旧车站人形稿；乔的车站形态当前使用traveller。",
+      "evidence": "js/characters.js"
+    }
+  ],
+  "unusedRegisteredProps": [
+    {
+      "key": "cangshanTalisman",
+      "reason": "当前正文没有这块旧木符的对应动作，不能用木牌替代玄君纸符。"
+    },
+    {
+      "key": "summerDossier",
+      "reason": "原登记明确为美术筹备，未发现可确认的实物展示落点。"
+    }
+  ],
+  "unusedFormVariants": [
+    {
+      "character": "shao_yang",
+      "form": "yith_laststand",
+      "file": "assets/sprites/shao-yith-laststand.webp",
+      "reason": "旧末战形态仍穿风衣；原文已脱去风衣，现使用yith_combat及seed_repair，不能恢复旧衣服。"
+    },
+    {
+      "character": "stewart",
+      "form": "shoggoth_human",
+      "file": "assets/sprites/stewart-shoggoth.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "grace",
+      "form": "yith",
+      "file": "assets/sprites/cone.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "grace",
+      "form": "yith_cone",
+      "file": "assets/sprites/yith-cone.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "grace",
+      "form": "yith_human",
+      "file": "assets/sprites/grace-yith.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "dan",
+      "form": "pursuer",
+      "file": "assets/sprites/pursuer.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "dan",
+      "form": "tindalos_human",
+      "file": "assets/sprites/dan-tindalos.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "dan",
+      "form": "offer",
+      "file": "assets/sprites/dan-offer.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "hills",
+      "form": "bar",
+      "file": "assets/sprites/bartender.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "joe",
+      "form": "shoggoth",
+      "file": "assets/sprites/colony.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    },
+    {
+      "character": "joe",
+      "form": "shoggoth_human",
+      "file": "assets/sprites/joe-shoggoth.webp",
+      "reason": "现有剧情选用该角色其他形态；保留鉴赏中的独立变体，未找到可确认的新落点。"
+    }
+  ],
+  "unusedBackgroundKeys": [
+    {
+      "key": "car",
+      "file": "assets/bg/bg_car.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "archive_horror",
+      "file": "assets/bg/bg_archive_horror-wiki.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "pnakotus_library",
+      "file": "assets/bg/bg-pnakotus-library.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "shelter",
+      "file": "assets/bg/shelter.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "lateCar",
+      "file": "assets/bg/car-night.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "knyan_train",
+      "file": "assets/bg/bg-knyan-train.webp",
+      "indirectChapters": [
+        "3.3"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "manor",
+      "file": "assets/bg/carter.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "foyer",
+      "file": "assets/bg/manor-hall.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "road_winter",
+      "file": "assets/bg/bg-road-winter.webp",
+      "indirectChapters": [
+        "3.1"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "road_fields",
+      "file": "assets/bg/bg-road-golden-fields.webp",
+      "indirectChapters": [
+        "1.2",
+        "2.9"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "sedan_quail",
+      "file": "assets/bg/quail.webp",
+      "indirectChapters": [
+        "2.7",
+        "2.8",
+        "2.9"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "interior_sedan",
+      "file": "assets/bg/interior-sedan-alpha.webp",
+      "indirectChapters": [
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.2",
+        "2.3",
+        "2.5",
+        "2.8",
+        "3.1",
+        "4.1",
+        "4.16",
+        "4.2",
+        "5.11",
+        "5.12",
+        "5.8",
+        "5.9",
+        "6.11",
+        "6.12",
+        "6.13",
+        "6.15.alt",
+        "6.19",
+        "6.26",
+        "6.interlude104"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "interior_bus",
+      "file": "assets/bg/interior-bus-alpha.webp",
+      "indirectChapters": [
+        "1.2"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "interior_rail",
+      "file": "assets/bg/interior-rail-alpha.webp",
+      "indirectChapters": [
+        "2.9"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "interior_train",
+      "file": "assets/bg/interior-train-alpha.webp",
+      "indirectChapters": [
+        "3.3"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "shao_apartment_night",
+      "file": "assets/bg/bg-shao-apartment-night.webp",
+      "indirectChapters": [],
+      "reason": "旧合成场景/替代机位/通用内饰预览；剧情已使用分层或专属版本，保留鉴赏。"
+    },
+    {
+      "key": "train_exterior_letse",
+      "file": "assets/bg/bg-train-letse-exterior.webp",
+      "indirectChapters": [
+        "3.3"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "train_exterior_surface",
+      "file": "assets/bg/bg-train-surface-exterior.webp",
+      "indirectChapters": [
+        "3.3"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    },
+    {
+      "key": "train_exterior_yoth",
+      "file": "assets/bg/bg-train-yoth-exterior.webp",
+      "indirectChapters": [
+        "3.3"
+      ],
+      "reason": "图片由组合背景或同文件别名实际使用。"
+    }
+  ],
+  "source": {
+    "originalRef": "akam refs/heads/main@36f1fbb",
+    "originalChapters": [
+      "08-正文/第02卷-调查员初体验/0017-2.4.md",
+      "08-正文/第02卷-调查员初体验/0023-2.9.md"
+    ],
+    "comparison": "原著分支只读核对；续写按项目当前正文和制作清单核对。"
+  },
+  "limitations": "全章程序化资源/正文/落点检查；浏览器人工画面验收只覆盖本次受影响页面，不宣称两万余页均逐页人工浏览。"
+}
