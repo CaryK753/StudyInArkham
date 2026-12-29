@@ -2,6 +2,7 @@
  * AudioManager — 授权与原创配乐淡入淡出、公开录音音效和背景氛围回退
  */
 window.BGM_TRACKS = {
+  carolDistant: { label: 'The Carol of the Old Ones · HPLHS', src: 'assets/bgm/carol-distant.mp3' },
   diesPrelude: { label: "Dies irae · Giuseppe Verdi", src: "assets/bgm/dies-irae-prelude.mp3?v=4", loop: false },
   mystery_campus: {
     label: 'Comfortable Mystery · Kevin MacLeod (CC-BY 4.0)',
@@ -441,6 +442,17 @@ class AudioManager {
     }
   }
 
+  get musicLevel() {
+    return this.volume * (this.currentAudio?.sceneGain ?? 1);
+  }
+
+  setSceneGain(value) {
+    const audio = this.currentAudio;
+    if (!audio || audio.sceneGain === value) return;
+    audio.sceneGain = value;
+    if (!audio.paused) this.fadeTo(audio, this.musicLevel, 1100);
+  }
+
   setVolume(val) {
     const next = Math.max(0, Math.min(1, Number(val)));
     if (!Number.isFinite(next)) return this.volume;
@@ -451,7 +463,7 @@ class AudioManager {
       this.fadeTimer = null;
     }
     if (this.currentAudio) {
-      this.currentAudio.volume = this.volume;
+      this.currentAudio.volume = this.musicLevel;
       this.currentAudio.muted = this.muted;
     }
     for (const { master } of this.ambientNodes) {
@@ -555,7 +567,7 @@ class AudioManager {
         return;
       }
       i++;
-      const dest = this.volume;
+      const dest = this.musicLevel;
       audio.volume = Math.max(0, Math.min(1, start + (dest - start) * (i / steps)));
       if (i >= steps) {
         clearInterval(this.fadeTimer);

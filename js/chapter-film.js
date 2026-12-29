@@ -1,8 +1,11 @@
 // 天圣几何 · 片尾演出
 window.ChapterFilm = (() => {
   let video, overlay, timer, watchdog;
-  let credit;
-  function reset() {
+  let credit, creditedChapter, creditTimer;
+  const opening = node => node?.chapterId === '1.2' && node.bgm === 'carolDistant';
+  function reset(keepCredit = false) {
+    if (!keepCredit) creditedChapter = null;
+    clearTimeout(creditTimer);
     credit?.remove();
     credit = null;
     clearTimeout(timer);
@@ -19,11 +22,15 @@ window.ChapterFilm = (() => {
   }
 
   function prepare(node) {
-    if (node.chapterId !== '2.12' || node.bgm !== 'diesPrelude') {
-      if (video) reset();
+    const intro = opening(node);
+    if (creditedChapter !== node.chapterId) creditedChapter = null;
+    if (!intro && (node.chapterId !== '2.12' || node.bgm !== 'diesPrelude')) {
+      if (video) reset(true);
       return;
     }
-    if (!credit) {
+    if (video && video.dataset.chapter !== node.chapterId) reset();
+    if (creditedChapter !== node.chapterId) {
+      creditedChapter = node.chapterId;
       const holder = document.createElement('div');
       holder.innerHTML = `<div class="film-credit">
       <div class="film-deck" aria-hidden="true">
@@ -41,19 +48,35 @@ window.ChapterFilm = (() => {
       <span>Tullio Serafin　·　1939</span>
       </div>`;
       credit = holder.firstElementChild;
-      document.getElementById('cinema-text-layer').append(credit);
+      if (intro) {
+        credit.classList.add('carol-credit');
+        credit.querySelector('small').textContent = 'MUSIC';
+        credit.querySelector('small').lang = 'en';
+        credit.querySelector('i').textContent = 'The Carol of the Old Ones';
+        credit.querySelector('em').nextSibling.textContent = ' HPLHS';
+        credit.querySelector('span').remove();
+        document.getElementById('vn-root').append(credit);
+      } else {
+        document.getElementById('cinema-text-layer').append(credit);
+      }
+      creditTimer = setTimeout(() => {
+        credit?.remove();
+        credit = null;
+      }, 2800);
     }
     if (video) return;
     video = document.createElement('video');
     video.playsInline = true;
     video.preload = 'auto';
-    video.src = 'assets/video/sacred-geometry-v04.mp4';
+    video.dataset.chapter = node.chapterId;
+    video.src = intro ? 'assets/video/welcome-ink-v4.mp4' : 'assets/video/sacred-geometry-v04.mp4';
   }
 
   function start(engine) {
     const page = engine.currentNode;
     const end = engine.script[engine.state.idx + 1];
-    if (page?.chapterId !== '2.12' || !end?.chapterEnd) return false;
+    const intro = opening(page) && page.cutaway === 'planeBreakup' && end?.cutaway === 'arrival';
+    if (!intro && (page?.chapterId !== '2.12' || !end?.chapterEnd)) return false;
     prepare(page);
     if (!video) return false;
     const clip = video;
@@ -62,7 +85,8 @@ window.ChapterFilm = (() => {
     engine.audio.stopSFX();
     const layer = overlay = document.createElement('section');
     layer.className = 'chapter-film';
-    layer.setAttribute('aria-label', '天圣几何 · 片尾动画');
+    if (intro) layer.classList.add('welcome-film');
+    layer.setAttribute('aria-label', intro ? '欢迎来到密大 · 第一卷' : '天圣几何 · 片尾动画');
     layer.innerHTML = `<button class="film-play" hidden>播放动画</button>
       <button class="film-skip">跳过</button>`;
     layer.prepend(clip);
@@ -72,8 +96,18 @@ window.ChapterFilm = (() => {
       if (overlay !== layer) return;
       engine.audio.playBGM(null);
       engine.audio.stopAmbientFallback();
-      reset();
-      if (engine.currentNode === page) engine.renderNode(engine.indexMap.get(end.id));
+      if (intro && engine.currentNode === page) {
+        // 末帧与落地 CG 相同，保留末帧直到下页就绪。
+        const still = layer.cloneNode(false);
+        still.classList.add('landing-still');
+        document.body.append(still);
+        reset(true);
+        engine.renderNode(engine.indexMap.get(end.id), false, false, true)
+          .finally(() => still.remove());
+      } else {
+        reset();
+        if (engine.currentNode === page) engine.renderNode(engine.indexMap.get(end.id));
+      }
     }
     function stall() {
       clearTimeout(watchdog);
@@ -97,6 +131,10 @@ window.ChapterFilm = (() => {
       clip.onwaiting = stall;
       clip.onplaying = () => {
         clearTimeout(watchdog);
+        if (intro && !layer.classList.contains('running')) {
+          engine.audio.playBGM(null);
+          engine.audio.stopAmbientFallback();
+        }
         layer.classList.add('running');
       };
       stall();
@@ -110,7 +148,12 @@ window.ChapterFilm = (() => {
       });
     }
     layer.querySelector('.film-skip').onclick = finish;
-    credit.classList.add('retiring');
+    if (intro) {
+      credit?.remove();
+      begin();
+      return true;
+    }
+    credit?.classList.add('retiring');
     engine.audio.playBGM(null);
     engine.audio.stopAmbientFallback();
     timer = setTimeout(begin, 1050);

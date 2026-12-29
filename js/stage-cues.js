@@ -80,6 +80,10 @@ function stagePerformance(p) {
   const within = ([a,b]) => n >= a && n < b;
   const second = id.startsWith('2.');
   correctVoice(p);
+  if (id === '1.2' && ['oceanTentacle', 'planeBreakup'].includes(p.cutaway)) {
+    p.bgm = 'carolDistant';
+    p.musicIntent = 'plot';
+  }
   if (second) {
     if (p.speaker === 'voice' && id === '2.12') p.speaker = 'hunger';
     if (id === '2.12' && n >= 1957) {

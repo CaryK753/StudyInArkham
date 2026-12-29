@@ -94,3 +94,7 @@
 ## 第二卷 2.12 · 天圣几何
 
 Giuseppe Verdi — Messa da Requiem, Dies irae. Rome Royal Opera Chorus & Orchestra, Tullio Serafin (1939), transfer F. Reeder. [原录音](https://archive.org/details/VERDIRequiem-NEWTRANSFER_201404) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)。用户提供的 02.DiesIrae.mp3 用于 dies-irae-prelude.mp3（开头截取、滤波、延迟、淡入淡出）与 assets/video/sacred-geometry-v04.mp4（0.270–13.270 秒，调整响度并混入项目音效）。保留署名、非商业使用及相同方式共享要求。音效来源见 ../sfx/ATTRIBUTION.md。
+
+## 1.2 · 越过太平洋
+
+用户提供的 HPLHS《The Carol of the Old Ones》录音用于本地演出。carol-distant.mp3 取前 39.65 秒，低通、混响并交叉淡化循环。assets/video/welcome-ink-v4.mp4 使用 30.692–69.65 秒，调整音量并淡入淡出。未核实公开发行许可。
