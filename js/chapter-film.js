@@ -92,7 +92,7 @@ window.ChapterFilm = (() => {
       ? 'assets/video/welcome-ink-v4.mp4'
       : v2op
         ? 'assets/video/vol02-investigator-op-v1.mp4'
-        : 'assets/video/sacred-geometry-v04.mp4';
+        : 'assets/video/sacred-geometry-v06.mp4';
   }
 
   function start(engine) {

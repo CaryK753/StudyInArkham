@@ -99,6 +99,10 @@ Carlos Viola — 《Crows Over The City》（出自像素哥特冒险游戏《Th
 
 Giuseppe Verdi — Messa da Requiem, Dies irae. Rome Royal Opera Chorus & Orchestra, Tullio Serafin (1939), transfer F. Reeder. [原录音](https://archive.org/details/VERDIRequiem-NEWTRANSFER_201404) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)。用户提供的 02.DiesIrae.mp3 用于 dies-irae-prelude.mp3（开头截取、滤波、延迟、淡入淡出）与 assets/video/sacred-geometry-v04.mp4（0.270–13.270 秒，调整响度并混入项目音效）。保留署名、非商业使用及相同方式共享要求。音效来源见 ../sfx/ATTRIBUTION.md。
 
+2.12 片尾 sacred-geometry-v05.mp4 沿用上述 Serafin 1939 年 B 版录音及 CC BY-NC-SA 3.0 条款。片段取自用户提供的 02.DiesIrae.mp3，延展合唱尾音，加入混响、项目音效与 ElevenLabs 生成的拟音。
+
+2.12 片尾 sacred-geometry-v06.mp4 从第 12 秒起沿用 v05 的混音及上述录音署名与许可。新增前段使用环境声和拟音。
+
 ## 1.2 · 越过太平洋
 
 用户提供的 HPLHS《The Carol of the Old Ones》录音用于本地演出。carol-distant.mp3 取前 39.65 秒，低通、混响并交叉淡化循环。assets/video/welcome-ink-v4.mp4 使用 30.692–69.65 秒，调整音量并淡入淡出。未核实公开发行许可。

@@ -253,8 +253,8 @@ function collectBookData() {
       tag: '过场动画 · ENDING FILM',
       volTag: '第二卷',
       poster: 'assets/cg/yog-all-in-one.webp',
-      src: 'assets/video/sacred-geometry-v04.mp4',
-      bio: '第二卷《2.12 天圣几何》片尾过场动画。安全屋濒临崩溃之际，粉笔法阵亮起超越三维的虹色球体，在威尔第《安魂曲 · 震怒之日》的庄严合唱中显现“门之钥”犹格·索托斯的伟力。\n\n对应章节：2.12 天圣几何\n配乐：Dies irae（Giuseppe Verdi · Tullio Serafin 1939）',
+      src: 'assets/video/sacred-geometry-v06.mp4',
+      bio: '第二卷《2.12 天圣几何》片尾过场动画。邵杨用粉笔补完圆弧，意识坠入犹格的无穷泡影。猎犬的利爪逼近颈侧，邵杨猛然睁眼。卡特公馆在风压下崩塌，白光照亮半座阿卡姆。\n\n对应章节：2.12 天圣几何\n配乐：Dies irae（Giuseppe Verdi · Tullio Serafin 1939）',
       search: '天圣几何 2.12 过场动画 片尾 犹格 索托斯 第二卷 sacred geometry dies irae verdi',
     },
   ];
