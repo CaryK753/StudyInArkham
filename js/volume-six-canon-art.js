@@ -21,6 +21,8 @@
   bg('arkham_rose_camp','bg-arkham-rose-camp','阿卡姆野外 · 玫瑰色星夜营地','echoes_of_time','outdoor');
   bg('sunset_city_vista','bg-sunset-city-terrace','夕阳之城 · 大理石露台与金银喷泉','floating_cities','outdoor');
   bg('sealed_observation_room','bg-sealed-observation-room','未知密封室 · 手表微光','dark_archive','room');
+  bg('uncanny_washroom','bg-6-uncanny-washroom','异变空间 · 碎镜与蒸汽盥洗室','tense_horror','room');
+  bg('uncanny_washroom_quiet','bg-6-uncanny-washroom-quiet','异变盥洗室 · 关水后不散的镜雾','tense_horror','room');
   bg('iron_door_corridor','bg-iron-door-corridor','异变长廊 · 无尽铁门','cosmic_dread','hall');
   bg('private_study_sign','bg-private-study-oldsign','公寓书房 · 笔记上的旧印','dark_archive','room');
   bg('private_study_clear','bg-private-study-clear','公寓书房 · 取回旧印后','dark_archive','room');
@@ -38,7 +40,7 @@
   ]) storyProps[key]={src:'assets/props/'+file+'.webp',label};
   storyIllustrations.catBitesAwake={src:'assets/cg/cg-6-cat-bites-awake.webp',label:'夕阳汽车站 · 黑猫咬醒'};
   storyIllustrations.bloodTap={src:'assets/cg/cg-6-blood-tap.webp',label:'漆黑厨房 · 水龙头中的红色液体'};
-  storyIllustrations.doorwayBloodMoon={src:'assets/cg/cg-6-doorway-blood-moon.webp',label:'书房门口 · 血月与哨子'};
+  storyIllustrations.doorwayBloodMoon={src:'assets/cg/cg-6-doorway-fireball-v3.webp',label:'书房门口 · 阴影中的邵杨与血红火球'};
   const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
   six('6.1').stage.bg='arkham_bus_day';six('6.1').stage.sfx='engine';
   six('6.10').stage.bg='dream_water_tunnel';six('6.10').stage.cast=[];
@@ -75,6 +77,7 @@
     if(id==='6.15.alt' && n>=3372) p.bg=n<5540?'apartment_dining_empty':'apartment_dining_meal';
     if(id==='6.16.alt') {
       if(n<538 || n>=918 && n<1171) p.bg='apartment_dining_meal';
+      if(n>=2638 && n<3169) {p.bg=n<2777?'uncanny_washroom':'uncanny_washroom_quiet';p.reverb='room';}
       if(n>=1884 && n<2638 || n>=3186 && n<3636) {p.bg='iron_door_corridor';p.reverb='hall';}
       if(n>=3636) {p.bg=n<3745?'private_study_sign':'private_study_clear';p.reverb='room';}
       if(t.includes('从水龙头中流出了深红色的，粘稠的液体。')) show('cutaway','bloodTap');
@@ -98,5 +101,5 @@
     return pages;
   };
   const artVolume=window.artResourceVolume;
-  window.artResourceVolume=(key,src,label)=>/simon-shao-echo|randolph-carter|arkham-bus-|arkham-rose-camp|sunset-city-terrace|sealed-observation|iron-door-corridor|private-study-|dream-water-tunnel|apartment-dining-|species-watch-|species-record|repeated-diary|prohibition-newspaper|star-seed-textbook|cat-bites-awake|blood-tap|doorway-blood-moon/.test(src||'')?'第六卷':artVolume?.(key,src,label);
+  window.artResourceVolume=(key,src,label)=>/simon-shao-echo|randolph-carter|arkham-bus-|arkham-rose-camp|sunset-city-terrace|sealed-observation|iron-door-corridor|6-uncanny-washroom|private-study-|dream-water-tunnel|apartment-dining-|species-watch-|species-record|repeated-diary|prohibition-newspaper|star-seed-textbook|cat-bites-awake|blood-tap|doorway-(?:blood-moon|fireball)/.test(src||'')?'第六卷':artVolume?.(key,src,label);
 })();

@@ -33,6 +33,8 @@ const storyProps = {
 };
 
 const storyIllustrations = {
+  planeBreakup: {src:'assets/cg/cg-1-plane-breakup.webp',label:'太平洋高空 · 触手掀翻客机，机身解体，邵杨被抛向风暴'},
+  starSeedEntry: {src:'assets/cg/cg-1-star-seed-entry.webp',label:'宿舍深夜 · 星之种从《怪物之锤》的插画中钻出，侵入邵杨心口'},
   forestTest: {src:'assets/cg/forest-test.webp', label:'林地考核 · 寻龙法'},
   barCall: {src:'assets/cg/bar-call.webp', label:'酒吧外 · 查理的来电'},
   townPhone: {src:'assets/cg/town-phone.webp', label:'鹌鹑乡 · 公用电话'},
