@@ -527,8 +527,25 @@ class VNEngine {
         e.preventDefault();
         this.audio.unlock();
         this.adjustVolume(-0.05);
+      } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        this.toggleFullscreen();
       }
     });
+
+    // 全屏状态同步到演绎设置按钮
+    const syncFullscreenBtn = () => {
+      const btn = document.getElementById('btn-fullscreen');
+      if (!btn) return;
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '全屏：开' : '全屏：关';
+    };
+    document.getElementById('btn-fullscreen')?.addEventListener('click', () => this.toggleFullscreen());
+    document.addEventListener('fullscreenchange', syncFullscreenBtn);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+    syncFullscreenBtn();
 
     // 右上角控制按钮：上一句 / 暂停 / 下一句 / 自动 / 回顾 / 设置 / 退出
     document.getElementById('btn-prev')?.addEventListener('click', () => {
@@ -790,6 +807,18 @@ class VNEngine {
     this.atlas?.close();
     this.$title.classList.remove('hidden');
     this.audio.playBGM(this.BOOKSHELF_BGM);
+  }
+
+  toggleFullscreen() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+    } else {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) Promise.resolve(req.call(el)).catch(() => {});
+    }
   }
 
   adjustVolume(delta) {
@@ -1954,6 +1983,7 @@ class VNEngine {
       this.saveVoiceFromForm();
       this.closeAllModals();
     };
+    window.SettingsUI?.syncAll?.();
     this.openModal('modal-voice');
   }
 

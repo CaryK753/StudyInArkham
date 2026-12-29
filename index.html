@@ -35,7 +35,8 @@
   <meta name="apple-mobile-web-app-title" content="阿卡姆读大学" />
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
   <link rel="stylesheet" href="css/interface.css?v=20261228b" />
-  <link rel="stylesheet" href="css/panels.css?v=20261229film1" />
+  <link rel="stylesheet" href="css/panels.css?v=20261229set1" />
+  <link rel="stylesheet" href="css/settings-modal.css?v=20261229set2" />
   <link rel="stylesheet" href="css/book.css?v=cover-ratio1" />
   <link rel="stylesheet" href="css/loading.css?v=20261230loading1" />
   <link rel="stylesheet" href="css/chapter-film.css?v=vol2op1" />
@@ -456,10 +457,42 @@
           </div>
           <div class="settings-row">
             <div>
+              <div class="settings-label">全屏演绎</div>
+              <div class="settings-hint">切换浏览器全屏沉浸阅读（快捷键 F）</div>
+            </div>
+            <button type="button" class="inspector-chip" id="btn-fullscreen" aria-pressed="false">全屏：关</button>
+          </div>
+          <div class="settings-row">
+            <div>
               <div class="settings-label">隐藏控制栏</div>
               <div class="settings-hint">隐藏右上角按钮栏，点击右上角区域可重新显示</div>
             </div>
             <button type="button" class="inspector-chip" id="btn-hide-hud" aria-pressed="false">隐藏：关</button>
+          </div>
+        </div>
+        <div class="settings-shortcuts">
+          <div class="settings-shortcuts-title">◆ 快捷键</div>
+          <div class="shortcuts-grid">
+            <div class="shortcut-item">
+              <span class="shortcut-keys"><kbd>Space</kbd><span class="shortcut-sep">/</span><kbd>Enter</kbd><span class="shortcut-sep">/</span><kbd>→</kbd></span>
+              <span class="shortcut-desc">下一句 / 显完当前句</span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-keys"><kbd>←</kbd></span>
+              <span class="shortcut-desc">返回上一句</span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-keys"><kbd>↑</kbd><span class="shortcut-sep">/</span><kbd>↓</kbd></span>
+              <span class="shortcut-desc">调节音量 ±5%</span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-keys"><kbd>F</kbd></span>
+              <span class="shortcut-desc">切换全屏演绎</span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-keys"><kbd>Esc</kbd></span>
+              <span class="shortcut-desc">关闭弹窗 / 解除暂停</span>
+            </div>
           </div>
         </div>
         <div class="settings-actions-grid">
@@ -518,158 +551,215 @@
       </div>
     </div>
 
-    <!-- 设置模态框（阅读演出 + 配音 / ElevenLabs） -->
+    <!-- 设置模态框（复古典籍风：无原生组件，保留全部原有 ID 与绑定） -->
     <div class="modal-backdrop hidden" id="modal-voice">
-      <div class="modal-card">
-        <div class="modal-header">
-          <div class="modal-title">设置</div>
-          <button class="modal-close" aria-label="关闭" data-close>×</button>
-        </div>
-        <fieldset style="border:1px solid rgba(110,85,55,0.28);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
-          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">阅读与演出</legend>
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-            <input type="checkbox" id="setting-book-motion" checked />
-            <span>启用翻书动画（打开或退出大章节沙盘时播放）</span>
-          </label>
-        </fieldset>
-        <div class="field-group">
-          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-bottom:8px;">
-            <div>
-              <label class="field-label">配音引擎模式（仅合成「对话」节点，绝不边读边请求）</label>
-              <select class="field-select" id="voice-mode">
-                <option value="off">关闭配音</option>
-                <option value="bound">仅播放已绑定语音包（推荐 · 零 API 消耗）</option>
-                <option value="elevenlabs">ElevenLabs API（高拟真情感 · 预生成绑定）</option>
-                <option value="custom">OpenAI 兼容 TTS API（支持 instructions · 预生成绑定）</option>
-                <option value="web-speech">浏览器内置语音（仅对话零配置试听）</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label">语种策略（默认 native 原生方案）</label>
-              <select class="field-select" id="voice-lang-policy">
-                <option value="native">native（按剧情地点与人物自动切中/英）</option>
-                <option value="auto">auto（交由多语模型自行判定）</option>
-                <option value="zh">强制中文（zh）</option>
-                <option value="en">强制英文（en）</option>
-              </select>
-            </div>
+      <div class="modal-card vn-settings-card" role="dialog" aria-modal="true" aria-labelledby="vn-settings-heading">
+        <div class="vn-settings-head">
+          <div>
+            <div class="vn-settings-kicker">ARKHAM ARCHIVE · SETTINGS</div>
+            <div class="vn-settings-title" id="vn-settings-heading">设置</div>
           </div>
-          <div class="field-hint">所有 API Key 仅保存于本地浏览器 <code>localStorage</code>。预生成音频缓存在浏览器 IndexedDB，并支持自动读取 <code>assets/voice/&lt;章ID&gt;/manifest.json</code> 静态绑定包；章节开场时统一预加载。</div>
-        </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;">
-          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-            <input type="checkbox" id="voice-emotion-aware" /> 启用情绪自适应参数（根据台词情绪微调稳定性/语气指令）
-          </label>
-          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-            <input type="checkbox" id="voice-fallback-webspeech" /> 未预生成时回退浏览器语音
-          </label>
+          <button type="button" class="vn-settings-close" aria-label="关闭" data-close>×</button>
         </div>
 
-        <fieldset style="border:1px solid rgba(110,85,55,0.28);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
-          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">ElevenLabs 特色参数</legend>
-          <div class="field-group" style="margin-bottom:8px;">
-            <label class="field-label">API Key</label>
-            <input class="field-input" type="password" id="eleven-api-key" placeholder="xi-api-key（sk_...）" />
-          </div>
-          <div class="voice-options" style="grid-template-columns:repeat(3,1fr);">
-            <div class="field-group">
-              <label class="field-label">Model ID</label>
-              <select class="field-select" id="eleven-model">
-                <option value="eleven_v4">eleven_v4（推荐 · 旗舰多语）</option>
-                <option value="eleven_v4_turbo">eleven_v4_turbo（低延迟多语）</option>
-                <option value="eleven_v3">eleven_v3（高表现力）</option>
-                <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
-                <option value="eleven_flash_v2_5">eleven_flash_v2_5</option>
-                <option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label">输出格式</label>
-              <select class="field-select" id="eleven-format">
-                <option value="mp3_44100_128">mp3_44100_128</option>
-                <option value="mp3_44100_192">mp3_44100_192</option>
-                <option value="mp3_22050_32">mp3_22050_32（轻量）</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label">Speed (0.7~1.2)</label>
-              <input class="field-input" type="number" step="0.05" min="0.7" max="1.2" id="eleven-speed" value="0.88" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Stability (0~1)</label>
-              <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-stability" value="0.55" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Similarity (0~1)</label>
-              <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-similarity" value="0.8" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Style (0~1)</label>
-              <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-style" value="0.12" />
-            </div>
-          </div>
-          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;margin-top:4px;">
-            <input type="checkbox" id="eleven-speaker-boost" /> 启用 Speaker Boost（强化角色音色辨识度）
-          </label>
-        </fieldset>
+        <nav class="vn-settings-tabs" role="tablist" aria-label="设置分类">
+          <button type="button" class="vn-stab active" role="tab" aria-selected="true" data-stab="general">常规与配音</button>
+          <button type="button" class="vn-stab" role="tab" aria-selected="false" data-stab="engine">合成引擎参数</button>
+          <button type="button" class="vn-stab" role="tab" aria-selected="false" data-stab="pregen">分章预生成</button>
+          <button type="button" class="vn-stab" role="tab" aria-selected="false" data-stab="cast">角色音色表</button>
+        </nav>
 
-        <fieldset style="border:1px solid rgba(110,85,55,0.28);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
-          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">OpenAI 兼容 TTS 特色参数</legend>
-          <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:8px;">
-            <div class="field-group">
-              <label class="field-label">Endpoint（/v1/audio/speech）</label>
-              <input class="field-input" id="custom-endpoint" placeholder="https://api.openai.com/v1/audio/speech" />
+        <div class="vn-settings-body">
+          <!-- 常规与配音 -->
+          <div class="vn-settings-pane" data-pane="general">
+            <div class="vn-panel">
+              <div class="vn-panel-title">阅读与演出</div>
+              <label class="vn-switch-row" for="setting-book-motion">
+                <div class="vn-switch-text">
+                  <span class="vn-switch-name">翻书动画</span>
+                  <span class="vn-switch-desc">打开或退出大章节 3D 沙盘时播放翻书与展开动画</span>
+                </div>
+                <input type="checkbox" id="setting-book-motion" checked />
+                <span class="vn-switch" aria-hidden="true"></span>
+              </label>
             </div>
-            <div class="field-group">
-              <label class="field-label">Bearer Key</label>
-              <input class="field-input" type="password" id="custom-key" placeholder="可选" />
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:10px;margin-bottom:8px;">
-            <div class="field-group">
-              <label class="field-label">模型名（支持 gpt-4o-mini-tts / tts-1-hd 等）</label>
-              <input class="field-input" id="custom-model" value="gpt-4o-mini-tts" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">response_format</label>
-              <select class="field-select" id="custom-format">
-                <option value="mp3">mp3</option>
-                <option value="opus">opus</option>
-                <option value="wav">wav</option>
-                <option value="aac">aac</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label">语速 (0.25~4)</label>
-              <input class="field-input" type="number" step="0.05" min="0.25" max="4" id="custom-speed" value="1.0" />
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label">Instructions 演绎指令（gpt-4o-mini-tts 等模型原生支持）</label>
-            <input class="field-input" id="custom-instructions" placeholder="中文复古悬疑视觉小说角色演绎，吐字清晰，情绪自然克制。" />
-          </div>
-        </fieldset>
 
-        <fieldset style="border:1px solid rgba(139,61,38,0.35);border-radius:6px;padding:10px 12px;margin:0 0 12px;background:rgba(139,61,38,0.04);">
-          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">分章对话语音预生成与绑定</legend>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <select class="field-select" id="voice-pregen-chapter" style="max-width:210px;"></select>
-            <button type="button" class="btn-primary" id="btn-pregen-chapter" style="padding:7px 14px;font-size:12.5px;">预生成本章对话</button>
-            <button type="button" class="btn-ghost" id="btn-pregen-cancel" style="padding:7px 12px;font-size:12.5px;" hidden>取消</button>
-            <button type="button" class="btn-ghost" id="btn-export-voice-manifest" style="padding:7px 12px;font-size:12.5px;">导出清单</button>
-            <button type="button" class="btn-ghost" id="btn-clear-chapter-voice" style="padding:7px 12px;font-size:12.5px;">清空本章缓存</button>
-          </div>
-          <div id="voice-pregen-status" style="font-size:12px;color:var(--text-muted);margin-top:8px;">请选择章节查看对话句数与缓存进度。</div>
-          <div style="height:6px;background:rgba(80,60,40,0.14);border-radius:999px;margin-top:6px;overflow:hidden;">
-            <div id="voice-pregen-bar" style="height:100%;width:0%;background:#8b3d26;transition:width 0.2s ease;"></div>
-          </div>
-        </fieldset>
+            <div class="vn-panel">
+              <div class="vn-panel-title">配音策略</div>
+              <div class="vn-grid-wide-narrow">
+                <div class="vn-field">
+                  <label class="vn-field-label" for="voice-mode">配音引擎模式</label>
+                  <select id="voice-mode">
+                    <option value="off">关闭配音</option>
+                    <option value="bound">仅播放已绑定语音包（推荐 · 零消耗）</option>
+                    <option value="elevenlabs">ElevenLabs API（预生成绑定）</option>
+                    <option value="custom">OpenAI 兼容 TTS API（预生成绑定）</option>
+                    <option value="web-speech">浏览器内置语音（零配置试听）</option>
+                  </select>
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="voice-lang-policy">语种策略</label>
+                  <select id="voice-lang-policy">
+                    <option value="native">native（按剧情自动切中/英）</option>
+                    <option value="auto">auto（多语模型自行判定）</option>
+                    <option value="zh">强制中文（zh）</option>
+                    <option value="en">强制英文（en）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="vn-note">所有 API Key 仅保存于本地浏览器 <code>localStorage</code>；预生成音频缓存在 IndexedDB，并自动读取 <code>assets/voice/&lt;章ID&gt;/manifest.json</code> 静态包，绝不边读边请求。</div>
+            </div>
 
-        <div class="field-label">各主要角色 Voice ID 映射（点击试听可单次验证）</div>
-        <div class="voice-char-grid" id="voice-char-grid"></div>
-        <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn-ghost" data-close>取消</button>
-          <button class="btn-primary" id="btn-save-voice">保存设置</button>
+            <div class="vn-panel">
+              <div class="vn-panel-title">演绎选项</div>
+              <label class="vn-switch-row" for="voice-emotion-aware">
+                <div class="vn-switch-text">
+                  <span class="vn-switch-name">情绪自适应参数</span>
+                  <span class="vn-switch-desc">根据台词情绪微调稳定性与语气指令</span>
+                </div>
+                <input type="checkbox" id="voice-emotion-aware" />
+                <span class="vn-switch" aria-hidden="true"></span>
+              </label>
+              <label class="vn-switch-row" for="voice-fallback-webspeech">
+                <div class="vn-switch-text">
+                  <span class="vn-switch-name">未预生成时回退浏览器语音</span>
+                  <span class="vn-switch-desc">缺少静态语音包时改用系统内置朗读</span>
+                </div>
+                <input type="checkbox" id="voice-fallback-webspeech" />
+                <span class="vn-switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 合成引擎参数 -->
+          <div class="vn-settings-pane" data-pane="engine" hidden>
+            <div class="vn-panel">
+              <div class="vn-panel-title">ElevenLabs 特色参数</div>
+              <div class="vn-field">
+                <label class="vn-field-label" for="eleven-api-key">API Key</label>
+                <div class="vn-input-wrap">
+                  <input class="vn-input" type="password" id="eleven-api-key" placeholder="xi-api-key（sk_...）" />
+                  <button type="button" class="vn-eye-btn" title="显示密钥" aria-label="切换密钥可见性">◉</button>
+                </div>
+              </div>
+              <div class="vn-grid-3">
+                <div class="vn-field">
+                  <label class="vn-field-label" for="eleven-model">Model ID</label>
+                  <select id="eleven-model">
+                    <option value="eleven_v4">eleven_v4（推荐 · 旗舰多语）</option>
+                    <option value="eleven_v4_turbo">eleven_v4_turbo（低延迟多语）</option>
+                    <option value="eleven_v3">eleven_v3（高表现力）</option>
+                    <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
+                    <option value="eleven_flash_v2_5">eleven_flash_v2_5</option>
+                    <option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option>
+                  </select>
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="eleven-format">输出格式</label>
+                  <select id="eleven-format">
+                    <option value="mp3_44100_128">mp3_44100_128</option>
+                    <option value="mp3_44100_192">mp3_44100_192</option>
+                    <option value="mp3_22050_32">mp3_22050_32（轻量）</option>
+                  </select>
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="eleven-speed">Speed (0.7~1.2)</label>
+                  <input class="field-input" type="number" step="0.05" min="0.7" max="1.2" id="eleven-speed" value="0.88" />
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="eleven-stability">Stability (0~1)</label>
+                  <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-stability" value="0.55" />
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="eleven-similarity">Similarity (0~1)</label>
+                  <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-similarity" value="0.8" />
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="eleven-style">Style (0~1)</label>
+                  <input class="field-input" type="number" step="0.05" min="0" max="1" id="eleven-style" value="0.12" />
+                </div>
+              </div>
+              <label class="vn-switch-row" for="eleven-speaker-boost" style="margin-top:6px;">
+                <div class="vn-switch-text">
+                  <span class="vn-switch-name">Speaker Boost</span>
+                  <span class="vn-switch-desc">强化角色音色辨识度与清晰度</span>
+                </div>
+                <input type="checkbox" id="eleven-speaker-boost" />
+                <span class="vn-switch" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="vn-panel">
+              <div class="vn-panel-title">OpenAI 兼容 TTS 参数</div>
+              <div class="vn-grid-wide-narrow">
+                <div class="vn-field">
+                  <label class="vn-field-label" for="custom-endpoint">Endpoint（/v1/audio/speech）</label>
+                  <input class="vn-input" id="custom-endpoint" placeholder="https://api.openai.com/v1/audio/speech" />
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="custom-key">Bearer Key</label>
+                  <div class="vn-input-wrap">
+                    <input class="vn-input" type="password" id="custom-key" placeholder="可选" />
+                    <button type="button" class="vn-eye-btn" title="显示密钥" aria-label="切换密钥可见性">◉</button>
+                  </div>
+                </div>
+              </div>
+              <div class="vn-grid-custom">
+                <div class="vn-field">
+                  <label class="vn-field-label" for="custom-model">模型名（gpt-4o-mini-tts 等）</label>
+                  <input class="vn-input" id="custom-model" value="gpt-4o-mini-tts" />
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="custom-format">输出格式</label>
+                  <select id="custom-format">
+                    <option value="mp3">mp3</option>
+                    <option value="opus">opus</option>
+                    <option value="wav">wav</option>
+                    <option value="aac">aac</option>
+                  </select>
+                </div>
+                <div class="vn-field">
+                  <label class="vn-field-label" for="custom-speed">语速 (0.25~4)</label>
+                  <input class="field-input" type="number" step="0.05" min="0.25" max="4" id="custom-speed" value="1.0" />
+                </div>
+              </div>
+              <div class="vn-field">
+                <label class="vn-field-label" for="custom-instructions">Instructions 演绎指令</label>
+                <input class="vn-input" id="custom-instructions" placeholder="中文复古悬疑视觉小说角色演绎，吐字清晰，情绪自然克制。" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 分章预生成 -->
+          <div class="vn-settings-pane" data-pane="pregen" hidden>
+            <div class="vn-panel is-accent">
+              <div class="vn-panel-title">分章对话语音预生成与绑定</div>
+              <div class="vn-pregen-row">
+                <select id="voice-pregen-chapter"></select>
+                <button type="button" class="vn-btn-primary vn-btn-sm" id="btn-pregen-chapter">预生成本章对话</button>
+                <button type="button" class="vn-btn-secondary vn-btn-sm" id="btn-pregen-cancel" hidden>取消</button>
+                <button type="button" class="vn-btn-secondary vn-btn-sm" id="btn-export-voice-manifest">导出清单</button>
+                <button type="button" class="vn-btn-secondary vn-btn-sm" id="btn-clear-chapter-voice">清空本章缓存</button>
+              </div>
+              <div id="voice-pregen-status" class="vn-note" style="margin-top:10px;">请选择章节查看对话句数与缓存进度。</div>
+              <div class="vn-progress-track">
+                <div id="voice-pregen-bar" class="vn-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 角色音色表 -->
+          <div class="vn-settings-pane" data-pane="cast" hidden>
+            <div class="vn-panel">
+              <div class="vn-panel-title">各主要角色 Voice ID 映射（点击试听可单次验证）</div>
+              <div class="voice-char-grid" id="voice-char-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vn-settings-foot">
+          <button type="button" class="vn-btn-secondary" data-close>取消</button>
+          <button type="button" class="vn-btn-primary" id="btn-save-voice">保存设置</button>
         </div>
       </div>
     </div>
@@ -830,7 +920,8 @@
   <script src="js/loading-assets.js?v=20261230loading1" defer></script>
   <script src="js/loading-voice.js?v=voiceprogress1" defer></script>
   <script src="js/chapter-film.js?v=vol2op1" defer></script>
-  <script src="js/engine.js?v=vol2op1" defer></script>
+  <script src="js/settings-ui.js?v=20261229set1" defer></script>
+  <script src="js/engine.js?v=20261229set1" defer></script>
   <script src="js/onboarding.js?v=20261228ready1" defer></script>
 </body>
 </html>
