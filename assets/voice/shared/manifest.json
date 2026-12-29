@@ -1,6 +1,6 @@
 {
   "id": "shared",
-  "title": "高频可复用短句库（Tier 1–3 · 共 117 条干声）",
+  "title": "高频可复用短句库（共 122 条干声）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
   "note": "全部为干声，运行时由 SceneAcoustics 按室内/户外/通讯环境自动叠加混响与失真；称呼遵循熟人 Yang / 师长 Mr. Shao。",
@@ -1174,6 +1174,71 @@
       "subtitle": "“你还好吗？”",
       "spokenText": "Are you okay?",
       "speed": 0.92
+    },
+    "shao_en_prof_dyer_ex": {
+      "file": "assets/voice/shared/shao_en_prof_dyer_ex.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "key": "戴尔教授",
+      "subtitle": "“戴尔教授！”",
+      "spokenText": "Professor Dyer!",
+      "direction": "急切呼救",
+      "speed": 0.98,
+      "stability": 0.35,
+      "style": 0.15
+    },
+    "stewart_come_in": {
+      "file": "assets/voice/shared/stewart_come_in.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "key": "请进",
+      "subtitle": "“请进。”",
+      "spokenText": "Come in.",
+      "direction": "低沉平静",
+      "speed": 0.9,
+      "stability": 0.61,
+      "style": 0.1
+    },
+    "stewart_of_course": {
+      "file": "assets/voice/shared/stewart_of_course.mp3",
+      "speaker": "stewart",
+      "lang": "en",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "key": "当然",
+      "subtitle": "“当然。”",
+      "spokenText": "Of course.",
+      "direction": "礼貌",
+      "speed": 0.9,
+      "stability": 0.62,
+      "style": 0.1
+    },
+    "dyer_feeling_better": {
+      "file": "assets/voice/shared/dyer_feeling_better.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "感觉好些了吗",
+      "subtitle": "“感觉好些了吗？”",
+      "spokenText": "Feeling better?",
+      "direction": "温和关切",
+      "speed": 0.89,
+      "stability": 0.57,
+      "style": 0.1
+    },
+    "dyer_well_now": {
+      "file": "assets/voice/shared/dyer_well_now.mp3",
+      "speaker": "dyer",
+      "lang": "en",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "key": "是这样",
+      "subtitle": "“是这样，”",
+      "spokenText": "Well now,",
+      "direction": "斟酌开场",
+      "speed": 0.88,
+      "stability": 0.59,
+      "style": 0.1
     }
   }
 }

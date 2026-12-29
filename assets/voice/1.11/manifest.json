@@ -1,9 +1,9 @@
 {
   "chapterId": "1.11",
-  "title": "魔力考核（56/56 精配版 · 2 复用 + 54 新录干声）",
+  "title": "魔力考核（57/57 精配版 · 2 复用 + 55 新录干声）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "全部为干声，运行时由 SceneAcoustics 自动叠加房间混响，并由 VoiceManager 自动 RMS 响度均衡；跳过 @2422 静音省略号与 @3710 残缺引号片段。",
+  "note": "全部为干声，运行时由 SceneAcoustics 自动叠加房间混响，并由 VoiceManager 自动 RMS 响度均衡；跳过 @2422 静音省略号；已修正 @3710 嵌套引号 typo 并补录 @3711。",
   "clips": {
     "211": {
       "file": "assets/voice/shared/charlie_yang_q.mp3",
@@ -374,6 +374,18 @@
       "subtitle": "“希望你们都是认真思考后做出的决定，既然你们决意要学习魔法，那么就必须认真，因为不准确的残缺魔法，会带来不可预知，无法挽回的后果。相比其他课程，法术原理和法术实践课都会有更加频繁的考核，如果有人多次不合格，那很抱歉，你恐怕必须要离开法术课的课堂，这也是为了你们的安全着想，大家都听明白了吗？”",
       "spokenText": "[sighs] Then take this seriously—flawed spells cause disasters. Expect frequent tests; fail repeatedly and you're out, for your own safety. Understood?",
       "note": "叹气后立规矩"
+    },
+    "3711": {
+      "file": "3711_students_en.mp3",
+      "speaker": "students",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 0.92,
+      "stability": 0.55,
+      "style": 0.15,
+      "subtitle": "“明白了——”",
+      "spokenText": "Understood!",
+      "note": "修正原文嵌套引号 typo（@3710->@3711）并补录学生整齐回应"
     },
     "3736": {
       "file": "3736_will_en.mp3",

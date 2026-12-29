@@ -201,13 +201,13 @@
       }
     },
     "5114": {
-      "file": "5114_dyer_en.mp3",
+      "file": "5114_dyer_en_full.mp3",
       "speaker": "dyer",
       "lang": "en",
       "voiceId": "JBFqnCBsd6RMkjVDRZzb",
       "speed": 0.84,
-      "subtitle": "孩子，你可能认错人了。",
-      "spokenText": "My boy... I'm afraid you've mistaken me for someone else.",
+      "subtitle": "孩子，你可能认错人了。\n　　我可以肯定，这个假期，我没有收到过任何来自炎国学生的邮件。",
+      "spokenText": "My boy... I'm afraid you've mistaken me for someone else. I can say with certainty that I received no emails from any student in China this summer.",
       "audioEffects": {
         "environment_id": "street",
         "send_level": 0.12
