@@ -171,7 +171,7 @@ window.STORY_CHAPTERS_VOL5 = [
       ['>有图有真相，你们见过这样的流星吗？', { bgm: 'colorless_aura', sfx: 'msg_ping', effect: 'omen' }],
       ['我在西区的一片荒地处下了车', { bg: 'jianghai_infected_grass', bgm: 'tense_horror', sfx: 'crickets', location: '江海西区荒地', transition: true }],
       ['三个比苹果略小的，有条纹的球状物', { prop: 'colourEmbryos', bgm: 'unseen_horrors', sfx: 'colour_shimmer' }],
-      ['灾难发生过后的黄金救援时间是72小时', { bgm: 'anguish', effect: 'omen', sfx: 'clock' }],
+      ['灾难发生过后的黄金救援时间是72小时', { prop: null, bgm: 'anguish', effect: 'omen', sfx: 'clock' }],
     ],
     key: 'home', serial: 87,
   },

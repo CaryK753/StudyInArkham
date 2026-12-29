@@ -61,7 +61,7 @@
       if(n>=5938 && n<7985) cast=['dyer','chaosium_agent'];
       if(n>=7985 && n<8178) cast=['li_hua','dorm_guard'];
       if(!cast) continue;
-      p.actors=cast.map((id,i)=>({id,form:'default',x:(i+.5)*2/cast.length-1,active:!p.speaker||id===(p.avatarSpeaker||p.speaker),emotion:'neutral'}));
+      p.actors=cast.map((id,i)=>({id,form:(p.chapterId==='6.interlude104' && id==='li_hua')?'worn':'default',x:(i+.5)*2/cast.length-1,active:!p.speaker||id===(p.avatarSpeaker||p.speaker),emotion:'neutral'}));
       p.shot=null;
     }
     return pages;

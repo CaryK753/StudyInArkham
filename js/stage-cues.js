@@ -22,7 +22,6 @@ Object.assign(window.BACKGROUNDS, {
 const chapterShots = {
   '1.2': [[639,787,'sky-window']],
   '1.4': [[3062,3212,'archive-surge']],
-  '1.12': [[5549,5668,'study-table']],
   '2.2': [[1406,1529,'iris-light'],[4761,4830,'flat-key',true],[6935,6987,'wall-safe',true]],
   '2.7': [[6192,6232,'silver-band',true]],
   '2.11': [[466,579,'hound-angle'],[874,935,'time-break'],[4445,4484,'hound-angle']],

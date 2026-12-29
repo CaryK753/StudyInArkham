@@ -355,6 +355,7 @@ class AudioManager {
     this.ctx = null;
     this.ambientNodes = [];
     this.userUnlocked = false;
+    this.bgmPaused = false;
     this.preloadedAudio = new Set();
     this.blobUrls = new Map();
     this.buffers = new Map();
@@ -433,7 +434,7 @@ class AudioManager {
     } catch {
       // ignore
     }
-    if (this.currentKey && !this.muted && this.currentAudio && this.currentAudio.paused && !this.currentAudio.ended) {
+    if (this.currentKey && !this.muted && !this.bgmPaused && this.currentAudio && this.currentAudio.paused && !this.currentAudio.ended) {
       const a = this.currentAudio;
       a.play().then(() => {
         if (this.currentAudio === a && a.volume < this.musicLevel * 0.9) {
@@ -472,6 +473,38 @@ class AudioManager {
     }
     try { localStorage.setItem('vividnovel_bgm_volume', String(this.volume)); } catch { /* ignore */ }
     return this.volume;
+  }
+
+  pauseBGM() {
+    this.bgmPaused = true;
+    if (this.fadeTimer) {
+      clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+    if (this.currentAudio && !this.currentAudio.paused) {
+      this.currentAudio.pause();
+    }
+    for (const audio of this.fading) {
+      if (!audio.paused) audio.pause();
+    }
+    if (this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  resumeBGM() {
+    this.bgmPaused = false;
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.currentKey && !this.muted && this.currentAudio && this.currentAudio.paused && !this.currentAudio.ended) {
+      const a = this.currentAudio;
+      a.play().then(() => {
+        if (!this.bgmPaused && this.currentAudio === a && a.volume < this.musicLevel * 0.9) {
+          this.fadeTo(a, this.musicLevel, 600);
+        }
+      }).catch(() => {});
+    }
   }
 
   toggleMute() {
@@ -522,6 +555,7 @@ class AudioManager {
     audio.onerror = handleFailure;
 
     const startPlay = () => {
+      if (this.bgmPaused) return;
       audio
         .play()
         .then(() => {

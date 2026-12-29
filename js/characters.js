@@ -648,7 +648,7 @@ window.CHARACTERS = {
     name: '韦斯特医生',
     title: '密大医学院 · 学者',
     color: '#6b948e',
-    sprite: 'assets/sprites/west.webp',
+    sprite: 'assets/sprites/west.webp?v=20261230west2',
     face: { eyes: 0.188, mouth: 0.285 },
     avatar: { x: 0.45, span: 0.36 },
     scale: 0.94,

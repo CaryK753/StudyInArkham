@@ -137,8 +137,8 @@ function storyForm(id, {chapterId:key,offset:n}) {
   }
   if (!key.startsWith('2.')) return 'default';
   const ch = key.slice(2);
+  if (id === 'hills' && ch === '5') return 'bar';
   if (id === 'dan') {
-    if (ch === '5') return 'bar';
     if (ch === '10' && inRange(2784,3493)) return 'crystal';
     if ((ch === '10' && n >= 10108) || ch === '11' || ch === '12') return 'tindalos';
     if ((ch === '10' && n < 7580) || (ch === '9' && n >= 7965)) return 'smirk';

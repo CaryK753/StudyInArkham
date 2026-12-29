@@ -31,6 +31,9 @@ window.VOICE_CAST = {
     wainscott:     'IKne3meq5aSn9XLyUdCD', // Charlie（三十出头爽利强势年轻校长韦恩斯科特）
     chaos_investigator:'Xb7hH8MSUJpSbSDYk0k2', // Alice（尖锐冷峻问询女调查员）
     pickman_dispatch:'cjVigY5qzO86Huf0OWal', // Eric（克制干练远程专线，运行时叠加 comms 失真）
+    chaosium_agent:'cjVigY5qzO86Huf0OWal', // Eric（混沌元素男调查员，问询密大学生与戴尔）
+    juno:          'EXAVITQu4vr4xnSDxMaL', // Sarah（哈佛书籍修复员朱诺，女声）
+    dorm_guard:    'bCzyrf4Q5wSnHrOa6I3u', // VN_Uncle_Don（北荒大学宿管大爷，年长男声）
     dexter:        'oaGwHLz3csUaSnc2NBD4', // VN_Dexter_Benedict（温润低沉、优雅考究英式绅士，契合德克斯特/奈亚化身）
     dyer:          'JBFqnCBsd6RMkjVDRZzb', // George - Warm, Captivating Storyteller（温厚绅士学者）
     stewart:       'onwK4e9ZLuTAKqWW03F9', // Daniel - Steady Broadcaster（严谨冷峻的学院派）
@@ -154,6 +157,7 @@ window.VOICE_CAST = {
     kasha: 'en', oberon: 'en', simon_doyle: 'en',
     randolph_carter: 'en', aurora: 'en', reed: 'en', morris: 'en',
     wainscott: 'en', chaos_investigator: 'en', pickman_dispatch: 'en',
+    chaosium_agent: 'en', juno: 'en', dorm_guard: 'zh',
     // 炎国与中文圈角色
     li_hua: 'zh', leader_li: 'zh', lin_xian: 'zh', shen_shan: 'zh', yan_liang: 'zh',
     shao_tang: 'zh', mother: 'zh', shao_father: 'zh', qi_yan: 'zh',

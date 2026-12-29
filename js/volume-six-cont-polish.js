@@ -17,12 +17,12 @@
       ['“啪嗒，啪嗒”', { sfx: 'hall_steps' }],
       ['今天遇到了件奇怪的事…到了明天一切会恢复正常。', {}],
       ['三面顶天立地的书架发出细微的“咯吱”', { sfx: 'wooden_creak', effect: 'omen' }],
-      ['窗外，厚重的落地玻璃发出不堪重负的“咔嚓”龟裂声', { sfx: 'glass', effect: 'shake' }],
+      ['窗外，厚重的落地玻璃发出不堪重负的“咔嚓”龟裂声', { sfx: 'glass', effect: 'quake' }],
       ['像开闸的洪水一样涌进了邵杨的脑海', { sfx: 'mind_surge', effect: 'flash' }],
     ],
     '6.19': [
       ['炽白的克图格亚系活火焰脱手甩出。', { sfx: 'burst', effect: 'flash' }],
-      ['“往左打，别踩死刹车，松', { sfx: 'horn', effect: 'shake' }],
+      ['“往左打，别踩死刹车，松', { sfx: 'horn', effect: 'shock' }],
       ['扶手箱里有急救包', {}],
       ['“这东西是刚才在西班牙餐厅男洗手间那个大块头身上搜', {}],
     ],
@@ -36,12 +36,12 @@
       ['咔哒一声轻响，室内连通门从 205 那侧', { sfx: 'door' }],
     ],
     '6.21': [
-      ['老旧的黄铜门锁像酥脆饼干一样崩碎', { sfx: 'door', effect: 'shake' }],
+      ['老旧的黄铜门锁像酥脆饼干一样崩碎', { sfx: 'door', effect: 'shock' }],
       ['哗啦两声脆响。', { sfx: 'burst', effect: 'flash' }],
       ['噼里啪啦一串震耳爆响。', { sfx: 'lightning_gun', effect: 'flash' }],
       ['奈亚银小刀专破法术造物与异常躯', { sfx: 'wax_crack' }],
       ['把最后三分之一瓶稀释原初之水一口全灌进了喉咙里。', { sfx: 'pour' }],
-      ['邵杨脚步没顿，奔跑中左手屈指一弹', { sfx: 'burst', effect: 'shake' }],
+      ['邵杨脚步没顿，奔跑中左手屈指一弹', { sfx: 'burst', effect: 'shock' }],
       ['（现在，低头右倾三十度，别停', { sfx: 'yith_swap', effect: 'warp' }],
       ['砰的一声闷响。', { sfx: 'burst', effect: 'flash' }],
       ['金发男人绿眼睛里的凶光很快散了', { sfx: 'table_slam' }],
@@ -49,7 +49,7 @@
       ['只响了两声，听筒里便接通了，传', { sfx: 'phone_ring_vintage' }],
     ],
     '6.22': [
-      ['那扇厚重得足有十厘米，刻着', { sfx: 'door', effect: 'shake' }],
+      ['那扇厚重得足有十厘米，刻着', { sfx: 'door', effect: 'quake' }],
       ['年轻男人嗤笑了一声，大步跨进屋，胳膊一抡', { sfx: 'table_slam', effect: 'quake' }],
       ['他单手摸进脏兮兮的冲锋衣内袋，掏', { sfx: 'table_slam' }],
       ['啪地一声扣上听筒，韦恩斯科特站起身，拍掉', { sfx: 'phone_hangup' }],
@@ -68,7 +68,7 @@
     ],
     '6.25': [
       ['立刻从风衣内袋摸出一支黑色便携录音笔', { sfx: 'tape_click' }],
-      ['“她叫…唔，嘶…不行。', { sfx: 'mind_surge', effect: 'shake' }],
+      ['“她叫…唔，嘶…不行。', { sfx: 'mind_surge', effect: 'shock' }],
       ['那枚燃烧之眼五芒星项链', {}],
       ['“千真万确，就是他。”', { sfx: 'glass', effect: 'flash' }],
       ['啪的一声，李华合上沉重的加密笔记', { sfx: 'table_slam' }],
@@ -128,7 +128,7 @@
       if (p.bg === 'library') p.bg = 'private_study_clear';
       if (p.bg === 'wardHall') p.bg = 'iron_door_corridor';
       if (p.bg === 'dreamlands_sky') p.bg = 'sunset_city_vista';
-      if (t.includes('扶手箱里有急救包')) show('prop', 'medicalKit');
+      if (t.includes('先处理伤口吧，扶手箱里有急救包')) show('prop', 'medicalKit');
       if (t.includes('这东西是刚才在西班牙餐厅男洗手间那个大块头身上搜出来的。')) show('prop', 'aspinwallSeal');
     }
 
@@ -136,7 +136,7 @@
     if (id === '6.20') {
       if (t.includes('四发子弹的半自动手枪放进奥萝拉发凉的掌心')) show('prop', 'modified1911');
       else if (t.includes('拿起茶几上那枚刻着阿斯平沃尔族徽的银质钥匙印章')) show('prop', 'aspinwallSeal');
-      else if (t.includes('奈亚银小刀')) show('prop', 'nyarlathotepKnife');
+      else if (t.includes('那把几乎无视常规物理防御的奈亚银小刀') || t.includes('他把奈亚银小刀藏进右袖')) show('prop', 'nyarlathotepKnife');
     }
 
     // 6.21：雨夜激战核心道具特写（银刀破魔、饮用原初之水、寻龙纸符绊倒火人）

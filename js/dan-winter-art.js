@@ -9,6 +9,7 @@
   };
   const winterScene=p=>p.chapterId==='2.15' && p.offset>=8396 ||
     p.chapterId==='2.16' && ['winterQuay','riverWalk','snowRiverBank'].includes(p.bg) ||
+    p.chapterId==='3.1' && p.bg==='miskatonic_winter' ||
     p.chapterId==='6.26' && p.bg==='cont_airport_fence';
   const human=form=>!form||['default','offer','skeptic','guard','winter'].includes(form);
   const previous=window.expandedArtBlocking;

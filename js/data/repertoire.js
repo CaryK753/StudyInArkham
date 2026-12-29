@@ -52,7 +52,7 @@
   });
   for (const [id,file] of Object.entries({...pictures,jensen:'patient',stranger:'shade',hound:'pursuer'})) {
     const role = DIALOGUE_PORTRAITS[id];
-    role.src = 'assets/portraits/v2-'+file+'.webp';
+    role.src = 'assets/portraits/v2-'+file+'.webp' + (id === 'west' ? '?v=20261230west2' : '');
     role.crop = 1;
   }
   DIALOGUE_PORTRAITS.remote = {name:'电话里的声音', src:'assets/sprites/traveller.webp',color:'#b8a989'};

@@ -95,7 +95,7 @@ function volumeFourArt(page) {
   if(page.chapterId==='4.5' && page.prop==='pnakoticPage' && page.offset>900) page.prop=null;
   if(page.chapterId==='4.8' && page.prop==='stunGun' && page.offset>950) page.prop=null;
   if(page.chapterId==='4.8' && page.cutaway==='polypAmbush' && page.offset>950) page.cutaway=null;
-  if(page.chapterId==='4.20' && page.prop==='stunGun' && page.offset>4850) page.prop=null;
+  if(page.chapterId==='4.20' && page.prop==='modified1911' && page.offset>4850) page.prop=null;
   if(page.chapterId==='4.22' && page.prop==='elderSign' && page.offset>8950) page.prop=null;
   if(page.chapterId==='4.interlude58' && page.prop==='timeRecording' && page.offset>80) page.prop=null;
   if(page.chapterId==='4.bonus' && page.prop==='timeRecording' && page.offset>200) page.prop=null;

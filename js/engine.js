@@ -863,8 +863,10 @@ class VNEngine {
       clearTimeout(this.autoTimer);
       this.voice.stop();
       this.audio.stopSFX();
-    } else if (this.autoPlay && !this.typing) {
-      this.scheduleAuto();
+      this.audio.pauseBGM();
+    } else {
+      this.audio.resumeBGM();
+      if (this.autoPlay && !this.typing) this.scheduleAuto();
     }
   }
 

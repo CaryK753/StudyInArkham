@@ -194,7 +194,7 @@ window.expandedArtPage=page=>{
       if(text.includes('刚刚是皮克曼基金会的调查员来的电话')) page.sfx='phone_hangup';
     }
     if(text.includes('/隐约的笑声/') || text.includes('/漏风的声音/')) page.effect='omen';
-    if(text.includes('/打手声/') || text.includes('/咣当！/')) page.effect='shake';
+    if(text.includes('/打手声/') || text.includes('/咣当！/')) page.effect='shock';
     if(text.includes('/气球爆炸的声音/') || text.includes('/玻璃破碎声/')) page.effect='flash';
     if(text.includes('/枪响/')) page.effect='shock';
     if(page.speaker==='clerk') {

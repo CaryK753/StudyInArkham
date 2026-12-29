@@ -63,7 +63,7 @@ window.STORY_CHAPTERS_VOL4 = [
     cues: [
       ['这座塔楼的后方', { bg: 'pnakotus_library', prop: 'pnakoticPage', sfx: 'page', effect: 'echo', location: '纳克特档案馆' }],
       ['—纳克特，白垩纪—', { prop: null, bg: 'pnakotus_library', bgm: 'cosmic_dread', sfx: 'wind', effect: 'omen', location: '纳克特城', transition: true }],
-      ['—纳克特，？—', { bg: 'yith_chamber', bgm: 'threshold', prop: 'yithTablet', sfx: 'yith_click', effect: null, location: '纳克特城', transition: true }],
+      ['—纳克特，？—', { bg: 'yith_chamber', bgm: 'threshold', prop: null, sfx: 'yith_click', effect: null, location: '纳克特城', transition: true }],
     ],
     key: 'cretaceous', serial: 50,
   },
@@ -234,7 +234,7 @@ window.STORY_CHAPTERS_VOL4 = [
     stage: { bg: 'meadow_hill', bgm: 'danse_macabre', location: '草甸山' },
     cues: [
       ['“In lucem', { bgm: 'ancient_rite', sfx: 'ritual_drum', effectSpan: { id: 'may-eve-rite', effect: 'omen' }, location: '草甸山祭坛' }],
-      ['“M1911，我做了一些改装。”', { prop: 'stunGun', sfx: 'tick' }],
+      ['“M1911，我做了一些改装。”', { prop: 'modified1911', sfx: 'tick' }],
       ['“Nephren—Ka！”', { prop: null, bgm: 'anguish', effect: 'quake', effectSpan: null, sfx: 'burst', location: '草甸山' }],
     ],
     key: 'avenue', serial: 67,
