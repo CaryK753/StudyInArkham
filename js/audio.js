@@ -2,6 +2,7 @@
  * AudioManager — 授权与原创配乐淡入淡出、公开录音音效和背景氛围回退
  */
 window.BGM_TRACKS = {
+  diesPrelude: { label: "Dies irae · Giuseppe Verdi", src: "assets/bgm/dies-irae-prelude.mp3?v=4", loop: false },
   mystery_campus: {
     label: 'Comfortable Mystery · Kevin MacLeod (CC-BY 4.0)',
     src: 'assets/bgm/mystery_campus.mp3',
@@ -430,7 +431,7 @@ class AudioManager {
     } catch {
       // ignore
     }
-    if (this.currentKey && !this.muted && this.currentAudio && this.currentAudio.paused) {
+    if (this.currentKey && !this.muted && this.currentAudio && this.currentAudio.paused && !this.currentAudio.ended) {
       const a = this.currentAudio;
       a.play().then(() => {
         if (this.currentAudio === a && a.volume < this.volume * 0.9) {
@@ -486,7 +487,7 @@ class AudioManager {
     const resolvedSrc = this.resolveSrc(track.src);
     const audio = new Audio(resolvedSrc);
     audio.preload = 'auto';
-    audio.loop = true;
+    audio.loop = track.loop !== false;
     audio.muted = this.muted;
     audio.volume = 0;
     this.currentAudio = audio;

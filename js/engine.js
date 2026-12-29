@@ -734,6 +734,7 @@ class VNEngine {
   }
 
   resetStageState(preserveOutro = false) {
+    window.ChapterFilm?.reset();
     this.setPaused(false);
     this.disableAuto();
     if (!preserveOutro) this.hideOutro();
@@ -1256,6 +1257,7 @@ class VNEngine {
     }
     const background = node.bg === this.state.bg ? null : this.setBackground(node.bg);
     if (node.bgm !== undefined) this.audio.playBGM(node.bgm);
+    window.ChapterFilm?.prepare(node);
 
     this.currentSpeaker = node.speaker || null;
     this.applyFlashbackUI(node.flashback);
@@ -1502,6 +1504,10 @@ class VNEngine {
     if (this.cinemaActive && this.$cinemaBody) {
       this.$text.textContent = '';
       this.$cinemaBody.innerHTML = '';
+      if (this.cinemaStyle === 'invocation') {
+        window.ChapterFilm.verses(this, text);
+        return;
+      }
       if (this.cinemaStyle === 'dossier') {
         this.$cinemaBody.classList.add('typing');
         let i = 0;
@@ -1591,7 +1597,8 @@ class VNEngine {
       }
     } else if (this.cinemaActive && this.$cinemaBody) {
       this.$cinemaBody.classList.remove('typing');
-      this.$cinemaBody.textContent = this.fullText;
+      this.$cinemaBody.textContent = this.cinemaStyle === 'invocation'
+        ? this.fullText.trim().split(/\n+/).at(-1) : this.fullText;
     } else {
       this.$text.textContent = this.fullText;
     }
@@ -1613,6 +1620,7 @@ class VNEngine {
   }
 
   advance() {
+    if (window.ChapterFilm?.active) return;
     if (archive.open || this.paused || this.transition.busy || !this.$outro.hidden || this.currentNode?.ending) return;
     if (this.$dialogueShell.classList.contains('hidden')) {
       this.$dialogueShell.classList.remove('hidden');
@@ -1622,6 +1630,7 @@ class VNEngine {
       this.finishTypewriter();
       return;
     }
+    if (window.ChapterFilm?.start(this)) return;
     return this.renderNode(this.state.idx + 1);
   }
 

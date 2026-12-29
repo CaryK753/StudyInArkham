@@ -125,6 +125,7 @@ window.STORY_CHAPTERS_VOL2 = [
       ['邵杨做了个在温暖的海洋球池里不断下落的梦', { bg: 'dream', cutaway: null, bgm: 'cosmic_dread', effect: 'echo', sfx: 'chimes', cinema: { style: 'dream', kicker: 'THE FALLING DREAM' } }],
       ['自己会不会又莽撞了一些？', { bg: 'shelter', location: '储藏室 · 石膏封角', bgm: 'cosmic_dread', effect: null, sfx: null, cinema: null }],
       ['脚下粉笔的尘屑开始发出微弱的', { cutaway: 'carterGeometry', bgm: 'cosmic_dread', sfx: 'chimes', cinema: { style: 'arcane', kicker: 'SACRED GEOMETRY · RIFT' } }],
+      ['属于祂的力量，在此间释放', { cutaway: 'yogAllInOne', cast: [], cinema: { style: 'dream', kicker: 'THE ALL-IN-ONE' } }],
     ],
   },
   {

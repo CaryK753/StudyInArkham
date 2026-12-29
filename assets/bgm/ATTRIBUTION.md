@@ -90,3 +90,7 @@
 | `gymnopedie_no2.mp3` | [Gymnopedie No 2](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%202.mp3)（E. Satie 公共领域曲目） | 第五卷 · 深夜日志与休幕复盘古典钢琴（`5.interlude86` / `5.break`） |
 | `shadowlands_horizon.mp3` | [Shadowlands 1 - Horizon](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%201%20-%20Horizon.mp3) | 第五卷 · 苍山废墟余烬与星之彩升空后的荒芜（`5.6` / `5.12`） |
 | `bossa_cafe.mp3` | [BossaBossa](https://incompetech.com/music/royalty-free/mp3-royaltyfree/BossaBossa.mp3) | 第三卷 · `3.1` 花园咖啡轻松活泼日常 |
+
+## 第二卷 2.12 · 天圣几何
+
+Giuseppe Verdi — Messa da Requiem, Dies irae. Rome Royal Opera Chorus & Orchestra, Tullio Serafin (1939), transfer F. Reeder. [原录音](https://archive.org/details/VERDIRequiem-NEWTRANSFER_201404) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)。用户提供的 02.DiesIrae.mp3 用于 dies-irae-prelude.mp3（开头截取、滤波、延迟、淡入淡出）与 assets/video/sacred-geometry-v04.mp4（0.270–13.270 秒，调整响度并混入项目音效）。保留署名、非商业使用及相同方式共享要求。音效来源见 ../sfx/ATTRIBUTION.md。

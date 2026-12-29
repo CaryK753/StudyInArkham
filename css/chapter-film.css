@@ -1,0 +1,78 @@
+.chapter-film {
+  position: fixed; inset: 0; z-index: 2147483600;
+  background: #000; color: #eee1c6; isolation: isolate;
+  animation: film-dark .68s ease both;
+  font-family: Baskerville, "Times New Roman", serif;
+}
+.chapter-film video { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .55s ease-in-out; }
+.chapter-film.running video { opacity: 1; }
+.film-credit {
+  position: absolute; left: max(6vw, env(safe-area-inset-left)); bottom: max(9vh, env(safe-area-inset-bottom));
+  font-size: clamp(20px, 2.45vw, 42px); line-height: 1.35;
+  padding-left: 3.65em; pointer-events: none; animation: film-dark .95s ease; transition: opacity .55s ease; font-family: Baskerville, "Times New Roman", serif; color: #eee1c6; text-shadow: 0 2px 6px black;
+}
+.film-credit small,.film-credit span {
+  display:flex; align-items:center; gap:1.15em; color:#b59a68;
+  letter-spacing:.28em; font-size:clamp(9px,.8vw,14px);
+}
+.film-credit small::before { content:""; width:4.2em; height:1px; background:linear-gradient(90deg,transparent,#d8bb82); }
+.film-credit > div:not(.film-deck) { margin:.28em 0; }
+.film-credit i { color:#ffe7b0; }
+.film-credit em { font-size:.65em; color:#b49e7c; margin:0 .28em; }
+.film-credit span { letter-spacing:.15em; color:#aa9e89; font-size:.48em; }
+.chapter-film button { position:absolute; padding:12px 20px; color:inherit; border:1px solid #bca47d77; background:#0009; }
+.film-play { top:50%; left:50%; transform:translate(-50%,-50%); }
+.film-skip { right:4vw; top:5vh; opacity:0; transition:opacity .25s; }
+.chapter-film:hover .film-skip,.film-skip:focus-visible { opacity:.65; }
+@media (hover:none) { .film-skip { opacity:.5; } }
+@keyframes film-dark { from {opacity:0} to {opacity:1} }
+#cinema-text-layer:is([data-style="prelude"],[data-style="invocation"]) .cinema-scrim {
+  background: linear-gradient(0deg,#060813eb,transparent 38%), radial-gradient(ellipse,#040712c9,#0d10196b);
+}
+#cinema-text-layer[data-style="prelude"] .cinema-body {
+  font-size:clamp(15px,min(2vw,3.8vh),26px); line-height:1.75; text-wrap:balance;
+}
+#cinema-text-layer[data-style="invocation"] .cinema-body {
+  color:#fff1cf; font-family:"Songti SC","STSong",serif;
+  font-size:clamp(21px,min(4.5vw,6vh),52px); letter-spacing:.14em;
+  text-shadow:0 2px 8px #000,0 0 22px #ffda8b80; line-height:1.72;
+}
+.invocation span { display:block; animation:invoke .64s ease-out backwards; text-wrap:balance; }
+.invocation span:last-child { color:#ffe2a6; }
+@keyframes invoke {
+  from {opacity:0; filter:blur(5px); transform:translateY(.28em)}
+  to {opacity:1; filter:blur(0); transform:none}
+}
+@media (prefers-reduced-motion: reduce) { .invocation span { animation:none } }
+@media (max-height:500px) {
+  .film-credit { bottom:4vh; font-size:16px; }
+  .film-credit span { display:none; }
+  #cinema-text-layer[data-style="invocation"] .cinema-body { font-size:5vh; line-height:1.4; }
+}
+.invocation { transition:opacity .28s ease; }
+.invocation.dissolve { opacity:0; }
+.film-credit.retiring { opacity:0; }
+.film-deck {
+  position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:3.05em; aspect-ratio:1; filter:drop-shadow(0 3px 6px #000b);
+}
+.film-deck svg,.film-vinyl { position:absolute; inset:0; width:100%; height:100%; }
+.film-vinyl {
+  border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,transparent 0 1.4px,#dbcda61c 1.6px 2px),
+    conic-gradient(from 25deg,#090b10,#44454a 11%,#14171d 19%,#08090d 42%,#464446 58%,#14141a 65%,#06070a 95%);
+  box-shadow:inset 0 0 0 1px #b29969,inset 0 0 0 3px #090a0d;
+  animation:film-spin 4.8s linear infinite;
+}
+.film-vinyl::before,.film-vinyl::after {
+  content:""; position:absolute; border-radius:50%;
+}
+.film-vinyl::before {
+  inset:32%; border:1px solid #deb97a;
+  background:radial-gradient(circle,#131313 8%,#f2d9a1 9% 13%,#76412d 14% 48%,#ddba75 49% 53%,#844832 54%);
+}
+.film-vinyl::after { left:46%; top:35%; width:8%; height:3%; background:#f6dfa8; }
+@keyframes film-spin { to { transform:rotate(1turn); } }
+@media (max-width:360px) { .film-credit { font-size:17px; left:4vw; } }
+@media (prefers-reduced-motion:reduce) { .film-vinyl { animation:none; } }

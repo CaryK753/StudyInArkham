@@ -68,6 +68,7 @@ const storyIllustrations = {
   joshuaWarning: { src: 'assets/cg/joshua-warning-profile.webp', label: '约书亚在林缘停步提醒邵杨' },
   speakeasyIntel: { src: 'assets/cg/speakeasy-intel.webp', label: '北区地下酒吧黄铜吧台上泛着微光的黄金蜂蜜酒' },
   carterGeometry: { src: 'assets/cg/carter-geometry.webp', label: '厚石膏抹平锐角的地下避难所里，发光天圣几何裂开金色星隙' },
+  yogAllInOne: { src: 'assets/cg/yog-all-in-one.webp', label: '万物归一者 · 虹色球群与门之钥' },
   gardenCafeAnn: { src: 'assets/cg/cg-garden-cafe-ann.webp', label: '花园咖啡 · 与安学姐的尴尬访谈与录音风波' },
   gardenCafeTrio: { src: 'assets/cg/cg-garden-cafe-trio.webp', label: '花园咖啡 · 考后小聚与招牌金字塔甜点' },
   galleryAnomaly: { src: 'assets/cg/cg-3-gallery-anomaly.webp', label: '深夜艺术馆座钟敲响，符箓封门、蜡像展柜爆出银黑液态金属裂隙' },

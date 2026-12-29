@@ -98,6 +98,9 @@
   font:700 clamp(13px,1.15vw,18px) Georgia,"Songti SC",serif;
 }
 .book-card img {
+  width:auto;
+  aspect-ratio:2 / 3;
+  object-fit:cover;
   display:block;
   height:min(48dvh,30vw,460px);
   margin:auto;

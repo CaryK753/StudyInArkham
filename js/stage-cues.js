@@ -82,7 +82,9 @@ function stagePerformance(p) {
   correctVoice(p);
   if (second) {
     if (p.speaker === 'voice' && id === '2.12') p.speaker = 'hunger';
-    if (id === '2.12' && n >= 1957) p.cinema = null;
+    if (id === '2.12' && n >= 1957) {
+      p.cinema = n >= 8583 ? {style: n >= 8662 ? 'invocation' : 'prelude'} : null;
+    }
     if (id === '2.13' && n >= 384) p.cinema = null;
     if (id === '2.11' && n >= 874) p.cinema = null;
     if (id === '2.12' && n >= 1957 || id === '2.10' || id === '2.4' && n >= 457) p.prop = null;
@@ -91,7 +93,7 @@ function stagePerformance(p) {
       const [start,bg,bgm] = entry;
       p.bg = bg;
       p.location = BACKGROUNDS[bg].label;
-      if (bgm) p.bgm = bgm;
+      if (bgm) p.bgm = id === '2.12' && n >= 8583 ? 'diesPrelude' : bgm;
       if (n === start && start) p.transition = true;
     }
     if (id === '2.9' && n < 1047 && p.speaker === 'dan') { p.remote = true; p.phoneCall = 'phoneCall'; }
