@@ -656,7 +656,7 @@ window.CHARACTERS = {
     offsetY: 0.02,
     live2d: { breathSpeed: 1.20, breathAmp: 0.0017, trackStrength: 9 },
     voice: { providerVoiceId: '' },
-    bio: '金发圆镜、身着白大褂的冷峻学者，口袋插着几支金属钢笔，目光锐利克制。',
+    bio: '棕发微卷盘起、戴着细框眼镜、身着挺括白大褂与酒红领结的医生，口袋插着钢笔，神情温和却带着不容商量的坚定。',
     tag: '第二卷 · 配角',
     forms: { default: { label: '白大褂' } },
   },
