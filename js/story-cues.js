@@ -61,7 +61,7 @@ window.STORY_CHAPTERS = [
     id: '1.4', name: '入学测试', title: '1.4 · 入学测试',
     stage: { bg: 'car', bgm: 'mystery_campus', cast: ['shao_yang', 'dyer'] },
     cues: [
-      ['戴尔停好车子', { bg: 'campus', location: '南部校区 · 档案馆外', sfx: 'door', transition: true }],
+      ['戴尔停好车子', { bg: 'campus', location: '档案馆外', sfx: 'door', transition: true }],
       ['档案馆里似乎没有多少人员活动的迹象', { bg: 'archive', bgm: 'dark_archive' }],
       ['“戴尔教授，您来这里真是少见', { cast: ['dyer', 'stewart'] }],
       ['波尔波.史都华，一个看起来完全正常', { bg: 'archive_horror', cutaway: 'shoggothWave', bgm: 'tense_horror', cast: ['shao_yang'], emotion: 'shock' }],

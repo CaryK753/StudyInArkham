@@ -869,8 +869,8 @@ class VNEngine {
   }
 
   showLocationOnce(loc) {
-    clearTimeout(this.locationTimer);
     if (!loc || loc === this.lastLocation) return;
+    clearTimeout(this.locationTimer);
     this.lastLocation = loc;
     if (this.transition?.showingChapter) {
       this.$hudLeft?.classList.remove('visible');
@@ -880,7 +880,7 @@ class VNEngine {
     this.$hudLeft.classList.add('visible');
     this.locationTimer = setTimeout(() => {
       this.$hudLeft.classList.remove('visible');
-    }, 2600);
+    }, 2800);
   }
 
   collectChapterAssets(chapterId, nodes = this.script) {
@@ -1187,6 +1187,7 @@ class VNEngine {
         clearTimeout(this.locationTimer);
         this.$hudLeft?.classList.remove('visible');
       }
+      let deferredLocation = '';
       const completed = await this.transition.fade(
         chapterChanged ? {
           id: displayId,
@@ -1196,7 +1197,9 @@ class VNEngine {
         } : '',
         () => {
           this.$dialogueShell.classList.remove('hidden');
-          return this.presentNode(this.indexMap.get(node.id) ?? idx, false, { suppressLocation: chapterChanged });
+          const res = this.presentNode(this.indexMap.get(node.id) ?? idx, false, { suppressLocation: chapterChanged });
+          if (chapterChanged) deferredLocation = this.deferredLocation || '';
+          return res;
         },
         tone,
         {
@@ -1205,9 +1208,18 @@ class VNEngine {
         },
       );
       if (!completed) return;
+      if (chapterChanged && deferredLocation) {
+        this.deferredLocation = '';
+        this.showLocationOnce(deferredLocation);
+      }
     } else {
       this.$dialogueShell.classList.remove('hidden');
       await this.presentNode(this.indexMap.get(node.id) ?? idx, restoring, { suppressLocation: chapterChanged });
+      if (chapterChanged && this.deferredLocation) {
+        const locToShow = this.deferredLocation;
+        this.deferredLocation = '';
+        this.showLocationOnce(locToShow);
+      }
     }
     // 先启动音效与配音并记录完成 Promise，再启动打字机（避免短/空文本同步触发 scheduleAuto 时误抓上一句的旧 Promise）
     this.sfxDone = (!restoring && node.sfx) ? (this.audio.playSFX(node.sfx) || Promise.resolve()) : Promise.resolve();
@@ -1252,7 +1264,8 @@ class VNEngine {
     if (options.suppressLocation) {
       clearTimeout(this.locationTimer);
       this.$hudLeft?.classList.remove('visible');
-      this.lastLocation = loc;
+      this.lastLocation = '';
+      this.deferredLocation = loc;
     } else if (loc) {
       this.showLocationOnce(loc);
     }
