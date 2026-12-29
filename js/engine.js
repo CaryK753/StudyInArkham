@@ -989,12 +989,12 @@ class VNEngine {
       this._cleanupOutroKey = null;
     }
     this.$outro.onclick = null;
-    this.$outro.classList.remove('is-visible');
+    this.$outro.classList.remove('is-visible', 'from-film');
     delete this.$outro.dataset.mode;
     this.$outro.hidden = true;
   }
 
-  showOutro(node) {
+  showOutro(node, fromFilm = false) {
     this.hideOutro();
     this.voice.stop();
     this.audio.stopSFX();
@@ -1030,9 +1030,13 @@ class VNEngine {
 
       this.$outro.onclick = returnToMap;
       this.$outro.hidden = false;
-      this.$outro.classList.remove('is-visible');
-      void this.$outro.offsetWidth;
-      this.$outro.classList.add('is-visible');
+      this.$outro.classList.remove('is-visible', 'from-film');
+      if (fromFilm) {
+        this.$outro.classList.add('from-film', 'is-visible');
+      } else {
+        void this.$outro.offsetWidth;
+        this.$outro.classList.add('is-visible');
+      }
 
       const phrase = 'to be continued...';
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1080,9 +1084,13 @@ class VNEngine {
 
       this.$outro.onclick = returnToVolumeMap;
       this.$outro.hidden = false;
-      this.$outro.classList.remove('is-visible');
-      void this.$outro.offsetWidth;
-      this.$outro.classList.add('is-visible');
+      this.$outro.classList.remove('is-visible', 'from-film');
+      if (fromFilm) {
+        this.$outro.classList.add('from-film', 'is-visible');
+      } else {
+        void this.$outro.offsetWidth;
+        this.$outro.classList.add('is-visible');
+      }
 
       const phrase = 'The End.';
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1128,7 +1136,7 @@ class VNEngine {
     if (node.chapterEnd || node.volumeEnd || node.ending) {
       this.state.idx = idx;
       this.currentNode = node;
-      this.showOutro(node);
+      this.showOutro(node, fromFilm);
       return;
     }
     const previous = this.currentNode;

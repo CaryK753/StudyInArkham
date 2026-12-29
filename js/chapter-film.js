@@ -93,7 +93,10 @@ window.ChapterFilm = (() => {
     document.body.append(layer);
     const play = layer.querySelector('.film-play');
     function finish() {
-      if (overlay !== layer) return;
+      if (overlay !== layer || layer.dataset.finishing) return;
+      layer.dataset.finishing = '1';
+      clip.onended = clip.onerror = clip.onplaying = clip.onwaiting = null;
+      clip.pause();
       engine.audio.playBGM(null);
       engine.audio.stopAmbientFallback();
       if (intro && engine.currentNode === page) {
@@ -105,8 +108,15 @@ window.ChapterFilm = (() => {
         engine.renderNode(engine.indexMap.get(end.id), false, false, true)
           .finally(() => still.remove());
       } else {
-        reset();
-        if (engine.currentNode === page) engine.renderNode(engine.indexMap.get(end.id));
+        // 保留黑层直到纯黑结束幕直接以 opacity:1 就位，避免异步渲染或淡入期间闪露演绎页背景。
+        if (engine.currentNode === page) {
+          Promise.resolve(engine.renderNode(engine.indexMap.get(end.id), false, false, true))
+            .finally(() => {
+              if (overlay === layer) reset();
+            });
+        } else {
+          reset();
+        }
       }
     }
     function stall() {

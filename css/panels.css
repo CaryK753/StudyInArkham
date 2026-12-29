@@ -328,6 +328,9 @@
 #chapter-outro[data-mode="end"].is-visible {
   opacity: 1;
 }
+#chapter-outro.from-film {
+  transition: none;
+}
 #chapter-outro[data-mode="continue"] .outro-card,
 #chapter-outro[data-mode="end"] .outro-card {
   position: absolute;

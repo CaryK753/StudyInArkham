@@ -1,9 +1,9 @@
 {
   "chapterId": "2.11",
-  "title": "2.11（高频复用短句包 · 零额度链接）",
+  "title": "2.11 倒数十秒（完整配音 · 19 句新录 + 11 句复用）",
   "provider": "elevenlabs",
   "model": "eleven_v4",
-  "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
+  "note": "覆盖 2.11 全部 30 个开口对白节点（干声 eleven_v4，混响与响度均衡由引擎运行时统一处理）。",
   "clips": {
     "859": {
       "file": "assets/voice/shared/shao_en_voorish.mp3",
@@ -14,6 +14,18 @@
       "subtitle": "“维瑞之印。”\n\n————",
       "spokenText": "Voorish Sign!",
       "reusedFrom": "shared/shao_en_voorish"
+    },
+    "935": {
+      "file": "935_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 1,
+      "stability": 0.34,
+      "style": 0.24,
+      "direction": "惊呼急喊",
+      "subtitle": "“快跑！”",
+      "spokenText": "Run!"
     },
     "1235": {
       "file": "assets/voice/shared/shao_en_charlie_ex.mp3",
@@ -34,6 +46,18 @@
       "subtitle": "“维瑞之印！”",
       "spokenText": "Voorish Sign!",
       "reusedFrom": "shared/shao_en_voorish"
+    },
+    "1758": {
+      "file": "1758_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.32,
+      "style": 0.28,
+      "direction": "受创闷哼",
+      "subtitle": "“唔呃！”",
+      "spokenText": "Urgh—!"
     },
     "1866": {
       "file": "assets/voice/shared/shao_en_pant.mp3",
@@ -65,6 +89,42 @@
       "spokenText": "Yang...?",
       "reusedFrom": "shared/charlie_yang_q"
     },
+    "2460": {
+      "file": "2460_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.84,
+      "stability": 0.42,
+      "style": 0.12,
+      "direction": "气若游丝催促",
+      "subtitle": "“我不要紧…格蕾…去看格蕾…”",
+      "spokenText": "I'm okay... Grace... check on Grace..."
+    },
+    "3044": {
+      "file": "3044_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.94,
+      "stability": 0.46,
+      "style": 0.16,
+      "direction": "急切关切",
+      "subtitle": "“查理，我帮你包扎一下。”",
+      "spokenText": "Charlie, let me bandage you up."
+    },
+    "3086": {
+      "file": "3086_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.84,
+      "stability": 0.42,
+      "style": 0.12,
+      "direction": "虚弱推辞",
+      "subtitle": "“不…不用了…邵杨，我只是需要时间…”",
+      "spokenText": "No... don't... Yang, I just need time..."
+    },
     "3107": {
       "file": "assets/voice/shared/shao_en_alright.mp3",
       "speaker": "shao_yang",
@@ -84,6 +144,66 @@
       "subtitle": "“维瑞之印！”",
       "spokenText": "Voorish Sign!",
       "reusedFrom": "shared/shao_en_voorish"
+    },
+    "4276": {
+      "file": "4276_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.85,
+      "stability": 0.44,
+      "style": 0.12,
+      "direction": "虚弱疑惑",
+      "subtitle": "“邵杨…你这是做什么…”",
+      "spokenText": "Yang... what are you doing...?"
+    },
+    "4310": {
+      "file": "4310_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.52,
+      "style": 0.1,
+      "direction": "微冷简短",
+      "subtitle": "“别动，我不会害你。”",
+      "spokenText": "Hold still. I won't hurt you."
+    },
+    "4342": {
+      "file": "4342_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.93,
+      "stability": 0.48,
+      "style": 0.14,
+      "direction": "缓和解释",
+      "subtitle": "“呃，查理，这个徽章有躲避猎犬的作用，你先带上…”",
+      "spokenText": "Uh, Charlie, this badge keeps the hound off you. Put it on..."
+    },
+    "4369": {
+      "file": "4369_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.86,
+      "stability": 0.4,
+      "style": 0.16,
+      "direction": "虚弱焦急反对",
+      "subtitle": "“我知道…邵杨，所以你不应该给我，我的体质比你好，如果你被猎犬攻击了…”",
+      "spokenText": "I know... Yang, so you shouldn't give it to me. I'm tougher than you—if it attacks you..."
+    },
+    "4411": {
+      "file": "4411_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "stability": 0.38,
+      "style": 0.22,
+      "direction": "急促劝慰转惊",
+      "subtitle": "“可是现在能自由行动的只有我一个人，查理你就乖一点吧…啧，又来了！”",
+      "spokenText": "I'm the only one who can move right now, so just listen—tch, again!"
     },
     "4533": {
       "file": "assets/voice/shared/shao_en_voorish.mp3",
@@ -105,6 +225,90 @@
       "spokenText": "Charlie,",
       "reusedFrom": "shared/shao_en_charlie"
     },
+    "4792": {
+      "file": "4792_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.91,
+      "stability": 0.5,
+      "style": 0.12,
+      "direction": "轻声询问",
+      "subtitle": "“你大概多久能恢复行动能力。”",
+      "spokenText": "How long until you can move?"
+    },
+    "4809": {
+      "file": "4809_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.84,
+      "stability": 0.45,
+      "style": 0.1,
+      "direction": "虚弱缓慢",
+      "subtitle": "“十几分钟…”",
+      "spokenText": "Ten... fifteen minutes..."
+    },
+    "4843": {
+      "file": "4843_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.5,
+      "style": 0.14,
+      "direction": "冷静安排",
+      "subtitle": "“等你恢复，就带着格蕾离开，这时我们之前联系的人也该来了。”",
+      "spokenText": "Once you're up, take Grace and get out. Help should be here by then."
+    },
+    "4879": {
+      "file": "4879_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.9,
+      "stability": 0.38,
+      "style": 0.2,
+      "direction": "恍然急慌",
+      "subtitle": "“好…等等，邵杨？那你呢…！”",
+      "spokenText": "Okay... wait, Yang? What about you?!"
+    },
+    "4915": {
+      "file": "4915_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.97,
+      "stability": 0.36,
+      "style": 0.24,
+      "direction": "厉声喝止",
+      "subtitle": "“别乱动！伤势会加重的！”",
+      "spokenText": "Stop moving! You'll tear it open!"
+    },
+    "4936": {
+      "file": "4936_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.85,
+      "stability": 0.38,
+      "style": 0.18,
+      "direction": "虚弱执拗",
+      "subtitle": "“不行…邵杨…我不能让你一个人…”",
+      "spokenText": "No... Yang... I can't leave you alone..."
+    },
+    "4985": {
+      "file": "4985_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "stability": 0.42,
+      "style": 0.2,
+      "direction": "强装轻松坚定",
+      "subtitle": "“我去把猎犬引开，放心吧，我会没事的！所以你们两个也一定也要安全啊！”",
+      "spokenText": "I'll draw it away. Don't worry, I'll be fine! Just keep yourselves safe, okay?"
+    },
     "5666": {
       "file": "assets/voice/shared/shao_en_voorish.mp3",
       "speaker": "shao_yang",
@@ -114,6 +318,30 @@
       "subtitle": "“维瑞…之印！”",
       "spokenText": "Voorish Sign!",
       "reusedFrom": "shared/shao_en_voorish"
+    },
+    "6192": {
+      "file": "6192_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.95,
+      "stability": 0.46,
+      "style": 0.18,
+      "direction": "急促言灵",
+      "subtitle": "“物神，请为我指引，找出公馆里的石膏！”",
+      "spokenText": "Conduit, guide me—find the plaster in this mansion!"
+    },
+    "6253": {
+      "file": "6253_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.96,
+      "stability": 0.42,
+      "style": 0.2,
+      "direction": "如释重负",
+      "subtitle": "“好！接下来只要找到安全屋！”",
+      "spokenText": "Yes! Now I just need to reach the safe room!"
     }
   }
 }
