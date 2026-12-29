@@ -69,7 +69,7 @@ window.VOICE_CAST = {
     gilman:        'TX3LPaxmHKxFdv7VOQHJ', // Liam（年轻神经质的吉尔曼）
     duraji:        'XrExE9yKIg1WjnnlVkGX', // Matilda（端庄沉静的杜拉吉夫人）
     mona:          'cgSgspJ2msm6clMCkdW9', // Jessica（灵动年轻的莫娜）
-    lucia:         'EXAVITQu4vr4xnSDxMaL', // Sarah（优雅冷静的露西娅）
+    lucia:         'FGY2WhTYpPnrIDTdsKH5', // Laura（天真活泼的小女孩声线，与格蕾 Sarah 区分）
     gu_daxia:      'nPczCjzI2devNBz1zQrb', // Brian（豪迈沉厚的古代炎国大侠）
     yith_1096:     'SAz9YHcvj6GT2YYXdXww', // River（理性抽离的伊斯学者）
     yith_1219:     'cjVigY5qzO86Huf0OWal', // Eric（冷静伪装的伊斯1219）
