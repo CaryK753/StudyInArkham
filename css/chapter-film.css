@@ -88,6 +88,14 @@
 }
 .welcome-film video {transition:opacity .28s ease;}
 .chapter-film.landing-still {animation:none;background-image:url('../assets/cg/arrival.webp');pointer-events:none}
+.chapter-film.vol2op-film { background:#05070c; }
+.vol2op-film video { image-rendering: pixelated; }
+.film-credit.vol2op-credit {
+  left: max(4.5vw, env(safe-area-inset-left));
+  bottom: max(6.5vh, env(safe-area-inset-bottom));
+  font-size: clamp(16px, 1.85vw, 28px);
+  z-index: 4;
+}
 @media(max-width:540px){
   .film-credit.carol-credit {left:4vw;font-size:clamp(14px,4.4vw,20px)}
   .carol-credit i {display:block}

@@ -5,6 +5,7 @@
 
 当前项目：
 - [第一卷 · 欢迎来到密大](vol01-welcome/README.md)：1.2 特殊开场，30 秒音乐分镜。
+- [第二卷 · 调查员初体验 OP](vol02-investigator-op/README.md)：2.2 方案 A 像素叙事开场（参考《The Last Door》），72 秒全曲配乐与复古墨线纸质档案。
 - [第二卷 · 天圣几何](vol02-sacred-geometry/README.md)：约10秒，已完成 B 版正式美术合成 v01。
 
 约定：每个项目固定一份帧级时间线；`references/` 记录原著与已有美术来源；`source/` 放生产用分层；`exports/` 放预览及最终MP4。已有资产优先引用，避免复制后出现两个不同版本。

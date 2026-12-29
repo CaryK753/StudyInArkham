@@ -1,8 +1,12 @@
-// 天圣几何 · 片尾演出
+// 章节专属过场与开场动画（1.2 第一卷 OP / 2.2 第二卷像素 OP / 2.12 天圣几何片尾）
 window.ChapterFilm = (() => {
   let video, overlay, timer, watchdog;
   let credit, creditedChapter, creditTimer;
   const opening = node => node?.chapterId === '1.2' && node.bgm === 'carolDistant';
+  const vol2OpPrep = node => node?.chapterId === '2.2' && node.bgm === 'crowsPrelude';
+  const vol2OpBoundary = (page, end) =>
+    page?.chapterId === '2.2' && /对未知的恐惧和期盼/.test(page.text || '') &&
+    end?.chapterId === '2.2' && /^从校园区往东南方向/.test((end.text || '').trim());
   function reset(keepCredit = false) {
     if (!keepCredit) creditedChapter = null;
     clearTimeout(creditTimer);
@@ -21,18 +25,11 @@ window.ChapterFilm = (() => {
     }
   }
 
-  function prepare(node) {
-    const intro = opening(node);
-    if (creditedChapter !== node.chapterId) creditedChapter = null;
-    if (!intro && (node.chapterId !== '2.12' || node.bgm !== 'diesPrelude')) {
-      if (video) reset(true);
-      return;
-    }
-    if (video && video.dataset.chapter !== node.chapterId) reset();
-    if (creditedChapter !== node.chapterId) {
-      creditedChapter = node.chapterId;
-      const holder = document.createElement('div');
-      holder.innerHTML = `<div class="film-credit">
+  function showMusicCredit(kind, parent) {
+    clearTimeout(creditTimer);
+    credit?.remove();
+    const holder = document.createElement('div');
+    holder.innerHTML = `<div class="film-credit">
       <div class="film-deck" aria-hidden="true">
         <b class="film-vinyl"></b>
         <svg viewBox="0 0 100 100" fill="none" stroke="#e0bf85">
@@ -47,36 +44,64 @@ window.ChapterFilm = (() => {
       <div><i>Dies irae</i> <em>by</em> Giuseppe Verdi</div>
       <span>Tullio Serafin　·　1939</span>
       </div>`;
-      credit = holder.firstElementChild;
-      if (intro) {
-        credit.classList.add('carol-credit');
-        credit.querySelector('small').textContent = 'MUSIC';
-        credit.querySelector('small').lang = 'en';
-        credit.querySelector('i').textContent = 'The Carol of the Old Ones';
-        credit.querySelector('em').nextSibling.textContent = ' HPLHS';
-        credit.querySelector('span').remove();
-        document.getElementById('vn-root').append(credit);
-      } else {
-        document.getElementById('cinema-text-layer').append(credit);
-      }
-      creditTimer = setTimeout(() => {
-        credit?.remove();
-        credit = null;
-      }, 2800);
+    credit = holder.firstElementChild;
+    if (kind === 'vol1') {
+      credit.classList.add('carol-credit');
+      credit.querySelector('small').textContent = 'MUSIC';
+      credit.querySelector('small').lang = 'en';
+      credit.querySelector('i').textContent = 'The Carol of the Old Ones';
+      credit.querySelector('em').nextSibling.textContent = ' HPLHS';
+      credit.querySelector('span').remove();
+    } else if (kind === 'vol2op') {
+      credit.classList.add('carol-credit');
+      credit.querySelector('small').textContent = 'MUSIC';
+      credit.querySelector('small').lang = 'en';
+      credit.querySelector('i').textContent = 'Crows Over The City';
+      credit.querySelector('em').nextSibling.textContent = ' Carlos Viola';
+      credit.querySelector('span').remove();
+    }
+    (parent || document.getElementById('vn-root')).append(credit);
+    creditTimer = setTimeout(() => {
+      credit?.remove();
+      credit = null;
+    }, 2800);
+  }
+
+  function prepare(node) {
+    const intro = opening(node);
+    const v2op = vol2OpPrep(node);
+    const dies = node?.chapterId === '2.12' && node.bgm === 'diesPrelude';
+    if (creditedChapter !== node?.chapterId) creditedChapter = null;
+    if (!intro && !v2op && !dies) {
+      if (video) reset(true);
+      return;
+    }
+    if (video && video.dataset.chapter !== node.chapterId) reset();
+    if (creditedChapter !== node.chapterId) {
+      creditedChapter = node.chapterId;
+      const kind = intro ? 'vol1' : v2op ? 'vol2op' : 'dies';
+      const parent = (intro || v2op) ? document.getElementById('vn-root') : document.getElementById('cinema-text-layer');
+      showMusicCredit(kind, parent);
     }
     if (video) return;
     video = document.createElement('video');
     video.playsInline = true;
     video.preload = 'auto';
     video.dataset.chapter = node.chapterId;
-    video.src = intro ? 'assets/video/welcome-ink-v4.mp4' : 'assets/video/sacred-geometry-v04.mp4';
+    video.src = intro
+      ? 'assets/video/welcome-ink-v4.mp4'
+      : v2op
+        ? 'assets/video/vol02-investigator-op-v1.mp4'
+        : 'assets/video/sacred-geometry-v04.mp4';
   }
 
   function start(engine) {
     const page = engine.currentNode;
     const end = engine.script[engine.state.idx + 1];
     const intro = opening(page) && page.cutaway === 'planeBreakup' && end?.cutaway === 'arrival';
-    if (!intro && (page?.chapterId !== '2.12' || !end?.chapterEnd)) return false;
+    const v2op = vol2OpBoundary(page, end);
+    const dies = page?.chapterId === '2.12' && Boolean(end?.chapterEnd);
+    if (!intro && !v2op && !dies) return false;
     prepare(page);
     if (!video) return false;
     const clip = video;
@@ -86,7 +111,8 @@ window.ChapterFilm = (() => {
     const layer = overlay = document.createElement('section');
     layer.className = 'chapter-film';
     if (intro) layer.classList.add('welcome-film');
-    layer.setAttribute('aria-label', intro ? '欢迎来到密大 · 第一卷' : '天圣几何 · 片尾动画');
+    if (v2op) layer.classList.add('vol2op-film');
+    layer.setAttribute('aria-label', intro ? '欢迎来到密大 · 第一卷' : v2op ? '调查员初体验 · 第二卷开场动画' : '天圣几何 · 片尾动画');
     layer.innerHTML = `<button class="film-play" hidden>播放动画</button>
       <button class="film-skip">跳过</button>`;
     layer.prepend(clip);
@@ -108,7 +134,7 @@ window.ChapterFilm = (() => {
         engine.renderNode(engine.indexMap.get(end.id), false, false, true)
           .finally(() => still.remove());
       } else {
-        // 保留黑层直到纯黑结束幕直接以 opacity:1 就位，避免异步渲染或淡入期间闪露演绎页背景。
+        // 保留黑层直到目标页就位，避免异步渲染或淡入期间闪露上一页背景。
         if (engine.currentNode === page) {
           Promise.resolve(engine.renderNode(engine.indexMap.get(end.id), false, false, true))
             .finally(() => {
@@ -141,7 +167,7 @@ window.ChapterFilm = (() => {
       clip.onwaiting = stall;
       clip.onplaying = () => {
         clearTimeout(watchdog);
-        if (intro && !layer.classList.contains('running')) {
+        if ((intro || v2op) && !layer.classList.contains('running')) {
           engine.audio.playBGM(null);
           engine.audio.stopAmbientFallback();
         }
@@ -158,7 +184,7 @@ window.ChapterFilm = (() => {
       });
     }
     layer.querySelector('.film-skip').onclick = finish;
-    if (intro) {
+    if (intro || v2op) {
       credit?.remove();
       begin();
       return true;

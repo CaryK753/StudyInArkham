@@ -1183,9 +1183,12 @@ class VNEngine {
     // 先启动音效与配音并记录完成 Promise，再启动打字机（避免短/空文本同步触发 scheduleAuto 时误抓上一句的旧 Promise）
     this.sfxDone = (!restoring && node.sfx) ? (this.audio.playSFX(node.sfx) || Promise.resolve()) : Promise.resolve();
     this.voiceDone = this.voice.speakNode ? this.voice.speakNode(node) : Promise.resolve();
-    if (node === this.currentNode && node.bgm === 'carolDistant') {
+    if (node === this.currentNode && (node.bgm === 'carolDistant' || node.bgm === 'crowsPrelude')) {
+      const gain = node.bgm === 'carolDistant'
+        ? (node.cutaway === 'planeBreakup' ? 1 : .58)
+        : (node.offset >= 2920 ? 1 : node.offset >= 2705 ? .82 : node.offset >= 2660 ? .62 : .38);
       this.audio.playBGM(node.bgm);
-      this.audio.setSceneGain(node.cutaway === 'planeBreakup' ? 1 : .58);
+      this.audio.setSceneGain(gain);
       window.ChapterFilm?.prepare(node);
     }
     this.startTypewriter(dialogueText(node));
@@ -1225,7 +1228,7 @@ class VNEngine {
       this.showLocationOnce(loc);
     }
     const background = node.bg === this.state.bg ? null : this.setBackground(node.bg);
-    if (node.bgm !== 'carolDistant') {
+    if (node.bgm !== 'carolDistant' && node.bgm !== 'crowsPrelude') {
       if (node.bgm !== undefined) this.audio.playBGM(node.bgm);
       window.ChapterFilm?.prepare(node);
     }

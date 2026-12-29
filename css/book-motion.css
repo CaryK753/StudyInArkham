@@ -90,7 +90,7 @@
 .book-paper-left {
   left: 0;
   border-radius: 8px 3px 3px 8px;
-  transform: rotateY(1.2deg);
+  transform: translateZ(-4.5px);
   background:
     radial-gradient(ellipse at center, rgba(255, 249, 232, 0.45), transparent 72%),
     linear-gradient(270deg, #967b54 0%, #dfc999 7%, #f4e6c3 46%, #ecd8ad 88%, #cbb182 100%);
@@ -98,7 +98,7 @@
 
 .book-paper-right {
   left: 50%;
-  transform: translateZ(-2px);
+  transform: translateZ(-3.2px);
 }
 
 .book-cover,
@@ -110,8 +110,7 @@
 
 .book-cover {
   z-index: 6;
-  transform: rotateY(0deg);
-  background: #23261f;
+  transform: rotateY(0deg) translateZ(3px);
 }
 
 .book-cover-front,
@@ -124,7 +123,8 @@
 }
 
 .book-cover-front {
-  background: var(--book-cover) center / 100% 100% no-repeat;
+  transform: translateZ(0.35px);
+  background: #1b1e1a var(--book-cover) center / 100% 100% no-repeat;
   border: 2px solid #b89558;
   box-shadow:
     inset 0 0 0 1px rgba(255, 236, 186, 0.25),
@@ -135,7 +135,7 @@
 }
 
 .book-cover-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0.35px);
   border-radius: 8px 3px 3px 8px;
   background:
     radial-gradient(ellipse at center, rgba(255, 247, 224, 0.42), transparent 72%),
@@ -144,25 +144,39 @@
 }
 
 .book-leaf {
-  background:
-    radial-gradient(ellipse at center, rgba(255, 248, 228, 0.35), transparent 74%),
-    linear-gradient(90deg, #9d835b 0%, #f2e4c2 9%, #ecdab0 72%, #d4bb8a 100%);
+  pointer-events: none;
+}
+
+.book-leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border: 1px solid #c4a977;
   box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.22);
 }
 
-.book-leaf::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(64, 46, 26, 0.16), transparent 16%, transparent 86%, rgba(64, 46, 26, 0.1));
-  pointer-events: none;
+.book-leaf-front {
+  transform: translateZ(0.25px);
+  border-radius: 3px 8px 8px 3px;
+  background:
+    linear-gradient(90deg, rgba(64, 46, 26, 0.16), transparent 16%, transparent 86%, rgba(64, 46, 26, 0.1)),
+    radial-gradient(ellipse at center, rgba(255, 248, 228, 0.35), transparent 74%),
+    linear-gradient(90deg, #9d835b 0%, #f2e4c2 9%, #ecdab0 72%, #d4bb8a 100%);
 }
 
-.leaf-one { z-index: 5; }
-.leaf-two { z-index: 4; }
-.leaf-three { z-index: 3; }
+.book-leaf-back {
+  transform: rotateY(180deg) translateZ(0.25px);
+  border-radius: 8px 3px 3px 8px;
+  background:
+    linear-gradient(270deg, rgba(64, 46, 26, 0.16), transparent 16%, transparent 86%, rgba(64, 46, 26, 0.1)),
+    radial-gradient(ellipse at center, rgba(255, 248, 228, 0.35), transparent 74%),
+    linear-gradient(270deg, #9d835b 0%, #f2e4c2 9%, #ecdab0 72%, #d4bb8a 100%);
+}
+
+.leaf-one { z-index: 5; transform: rotateY(0deg) translateZ(1.4px); }
+.leaf-two { z-index: 4; transform: rotateY(0deg) translateZ(0px); }
+.leaf-three { z-index: 3; transform: rotateY(0deg) translateZ(-1.4px); }
 
 /* 书脊装订线与摊开后的中缝柔影 */
 .book-spine {
@@ -173,7 +187,7 @@
   height: 100%;
   margin-left: -1px;
   background: linear-gradient(180deg, #5e472d, #9b7d53 18%, #6c5234 50%, #9b7d53 82%, #5e472d);
-  transform: translateZ(3px);
+  transform: translateZ(4.2px);
   pointer-events: none;
   z-index: 7;
 }
@@ -187,14 +201,14 @@
   background: linear-gradient(90deg, transparent 0%, rgba(44, 30, 14, 0.22) 38%, rgba(28, 18, 8, 0.42) 50%, rgba(44, 30, 14, 0.22) 62%, transparent 100%);
   pointer-events: none;
   z-index: 6;
-  transform: translateZ(2px);
+  transform: translateZ(3.8px);
   opacity: 0;
 }
 
 /* 书页装饰边框与花体英文诗（每页正反面均有文字，无空白页） */
 .book-paper::after,
 .book-cover-back::after,
-.book-leaf::after {
+.book-leaf-face::after {
   content: "";
   position: absolute;
   inset: 6.5% 8%;
@@ -203,10 +217,6 @@
   outline-offset: 4px;
   border-radius: 2px;
   pointer-events: none;
-}
-
-.book-leaf::after {
-  transform: translateZ(0.2px);
 }
 
 .book-verse {
@@ -225,18 +235,8 @@
   letter-spacing: 0.01em;
   text-shadow: 0 1px 0 rgba(255, 250, 236, 0.55);
   pointer-events: none;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   padding: 0 4%;
   box-sizing: border-box;
-}
-
-.book-verse-front {
-  transform: translateZ(0.4px);
-}
-
-.book-verse-back {
-  transform: rotateY(180deg) translateZ(0.4px);
 }
 
 .book-verse-ornament {
@@ -277,7 +277,7 @@
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateZ(4px);
+  transform: translateZ(5px);
   box-shadow:
     0 0 0 1px rgba(186, 148, 86, 0.68),
     0 0 28px rgba(214, 178, 112, 0.35),
@@ -328,6 +328,13 @@
   will-change: opacity;
 }
 
+#book-motion[data-closed="1"] .book-leaf,
+#book-motion[data-closed="1"] .book-cover-back,
+#book-motion[data-closed="1"] .book-paper-left,
+#book-motion[data-closed="1"] .book-paper-right {
+  visibility: hidden;
+}
+
 #book-motion[data-mode="open"] .book-paper-left,
 #book-motion[data-mode="open"] .book-edge-left {
   opacity: 0;
@@ -337,9 +344,20 @@
   transform: translateX(-25%);
 }
 
-#book-motion[data-mode="close"] .book-cover,
-#book-motion[data-mode="close"] .book-leaf {
-  transform: rotateY(-179deg);
+#book-motion[data-mode="close"] .book-cover {
+  transform: rotateY(-180deg) translateZ(3px);
+}
+
+#book-motion[data-mode="close"] .leaf-one {
+  transform: rotateY(-180deg) translateZ(1.4px);
+}
+
+#book-motion[data-mode="close"] .leaf-two {
+  transform: rotateY(-180deg) translateZ(0px);
+}
+
+#book-motion[data-mode="close"] .leaf-three {
+  transform: rotateY(-180deg) translateZ(-1.4px);
 }
 
 #book-motion[data-mode="close"] .book-spine-shadow {
@@ -394,7 +412,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .book-object { transform: translateX(-25%) !important; }
-  .book-cover { transform: rotateY(0deg) !important; }
-  .book-leaf, .book-map-portal, .book-spread-portal { display: none !important; }
+  .book-cover { transform: rotateY(0deg) translateZ(3px) !important; }
+  .book-cover-back, .book-leaf, .book-map-portal, .book-spread-portal { display: none !important; }
   .book-paper-left, .book-edge-left { opacity: 0 !important; }
 }

@@ -3,6 +3,7 @@
  */
 window.BGM_TRACKS = {
   carolDistant: { label: 'The Carol of the Old Ones · HPLHS', src: 'assets/bgm/carol-distant.mp3' },
+  crowsPrelude: { label: 'Crows Over The City · Carlos Viola', src: 'assets/bgm/crows-prelude.mp3' },
   diesPrelude: { label: "Dies irae · Giuseppe Verdi", src: "assets/bgm/dies-irae-prelude.mp3?v=4", loop: false },
   mystery_campus: {
     label: 'Comfortable Mystery · Kevin MacLeod (CC-BY 4.0)',
@@ -435,8 +436,8 @@ class AudioManager {
     if (this.currentKey && !this.muted && this.currentAudio && this.currentAudio.paused && !this.currentAudio.ended) {
       const a = this.currentAudio;
       a.play().then(() => {
-        if (this.currentAudio === a && a.volume < this.volume * 0.9) {
-          this.fadeTo(a, this.volume, 900);
+        if (this.currentAudio === a && a.volume < this.musicLevel * 0.9) {
+          this.fadeTo(a, this.musicLevel, 900);
         }
       }).catch(() => {});
     }
@@ -512,7 +513,7 @@ class AudioManager {
         audio.src = track.src;
         audio.load();
         audio.play().then(() => {
-          if (this.currentAudio === audio) this.fadeTo(audio, this.volume, 1400);
+          if (this.currentAudio === audio) this.fadeTo(audio, this.musicLevel, 1400);
         }).catch(() => {});
         return;
       }
@@ -524,7 +525,7 @@ class AudioManager {
       audio
         .play()
         .then(() => {
-          if (this.currentAudio === audio) this.fadeTo(audio, this.volume, 1400);
+          if (this.currentAudio === audio) this.fadeTo(audio, this.musicLevel, 1400);
         })
         .catch((err) => {
           if (err?.name === 'NotAllowedError') return; // 等待首次点击 unlock 重试

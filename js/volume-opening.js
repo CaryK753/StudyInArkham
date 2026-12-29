@@ -430,9 +430,9 @@ const VOL6_SVG = `
 const OPENING_THEMES = {
   vol1: {
     key: 'vol1',
-    kicker: 'ACT I · MISKATONIC',
+    kicker: 'VOL. I',
     title: '欢迎来到密大',
-    latin: 'EX IGNORANTIA AD SAPIENTIAM',
+    english: 'Welcome to Miskatonic',
     glow: ['#192a2e', '#0b1316', '#050809'],
     spark: 'rgba(116, 182, 174,',
     bgm: 'threshold',
@@ -441,9 +441,9 @@ const OPENING_THEMES = {
   },
   vol2: {
     key: 'vol2',
-    kicker: 'ACT II · ARKHAM CASE FILE',
+    kicker: 'VOL. II',
     title: '调查员初体验',
-    latin: 'ANGULI TEMPORIS · IN TENEBRIS VERITAS',
+    english: 'First Case as an Investigator',
     glow: ['#162432', '#0b131c', '#04070b'],
     spark: 'rgba(92, 224, 202,',
     bgm: 'noir_investigation',
@@ -452,9 +452,9 @@ const OPENING_THEMES = {
   },
   vol3: {
     key: 'vol3',
-    kicker: 'ACT III · WINTER BREAK',
+    kicker: 'VOL. III',
     title: '寒假生活',
-    latin: 'SUB TERRA · HOROLOGIUM NOCTIS',
+    english: 'Winter Break',
     glow: ['#173638', '#0a191b', '#05090a'],
     spark: 'rgba(104, 224, 206,',
     bgm: 'winter_river',
@@ -463,9 +463,9 @@ const OPENING_THEMES = {
   },
   vol4: {
     key: 'vol4',
-    kicker: 'ACT IV · CRETACEOUS',
+    kicker: 'VOL. IV',
     title: '他来自白垩纪',
-    latin: 'TEMPUS FUGIT',
+    english: 'He Came from the Cretaceous',
     glow: ['#51411c', '#241b10', '#090603'],
     spark: 'rgba(246, 192, 103,',
     bgm: 'cosmic_dread',
@@ -474,9 +474,9 @@ const OPENING_THEMES = {
   },
   vol5: {
     key: 'vol5',
-    kicker: 'ACT V · SUMMER',
+    kicker: 'VOL. V',
     title: '清凉一夏',
-    latin: 'AESTAS',
+    english: 'A Cool Summer',
     glow: ['#165265', '#112934', '#060b11'],
     spark: 'rgba(149, 207, 237,',
     bgm: 'ny_transit',
@@ -485,9 +485,9 @@ const OPENING_THEMES = {
   },
   vol6: {
     key: 'vol6',
-    kicker: 'ACT VI · DREAMLANDS & NECRONOMICON',
+    kicker: 'VOL. VI',
     title: '猫与死灵之书',
-    latin: 'PER SOMNIA · SUB POLARI STELLA',
+    english: 'The Cat and the Necronomicon',
     glow: ['#1d2846', '#10152a', '#05070e'],
     spark: 'rgba(196, 214, 255,',
     bgm: 'floating_cities',
@@ -709,13 +709,14 @@ class VolumeOpening {
       svg.replaceWith(clone);
     }
 
-    // 更新本卷剧场开场文案并重启动画
+    // 更新本卷剧场开场文案（统一：卷编号居中 + 中文名 + 英文译名）并重启动画
+    this.$root.setAttribute('aria-label', `${this.theme.kicker} ${this.theme.title}`);
     const kEl = this.$root.querySelector('.op-act-num');
     const tEl = this.$root.querySelector('.op-act-title');
     const lEl = this.$root.querySelector('.op-act-latin');
     if (kEl) kEl.textContent = this.theme.kicker;
     if (tEl) tEl.textContent = this.theme.title;
-    if (lEl) lEl.textContent = this.theme.latin;
+    if (lEl) lEl.textContent = this.theme.english || '';
     const titleWrap = this.$root.querySelector('.op-title-wrap');
     if (titleWrap) { const clone = titleWrap.cloneNode(true); titleWrap.replaceWith(clone); }
 

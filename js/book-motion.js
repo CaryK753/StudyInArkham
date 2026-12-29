@@ -94,8 +94,8 @@
             <div class="book-leaf leaf-two"></div>
             <div class="book-leaf leaf-one"></div>
             <div class="book-cover">
-              <div class="book-cover-front"></div>
               <div class="book-cover-back"></div>
+              <div class="book-cover-front"></div>
             </div>
             <div class="book-spine-shadow" aria-hidden="true"></div>
             <div class="book-spine" aria-hidden="true"></div>
@@ -121,18 +121,23 @@
       rightBase.append(buildVerse(POEMS[1]));
 
       // DOM 中顺序：leaf-three(底), leaf-two(中), leaf-one(顶)
-      // 保证相邻翻开的左/右页始终显示不同诗段
+      // 每页使用独立不透明正反两面（背面先于正面入 DOM），彻底避免透字与 Z-fighting
       const leafPoems = [
         [POEMS[0], POEMS[2]], // leaf-three (底)
         [POEMS[2], POEMS[1]], // leaf-two   (中)
         [POEMS[1], POEMS[0]], // leaf-one   (顶)
       ];
+      const leafZOffsets = [-1.4, 0, 1.4]; // 对应 leaf-three(底), leaf-two(中), leaf-one(顶)
       this.root.querySelectorAll('.book-leaf').forEach((leaf, idx) => {
         const [frontPoem, backPoem] = leafPoems[idx];
-        leaf.append(
-          buildVerse(frontPoem, 'book-verse-front'),
-          buildVerse(backPoem, 'book-verse-back'),
-        );
+        leaf.dataset.z = String(leafZOffsets[idx]);
+        const backFace = document.createElement('div');
+        backFace.className = 'book-leaf-face book-leaf-back';
+        backFace.append(buildVerse(backPoem));
+        const frontFace = document.createElement('div');
+        frontFace.className = 'book-leaf-face book-leaf-front';
+        frontFace.append(buildVerse(frontPoem));
+        leaf.append(backFace, frontFace);
       });
 
       this.$backdrop = this.root.querySelector('.book-motion-backdrop');
@@ -266,10 +271,23 @@
       };
     }
 
+    async preloadCover(url) {
+      try {
+        const img = new Image();
+        img.src = url;
+        if (img.complete && img.naturalWidth > 0) return;
+        await Promise.race([
+          (img.decode ? img.decode() : new Promise((res) => { img.onload = res; img.onerror = res; })),
+          new Promise((res) => setTimeout(res, 160)),
+        ]);
+      } catch {}
+    }
+
     resetVisualState() {
       for (const animation of this.animations) animation.cancel();
       this.animations = [];
       this.mapCapture.release();
+      delete this.root.dataset.closed;
       this.$spreadPortal.style.opacity = '';
       this.$portal.style.opacity = '';
       this.$portal.style.transform = '';
@@ -317,7 +335,10 @@
       };
 
       try {
-        const buffer = await this.prepareSound();
+        const [buffer] = await Promise.all([
+          this.prepareSound(),
+          this.preloadCover(coverUrl),
+        ]);
         let hasMap = false;
         if (!opening) hasMap = await this.captureMap();
 
@@ -325,6 +346,8 @@
         this.$spreadPortal.style.opacity = '0';
         this.$portal.style.opacity = opening ? '0' : (hasMap ? '1' : '0');
         this.$portalGlow.style.opacity = '0';
+        if (opening) this.root.dataset.closed = '1';
+        else delete this.root.dataset.closed;
         this.root.hidden = false;
         this.$skip.focus({ preventScroll: true });
 
@@ -336,8 +359,10 @@
           return;
         }
 
+        const TURN_EASE = 'cubic-bezier(.38,.04,.22,1)';
+
         if (opening) {
-          // 1. 书本从书架稳稳浮现（封面居中）
+          // 1. 书本从书架稳稳浮现（封面居中，内页在合书态严格隐藏不透字）
           this.$backdrop.style.opacity = '0';
           this.$stage.style.opacity = '0';
           await Promise.all([
@@ -352,7 +377,8 @@
           swap();
           hasMap = await this.captureMap();
 
-          // 2. 翻开封面与三张带花体英文诗的书页，严格对齐 page.wav
+          // 2. 翻开封面与三张带花体英文诗的书页（统一缓动 + 物理 Z 分层，严格不穿模）
+          delete this.root.dataset.closed;
           this.root.dataset.phase = 'turning';
           this.sound(buffer, turnMs, 0.38);
 
@@ -360,36 +386,37 @@
             this.animate(this.$object, [
               { transform: 'translateX(-25%)' },
               { transform: 'translateX(0%)' },
-            ], { duration: Math.round(turnMs * 0.42), delay: 40, easing: 'cubic-bezier(.32,.04,.22,1)' }),
+            ], { duration: Math.round(turnMs * 0.48), delay: 30, easing: 'cubic-bezier(.32,.04,.22,1)' }),
             this.animate(this.$cover, [
-              { transform: 'rotateY(0deg)' },
-              { transform: 'rotateY(-180deg)' },
-            ], { duration: Math.round(turnMs * 0.86), easing: 'cubic-bezier(.36,.04,.24,1)' }),
+              { transform: 'rotateY(0deg) translateZ(3px)' },
+              { transform: 'rotateY(-180deg) translateZ(3px)' },
+            ], { duration: Math.round(turnMs * 0.54), easing: TURN_EASE }),
             this.animate(this.$leftPaper, [
               { opacity: 0 },
               { opacity: 1 },
-            ], { duration: Math.round(turnMs * 0.34), delay: 80, easing: 'ease-out' }),
+            ], { duration: Math.round(turnMs * 0.24), delay: Math.round(turnMs * 0.24), easing: 'ease-out' }),
             this.animate(this.$edgeLeft, [
               { opacity: 0 },
               { opacity: 1 },
-            ], { duration: Math.round(turnMs * 0.36), delay: 140, easing: 'ease-out' }),
+            ], { duration: Math.round(turnMs * 0.24), delay: Math.round(turnMs * 0.24), easing: 'ease-out' }),
             this.animate(this.$spineShadow, [
               { opacity: 0 },
               { opacity: 1 },
-            ], { duration: Math.round(turnMs * 0.42), delay: Math.round(turnMs * 0.48), easing: 'ease-out' }),
+            ], { duration: Math.round(turnMs * 0.40), delay: Math.round(turnMs * 0.46), easing: 'ease-out' }),
           ];
 
           // DOM 中顺序是 leaf-three(底), leaf-two(中), leaf-one(顶)，翻开顺序为 顶→中→底
+          // 封面与三张书页采用相同单调缓动且严格错峰，确保任意时刻封面领先、绝不相互超越穿模
           const orderedOpenLeaves = [...this.$leaves].reverse();
-          // 1. 书页掀开：封面领先，三张书页依次跟上（不穿模）
           orderedOpenLeaves.forEach((leaf, i) => {
+            const z = leaf.dataset.z || '0';
             openJobs.push(this.animate(leaf, [
-              { transform: 'rotateY(0deg)' },
-              { transform: 'rotateY(-179deg)' },
+              { transform: `rotateY(0deg) translateZ(${z}px)` },
+              { transform: `rotateY(-180deg) translateZ(${z}px)` },
             ], {
-              duration: Math.round(turnMs * 0.48),
-              delay: Math.round(turnMs * (0.14 + i * 0.12)),
-              easing: 'cubic-bezier(.42,.02,.24,1)',
+              duration: Math.round(turnMs * 0.52),
+              delay: Math.round(turnMs * (0.13 + i * 0.12)),
+              easing: TURN_EASE,
             }));
           });
 
@@ -451,11 +478,14 @@
           // 退出沙盘：先以实时快照接管全屏，再收回书页，最后翻回合上
           this.root.dataset.phase = 'gathering-map';
           this.$object.style.transform = 'translateX(0%)';
-          this.$cover.style.transform = 'rotateY(-180deg)';
+          this.$cover.style.transform = 'rotateY(-180deg) translateZ(3px)';
           this.$leftPaper.style.opacity = '1';
           this.$edgeLeft.style.opacity = '1';
           this.$spineShadow.style.opacity = '1';
-          for (const leaf of this.$leaves) leaf.style.transform = 'rotateY(-179deg)';
+          for (const leaf of this.$leaves) {
+            const z = leaf.dataset.z || '0';
+            leaf.style.transform = `rotateY(-180deg) translateZ(${z}px)`;
+          }
           await this.waitFrame();
 
           const spread = this.computeSpreadTransform();
@@ -515,40 +545,42 @@
             this.animate(this.$spineShadow, [
               { opacity: 1 },
               { opacity: 0 },
-            ], { duration: Math.round(turnMs * 0.36), easing: 'ease-out' }),
+            ], { duration: Math.round(turnMs * 0.34), easing: 'ease-out' }),
             this.animate(this.$leftPaper, [
               { opacity: 1 },
               { opacity: 0 },
-            ], { duration: Math.round(turnMs * 0.28), delay: Math.round(turnMs * 0.56), easing: 'ease-in' }),
+            ], { duration: Math.round(turnMs * 0.20), delay: Math.round(turnMs * 0.48), easing: 'ease-in' }),
             this.animate(this.$edgeLeft, [
               { opacity: 1 },
               { opacity: 0 },
-            ], { duration: Math.round(turnMs * 0.28), delay: Math.round(turnMs * 0.56), easing: 'ease-in' }),
+            ], { duration: Math.round(turnMs * 0.20), delay: Math.round(turnMs * 0.48), easing: 'ease-in' }),
             this.animate(this.$cover, [
-              { transform: 'rotateY(-180deg)' },
-              { transform: 'rotateY(0deg)' },
-            ], { duration: Math.round(turnMs * 0.56), delay: Math.round(turnMs * 0.44), easing: 'cubic-bezier(.36,.04,.24,1)' }),
+              { transform: 'rotateY(-180deg) translateZ(3px)' },
+              { transform: 'rotateY(0deg) translateZ(3px)' },
+            ], { duration: Math.round(turnMs * 0.56), delay: Math.round(turnMs * 0.38), easing: TURN_EASE }),
             this.animate(this.$object, [
               { transform: 'translateX(0%)' },
               { transform: 'translateX(-25%)' },
-            ], { duration: Math.round(turnMs * 0.40), delay: Math.round(turnMs * 0.60), easing: 'cubic-bezier(.32,.04,.22,1)' }),
+            ], { duration: Math.round(turnMs * 0.44), delay: Math.round(turnMs * 0.52), easing: 'cubic-bezier(.32,.04,.22,1)' }),
           ];
 
-          // 合书顺序：底(leaf-three) → 中(leaf-two) → 顶(leaf-one)，封面最后合拢，避免穿模
+          // 合书顺序：底(leaf-three) → 中(leaf-two) → 顶(leaf-one)，封面最后合拢，严格不穿模
           this.$leaves.forEach((leaf, i) => {
+            const z = leaf.dataset.z || '0';
             closeJobs.push(this.animate(leaf, [
-              { transform: 'rotateY(-179deg)' },
-              { transform: 'rotateY(0deg)' },
+              { transform: `rotateY(-180deg) translateZ(${z}px)` },
+              { transform: `rotateY(0deg) translateZ(${z}px)` },
             ], {
-              duration: Math.round(turnMs * 0.44),
-              delay: Math.round(turnMs * (i * 0.11)),
-              easing: 'cubic-bezier(.42,.02,.24,1)',
+              duration: Math.round(turnMs * 0.50),
+              delay: Math.round(turnMs * (i * 0.12)),
+              easing: TURN_EASE,
             }));
           });
 
           await Promise.all(closeJobs);
 
-          // 封面合拢轻顿后淡出回到书架
+          // 封面合拢后锁定合书态（隐藏内页防透字）再柔和淡出回到书架
+          this.root.dataset.closed = '1';
           this.root.dataset.phase = 'revealed';
           await Promise.all([
             this.animate(this.$stage, [

@@ -1,0 +1,29 @@
+{
+  "project": "vol02-investigator-op",
+  "version": "v03",
+  "title": "第二卷 OP · 调查员初体验",
+  "englishSubtitle": "First Case as an Investigator",
+  "fps": 24,
+  "durationSec": 72.176,
+  "totalFrames": 1732,
+  "nativePixelResolution": [256, 144],
+  "outputResolution": [1280, 720],
+  "pixelScale": 5,
+  "shots": [
+    { "id": "S01A", "name": "烟囱黑鸦特写·演员名单", "startFrame": 0, "endFrame": 82, "framing": "closeup", "dossier": "演员名单" },
+    { "id": "S01B", "name": "阿卡姆暮色全景·奈亚伏笔", "startFrame": 82, "endFrame": 164, "framing": "wide_panorama", "dossier": null },
+    { "id": "S02", "name": "密大校门挥别·查理留校", "startFrame": 164, "endFrame": 290, "framing": "medium_farewell", "dossier": "No.001 查理·皮克曼" },
+    { "id": "S03", "name": "邵杨胸口旧印特写", "startFrame": 290, "endFrame": 413, "framing": "closeup_portrait", "dossier": "No.002 邵杨" },
+    { "id": "S04", "name": "格蕾车窗侧视角", "startFrame": 413, "endFrame": 538, "framing": "car_interior_pov", "dossier": "No.003 格蕾·匹斯里" },
+    { "id": "S05", "name": "车影擦拭·沃尔特街角", "startFrame": 538, "endFrame": 660, "framing": "medium_car_wipe", "dossier": "No.004 哈维·沃尔特" },
+    { "id": "S06", "name": "雨窗主观·希尔斯地下酒吧", "startFrame": 660, "endFrame": 785, "framing": "window_pov", "dossier": "No.005 博比·泰德·希尔斯" },
+    { "id": "S07", "name": "双人雾街·乔三帧异影", "startFrame": 785, "endFrame": 907, "framing": "medium_tracking_duo", "dossier": "No.006 乔·史都华" },
+    { "id": "S08", "name": "强烈仰拍石桥·安俯视", "startFrame": 907, "endFrame": 1030, "framing": "low_angle_two_tier", "dossier": "No.007 安·雅布" },
+    { "id": "S09A", "name": "鹌鹑乡雾道·道格拉斯探长", "startFrame": 1030, "endFrame": 1114, "framing": "fog_medium", "dossier": "No.008 道格拉斯探长" },
+    { "id": "S09B", "name": "阴森暗窗特写·奥伯伦·詹金彩蛋", "startFrame": 1114, "endFrame": 1157, "framing": "window_closeup_villain", "dossier": null },
+    { "id": "S10", "name": "一线天暗巷透视·丹尖角瞳光", "startFrame": 1157, "endFrame": 1291, "framing": "one_point_alley_climax", "dossier": "No.009 丹·道格拉斯" },
+    { "id": "S11", "name": "辛普森公寓门前双人", "startFrame": 1291, "endFrame": 1411, "framing": "medium_wide_exterior", "dossier": null },
+    { "id": "S12", "name": "垂直上摇·满月阿卡姆+群鸦+奈亚+卷名", "startFrame": 1411, "endFrame": 1627, "framing": "crane_up_panorama", "titleCard": { "cn": "调查员初体验", "en": "First Case as an Investigator", "kicker": "VOL. II" } },
+    { "id": "S13", "name": "垂直下移·双人入楼接演绎", "startFrame": 1627, "endFrame": 1732, "framing": "crane_down_enter_duo", "dossier": null }
+  ]
+}
