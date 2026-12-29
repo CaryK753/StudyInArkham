@@ -38,7 +38,7 @@ window.VOICE_CAST = {
     douglas:       'pqHfZKP75CvOlQylNhV4', // Bill - Wise, Mature, Balanced（苍老沉稳老探长）
     jensen:        'cjVigY5qzO86Huf0OWal', // Eric - Smooth, Trustworthy（温和带沧桑感）
     larry:         'CwhRBWXzGAHq8TQ4Fs17', // Roger - Laid-Back, Casual, Resonant（随性幽默）
-    west:          'iP95p4xoKVk53GoZ742B', // Chris - Charming, Down-to-Earth（务实医生）
+    west:          'XrExE9yKIg1WjnnlVkGX', // Matilda - Knowledgable, Professional（女声，原文 2.4.txt:383 明确为“她”，温柔而坚定）
     nurse:         'XrExE9yKIg1WjnnlVkGX', // Matilda - Knowledgable, Professional（利落护士）
     editor:        'CwhRBWXzGAHq8TQ4Fs17', // Roger（圆滑老编辑）
     pottero:       'pNInz6obpgDQGcFmaJgB', // Adam（粗犷冷硬）

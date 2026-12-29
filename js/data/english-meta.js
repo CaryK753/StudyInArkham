@@ -7,7 +7,7 @@
  * - Henry Armitage (The Dunwich Horror)
  * - Randolph Carter / Cat of Ulthar / Shantak (The Dream-Quest of Unknown Kadath)
  * - Walter Gilman / Keziah Mason / Cotton Mather (The Dreams in the Witch House)
- * - Herbert West (Herbert West—Reanimator)
+ * - West (Herbert West—Reanimator 姓氏原型；本作 2.4.txt:383 / 6.24.txt:25 均为女性“她”，仅称 Dr. West)
  * - Pickman / Peaslee / Whateley / Bishop / Aspinwall 家族姓氏
  */
 (() => {
@@ -31,7 +31,7 @@
     jensen: 'Jensen Drake',
     larry: 'Larry',
     nurse: 'Nurse',
-    west: 'Dr. Herbert West',
+    west: 'Dr. West',
     editor: 'Tabloid Editor',
     pottero: 'Pottero',
     walters: 'Harvey Walters',
@@ -112,7 +112,7 @@
     '夏塔克鸟': 'Shantak',
     '吉尔曼': 'Prof. Walter Gilman',
     '凯夏·梅森': 'Keziah Mason',
-    '韦斯特医生': 'Dr. Herbert West',
+    '韦斯特医生': 'Dr. West',
     '里德': 'Alexander Reed',
     '亚历山大·里德': 'Alexander Reed',
     '莫里斯': 'Morris',
