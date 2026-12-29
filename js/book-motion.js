@@ -139,6 +139,7 @@
       this.$portalImg = this.$portal.querySelector('img');
       this.$portalGlow = this.$portal.querySelector('.book-portal-glow');
       this.$skip = this.root.querySelector('.book-motion-skip');
+      this.mapCapture = new window.BookMapCapture(this);
 
       document.body.append(this.root);
       this.root.addEventListener('click', () => this.skip());
@@ -229,19 +230,7 @@
     }
 
     async captureMap() {
-      const atlas = window.vnEngine?.atlas;
-      if (!atlas?.webglReady || !atlas.$canvas) return false;
-      try {
-        atlas.renderer?.render(atlas.scene, atlas.camera);
-        const src = atlas.$canvas.toDataURL('image/png');
-        this.$portalImg.src = src;
-        this.$spreadImg.src = src;
-        if (this.$portalImg.decode) await this.$portalImg.decode().catch(() => {});
-        return true;
-      } catch (error) {
-        console.warn('[BookMotion] Map capture', error);
-        return false;
-      }
+      return this.mapCapture.capture();
     }
 
     // 计算当前视口下“摊开书页内框”相对于全屏的缩放与位移参数
@@ -270,8 +259,7 @@
     resetVisualState() {
       for (const animation of this.animations) animation.cancel();
       this.animations = [];
-      this.$portalImg.removeAttribute('src');
-      this.$spreadImg.removeAttribute('src');
+      this.mapCapture.release();
       this.$spreadPortal.style.opacity = '';
       this.$portal.style.opacity = '';
       this.$portal.style.transform = '';
@@ -398,8 +386,8 @@
           // 最后一页落下时，沙盘画卷在双页英文诗之上柔和显影，无死停顿
           if (hasMap) {
             openJobs.push(this.animate(this.$spreadPortal, [
-              { opacity: 0, filter: 'sepia(0.6) brightness(0.94)' },
-              { opacity: 1, filter: 'sepia(0.24) brightness(1.02)' },
+              { opacity: 0 },
+              { opacity: 1 },
             ], {
               duration: 360,
               delay: Math.round(turnMs * 0.72),
@@ -421,13 +409,13 @@
             this.$portal.style.transform = spread.transform;
             this.$portal.style.clipPath = spread.clipPath;
             this.$portal.style.opacity = '1';
-            this.$portal.style.filter = 'sepia(0.28) brightness(1.02)';
+
             this.$spreadPortal.style.opacity = '0';
 
             await Promise.all([
               this.animate(this.$portal, [
-                { transform: spread.transform, clipPath: spread.clipPath, filter: 'sepia(0.28) brightness(1.02)' },
-                { transform: full.transform, clipPath: full.clipPath, filter: 'sepia(0) brightness(1)' },
+                { transform: spread.transform, clipPath: spread.clipPath },
+                { transform: full.transform, clipPath: full.clipPath },
               ], { duration: travelMs, easing: 'cubic-bezier(.32,.02,.18,1)' }),
               this.animate(this.$portalGlow, [
                 { opacity: 0.9 },
@@ -475,8 +463,8 @@
 
             await Promise.all([
               this.animate(this.$portal, [
-                { transform: full.transform, clipPath: full.clipPath, filter: 'sepia(0) brightness(1)' },
-                { transform: spread.transform, clipPath: spread.clipPath, filter: 'sepia(0.32) brightness(0.98)' },
+                { transform: full.transform, clipPath: full.clipPath },
+                { transform: spread.transform, clipPath: spread.clipPath },
               ], { duration: travelMs, easing: 'cubic-bezier(.26,.02,.2,1)' }),
               this.animate(this.$portalGlow, [
                 { opacity: 0 },
@@ -496,8 +484,8 @@
             this.$spreadPortal.style.opacity = '0.96';
             this.$portal.style.opacity = '0';
             await this.animate(this.$spreadPortal, [
-              { opacity: 0.96, filter: 'sepia(0.32) brightness(0.98)' },
-              { opacity: 0, filter: 'sepia(0.65) brightness(0.92)' },
+              { opacity: 0.96 },
+              { opacity: 0 },
             ], { duration: 280, easing: 'ease-in-out' });
           } else {
             await Promise.all([

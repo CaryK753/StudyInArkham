@@ -1,0 +1,207 @@
+{
+  "author": "wwj",
+  "version": "design-0.3",
+  "status": "animatic",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "durationFrames": 240,
+  "durationSeconds": 10,
+  "audioPolicy": "ICBSA / Serafin A-B timing test, music only",
+  "shots": [
+    {
+      "id": "S01",
+      "title": "最后一笔",
+      "startFrame": 0,
+      "endFrame": 31,
+      "scene": "chalk",
+      "beat": "补完已有粉笔图案的最后一段圆弧。",
+      "camera": "固定斜俯特写",
+      "layers": [
+        "C_floor",
+        "C_hand_chalk",
+        "C_stroke_mask",
+        "C_chalk_dust"
+      ],
+      "canon": "2.12 补完法阵",
+      "adaptation": "将补阵压缩为最后一笔"
+    },
+    {
+      "id": "S02",
+      "title": "来不及了",
+      "startFrame": 31,
+      "endFrame": 68,
+      "scene": "room",
+      "beat": "邵杨闭目立在阵中，右上角隅涌出白雾与猎犬舌尖。",
+      "camera": "稳定中景，微弱背景视差",
+      "layers": [
+        "A_room_clean",
+        "A_shao_body",
+        "A_coat_edge",
+        "A_hound_half",
+        "A_corner_fog"
+      ],
+      "canon": "2.12 闭目施法、半身猎犬",
+      "adaptation": "锁定角隅与人物的画面位置"
+    },
+    {
+      "id": "S03",
+      "title": "理解的边界",
+      "startFrame": 68,
+      "endFrame": 126,
+      "scene": "spheres",
+      "beat": "乳白粉笔灰升起，虹色球体出现、破灭；威胁被亮部逐渐遮没。",
+      "camera": "整景连续推进≤4%",
+      "layers": [
+        "A_room_clean",
+        "A_shao_body",
+        "A_chalk_mask",
+        "A_foreground_dust",
+        "A_corner_fog"
+      ],
+      "canon": "2.12 乳白粉笔尘、虹色球体",
+      "adaptation": "用8—14个近景球体及背景残影建立密度"
+    },
+    {
+      "id": "S04",
+      "title": "白光切断",
+      "startFrame": 126,
+      "endFrame": 143,
+      "scene": "flash",
+      "beat": "一次乳白/虹色光变吞没室内；亮部接外景地基透光。",
+      "camera": "同亮度匹配剪接",
+      "layers": [
+        "A_chalk_mask",
+        "B_clean_ruin_floor",
+        "B_window_dust"
+      ],
+      "canon": "2.12 强光与感知消失；2.13 地下爆炸",
+      "adaptation": "将事后回述提前视觉化"
+    },
+    {
+      "id": "S05",
+      "title": "地下的代价",
+      "startFrame": 143,
+      "endFrame": 189,
+      "scene": "collapse",
+      "beat": "残破公馆从地基鼓裂，楼板与墙体分批塌落，尘土喷出。",
+      "camera": "稳定外景，冲击抖动快速衰减",
+      "layers": [
+        "B_clean_ruin_floor",
+        "B_left_wall",
+        "B_right_wall",
+        "B_floor_slab",
+        "B_broken_roof",
+        "B_window_dust",
+        "B_far_dust"
+      ],
+      "canon": "2.10 屋顶已陷；2.13 公馆成为废墟",
+      "adaptation": "具体崩塌次序与碎片轨迹"
+    },
+    {
+      "id": "S06",
+      "title": "险些更糟",
+      "startFrame": 189,
+      "endFrame": 240,
+      "scene": "rescue",
+      "beat": "碎砖掠过外圈救援者；护头、扶肩，尘土后的废墟仍在沉降。",
+      "camera": "沿同一外景轻微偏移至外圈",
+      "layers": [
+        "B_clean_ruin_floor",
+        "B_far_dust",
+        "B_near_debris",
+        "rescuers_pose_A",
+        "rescuers_pose_B"
+      ],
+      "canon": "2.13 碎砖轻伤、精神冲击",
+      "adaptation": "无具名救援剪影的护头和扶肩动作"
+    }
+  ],
+  "soundEvents": [
+    {
+      "frame": 3,
+      "endFrame": 25,
+      "cue": "粉笔摩擦",
+      "source": "待补录或制作",
+      "kind": "sfx"
+    },
+    {
+      "frame": 27,
+      "endFrame": 37,
+      "cue": "闷撞与石膏落下",
+      "source": "待核对本地素材",
+      "kind": "sfx"
+    },
+    {
+      "frame": 51,
+      "endFrame": 126,
+      "cue": "气流和颗粒渐强",
+      "source": "assets/sfx/wind.wav",
+      "kind": "sfx"
+    },
+    {
+      "frame": 71,
+      "endFrame": 122,
+      "cue": "稀疏玻璃质点声",
+      "source": "assets/sfx/chimes.wav",
+      "kind": "sfx"
+    },
+    {
+      "frame": 123,
+      "endFrame": 126,
+      "cue": "短暂抽空",
+      "source": null,
+      "kind": "silence"
+    },
+    {
+      "frame": 122,
+      "endFrame": 126,
+      "cue": "低频预压与极轻空气声",
+      "source": "待制作",
+      "kind": "sfx"
+    },
+    {
+      "frame": 126,
+      "endFrame": 166,
+      "cue": "地下爆裂主冲击",
+      "source": "assets/sfx/burst.wav",
+      "kind": "sfx"
+    },
+    {
+      "frame": 143,
+      "endFrame": 232,
+      "cue": "楼板/砖石崩落与尘土",
+      "source": "待补砖石录音，可参考已有隆鸣音效",
+      "kind": "sfx"
+    },
+    {
+      "frame": 200,
+      "endFrame": 205,
+      "cue": "近景砖块掠过",
+      "source": "待补录或制作",
+      "kind": "sfx"
+    },
+    {
+      "frame": 205,
+      "endFrame": 213,
+      "cue": "砖块擦碰/落地",
+      "source": "待补录或制作",
+      "kind": "sfx"
+    }
+  ],
+  "finalOutput": "exports/v02-sacred-geometry-v01.mp4",
+  "endFrameConvention": "exclusive",
+  "timingLocked": false,
+  "music": {
+    "composer": "Giuseppe Verdi",
+    "work": "Messa da Requiem",
+    "section": "Dies irae",
+    "sourceAudio": "Verdi_Messa_da_Requiem_Dies_irae_ICBSA.ogg",
+    "sourceInSeconds": 11.6,
+    "sourceOutSeconds": 21.6,
+    "bpm": null,
+    "cueSheet": "music-cues.json",
+    "targetDurationSeconds": 10,
+    "durationMayFollowPhrase": true
+  }
+}

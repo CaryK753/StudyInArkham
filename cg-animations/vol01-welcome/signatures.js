@@ -1,0 +1,38 @@
+// wwj · 每个 M 为一次落笔，坐标以各自的手稿为准。
+function autograph(id){
+ const [weight,tilt,script]=[
+ [3,-.08,'M0 75 Q25 87 69 5 Q50 62 61 74 M13 50 Q36 39 83 46 M83 69 l2 -2 M123 16 Q114 56 96 76 M96 28 C65 7 185 -16 158 39 C146 64 91 89 92 69 C92 58 147 73 175 51 C201 28 168 39 166 57 Q165 82 202 42 Q206 67 220 61 M190 65 l22 -26 M243 13 Q191 99 245 54 C271 27 238 41 238 57 Q240 76 267 41 L262 59 Q282 29 288 46 Q295 52 315 38 M214 36 L273 28 M309 72 Q190 69 67 95'],
+ [4.1,.018,'M0 9 Q10 -8 12 13 L22 74 L46 24 L56 73 Q102 -13 79 4 Q67 10 69 26 M89 69 l2 -3 M120 13 L120 68 M103 14 C205 -4 187 86 103 68 M182 35 Q175 99 204 35 Q204 103 178 98 C162 94 222 67 231 50 C240 25 211 36 218 60 Q228 81 252 34 L250 69 Q262 22 280 41 M101 81 L170 78'],
+ [3.1,-.13,'M11 92 L42 9 M1 42 C-8 9 110 -16 62 31 Q42 48 27 41 M63 72 l3 -4 M143 16 C155 -16 68 23 109 40 C174 61 56 97 76 63 Q90 45 136 57 M168 13 Q116 97 166 53 C194 28 155 43 165 61 Q174 76 193 40 Q178 93 209 46 Q207 87 239 43 C206 37 210 89 241 42 Q227 95 264 40 L255 65 Q275 35 283 47 L309 14 Q252 102 334 51 M134 36 L200 30 M275 38 L337 32'],
+ [2.4,-.052,'M75 26 C107 -20 -10 17 42 39 C119 74 -14 106 5 64 Q20 42 65 54 M82 67 l1 -1 M161 33 C226 -34 91 10 101 62 C110 97 164 62 177 43 C157 29 136 96 180 41 Q165 87 202 40 L194 64 Q211 31 218 47 Q230 58 256 6 Q199 102 259 54 C279 26 246 43 251 61 Q259 78 285 40 L276 62 Q291 39 304 44 C325 56 360 17 323 19 M220 36 Q272 28 285 36 M52 94 C141 60 286 110 323 65'],
+ [6,.042,'M51 25 C19 -31 -23 85 32 71 Q49 67 53 51 M65 2 L63 70 Q90 11 89 68 M127 41 C102 19 90 104 126 36 L129 70 M146 32 L148 70 Q146 42 168 35 M181 5 L185 66 L196 64 M210 34 L213 67 M208 14 l1 2 M229 53 Q270 48 249 35 C221 20 219 93 264 61 M12 88 L242 82 M266 77 l10 9 17 -24'],
+ [4.7,-.09,'M88 25 C115 -22 14 7 12 63 C11 97 68 63 77 41 Q62 112 31 98 C-8 82 64 31 108 40 M94 66 L114 35 L108 61 Q126 27 137 44 Q146 54 171 38 C149 25 118 101 171 39 Q151 95 204 41 C170 38 165 92 218 52 C241 25 207 35 207 59 Q212 85 282 34 M112 81 C216 61 250 98 273 68 C289 42 194 83 130 99'],
+ [2.8,-.143,'M14 12 L97 3 M71 10 L42 83 C26 126 -15 86 14 75 Q48 69 86 38 C62 79 101 80 103 42 Q99 35 87 44 L131 32 L112 49 L132 61 L103 74 M173 0 L143 72 L184 33 L172 72 L210 30 Q181 105 232 28 L224 65 L280 24 L245 66 L298 48 M67 92 L315 66 L201 86'],
+ [5.4,-.07,'M19 18 Q43 16 81 8 Q72 62 56 44 M48 19 Q42 47 5 61 M20 63 L23 96 M21 66 L66 56 L56 88 M24 90 L64 86 M86 16 L119 7 Q114 23 98 37 Q136 72 94 67 M87 14 L80 112 M140 44 L195 31 M171 2 L161 106 M164 41 Q153 65 118 83 M168 47 L188 65 M206 22 L267 11 L201 52 L289 35 Q272 109 244 92 M229 49 Q212 77 177 94 M259 44 Q242 83 199 108']
+ ][id]
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ let total=0
+ const strokes=script.slice(1).split('M').map(d=>{
+   path.setAttribute('d','M'+d)
+   const n=Math.ceil(path.getTotalLength())
+   const points=Array.from({length:n+1},(_,j)=>path.getPointAtLength(j))
+   total+=n+13
+   return points
+ })
+ const bounds=strokes.flat()
+ const width=Math.max(...bounds.map(p=>p.x)),scale=Math.min(1.25,354/width)
+ return (ctx,progress)=>{
+   let remaining=total*progress
+   ctx.save();ctx.translate(663,345);ctx.rotate(tilt);ctx.scale(scale,scale);ctx.translate(-width/2,-48)
+   ctx.lineCap='round';ctx.strokeStyle='#201914'
+   for(const points of strokes){
+     for(let j=1;j<points.length&&j<=remaining;j++){
+       const a=points[j-1],b=points[j]
+       ctx.lineWidth=weight*(.67+.34*(b.y-a.y)+.11*Math.sin(j*.13))*Math.min(1,.32+Math.min(j,points.length-j)/8)
+       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()
+     }
+     remaining-=points.length+12
+   }
+   ctx.restore()
+ }
+}

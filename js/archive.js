@@ -74,7 +74,7 @@ function openArchive(engine, writing, fromRoute = false) {
     const slotLabel = isAuto ? '自动档' : (slot ? '书签 ' + slot : '快捷档');
     const tsText = formatSaveTime(parsed?.updatedAt);
     const snippet = node
-      ? node.chapterId + ' · ' + (node.text?.trim().slice(0, 20) || '已读完')
+      ? node.chapterId + ' · ' + (node.text?.trim().slice(0, 20) || node.chapterName || '已读完')
       : data ? '存档不可用' : legacyData ? '旧版存档' : '空';
     const prefix = document.createElement('strong');
     prefix.className = isAuto ? 'save-auto-badge' : 'save-slot-badge';
@@ -111,9 +111,9 @@ function openArchive(engine, writing, fromRoute = false) {
         }));
       }
     } else if (node || legacyData) {
-      actions.append(action('读取', () => {
+      actions.append(action('读取', async () => {
         engine.audio.unlock();
-        if (!engine.loadSave(slot)) {
+        if (!await engine.loadSave(slot)) {
           name.textContent = '读取失败';
           return;
         }

@@ -1035,37 +1035,22 @@ class VolumeAtlas {
   async updateVoiceProgress(chapterId) {
     if (!this.$voiceCount || !this.$voiceFill) return;
     const seq = ++this._voiceProgSeq;
-    const script = window.vnEngine?.script;
-    const voice = window.vnEngine?.voice;
-    if (!Array.isArray(script) || !script.length) {
-      this.$voiceCount.textContent = '加载中…';
-      this.$voiceFill.style.width = '0%';
+    this.$voiceCount.textContent = '加载中…';
+    this.$voiceFill.style.width = '0%';
+    let total, voiced;
+    try {
+      ({ total, voiced } = await window.chapterVoiceProgress(chapterId));
+    } catch (error) {
+      if (seq !== this._voiceProgSeq) return;
+      console.warn('[Atlas] 配音进度加载失败', error);
+      this.$voiceCount.textContent = '暂不可用';
       return;
     }
-    const eligible = script.filter((n) => (
-      n.chapterId === chapterId
-      && n.dialogue === true
-      && n.speaker
-      && !n.thought
-      && n.speaker !== 'narrator_quote'
-      && n.speaker !== 'ulthar_cat'
-      && n.speaker !== 'unassigned'
-      && !/^[…—\s“”"？?！!。.,，·~～]+$/.test(String(n.text || '').trim())
-    ));
-    if (!eligible.length) {
-      this.$voiceCount.textContent = '无对话';
-      this.$voiceFill.style.width = '0%';
-      return;
-    }
-    const map = voice?.loadStaticManifest ? await voice.loadStaticManifest(chapterId) : null;
     if (seq !== this._voiceProgSeq) return;
-    let voiced = 0;
-    if (map) {
-      for (const n of eligible) {
-        if (map.has(String(n.offset))) voiced++;
-      }
+    if (!total) {
+      this.$voiceCount.textContent = '无对话';
+      return;
     }
-    const total = eligible.length;
     const pct = Math.round((voiced / total) * 100);
     this.$voiceCount.textContent = voiced === 0
       ? `0 / ${total} · 待配音`
@@ -1230,7 +1215,7 @@ class VolumeAtlas {
   }
 
   loop() {
-    if (!this.isOpen || document.hidden) { this.rafId = null; return; }
+    if (!this.isOpen || document.hidden || this.bookMotionHold) { this.rafId = null; return; }
     this.updateCamera();
     this.updateWeather();
     this.updateColourEffects();

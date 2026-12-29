@@ -1,0 +1,124 @@
+{
+  "a": {
+    "source": "Verdi_Messa_da_Requiem_Dies_irae_ICBSA.ogg",
+    "sourceInSeconds": 11.6,
+    "sourceOutSeconds": 21.6,
+    "boundaries": [
+      0,
+      31,
+      68,
+      126,
+      143,
+      189,
+      240
+    ],
+    "events": [
+      {
+        "id": "M1",
+        "frame": 25,
+        "sourceSeconds": 12.6417
+      },
+      {
+        "id": "M2",
+        "frame": 31,
+        "sourceSeconds": 12.8917
+      },
+      {
+        "id": "M3",
+        "frame": 68,
+        "sourceSeconds": 14.4333
+      },
+      {
+        "id": "M4",
+        "frame": 126,
+        "sourceSeconds": 16.85
+      },
+      {
+        "id": "M5a",
+        "frame": 143,
+        "sourceSeconds": 17.5583
+      },
+      {
+        "id": "M5b",
+        "frame": 158,
+        "sourceSeconds": 18.1833
+      },
+      {
+        "id": "M5c",
+        "frame": 174,
+        "sourceSeconds": 18.85
+      },
+      {
+        "id": "M6a",
+        "frame": 189,
+        "sourceSeconds": 19.475
+      },
+      {
+        "id": "M6b",
+        "frame": 205,
+        "sourceSeconds": 20.1417
+      }
+    ]
+  },
+  "b": {
+    "source": "serafin_1939/02.DiesIrae.mp3",
+    "sourceInSeconds": 0.27,
+    "sourceOutSeconds": 10.27,
+    "boundaries": [
+      0,
+      29,
+      63,
+      105,
+      113,
+      177,
+      240
+    ],
+    "events": [
+      {
+        "id": "M1",
+        "frame": 11,
+        "sourceSeconds": 0.7283
+      },
+      {
+        "id": "M2",
+        "frame": 29,
+        "sourceSeconds": 1.4783
+      },
+      {
+        "id": "M3",
+        "frame": 63,
+        "sourceSeconds": 2.895
+      },
+      {
+        "id": "M4",
+        "frame": 105,
+        "sourceSeconds": 4.645
+      },
+      {
+        "id": "M5a",
+        "frame": 113,
+        "sourceSeconds": 4.9783
+      },
+      {
+        "id": "M5b",
+        "frame": 128,
+        "sourceSeconds": 5.6033
+      },
+      {
+        "id": "M5c",
+        "frame": 145,
+        "sourceSeconds": 6.3117
+      },
+      {
+        "id": "M6a",
+        "frame": 177,
+        "sourceSeconds": 7.645
+      },
+      {
+        "id": "M6b",
+        "frame": 193,
+        "sourceSeconds": 8.3117
+      }
+    ]
+  }
+}

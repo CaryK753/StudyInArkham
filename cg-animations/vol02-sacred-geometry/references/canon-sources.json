@@ -1,0 +1,95 @@
+{
+  "author": "wwj",
+  "repository": "/Users/cary/Desktop/文章/akam",
+  "ref": "refs/heads/main",
+  "commit": "36f1fbb40627dd840a537b3c74280f0dab0fb771",
+  "sources": [
+    {
+      "chapter": "2.10",
+      "source_path": "08-正文/第02卷-调查员初体验/0024-2.10.md",
+      "source_sha256": "aaf9395031be571c0e00fe61f60ac0097da18f738d06411766dd7a26677e80ad",
+      "anchors": [
+        {
+          "anchor": "二层带阁楼",
+          "lines": [
+            166
+          ]
+        },
+        {
+          "anchor": "房顶和阁楼已经完全陷落",
+          "lines": [
+            166
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "2.12",
+      "source_path": "08-正文/第02卷-调查员初体验/0026-2.12.md",
+      "source_sha256": "b551e65e1d7a49237095e1a93c86cbd2e632cd6bf0021f990480e00ffecb67d4",
+      "anchors": [
+        {
+          "anchor": "根据公式补完法阵",
+          "lines": [
+            248
+          ]
+        },
+        {
+          "anchor": "站立在法阵之上",
+          "lines": [
+            281
+          ]
+        },
+        {
+          "anchor": "乳白色光芒",
+          "lines": [
+            297
+          ]
+        },
+        {
+          "anchor": "虹色球体",
+          "lines": [
+            299
+          ]
+        },
+        {
+          "anchor": "猎犬一半的身体",
+          "lines": [
+            309
+          ]
+        },
+        {
+          "anchor": "无数个球体",
+          "lines": [
+            322
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "2.13",
+      "source_path": "08-正文/第02卷-调查员初体验/0027-2.13.md",
+      "source_sha256": "6ef40f178d43388d4a2a7732308dec9b2cdf6733535d9260928809beb7e3c2ae",
+      "anchors": [
+        {
+          "anchor": "地下发生了爆炸",
+          "lines": [
+            82
+          ]
+        },
+        {
+          "anchor": "被飞出来的砖块砸到",
+          "lines": [
+            96
+          ]
+        },
+        {
+          "anchor": "重伤的话",
+          "lines": [
+            96
+          ]
+        }
+      ]
+    }
+  ]
+}

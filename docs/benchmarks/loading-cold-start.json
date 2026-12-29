@@ -1,0 +1,32 @@
+{
+  "author": "wwj",
+  "environment": {
+    "browser": "Chrome headless / SwiftShader",
+    "network": "4 Mbps download, 80 ms latency",
+    "cpu_slowdown": 4,
+    "cache": "cold context; service workers blocked",
+    "samples_per_version": 1
+  },
+  "results": [
+    {
+      "mode": "before",
+      "readyMs": 20626.30000001192,
+      "nodes": 20777,
+      "storyRequests": 120,
+      "spriteRequests": 91,
+      "threeRequests": 1,
+      "requests": 712,
+      "errors": []
+    },
+    {
+      "mode": "after",
+      "readyMs": 3643.699999988079,
+      "nodes": 240,
+      "storyRequests": 0,
+      "spriteRequests": 0,
+      "threeRequests": 0,
+      "requests": 98,
+      "errors": []
+    }
+  ]
+}

@@ -59,7 +59,7 @@ class SceneTransition {
         bar.append(barFill);
         statusEl = document.createElement('span');
         statusEl.className = 'trans-status';
-        statusEl.textContent = '正在预载本章美术与音频…';
+        statusEl.textContent = '正在准备当前画面…';
         loaderWrap.append(bar, statusEl);
         this.veil.append(loaderWrap);
       }
@@ -78,7 +78,7 @@ class SceneTransition {
         if (barFill) barFill.style.width = `${pct}%`;
         if (statusEl) {
           statusEl.textContent = total > 0 && loaded < total
-            ? `正在载入本章资源 · ${loaded} / ${total}`
+            ? `正在准备画面 · ${loaded} / ${total}`
             : '资源已就绪';
         }
       };

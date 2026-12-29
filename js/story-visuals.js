@@ -111,15 +111,7 @@ class StoryVisuals {
     this.root = document.getElementById('vn-root');
     this.prop = new StoryImage(document.getElementById('story-prop'));
     this.cg = new StoryImage(document.getElementById('story-cg'));
-    this.assets = new Map();
-    for (const { src } of [
-      ...Object.values(storyProps), ...Object.values(storyIllustrations), ...Object.values(window.BACKGROUNDS),
-    ]) {
-      const image = new Image();
-      image.fetchPriority = 'low';
-      image.src = src;
-      this.assets.set(src, image);
-    }
+    this.assets = new window.LazyAssetImages();
   }
 
   async background({src, fallback}) {

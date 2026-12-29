@@ -184,6 +184,8 @@ class VNEngine {
       if (bestKey) this.chapterDominantBg.set(chId, window.BACKGROUNDS[bestKey].src);
     }
     this.state = { idx: 0, bg: null, backlog: [] };
+    this.chapterLoader = new window.ChapterLoader(this);
+    this.assetQueue = new window.ChapterAssetQueue(this);
 
     this.typing = false;
     this.typeTimer = null;
@@ -238,11 +240,11 @@ class VNEngine {
           let started = false;
           await this.opening.play(volumeId || vol.openingKey, this.audio, () => {
             started = true;
-            this.startNew(idx, true);
+            this.startNew(this.indexMap.get(`${chapterId}:0`) ?? idx, true);
           });
-          if (!started) this.startNew(idx, true);
+          if (!started) this.startNew(this.indexMap.get(`${chapterId}:0`) ?? idx, true);
         } else {
-          this.startNew(idx, false);
+          this.startNew(this.indexMap.get(`${chapterId}:0`) ?? idx, false);
         }
       },
       onClose: () => {
@@ -333,11 +335,11 @@ class VNEngine {
               let started = false;
               await this.opening.play(volumeId || vol.openingKey, this.audio, () => {
                 started = true;
-                this.startNew(idx, true);
+                this.startNew(this.indexMap.get(`${chapterId}:0`) ?? idx, true);
               });
-              if (!started) this.startNew(idx, true);
+              if (!started) this.startNew(this.indexMap.get(`${chapterId}:0`) ?? idx, true);
             } else {
-              this.startNew(idx, false);
+              this.startNew(this.indexMap.get(`${chapterId}:0`) ?? idx, false);
             }
           },
           onClose: () => {
@@ -352,7 +354,8 @@ class VNEngine {
       }
       return this.atlas;
     };
-    const openMap = (volumeId = null, chapterId = null, showDrawer = false, fromRoute = false) => {
+    const openMap = async (volumeId = null, chapterId = null, showDrawer = false, fromRoute = false) => {
+      if (!window.VolumeAtlas && !await window.prepareAtlas(this, () => openMap(volumeId, chapterId, showDrawer, fromRoute))) return;
       this.audio.unlock();
       const targetVol = volumeId
         ? window.NOVEL_VOLUMES?.find((v) => v.id === volumeId)
@@ -450,10 +453,10 @@ class VNEngine {
       });
     });
 
-    document.getElementById('btn-continue-title').addEventListener('click', () => {
+    document.getElementById('btn-continue-title').addEventListener('click', async () => {
       this.audio.unlock();
       const slot = this.getLatestSaveSlot();
-      if (this.loadSave(slot)) {
+      if (await this.loadSave(slot)) {
         this.$title.classList.add('hidden');
       }
     });
@@ -669,19 +672,7 @@ class VNEngine {
       applyHudHidden(false);
     });
 
-    document.getElementById('btn-atlas').addEventListener('click', () => {
-      if (!this.atlas) return;
-      this.autoSaveProgress();
-      this.closeAllModals();
-      this.setPaused(false);
-      this.voice.stop();
-      this.audio.stopSFX();
-      clearTimeout(this.autoTimer);
-      const curVolId = this.currentNode?.volumeId || window.getVolumeByChapterId?.(this.currentNode?.chapterId)?.id || 'vol1';
-      const curChId = this.currentNode?.chapterId || '1.1';
-      this.audio.playBGM(this.getMapBgm(curVolId, curChId));
-      this.atlas.open(curChId, curVolId);
-    });
+    document.getElementById('btn-atlas').addEventListener('click', () => this.returnToMap());
 
     document.getElementById('btn-inspector').addEventListener('click', () => this.openModal('modal-inspector'));
     document.getElementById('btn-voice').addEventListener('click', () => this.openVoiceModal());
@@ -735,6 +726,8 @@ class VNEngine {
 
   resetStageState(preserveOutro = false) {
     window.ChapterFilm?.reset();
+    this.chapterLoader?.cancel();
+    if (this.assetQueue) this.assetQueue.ticket++;
     this.setPaused(false);
     this.disableAuto();
     if (!preserveOutro) this.hideOutro();
@@ -771,7 +764,8 @@ class VNEngine {
     if (this.$bg) this.$bg.style.backgroundImage = '';
   }
 
-  returnToMap() {
+  async returnToMap() {
+    if (!window.VolumeAtlas && !await window.prepareAtlas(this, () => this.returnToMap())) return;
     this.autoSaveProgress();
     const chapterId = this.currentNode?.chapterId || '1.1';
     const volumeId = this.currentNode?.volumeId || window.getVolumeByChapterId?.(chapterId)?.id || 'vol1';
@@ -860,11 +854,11 @@ class VNEngine {
     }, 2600);
   }
 
-  collectChapterAssets(chapterId) {
+  collectChapterAssets(chapterId, nodes = this.script) {
     const images = new Set();
     const audio = new Set();
     if (!chapterId) return { images: [], audio: [] };
-    for (const node of this.script) {
+    for (const node of nodes) {
       if (node.chapterId !== chapterId) continue;
       if (node.bg) {
         const bg = window.BACKGROUNDS?.[node.bg];
@@ -950,52 +944,11 @@ class VNEngine {
   }
 
   async preloadChapterAssets(chapterId, onProgress) {
-    const { images, audio } = this.collectChapterAssets(chapterId);
-    const tasks = [
-      ...images.map((src) => ({ type: 'img', src })),
-      ...audio.map((src) => ({ type: 'audio', src })),
-    ];
-    const total = tasks.length;
-    if (!total) {
-      onProgress?.({ loaded: 0, total: 0, failed: 0 });
-      return { total: 0, loaded: 0, failed: 0 };
-    }
-    const cached = this.preloadedChapters.get(chapterId);
-    if (cached && cached.failed === 0 && cached.total === total) {
-      onProgress?.({ loaded: total, total, failed: 0 });
-      return cached;
-    }
-    let loaded = 0;
-    let failed = 0;
-    const failedUrls = [];
-    onProgress?.({ loaded: 0, total, failed: 0 });
-    let cursor = 0;
-    const workerCount = Math.min(6, total);
-    const workers = Array.from({ length: workerCount }, async () => {
-      while (cursor < total) {
-        const item = tasks[cursor++];
-        const ok = item.type === 'img'
-          ? await this.preloadImageAsset(item.src)
-          : await this.audio.preloadAsset(item.src);
-        loaded++;
-        if (!ok) {
-          failed++;
-          failedUrls.push(item.src);
-        }
-        onProgress?.({ loaded, total, failed });
-      }
-    });
-    await Promise.all(workers);
-    // 章节开场同步加载本章已绑定/已缓存的「对话」预生成语音资源
-    const chapterNodes = this.script.filter((n) => n && n.chapterId === chapterId && !n.chapterEnd && !n.volumeEnd);
-    const voiceStats = await this.voice.preloadChapter?.(chapterId, chapterNodes);
-    const summary = { total, loaded, failed, failedUrls, voice: voiceStats || { total: 0, loaded: 0 } };
-    if (failed === 0) this.preloadedChapters.set(chapterId, summary);
-    else console.warn(`[Preload] ${chapterId}: ${failed}/${total} asset(s) failed`, failedUrls);
-    return summary;
+    return this.assetQueue.prepare(chapterId, onProgress);
   }
 
-  transitionOutroToMap(volId, targetCh, openDrawer = false) {
+  async transitionOutroToMap(volId, targetCh, openDrawer = false) {
+    if (!window.VolumeAtlas && !await window.prepareAtlas(this, () => this.transitionOutroToMap(volId, targetCh, openDrawer))) return;
     clearTimeout(this.outroTimer);
     clearTimeout(this.outroStartTimer);
     clearTimeout(this.outroFadeTimer);
@@ -1164,7 +1117,10 @@ class VNEngine {
     return this.renderNode(firstPage, false, fromOpening);
   }
 
-  async renderNode(idx, restoring = false, skipFadeIn = false) {
+  async renderNode(idx, restoring = false, skipFadeIn = false, fromFilm = false) {
+    const nodeId = await this.chapterLoader.resolve(idx);
+    idx = this.indexMap.get(nodeId);
+    if (idx == null) return;
     const node = this.script[idx];
     if (!node || this.transition.busy) return;
     clearTimeout(this.autoTimer);
@@ -1184,7 +1140,7 @@ class VNEngine {
     const flashbackChanged = Boolean(previous?.flashback) !== Boolean(node.flashback);
     const cameraChanged = previous?.bg !== node.bg || previous?.cutaway !== node.cutaway ||
       previous?.stageOnly !== node.stageOnly || flashbackChanged;
-    if (!restoring && (chapterChanged || cameraChanged || node.transition)) {
+    if (!restoring && !fromFilm && (chapterChanged || cameraChanged || node.transition)) {
       this.voice.stop();
       this.audio.stopSFX();
       const displayId = node.chapterId?.endsWith('.interlude') ? '幕间' : node.chapterId;
@@ -1203,7 +1159,7 @@ class VNEngine {
         } : '',
         () => {
           this.$dialogueShell.classList.remove('hidden');
-          return this.presentNode(idx, false, { suppressLocation: chapterChanged });
+          return this.presentNode(this.indexMap.get(node.id) ?? idx, false, { suppressLocation: chapterChanged });
         },
         tone,
         {
@@ -1214,7 +1170,7 @@ class VNEngine {
       if (!completed) return;
     } else {
       this.$dialogueShell.classList.remove('hidden');
-      await this.presentNode(idx, restoring, { suppressLocation: chapterChanged });
+      await this.presentNode(this.indexMap.get(node.id) ?? idx, restoring, { suppressLocation: chapterChanged });
     }
     // 先启动音效与配音并记录完成 Promise，再启动打字机（避免短/空文本同步触发 scheduleAuto 时误抓上一句的旧 Promise）
     this.sfxDone = (!restoring && node.sfx) ? (this.audio.playSFX(node.sfx) || Promise.resolve()) : Promise.resolve();
@@ -1330,6 +1286,7 @@ class VNEngine {
       if (!last || last.idx !== idx) {
         this.state.backlog.push({
           idx,
+          nodeId: node.id,
           speaker: label || (node.dialogue ? '对白' : '旁白'),
           text: dialogueText(node),
         });
@@ -1717,18 +1674,20 @@ class VNEngine {
     if (this.indexMap.has(id)) return this.indexMap.get(id);
     const match = /^([1-6]\.[a-z0-9.]+):(\d+)$/.exec(id);
     if (!match) return undefined;
+    if (this.script.some(p => p.lazy && p.chapterId === match[1])) return this.indexMap.get(`${match[1]}:0`);
     const offset = Number(match[2]);
     const index = this.script.findIndex(page => page.chapterId === match[1] &&
       typeof page.offset === 'number' && page.offset <= offset && offset < page.offset + page.text.length);
     return index >= 0 ? index : undefined;
   }
 
-  loadSave(slot = 0) {
+  async loadSave(slot = 0) {
     try {
       const current = localStorage.getItem(this.getSaveStorageKey(slot));
       const legacy = slot === 0 ? localStorage.getItem(this.LEGACY_SAVE_KEY) : null;
       if (!current && !legacy) return false;
       const saved = JSON.parse(current || legacy);
+      if (current) { this.chapterLoader.notice('正在恢复书签…'); await this.chapterLoader.restore(saved); this.chapterLoader.notice(); }
       const oldChapters = { 一: '1.1', 二: '1.2', 三: '1.3', 四: '1.4', 五: '1.6', 六: '1.7' };
       const chapterId = oldChapters[saved.chapter?.match(/第([一二三四五六])幕/)?.[1]] || '1.1';
       // 原七章版的卷末卡片要从新增正文继续，其他原文页仍用原位置恢复。
@@ -1742,12 +1701,15 @@ class VNEngine {
         ? (restoringPage ? this.findSavedPage(saved.id) : nextChapter)
         : this.indexMap.get(`${chapterId}:0`);
       if (idx === undefined) return false;
+      this.atlas?.close();
+      this.$title.classList.add('hidden');
       this.transition.cancel();
       this.state = { idx, bg: null, backlog: current && Array.isArray(saved.backlog) ? saved.backlog : [] };
       this.$dialogueShell.classList.remove('hidden');
-      this.renderNode(idx, restoringPage);
+      await this.renderNode(idx, restoringPage);
       return true;
     } catch {
+      this.chapterLoader.notice();
       return false;
     }
   }
@@ -1874,6 +1836,7 @@ class VNEngine {
     const refreshStats = async () => {
       const chId = chSelect.value;
       if (!chId) return;
+      try { await this.chapterLoader.ensure(chId); } catch { statusEl.textContent = '章节载入失败，请重新选择后重试。'; return; }
       const st = await this.voice.getChapterCacheStats(chId, getChapterNodes(chId));
       const mb = (st.totalBytes / 1048576).toFixed(2);
       const pct = st.total ? Math.round((st.cached / st.total) * 100) : 0;
@@ -1889,6 +1852,7 @@ class VNEngine {
       btnPregen.disabled = true;
       btnCancel.hidden = false;
       try {
+        await this.chapterLoader.ensure(chId);
         const res = await this.voice.pregenerateChapter(chId, getChapterNodes(chId), (p) => {
           const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
           barEl.style.width = `${pct}%`;
@@ -1911,6 +1875,7 @@ class VNEngine {
     btnExport.onclick = async () => {
       this.saveVoiceFromForm();
       const chId = chSelect.value;
+      await this.chapterLoader.ensure(chId);
       const manifest = await this.voice.exportChapterManifest(chId, getChapterNodes(chId));
       const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -2042,6 +2007,8 @@ class VNEngine {
         b.className = `inspector-form-card ${formKey === this.inspectorForm ? 'active' : ''}`;
         const thumbSrc = formMeta.sprite || ch.sprite;
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.src = thumbSrc;
         img.alt = formMeta.label || '日常形态';
         img.className = 'inspector-form-thumb';
@@ -2091,7 +2058,6 @@ class VNEngine {
       });
       tabs.appendChild(b);
     });
-    renderForms();
 
     this.openInspectorRoute = (charId, formKey, fromRoute = true) => {
       if (charId && window.CHARACTERS[charId]) {
@@ -2147,7 +2113,7 @@ class VNEngine {
       }, 70);
     };
 
-    this._refreshInspector = refresh;
+    this._refreshInspector = () => { renderForms(); refresh(); };
   }
 
   showEnding(ending) {
@@ -2195,7 +2161,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   };
   document.addEventListener('click', earlyClick, true);
   try {
-    const story = await window.loadOriginalStory();
+    const story = window.StoryCatalog.create();
     window.vnEngine = new VNEngine(story);
     document.removeEventListener('click', earlyClick, true);
     const toast = document.getElementById('shelf-toast');

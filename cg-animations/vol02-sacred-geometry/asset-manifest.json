@@ -1,0 +1,83 @@
+{
+  "author": "wwj",
+  "pathBase": "repository-root",
+  "existing": [
+    {
+      "path": "assets/sprites/shao-academy.webp",
+      "label": "邵杨身份与学院服",
+      "use": "reference",
+      "constraint": "保持黑发黑瞳、脸侧痣；衣物应留心口破损，伤口已修复"
+    },
+    {
+      "path": "assets/sprites/hound.webp",
+      "label": "廷达罗斯猎犬兽形",
+      "use": "reference",
+      "constraint": "只显示雾中半身/舌尖，不用丹人形"
+    },
+    {
+      "path": "assets/bg/shelter.webp",
+      "label": "圆抹角安全屋",
+      "use": "reference",
+      "constraint": "需补物资和笔记，不能直接使用小密室尺度"
+    },
+    {
+      "path": "assets/cg/carter-geometry.webp",
+      "label": "室内纵深参考",
+      "use": "reference_only",
+      "constraint": "金色竖裂隙与原文乳白/虹球不符，正式效果重做"
+    },
+    {
+      "path": "assets/bg/carter.webp",
+      "label": "旧卡特公馆立面",
+      "use": "reference_only",
+      "constraint": "正式底板先损坏屋顶阁楼，再制作地下爆炸导致的主体塌陷"
+    }
+  ],
+  "newProductionArt": [
+    {
+      "id": "A",
+      "label": "闭目施法与白雾猎犬室内主画",
+      "status": "planned",
+      "usedBy": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "B",
+      "label": "预先破损公馆外景与崩塌清洁底板",
+      "status": "planned",
+      "usedBy": [
+        "S04",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "id": "C",
+      "label": "粉笔手部固定姿态插镜",
+      "status": "planned",
+      "usedBy": [
+        "S01"
+      ]
+    }
+  ],
+  "soundReferences": [
+    {
+      "path": "assets/sfx/burst.wav",
+      "status": "local-authorized",
+      "licenseRecord": "assets/sfx/ATTRIBUTION.md"
+    },
+    {
+      "path": "assets/sfx/wind.wav",
+      "status": "local-authorized",
+      "licenseRecord": "assets/sfx/ATTRIBUTION.md"
+    },
+    {
+      "path": "assets/sfx/chimes.wav",
+      "status": "local-authorized",
+      "licenseRecord": "assets/sfx/ATTRIBUTION.md"
+    }
+  ]
+}

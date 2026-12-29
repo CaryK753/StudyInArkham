@@ -38,7 +38,7 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.68));
+  /* 保留纸张阴影，避免整本3D书籍每帧离屏滤镜合成。 */
   will-change: transform;
 }
 
@@ -284,7 +284,7 @@
     inset 0 0 42px rgba(26, 20, 12, 0.42);
 }
 
-.book-spread-portal img {
+.book-spread-portal img, .book-spread-portal canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -309,10 +309,10 @@
   opacity: 0;
   pointer-events: none;
   transform-origin: center center;
-  will-change: transform, clip-path, opacity, filter;
+  will-change: transform, opacity;
 }
 
-.book-map-portal img {
+.book-map-portal img, .book-map-portal canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;

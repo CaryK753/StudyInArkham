@@ -87,7 +87,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // JS / CSS / JSON manifests: network-first with cache fallback
+  // 带版本号的代码命中本地缓存后立即可用，后台更新；新版本URL仍走网络。
+  if (/\.(?:js|css)$/.test(appPath) && url.searchParams.has('v')) {
+    event.respondWith(caches.open(CACHE_VERSION).then(async cache => {
+      const cached = await cache.match(request);
+      const refresh = fetch(request).then(async response => {
+        if (response.ok && response.status === 200) {
+          try { await cache.put(request, response.clone()); } catch { /* 缓存配额不影响在线访问 */ }
+        }
+        return response;
+      });
+      if (cached) { event.waitUntil(refresh.catch(() => {})); return cached; }
+      return refresh.catch(() => Response.error());
+    }));
+    return;
+  }
+
+  // 未带版本的脚本、正文和JSON保持network-first，保证剧情修订可见。
   event.respondWith(
     fetch(request)
       .then((res) => {

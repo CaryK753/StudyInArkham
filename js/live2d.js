@@ -210,7 +210,12 @@ class Live2DSpriteActor {
     const centerX = stageW * 0.5 + this.currentX * (stageW * 0.5);
     const cameraAnchor = stageH * 0.23;
     const portraitLift = portrait ? (formMeta?.creature ? 0.05 : 0.065) : 0;
-    const baseline = 1 + (formMeta?.offsetY ?? this.meta.offsetY ?? 0.03) - portraitLift;
+    const offsetY = formMeta?.offsetY ?? this.meta.offsetY ?? 0.03;
+    // 演绎页半身立绘留出裁切余量，竖屏上移也不能露出下沿。
+    const stagePortrait = this.ctx.canvas.id === 'live2d-canvas' && !formMeta?.creature;
+    const baseline = 1 + (stagePortrait
+      ? Math.max(0.01, offsetY - portraitLift + 0.015)
+      : offsetY - portraitLift);
     const portraitBoxH = Math.min(188, Math.max(148, stageH * 0.20));
     const liveBox = portrait ? document.getElementById('dialogue-box') : null;
     const liveBoxTop = liveBox && liveBox.offsetParent ? liveBox.getBoundingClientRect().top : 0;
@@ -348,17 +353,10 @@ class Live2DStage {
     this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.canvas.width = Math.round(this.stageW * this.dpr);
     this.canvas.height = Math.round(this.stageH * this.dpr);
-    this.canvas.style.width = `${this.stageW}px`;
-    this.canvas.style.height = `${this.stageH}px`;
   }
 
   preloadAll() {
-    Object.values(window.CHARACTERS || {}).forEach((c) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = c.sprite;
-      this.images.set(c.id, img);
-    });
+    this.images = new window.LazyCharacterImages();
   }
 
   ensureActor(id) {

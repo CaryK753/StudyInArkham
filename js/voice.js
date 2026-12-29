@@ -303,7 +303,6 @@ class VoiceManager {
     try {
       const res = await fetch(`assets/voice/${encodeURIComponent(chapterId)}/manifest.json`);
       if (!res.ok) {
-        this.chapterManifests.set(chapterId, null);
         return null;
       }
       const json = await res.json();
@@ -333,7 +332,6 @@ class VoiceManager {
       this.chapterManifests.set(chapterId, map);
       return map;
     } catch {
-      this.chapterManifests.set(chapterId, null);
       return null;
     }
   }
@@ -342,7 +340,7 @@ class VoiceManager {
    * 章节开场时一次性加载本章所有已绑定/已缓存的对话音频 URL（静态清单 + IndexedDB 预生成）
    */
   async preloadChapter(chapterId, chapterNodes = []) {
-    if (!chapterId) return { total: 0, loaded: 0 };
+    if (!chapterId || this.config.mode === 'off' || this.config.mode === 'web-speech') return { total: 0, loaded: 0 };
     const dialogueNodes = chapterNodes.filter((n) => this.isDialogueNode(n));
     if (!dialogueNodes.length) return { total: 0, loaded: 0 };
 
@@ -714,7 +712,9 @@ class VoiceManager {
     }
 
     const slot = this.nodeSlotKey(node.chapterId, node.offset);
-    const bound = this.chapterClipUrls.get(slot);
+    let bound = this.chapterClipUrls.get(slot);
+    if (!bound) bound = await window.loadBoundVoice(this, node);
+    if (window.vnEngine?.currentNode?.id !== node.id) return;
     if (bound?.urls?.length > 1) {
       return this.playAudioSequence(bound.urls, bound.fallbackUrls, bound.pauseMs, bound.gaps);
     }
