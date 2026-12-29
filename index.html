@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="css/chapter-film.css?v=cast05" />
   <link rel="stylesheet" href="css/book-motion.css?v=20261230perf" />
   <link rel="stylesheet" href="css/onboarding.css?v=20261228fix1" />
-  <link rel="stylesheet" href="css/book-archive.css?v=20261230k" />
+  <link rel="stylesheet" href="css/book-archive.css?v=20261229res2" />
   <link rel="stylesheet" href="css/atlas.css?v=20261228uniform2" />
   <link rel="stylesheet" href="css/vehicle-interior.css?v=20270101o" />
   <link rel="stylesheet" href="css/opening.css?v=20261226b" />
@@ -279,8 +279,8 @@
         <div class="title-actions">
           <button class="btn-ghost" id="btn-continue-title" style="display:none;">继续进度</button>
           <button class="btn-ghost" id="archive-load">读取存档</button>
-          <button class="btn-ghost" id="archive-art">美术资源</button>
-          <button class="btn-ghost" id="btn-title-voice">配音设置</button>
+          <button class="btn-ghost" id="archive-art">资源</button>
+          <button class="btn-ghost" id="btn-title-voice">设置</button>
           <button class="btn-ghost" id="btn-title-about">关于</button>
         </div>
         <div class="shelf-layout-switch" id="shelf-layout-switch" role="group" aria-label="书架布局切换">
@@ -518,13 +518,20 @@
       </div>
     </div>
 
-    <!-- 配音 / ElevenLabs 设置模态框 -->
+    <!-- 设置模态框（阅读演出 + 配音 / ElevenLabs） -->
     <div class="modal-backdrop hidden" id="modal-voice">
       <div class="modal-card">
         <div class="modal-header">
-          <div class="modal-title">配音与语音合成接口（ElevenLabs / OpenAI 兼容）</div>
+          <div class="modal-title">设置</div>
           <button class="modal-close" aria-label="关闭" data-close>×</button>
         </div>
+        <fieldset style="border:1px solid rgba(110,85,55,0.28);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
+          <legend style="font-size:12px;font-weight:650;padding:0 6px;color:var(--oxide);">阅读与演出</legend>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+            <input type="checkbox" id="setting-book-motion" checked />
+            <span>启用翻书动画（打开或退出大章节沙盘时播放）</span>
+          </label>
+        </fieldset>
         <div class="field-group">
           <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-bottom:8px;">
             <div>
@@ -662,7 +669,7 @@
         <div class="voice-char-grid" id="voice-char-grid"></div>
         <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;">
           <button class="btn-ghost" data-close>取消</button>
-          <button class="btn-primary" id="btn-save-voice">保存配音配置</button>
+          <button class="btn-primary" id="btn-save-voice">保存设置</button>
         </div>
       </div>
     </div>
@@ -714,7 +721,7 @@
           </section>
           <section>
             <div class="field-label" style="margin-bottom:2px;color:#5c442c;">音乐与音效提示</div>
-            <p style="margin:0;">受浏览器自动播放策略限制，首次点击页面交互后方可解锁配乐与音效；阅读时可在右上角或「配音设置」随时独立开关配乐、音效与语音朗读。小章节开场时会预加载当前章所需素材以保障流畅体验。</p>
+            <p style="margin:0;">受浏览器自动播放策略限制，首次点击页面交互后方可解锁配乐与音效；阅读时可在右上角或「设置」随时独立开关配乐、音效与语音朗读。小章节开场时会预加载当前章所需素材以保障流畅体验。</p>
           </section>
           <section>
             <div class="field-label" style="margin-bottom:2px;color:#5c442c;">配乐与音效署名</div>
@@ -813,17 +820,17 @@
   <script src="js/alt-character-art.js?v=20261230art4" defer></script>
   <script src="js/volume-opening.js?v=20270102v6b" defer></script>
   <script src="js/atlas-loader.js?v=voiceprogress1" defer></script>
-  <script src="js/archive.js?v=20261230loading1" defer></script>
+  <script src="js/archive.js?v=20261229res2" defer></script>
   <script src="js/deployment.js?v=20261228analytics1" defer></script>
-  <script src="js/router.js?v=20261228og1" defer></script>
+  <script src="js/router.js?v=20261229res1" defer></script>
   <script src="js/data/english-meta.js?v=20261229rename1" defer></script>
   <script src="js/book-motion-capture.js?v=20261230perf" defer></script>
-  <script src="js/book-motion.js?v=20261230perf" defer></script>
+  <script src="js/book-motion.js?v=20261229res1" defer></script>
   <script src="js/chapter-loader.js?v=20261230loading1" defer></script>
   <script src="js/loading-assets.js?v=20261230loading1" defer></script>
   <script src="js/loading-voice.js?v=voiceprogress1" defer></script>
   <script src="js/chapter-film.js?v=20261229film1" defer></script>
-  <script src="js/engine.js?v=20261229film1" defer></script>
+  <script src="js/engine.js?v=20261229res1" defer></script>
   <script src="js/onboarding.js?v=20261228ready1" defer></script>
 </body>
 </html>

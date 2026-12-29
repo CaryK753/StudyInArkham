@@ -223,7 +223,80 @@ function collectBookData() {
     });
   }
 
-  return { chars, props, cgs, bgs };
+  const videos = [
+    {
+      id: 'welcome-ink-v4',
+      name: '欢迎来到密大',
+      sub: '第一卷 · 1.2 过场动画',
+      tag: '过场动画 · OPENING FILM',
+      volTag: '第一卷',
+      poster: 'assets/cg/cg-1-plane-breakup.webp',
+      src: 'assets/video/welcome-ink-v4.mp4',
+      bio: '第一卷《1.2 欢迎来到密大》开场过场动画。客机在高空骤然解体，墨色卷云与人物剪影交错坠落，伴随《The Carol of the Old Ones》的合唱将读者带入阿卡姆与密斯卡托尼克大学的序幕。\n\n对应章节：1.2 欢迎来到密大\n配乐：The Carol of the Old Ones（HPLHS）',
+      search: '欢迎来到密大 1.2 过场动画 开场 飞机 墨色 第一卷 welcome carol hplhs',
+    },
+    {
+      id: 'sacred-geometry-v04',
+      name: '天圣几何',
+      sub: '第二卷 · 2.12 片尾动画',
+      tag: '过场动画 · ENDING FILM',
+      volTag: '第二卷',
+      poster: 'assets/cg/yog-all-in-one.webp',
+      src: 'assets/video/sacred-geometry-v04.mp4',
+      bio: '第二卷《2.12 天圣几何》片尾过场动画。安全屋濒临崩溃之际，粉笔法阵亮起超越三维的虹色球体，在威尔第《安魂曲 · 震怒之日》的庄严合唱中显现“门之钥”犹格·索托斯的伟力。\n\n对应章节：2.12 天圣几何\n配乐：Dies irae（Giuseppe Verdi · Tullio Serafin 1939）',
+      search: '天圣几何 2.12 过场动画 片尾 犹格 索托斯 第二卷 sacred geometry dies irae verdi',
+    },
+  ];
+
+  const music = [
+    {
+      id: 'carol-distant',
+      name: 'The Carol of the Old Ones',
+      sub: '第一卷 · 1.2 背景音乐',
+      tag: '背景音乐 · HPLHS',
+      volTag: '第一卷',
+      poster: 'assets/cg/cg-1-plane-breakup.webp',
+      src: 'assets/bgm/carol-distant.mp3',
+      bio: '第一卷《1.2 欢迎来到密大》开场与过场动画使用的背景音乐，由 HPLHS 演绎。本版本取原曲前 39.65 秒，经低通滤波、混响与交叉淡化循环处理，营造隔云飘来的诡谲颂歌质感。\n\n演唱 / 来源：HPLHS\n对应章节：1.2 欢迎来到密大',
+      search: 'the carol of the old ones hplhs 1.2 第一卷 背景音乐 配乐 欢迎来到密大',
+    },
+    {
+      id: 'dies-irae-prelude',
+      name: 'Dies irae（震怒之日）',
+      sub: '第二卷 · 2.12 背景音乐',
+      tag: '背景音乐 · Giuseppe Verdi',
+      volTag: '第二卷',
+      poster: 'assets/cg/yog-all-in-one.webp',
+      src: 'assets/bgm/dies-irae-prelude.mp3',
+      bio: '第二卷《2.12 天圣几何》高潮颂词与片尾动画使用的背景音乐，节选自朱塞佩·威尔第《安魂曲》（Messa da Requiem）第一段《震怒之日》，由图利奥·塞拉芬于 1939 年指挥罗马皇家歌剧院合唱团与乐团录制（F. Reeder 修复转制，CC BY-NC-SA 3.0）。\n\n作曲：Giuseppe Verdi\n指挥 / 年份：Tullio Serafin · 1939\n对应章节：2.12 天圣几何',
+      search: 'dies irae 震怒之日 安魂曲 威尔第 giuseppe verdi tullio serafin 1939 2.12 第二卷 背景音乐 配乐 天圣几何',
+    },
+  ];
+
+  return { chars, props, cgs, bgs, videos, music };
+}
+
+function stopArchiveMedia() {
+  archive.querySelectorAll('video, audio').forEach((el) => {
+    try { el.pause(); } catch {}
+    el.removeAttribute('src');
+    try { el.load(); } catch {}
+  });
+  if (archive._pausedBgmKey) {
+    const key = archive._pausedBgmKey;
+    archive._pausedBgmKey = null;
+    window.vnEngine?.audio?.playBGM?.(key);
+  }
+}
+
+function duckBgmForArchiveMedia(el) {
+  el.addEventListener('play', () => {
+    const audio = window.vnEngine?.audio;
+    if (audio?.currentKey && !archive._pausedBgmKey) {
+      archive._pausedBgmKey = audio.currentKey;
+      audio.playBGM(null);
+    }
+  });
 }
 
 // 为所有美术资源（含人物立绘）挂载滚轮缩放、拖拽平移与双击放大控制器
@@ -301,7 +374,18 @@ function bindPanZoom(box, target, readoutEl) {
 }
 
 function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = null) {
-  const modeMap = { char: 'chars', chars: 'chars', characters: 'chars', inspector: 'chars', prop: 'props', props: 'props', cg: 'cgs', cgs: 'cgs', bg: 'bgs', bgs: 'bgs' };
+  const modeMap = {
+    char: 'chars', chars: 'chars', characters: 'chars', inspector: 'chars',
+    prop: 'props', props: 'props',
+    cg: 'cgs', cgs: 'cgs',
+    bg: 'bgs', bgs: 'bgs',
+    video: 'videos', videos: 'videos',
+    music: 'music', bgm: 'music', ost: 'music', audio: 'music',
+  };
+  const routeMap = {
+    chars: 'gallery/chars', props: 'gallery/props', cgs: 'gallery/cg',
+    bgs: 'gallery/bg', videos: 'gallery/videos', music: 'gallery/music',
+  };
   const activeMode = modeMap[kind] || 'chars';
   const data = collectBookData();
 
@@ -314,8 +398,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
   };
 
   if (!fromRoute) {
-    const rMap = { chars: 'gallery/chars', props: 'gallery/props', cgs: 'gallery/cg', bgs: 'gallery/bg' };
-    window.VNRouter?.sync(rMap[activeMode] || 'gallery/chars');
+    window.VNRouter?.sync(routeMap[activeMode] || 'gallery/chars');
   }
 
   archive.dataset.view = 'book';
@@ -328,12 +411,14 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
   // 右侧书签栏（移动端自动排在顶部）
   const bookmarks = document.createElement('nav');
   bookmarks.className = 'tome-bookmarks';
-  bookmarks.setAttribute('aria-label', '美术资源书签');
+  bookmarks.setAttribute('aria-label', '资源书签');
   const bookmarkDefs = [
     ['chars', '人物', data.chars.length],
     ['props', '物品', data.props.length],
     ['cgs', 'CG', data.cgs.length],
     ['bgs', '背景', data.bgs.length],
+    ['videos', '过场动画', data.videos.length],
+    ['music', '配乐', data.music.length],
   ];
 
   const spread = document.createElement('div');
@@ -346,7 +431,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
   titleWrap.className = 'tome-title-wrap';
   const titleEl = document.createElement('strong');
   titleEl.className = 'tome-title';
-  titleEl.textContent = '美术资源';
+  titleEl.textContent = '资源';
   const kickerEl = document.createElement('span');
   kickerEl.className = 'tome-kicker';
   kickerEl.textContent = 'Arkham Illuminated Folio';
@@ -397,12 +482,12 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
       btn.dataset.mode = m;
       btn.innerHTML = `<span>${label}</span><small>${count}</small>`;
       btn.onclick = () => {
+        stopArchiveMedia();
         state.mode = m;
         state.filter = '全部';
         state.selectedIdx = -1;
         state.formKey = 'default';
-        const rMap = { chars: 'gallery/chars', props: 'gallery/props', cgs: 'gallery/cg', bgs: 'gallery/bg' };
-        window.VNRouter?.sync(rMap[m], true);
+        window.VNRouter?.sync(routeMap[m], true);
         renderBookmarks();
         renderFilters();
         renderBody();
@@ -415,7 +500,9 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
     filterBar.innerHTML = '';
     const chips = state.mode === 'chars'
       ? ['全部', '多形态', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷']
-      : ['全部', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷'];
+      : (state.mode === 'videos' || state.mode === 'music')
+        ? ['全部', '第一卷', '第二卷']
+        : ['全部', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷'];
     for (const label of chips) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -436,39 +523,26 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
   };
 
   const renderReader = (list, idx) => {
+    stopArchiveMedia();
     const item = list[idx];
     if (!item) { state.selectedIdx = -1; renderBody(); return; }
     content.innerHTML = '';
     const reader = document.createElement('div');
     reader.className = 'tome-reader';
 
+    const isVideo = state.mode === 'videos';
+    const isMusic = state.mode === 'music';
     const activeForm = state.mode === 'chars'
       ? (item.forms.find((f) => f.key === state.formKey) || item.forms[0])
       : null;
 
-    // 左页：支持滚轮缩放与拖拽的检视画框
+    // 左页：图片（支持滚轮缩放与拖拽）/ 视频播放器 / 黑胶音频播放器
     const viewerCol = document.createElement('div');
     viewerCol.className = 'tome-viewer-col';
 
-    const box = document.createElement('div');
-    box.className = `tome-canvas-box ${state.mode === 'props' ? 'is-prop' : ''}`;
-    const target = document.createElement('div');
-    target.className = 'tome-pan-target';
-    const img = new Image();
-    img.src = activeForm?.src || item.src;
-    img.alt = activeForm?.name || item.name;
-    target.append(img);
-    box.append(target);
-
+    let pz = null;
     const zoomBar = document.createElement('div');
     zoomBar.className = 'tome-zoom-bar';
-    const zGroup = document.createElement('div');
-    zGroup.className = 'tome-zoom-group';
-    const zOut = document.createElement('button'); zOut.type = 'button'; zOut.className = 'tome-btn'; zOut.dataset.zoom = 'out'; zOut.textContent = '−';
-    const zVal = document.createElement('span'); zVal.className = 'tome-zoom-val'; zVal.textContent = '100%';
-    const zIn = document.createElement('button'); zIn.type = 'button'; zIn.className = 'tome-btn'; zIn.dataset.zoom = 'in'; zIn.textContent = '+';
-    const zReset = document.createElement('button'); zReset.type = 'button'; zReset.className = 'tome-btn'; zReset.dataset.zoom = 'reset'; zReset.textContent = '重置';
-    zGroup.append(zOut, zVal, zIn, zReset);
 
     const navGroup = document.createElement('div');
     navGroup.className = 'tome-zoom-group';
@@ -477,17 +551,84 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
     const nextBtn = document.createElement('button'); nextBtn.type = 'button'; nextBtn.className = 'tome-btn'; nextBtn.textContent = '下一项 ›';
     navGroup.append(prevBtn, backBtn, nextBtn);
 
-    const hint = document.createElement('span');
-    hint.className = 'tome-zoom-hint';
-    hint.textContent = '滚轮缩放 · 拖拽移动 · 双击放大';
+    if (isVideo) {
+      const box = document.createElement('div');
+      box.className = 'tome-media-box is-video';
+      const v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = 'none';
+      if (item.poster) v.poster = item.poster;
+      v.src = item.src;
+      duckBgmForArchiveMedia(v);
+      box.append(v);
+      const hint = document.createElement('span');
+      hint.className = 'tome-zoom-hint';
+      hint.textContent = '点击播放按钮欣赏完整过场动画（可全屏）';
+      zoomBar.append(hint, navGroup);
+      viewerCol.append(box, zoomBar);
+    } else if (isMusic) {
+      const box = document.createElement('div');
+      box.className = 'tome-media-box is-audio';
+      const card = document.createElement('div');
+      card.className = 'tome-audio-stage';
+      const discWrap = document.createElement('div');
+      discWrap.className = 'tome-vinyl-wrap';
+      const coverImg = document.createElement('img');
+      coverImg.className = 'tome-audio-cover';
+      coverImg.src = item.poster;
+      coverImg.alt = item.name;
+      const vinyl = document.createElement('div');
+      vinyl.className = 'tome-vinyl';
+      vinyl.setAttribute('aria-hidden', 'true');
+      discWrap.append(coverImg, vinyl);
+      const a = document.createElement('audio');
+      a.className = 'tome-audio-player';
+      a.controls = true;
+      a.preload = 'metadata';
+      a.src = item.src;
+      duckBgmForArchiveMedia(a);
+      a.addEventListener('play', () => discWrap.classList.add('is-playing'));
+      a.addEventListener('pause', () => discWrap.classList.remove('is-playing'));
+      a.addEventListener('ended', () => discWrap.classList.remove('is-playing'));
+      card.append(discWrap, a);
+      box.append(card);
+      const hint = document.createElement('span');
+      hint.className = 'tome-zoom-hint';
+      hint.textContent = '点击播放试听章节配乐';
+      zoomBar.append(hint, navGroup);
+      viewerCol.append(box, zoomBar);
+    } else {
+      const box = document.createElement('div');
+      box.className = `tome-canvas-box ${state.mode === 'props' ? 'is-prop' : ''}`;
+      const target = document.createElement('div');
+      target.className = 'tome-pan-target';
+      const img = new Image();
+      img.src = activeForm?.src || item.src;
+      img.alt = activeForm?.name || item.name;
+      target.append(img);
+      box.append(target);
 
-    zoomBar.append(zGroup, hint, navGroup);
-    viewerCol.append(box, zoomBar);
+      const zGroup = document.createElement('div');
+      zGroup.className = 'tome-zoom-group';
+      const zOut = document.createElement('button'); zOut.type = 'button'; zOut.className = 'tome-btn'; zOut.dataset.zoom = 'out'; zOut.textContent = '−';
+      const zVal = document.createElement('span'); zVal.className = 'tome-zoom-val'; zVal.textContent = '100%';
+      const zIn = document.createElement('button'); zIn.type = 'button'; zIn.className = 'tome-btn'; zIn.dataset.zoom = 'in'; zIn.textContent = '+';
+      const zReset = document.createElement('button'); zReset.type = 'button'; zReset.className = 'tome-btn'; zReset.dataset.zoom = 'reset'; zReset.textContent = '重置';
+      zGroup.append(zOut, zVal, zIn, zReset);
 
-    const pz = bindPanZoom(box, target, zVal);
-    zIn.onclick = pz.zoomIn;
-    zOut.onclick = pz.zoomOut;
-    zReset.onclick = pz.reset;
+      const hint = document.createElement('span');
+      hint.className = 'tome-zoom-hint';
+      hint.textContent = '滚轮缩放 · 拖拽移动 · 双击放大';
+
+      zoomBar.append(zGroup, hint, navGroup);
+      viewerCol.append(box, zoomBar);
+
+      pz = bindPanZoom(box, target, zVal);
+      zIn.onclick = pz.zoomIn;
+      zOut.onclick = pz.zoomOut;
+      zReset.onclick = pz.reset;
+    }
 
     const goStep = (dir) => {
       state.selectedIdx = (idx + dir + list.length) % list.length;
@@ -496,13 +637,13 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
     };
     prevBtn.onclick = () => goStep(-1);
     nextBtn.onclick = () => goStep(1);
-    backBtn.onclick = () => { state.selectedIdx = -1; renderBody(); };
+    backBtn.onclick = () => { stopArchiveMedia(); state.selectedIdx = -1; renderBody(); };
     archive._lightboxNav = goStep;
-    archive._zoomKey = (k) => {
+    archive._zoomKey = pz ? (k) => {
       if (k === '+' || k === '=') pz.zoomIn();
       else if (k === '-') pz.zoomOut();
       else if (k === '0') pz.reset();
-    };
+    } : null;
 
     // 右页：典籍条目、简介与全部形态切换
     const infoCol = document.createElement('aside');
@@ -566,13 +707,14 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
     if (!list.length) {
       const empty = document.createElement('div');
       empty.className = 'tome-empty';
-      empty.textContent = '未检索到匹配的美术资源，请尝试更换书签或关键词。';
+      empty.textContent = '未检索到匹配的资源，请尝试更换书签或关键词。';
       wrap.append(empty);
       content.append(wrap);
       return;
     }
+    const isMediaTab = state.mode === 'videos' || state.mode === 'music';
     const grid = document.createElement('div');
-    grid.className = `tome-grid ${state.mode === 'cgs' || state.mode === 'bgs' ? 'is-wide' : ''}`;
+    grid.className = `tome-grid ${state.mode === 'cgs' || state.mode === 'bgs' || isMediaTab ? 'is-wide' : ''}`;
     list.forEach((item, idx) => {
       const card = document.createElement('button');
       card.type = 'button';
@@ -586,9 +728,15 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
       thumb.className = `tome-thumb ${state.mode === 'chars' ? 'is-char' : state.mode === 'props' ? 'is-prop' : ''}`;
       const im = new Image();
       im.loading = 'lazy';
-      im.src = item.src;
+      im.src = item.poster || item.src;
       im.alt = item.name;
       thumb.append(im);
+      if (isMediaTab) {
+        const badge = document.createElement('span');
+        badge.className = 'tome-media-badge';
+        badge.textContent = state.mode === 'videos' ? '▶ 过场动画' : '♪ 配乐';
+        thumb.append(badge);
+      }
       const meta = document.createElement('div');
       meta.className = 'tome-card-meta';
       const n = document.createElement('div'); n.className = 'tome-card-name'; n.textContent = item.name;
@@ -641,6 +789,7 @@ archive.addEventListener('keydown', (event) => {
 });
 
 archive.addEventListener('close', () => {
+  stopArchiveMedia();
   const engine = window.vnEngine;
   if (!archive._closingByRouter && engine && !engine.$title?.classList.contains('hidden')) {
     window.VNRouter?.sync('bookshelf');

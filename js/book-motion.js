@@ -59,7 +59,17 @@
     return verse;
   }
 
+  const BOOK_MOTION_KEY = 'arkham.vn.bookMotion';
+
   class BookMotion {
+    static isEnabled() {
+      try { return localStorage.getItem(BOOK_MOTION_KEY) !== '0'; } catch { return true; }
+    }
+
+    static setEnabled(enabled) {
+      try { localStorage.setItem(BOOK_MOTION_KEY, enabled ? '1' : '0'); } catch {}
+    }
+
     constructor(audio) {
       this.audio = audio;
       this.busy = false;
@@ -157,13 +167,13 @@
     }
 
     openFromShelf(engine, volume, fromRoute, reveal) {
-      if (fromRoute || this.revealing || engine.$title.classList.contains('hidden')) return false;
+      if (!BookMotion.isEnabled() || fromRoute || this.revealing || engine.$title.classList.contains('hidden')) return false;
       if (!this.busy) this.play('open', volume, reveal);
       return true;
     }
 
     closeFromMap(engine, fromRoute) {
-      if (this.revealing || !engine.atlas?.isOpen) return false;
+      if (!BookMotion.isEnabled() || this.revealing || !engine.atlas?.isOpen) return false;
       const volume = window.NOVEL_VOLUMES.find((v) => v.id === engine.atlas.volumeId);
       if (!this.busy) this.play('close', volume, () => engine.returnToBookshelf(fromRoute));
       return true;

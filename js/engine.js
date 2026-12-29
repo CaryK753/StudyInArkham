@@ -1796,6 +1796,13 @@ class VNEngine {
   }
 
   openVoiceModal() {
+    const bookMotionToggle = document.getElementById('setting-book-motion');
+    if (bookMotionToggle) {
+      bookMotionToggle.checked = window.BookMotion?.isEnabled?.() ?? true;
+      bookMotionToggle.onchange = () => {
+        window.BookMotion?.setEnabled?.(bookMotionToggle.checked);
+      };
+    }
     const cfg = this.voice.config;
     document.getElementById('voice-mode').value = cfg.mode;
     document.getElementById('voice-lang-policy').value = cfg.languagePolicy || 'native';
@@ -1948,6 +1955,10 @@ class VNEngine {
   }
 
   saveVoiceFromForm() {
+    const bookMotionToggle = document.getElementById('setting-book-motion');
+    if (bookMotionToggle) {
+      window.BookMotion?.setEnabled?.(bookMotionToggle.checked);
+    }
     const voiceMap = {};
     document.querySelectorAll('[data-voice-char]').forEach((input) => {
       voiceMap[input.dataset.voiceChar] = input.value.trim();

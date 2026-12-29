@@ -85,8 +85,10 @@
         const sub = parts[1] === 'props' ? '关键物品道具'
           : parts[1] === 'bg' || parts[1] === 'bgs' ? '场景背景档案'
           : parts[1] === 'cg' || parts[1] === 'cgs' ? '事件 CG 图鉴'
+          : parts[1] === 'video' || parts[1] === 'videos' ? '过场动画'
+          : parts[1] === 'music' || parts[1] === 'bgm' || parts[1] === 'ost' ? '配乐档案'
           : '角色立绘与全形态';
-        title = `${sub} · 美术资源鉴赏馆 — ${SITE_NAME}`;
+        title = `${sub} · 资源鉴赏馆 — ${SITE_NAME}`;
         description = `浏览《${SITE_NAME}》${sub}：统一《重返未来：1999》复古厚涂质感，支持检索、筛选与自由缩放鉴赏。`;
       } else if (view === 'inspector') {
         const charName = parts[1] && window.CHARACTERS?.[parts[1]]?.name;
@@ -186,7 +188,12 @@
 
       if (view === 'gallery') {
         const sub = parts[1] || 'chars';
-        const kind = sub === 'props' ? 'props' : sub === 'bg' || sub === 'bgs' ? 'bgs' : sub === 'cg' || sub === 'cgs' ? 'cgs' : 'chars';
+        const kind = sub === 'props' ? 'props'
+          : sub === 'bg' || sub === 'bgs' ? 'bgs'
+          : sub === 'cg' || sub === 'cgs' ? 'cgs'
+          : sub === 'video' || sub === 'videos' ? 'videos'
+          : sub === 'music' || sub === 'bgm' || sub === 'ost' || sub === 'audio' ? 'music'
+          : 'chars';
         engine.closeAllModals?.(true);
         if (engine.atlas?.isOpen) engine.atlas.close();
         engine.$title?.classList.remove('hidden');
