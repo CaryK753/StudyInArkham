@@ -1,4 +1,4 @@
-import {block, cluster, drum, brass, jade, chalk, beam, ink} from './models.js?v=20270102simon';
+import {block, cluster, drum, brass, jade, chalk, beam, ink} from './models.js?v=20270103pawn1';
 
 // 城市坐标下 1 单位约合 1.8 米，床面与棋子落点共用同一高度。
 const floor = .16;

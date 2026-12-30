@@ -1,6 +1,6 @@
-import { buildHarvardRooms, HARVARD_PIT_CUTOUTS } from './harvard-rooms.js?v=20270103vert4';
-import { buildDistrictRooms, buildLocalRoom, ARKHAM_PIT_CUTOUTS } from './district-rooms.js?v=20270103vert2';
-import { buildCampusRooms } from './open-rooms.js?v=20270103vert1';
+import { buildHarvardRooms, HARVARD_PIT_CUTOUTS } from './harvard-rooms.js?v=20270103pawn1';
+import { buildDistrictRooms, buildLocalRoom, ARKHAM_PIT_CUTOUTS } from './district-rooms.js?v=20270103pawn1';
+import { buildCampusRooms } from './open-rooms.js?v=20270103pawn1';
 /**
  * 扩大版连续 3D 区域地图 + 独立 3D 室内剖面场景构建器
  *
@@ -13,7 +13,7 @@ import {
   block, cluster, drum, orb, house, colonialHouse, townStorefront, tenementBlock, gothicChurch,
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
-} from './models.js?v=20270102simon';
+} from './models.js?v=20270103pawn1';
 import { ARKHAM_WORLD } from './world-blueprint.js?v=20270103vert4';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;

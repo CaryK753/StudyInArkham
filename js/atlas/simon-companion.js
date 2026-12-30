@@ -1,6 +1,6 @@
 // 西蒙的小蛇附在邵杨棋子上，不使用人类大小的独立底座。
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,orb} from './models.js?v=20270102simon';
+import {block,orb} from './models.js?v=20270103pawn1';
 const dark=new T.MeshStandardMaterial({color:0x15191e,roughness:.48});
 function tube(root,points,r=.026) {
   const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));

@@ -1,6 +1,6 @@
 // 原著6.12：展柜所在的地下书库与已撤走大部分工具的修复工作室均位于威德纳图书馆东侧地下层。
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,cluster,PAWN_DESIGNS} from './models.js?v=20270102simon';
+import {block,cluster,PAWN_DESIGNS} from './models.js?v=20270103pawn1';
 PAWN_DESIGNS['朱诺']={body:0x52736e,accent:0xb4a799,hair:0x554039,skin:0xe8cdbb,scale:1.02,width:.92,trait:'bun'};
 const gray=0x6a7074, paper=0xe0d5bd;
 

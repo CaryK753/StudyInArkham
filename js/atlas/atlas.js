@@ -1,15 +1,15 @@
 import {syncCanonSunset} from './canon-art-states.js?v=20261228a';
-import {syncSimonApartment} from './simon-companion.js?v=20270102final';
-import { storyPawn, settlePawn } from './pawn-states.js?v=20270102simon';
-import { districtSlot } from './district-rooms.js?v=20270103vert2';
-import { roomSlot } from './open-rooms.js?v=20270103vert1';
+import {syncSimonApartment} from './simon-companion.js?v=20270103pawn1';
+import { storyPawn, settlePawn } from './pawn-states.js?v=20270103pawn1';
+import { districtSlot } from './district-rooms.js?v=20270103pawn1';
+import { roomSlot } from './open-rooms.js?v=20270103pawn1';
 /**
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270103vert5';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270103vert4';
-import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270102simon';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270103pawn1';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270103pawn1';
+import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270103pawn1';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
 const INTERIOR_PAWN_SCALE = 1.0;

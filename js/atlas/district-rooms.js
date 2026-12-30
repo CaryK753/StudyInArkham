@@ -1,6 +1,6 @@
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,cluster, drum, orb, brass, jade, chalk, beam, ink, oxblood} from './models.js?v=20270102simon';
-import {deck,furnish} from './furnishings.js';
+import {block,cluster, drum, orb, brass, jade, chalk, beam, ink, oxblood} from './models.js?v=20270103pawn1';
+import {deck,furnish} from './furnishings.js?v=20270103pawn1';
 
 // 同一栋楼的地图锚点和室内陈设读取同一份平面图。第 5 项 elevY 为楼层/地穴标高（负值=地下剖面，正值=楼上/高地）。
 export const plans = {

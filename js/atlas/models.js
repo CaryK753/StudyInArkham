@@ -84,6 +84,62 @@ export const PAWN_DESIGNS = {
   李华:   { body: 0x2c3844, accent: 0xd0a252, hair: 0x1b1e22, skin: 0xe5caab, scale: 1.10, width: 1.02, trait: 'spectacles' },
   '伦道夫·卡特': { body:0xd6cbb2,accent:0x93816c,hair:0x78614e,skin:0xe6c6ab,scale:1.10,width:.98 },
   西蒙:   { body: 0x657077, accent: 0x353c40, hair: 0x1d2226, skin: 0xe7d4c8, scale: 0.94, width: 0.86 },
+
+  // 名称别名映射（消除 2.x 等章节因全名/名氏差异回退为灰棋的问题）
+  亨利:       { body: 0x5c3728, accent: 0xc8a468, hair: 0xd6d2c7, skin: 0xe2c9ae, scale: 1.10, width: 1.06, trait: 'spectacles' },
+  博比:       { body: 0x3b2c26, accent: 0xc9964c, hair: 0x28211c, skin: 0xe2c5a6, scale: 1.10, width: 1.08, trait: 'cap' },
+  杜拉吉夫人: { body: 0x6e443c, accent: 0xd8c6a8, hair: 0x4d3c34, skin: 0xe4c7a8, scale: 1.02, width: 1.08, trait: 'bun' },
+  道格拉斯探长:{ body: 0x38464d, accent: 0xc9a86c, hair: 0x9a968e, skin: 0xe0c4a6, scale: 1.08, width: 1.08, trait: 'spectacles' },
+  瑟蕾娜:     { body: 0x7c3a54, accent: 0xe6d5b8, hair: 0x2b1f1e, skin: 0xebd6c0, scale: 1.02, width: 0.95, trait: 'bun' },
+  白发男生:   { body: 0x2e3038, accent: 0xd8a1b2, hair: 0xeef0eb, skin: 0xf4f2ee, scale: 1.06, width: 0.90, trait: 'seer_key' },
+
+  // 第一至第六卷补全角色棋子
+  金发女生:   { body: 0x4d747a, accent: 0xebe2ce, hair: 0xdcb86a, skin: 0xf2e0cc, scale: 0.98, width: 0.92, trait: 'bun' },
+  人影:       { body: 0x1c242c, accent: 0x5c6a72, hair: 0x12161b, skin: 0x2c343c, scale: 1.12, width: 1.02, trait: 'hood' },
+  皮洛森教授: { body: 0x683c34, accent: 0xd4ae68, hair: 0x7c7268, skin: 0xe4cbb0, scale: 1.09, width: 1.06, trait: 'professor' },
+  爱丽丝:     { body: 0x587862, accent: 0xebe4d2, hair: 0x5c3e2c, skin: 0xf0decb, scale: 0.98, width: 0.92, trait: 'bun' },
+  安妮:       { body: 0x33363e, accent: 0xf0e8d8, hair: 0xd6b068, skin: 0xf3e2ce, scale: 0.97, width: 0.92, trait: 'ribbon_book' },
+  哈维:       { body: 0x5b4a38, accent: 0xd8c49e, hair: 0x6b6054, skin: 0xe4cab0, scale: 1.10, width: 1.04, trait: 'professor' },
+  露希娅:     { body: 0x9e6478, accent: 0xf2e8da, hair: 0x583e2e, skin: 0xf4e3d2, scale: 0.82, width: 0.84, trait: 'bun' },
+  跟踪者:     { body: 0x2b2826, accent: 0x5e5c54, hair: 0x1e1c1b, skin: 0xd8bfa6, scale: 1.08, width: 1.04, trait: 'cap' },
+  小报主编:   { body: 0x7e684c, accent: 0xece2cc, hair: 0x6a5c50, skin: 0xe8d0b8, scale: 1.02, width: 0.96, trait: 'spectacles' },
+  乔:         { body: 0x3f5e4e, accent: 0xd6bd94, hair: 0x2e2520, skin: 0xe6ccb2, scale: 1.02, width: 0.94, trait: 'cap' },
+  简森:       { body: 0x6f8c86, accent: 0xdce2de, hair: 0x4d3d32, skin: 0xdfc9b6, scale: 1.06, width: 0.96, trait: 'bandaged' },
+  护士:       { body: 0xdce6e2, accent: 0x6a9692, hair: 0x4e3a2e, skin: 0xf1dfd0, scale: 0.98, width: 0.92, trait: 'nurse_cap' },
+
+  // 第三卷 · 皮克曼 / 昆扬 / 江海
+  '纳尔逊·皮克曼': { body: 0x5e3c36, accent: 0xcfa868, hair: 0x6b5c4e, skin: 0xe5ccb2, scale: 1.10, width: 1.04, trait: 'gentleman' },
+  '尼尔森·皮克曼': { body: 0x5e3c36, accent: 0xcfa868, hair: 0x6b5c4e, skin: 0xe5ccb2, scale: 1.10, width: 1.04, trait: 'gentleman' },
+  让:         { body: 0x4d3f68, accent: 0xd9b86c, hair: 0x1a1920, skin: 0xd1a988, scale: 0.97, width: 0.90, trait: 'knyan_crest' },
+  吉因阿耿:   { body: 0x4a2e4c, accent: 0xd8ae58, hair: 0x1a151c, skin: 0xcca280, scale: 1.12, width: 1.02, trait: 'knyan_crest' },
+  昆扬人:     { body: 0x2c4654, accent: 0xb89658, hair: 0x181c22, skin: 0xcaa07e, scale: 1.08, width: 1.00, trait: 'knyan_crest' },
+  闫良:       { body: 0xb8663a, accent: 0xebd8b8, hair: 0x22201e, skin: 0xe8cfb0, scale: 1.10, width: 1.08, trait: 'scarf' },
+  林娴:       { body: 0x4b3f5a, accent: 0xc8bed6, hair: 0x1a1b20, skin: 0xecd7c4, scale: 1.00, width: 0.94, trait: 'hood_tail' },
+
+  // 第四卷 · 塞勒姆 / 草甸山 / 澳洲 / 苍山
+  小维:       { body: 0x7a4e64, accent: 0xdcccd8, hair: 0x262028, skin: 0xefded0, scale: 0.96, width: 0.90, trait: 'bun' },
+  '小柯顿·马瑟': { body: 0x443a34, accent: 0xeee8dc, hair: 0x4a3828, skin: 0xebd6c0, scale: 0.94, width: 0.92, trait: 'puritan' },
+  马瑟大人:   { body: 0x282428, accent: 0xede8dc, hair: 0x82807c, skin: 0xdfc6ae, scale: 1.14, width: 1.08, trait: 'puritan' },
+  '凯夏·梅森': { body: 0x3c2538, accent: 0x8e6b84, hair: 0x3c343a, skin: 0xe4d4c6, scale: 1.02, width: 0.94, trait: 'witch_brim' },
+  艾莉:       { body: 0xa66a5c, accent: 0xf0e2cc, hair: 0x7b563c, skin: 0xf2e0cc, scale: 0.97, width: 0.92, trait: 'bun' },
+  '奥伯伦·詹金': { body: 0x4c2228, accent: 0xc8964e, hair: 0x1b1718, skin: 0xe2d4c8, scale: 1.12, width: 0.96, trait: 'gentleman' },
+  神秘男子:   { body: 0x222630, accent: 0x687288, hair: 0x14171e, skin: 0x262a34, scale: 1.12, width: 0.98, trait: 'shadow_collar' },
+  苍山女孩:   { body: 0xa67c5c, accent: 0xe8dcc4, hair: 0x1e1b18, skin: 0xe8cfb4, scale: 0.92, width: 0.90, trait: 'bun' },
+
+  // 第五卷 · 苍山 / 江海艺术区 / 休幕桌游店
+  邵堂:       { body: 0x7b8c6e, accent: 0xe4d9be, hair: 0x1c2024, skin: 0xecd5ba, scale: 0.80, width: 0.84, trait: 'jade_seal' },
+  大伯:       { body: 0x3e6282, accent: 0xc4b496, hair: 0x2e2d2c, skin: 0xd8b898, scale: 1.08, width: 1.10 },
+  沈山:       { body: 0x7a7165, accent: 0xe6dfd2, hair: 0x242220, skin: 0xefe5da, scale: 1.04, width: 0.90, trait: 'apron' },
+  齐颜:       { body: 0x537278, accent: 0xebe2d0, hair: 0x2e2420, skin: 0xefdccc, scale: 1.00, width: 0.92, trait: 'scarf' },
+  钟辰:       { body: 0x262c38, accent: 0x8692ad, hair: 0x191d24, skin: 0xe6d4c2, scale: 1.12, width: 0.98, trait: 'spectacles' },
+  KP:         { body: 0x1c1e26, accent: 0xd4aa54, hair: 0x14161c, skin: 0x242830, scale: 1.12, width: 1.02, trait: 'plague_mask' },
+
+  // 第六卷 · 芝加哥 / 密大听证 / 北荒
+  顾玄寒:     { body: 0x3e5872, accent: 0xcbd6e2, hair: 0x1c2228, skin: 0xe8d2bc, scale: 1.08, width: 0.96, trait: 'spectacles' },
+  莫里斯:     { body: 0x5c3e32, accent: 0x9e8462, hair: 0x241e1c, skin: 0xdec2a8, scale: 1.10, width: 1.06, trait: 'cap' },
+  里德:       { body: 0x324256, accent: 0xbac4ce, hair: 0x26282e, skin: 0xe6ceb8, scale: 1.10, width: 1.02, trait: 'spectacles' },
+  韦恩斯科特: { body: 0x7d6542, accent: 0xe6dbc4, hair: 0xbcb29e, skin: 0xe8d2bc, scale: 1.11, width: 1.06, trait: 'gentleman' },
+  韦斯特:     { body: 0xebefe8, accent: 0x863638, hair: 0x523c2c, skin: 0xefdccc, scale: 1.06, width: 0.98, trait: 'spectacles' },
 };
 
 /**
@@ -200,6 +256,100 @@ export function buildCharacterPawn(root, name, x, z, sizeMult = 1) {
     case 'hood': {
       const hood = orb(g, 0, 1.33, -0.03, 0.30, spec.body);
       hood.scale.set(0.30 * 1.06, 0.30 * 1.08, 0.30 * 1.08);
+      break;
+    }
+    case 'hood_tail': {
+      // 林娴：宽大帽衫兜帽 + 身后微翘的蜥蜴尾巴
+      const hood = orb(g, 0, 1.33, -0.04, 0.29, spec.body);
+      hood.scale.set(0.29 * 1.05, 0.29 * 1.06, 0.29 * 1.06);
+      const t1 = drum(g, 0, 0.24, -0.34, 0.06, 0.042, 0.38, 0x3b4840, 8);
+      t1.rotation.x = -0.82;
+      const t2 = drum(g, 0.08, 0.17, -0.56, 0.04, 0.018, 0.30, 0x4b5c50, 8);
+      t2.rotation.x = -1.25;
+      t2.rotation.z = -0.25;
+      break;
+    }
+    case 'ribbon_book': {
+      // 安妮：金色卷发侧丝带 + 酒红领结 + 手持皮面笔记
+      orb(g, 0, 1.24, -0.14, 0.22, spec.hair);
+      block(g, -0.20, 1.36, -0.04, 0.09, 0.12, 0.07, 0x262930);
+      block(g, 0, 0.86, 0.22, 0.13, 0.07, 0.04, 0x863238);
+      block(g, 0.25, 0.60, 0.14, 0.15, 0.24, 0.06, 0x5c3e2c);
+      break;
+    }
+    case 'bandaged': {
+      // 简森：病号服缠绕绷带与微乱发簇
+      drum(g, 0, 1.35, 0, 0.255, 0.255, 0.085, 0xebe6dc, 16);
+      block(g, 0.12, 1.27, 0.21, 0.11, 0.07, 0.04, 0xebe6dc);
+      break;
+    }
+    case 'nurse_cap': {
+      // 圣玛丽护士：白色翼帽与胸前红十字徽章
+      block(g, 0, 1.49, 0.02, 0.30, 0.12, 0.14, 0xf2f6f4);
+      block(g, 0, 1.49, 0.095, 0.08, 0.026, 0.015, oxblood);
+      block(g, 0, 1.49, 0.095, 0.026, 0.08, 0.015, oxblood);
+      break;
+    }
+    case 'gentleman': {
+      // 皮克曼/奥伯伦·詹金/韦恩斯科特：礼帽 + 领巾/手杖
+      drum(g, 0, 1.45, 0, 0.36, 0.36, 0.042, spec.body, 18);
+      drum(g, 0, 1.56, 0, 0.22, 0.20, 0.20, spec.body, 14);
+      block(g, 0, 0.78, 0.22, 0.08, 0.22, 0.04, spec.accent);
+      drum(g, 0.32, 0.56, 0.12, 0.026, 0.026, 0.96, ink, 8);
+      orb(g, 0.32, 1.06, 0.12, 0.048, brass);
+      break;
+    }
+    case 'knyan_crest': {
+      // 昆扬人（让/吉因阿耿/护卫）：古金额环 + 胸前章鱼头铸币徽章
+      drum(g, 0, 1.38, 0, 0.26, 0.26, 0.045, spec.accent, 16);
+      const coin = drum(g, 0, 0.78, 0.23, 0.095, 0.095, 0.036, spec.accent, 12);
+      coin.rotation.x = Math.PI / 2;
+      break;
+    }
+    case 'scarf': {
+      // 闫良/齐颜：立体围巾圈与垂襟
+      drum(g, 0, 0.98, 0, 0.27, 0.27, 0.10, spec.accent, 16);
+      block(g, 0.11, 0.74, 0.23, 0.11, 0.34, 0.05, spec.accent);
+      break;
+    }
+    case 'puritan': {
+      // 1692 塞勒姆清教徒（马瑟父子）：宽檐高顶帽 + 宽白领
+      drum(g, 0, 1.44, 0, 0.40, 0.40, 0.042, ink, 18);
+      drum(g, 0, 1.58, 0, 0.23, 0.19, 0.25, ink, 14);
+      block(g, 0, 1.47, 0.21, 0.11, 0.07, 0.025, brass);
+      drum(g, 0, 0.95, 0, 0.33, 0.24, 0.08, spec.accent, 16);
+      break;
+    }
+    case 'shadow_collar': {
+      // 4.27 澳洲神秘男子（钟辰）：竖起深色风衣高领 + 压低宽帽檐遮掩面部
+      drum(g, 0, 1.06, -0.02, 0.29, 0.31, 0.24, spec.body, 14);
+      drum(g, 0, 1.42, 0.02, 0.37, 0.35, 0.04, 0x161920, 18);
+      drum(g, 0, 1.52, 0, 0.22, 0.19, 0.18, 0x161920, 14);
+      break;
+    }
+    case 'jade_seal': {
+      // 邵堂：胸前微微泛青的大夏龙印方玉挂坠
+      block(g, 0, 0.76, 0.23, 0.12, 0.12, 0.055, 0x7bc2a8);
+      break;
+    }
+    case 'apron': {
+      // 沈山：沾染微彩的艺术家围裙与手持画笔/刮刀
+      block(g, 0, 0.56, 0.21, 0.28, 0.56, 0.05, 0xd8d0c0);
+      block(g, -0.05, 0.62, 0.24, 0.08, 0.10, 0.015, 0x5288a8);
+      block(g, 0.06, 0.48, 0.24, 0.09, 0.08, 0.015, 0x9b5a8a);
+      drum(g, 0.29, 0.66, 0.12, 0.022, 0.022, 0.42, 0x4c3728, 6).rotation.z = -0.25;
+      break;
+    }
+    case 'plague_mask': {
+      // 5.break 桌游店 KP：深黑兜帽斗篷 + 金边鸟嘴面具 + 胸前守秘人帷幕
+      const hood = orb(g, 0, 1.33, -0.04, 0.31, spec.body);
+      hood.scale.set(0.31 * 1.06, 0.31 * 1.10, 0.31 * 1.08);
+      const beak = drum(g, 0, 1.24, 0.32, 0.085, 0.016, 0.30, 0xdbd3c2, 6);
+      beak.rotation.x = Math.PI / 2 + 0.18;
+      orb(g, -0.085, 1.30, 0.22, 0.04, spec.accent);
+      orb(g,  0.085, 1.30, 0.22, 0.04, spec.accent);
+      block(g, 0, 0.72, 0.25, 0.34, 0.24, 0.035, 0x2f2520);
+      block(g, 0, 0.72, 0.27, 0.28, 0.18, 0.012, spec.accent);
       break;
     }
     default:

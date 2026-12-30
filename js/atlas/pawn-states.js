@@ -1,6 +1,6 @@
-import {addSimonCompanion} from './simon-companion.js?v=20270102a';
+import {addSimonCompanion} from './simon-companion.js?v=20270103pawn1';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20270102simon';
+import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20270103pawn1';
 
 function animal(root,x,z,scale,canine) {
   const g=cluster(root,x,z,0,scale);
@@ -107,9 +107,105 @@ function catPawn(root, x, z, scale, isBlack = false) {
   return g;
 }
 
+// 第四卷 4.13 的南极古老者：五棱桶状躯干、基底五叶足、折叠膜翼与五角海星头冠
+function elderThing(root, x, z, scale) {
+  const g = cluster(root, x, z, 0, scale * 1.12);
+  const bodyCol = 0x3b4844;
+  const ridgeCol = 0x26312e;
+  const wingCol = 0x202a29;
+  const crownCol = 0x9ca98e;
+  const footCol = 0x6f8069;
+
+  // 经典西洋棋底座
+  drum(g, 0, 0.055, 0, 0.48, 0.46, 0.11, ink, 20);
+  drum(g, 0, 0.135, 0, 0.45, 0.39, 0.06, 0x8d9b84, 20);
+
+  // 基底五叶足/触手
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const foot = drum(g, Math.cos(a) * 0.30, 0.21, Math.sin(a) * 0.30, 0.09, 0.04, 0.24, footCol, 6);
+    foot.rotation.z = -Math.cos(a) * 0.58;
+    foot.rotation.x = Math.sin(a) * 0.58;
+  }
+
+  // 五棱桶状躯干（中段略鼓，带五条深色纵棱）
+  drum(g, 0, 0.44, 0, 0.22, 0.34, 0.40, bodyCol, 5);
+  drum(g, 0, 0.86, 0, 0.34, 0.24, 0.46, bodyCol, 5);
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 + Math.PI / 5;
+    const rib = block(g, Math.cos(a) * 0.31, 0.66, Math.sin(a) * 0.31, 0.075, 0.72, 0.075, ridgeCol);
+    rib.rotation.y = -a;
+  }
+
+  // 折叠在背侧与肩侧的五片膜质扇翼
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const wing = block(g, Math.cos(a) * 0.40, 0.78, Math.sin(a) * 0.40, 0.04, 0.64, 0.26, wingCol);
+    wing.rotation.y = -a;
+    wing.rotation.z = -Math.cos(a) * 0.24;
+    wing.rotation.x = Math.sin(a) * 0.24;
+  }
+
+  // 颈环与五角星形头冠（五枚尖端配暗红眼点）
+  drum(g, 0, 1.15, 0, 0.16, 0.19, 0.14, footCol, 10);
+  drum(g, 0, 1.28, 0, 0.24, 0.20, 0.14, crownCol, 5);
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const arm = drum(g, Math.cos(a) * 0.27, 1.32, Math.sin(a) * 0.27, 0.068, 0.018, 0.30, crownCol, 5);
+    arm.rotation.z = -Math.cos(a) * 1.15;
+    arm.rotation.x = Math.sin(a) * 1.15;
+    orb(g, Math.cos(a) * 0.34, 1.36, Math.sin(a) * 0.34, 0.036, 0xc94f3d);
+  }
+  // 顶部纤毛束
+  orb(g, 0, 1.40, 0, 0.11, 0xb7c2a3);
+  return g;
+}
+
+// 第三卷 3.4 的幽嘶蛇人：青铜绿鳞躯干、眼镜蛇兜帽头颅、赤金竖瞳与暗石权杖
+function serpentMan(root, x, z, scale) {
+  const g = cluster(root, x, z, 0, scale * 1.06);
+  const scaleCol = 0x355342;
+  const darkScale = 0x20352a;
+  const bellyCol = 0x869a74;
+  const robeCol = 0x3b2a2c;
+
+  // 经典西洋棋底座
+  drum(g, 0, 0.055, 0, 0.43, 0.42, 0.11, ink, 20);
+  drum(g, 0, 0.135, 0, 0.40, 0.34, 0.065, 0xb88b4a, 20);
+
+  // 盘绕后曳的蛇尾
+  const tail1 = drum(g, 0.06, 0.22, -0.34, 0.095, 0.065, 0.40, darkScale, 8);
+  tail1.rotation.x = -0.92;
+  const tail2 = drum(g, 0.18, 0.16, -0.56, 0.065, 0.028, 0.34, scaleCol, 8);
+  tail2.rotation.x = -1.32;
+  tail2.rotation.z = -0.42;
+
+  // 细长鳞躯与古铜祭袍腰带
+  drum(g, 0, 0.26, 0, 0.32, 0.25, 0.20, robeCol, 12);
+  drum(g, 0, 0.62, 0, 0.25, 0.17, 0.58, scaleCol, 10);
+  block(g, 0, 0.64, 0.19, 0.16, 0.50, 0.06, bellyCol);
+  drum(g, 0, 0.92, 0, 0.19, 0.27, 0.14, 0x9b723c, 12);
+
+  // 蛇颈、宽展蛇冠兜帽与尖吻
+  drum(g, 0, 1.07, 0.03, 0.11, 0.12, 0.20, scaleCol, 10);
+  ellip(g, 0, 1.24, -0.02, 0.26, 1.32, 1.06, 0.42, darkScale);
+  ellip(g, 0, 1.26, 0.10, 0.18, 0.88, 0.82, 1.35, scaleCol);
+  block(g, 0, 1.22, 0.26, 0.15, 0.11, 0.18, scaleCol);
+  for (const s of [-1, 1]) {
+    orb(g, s * 0.085, 1.29, 0.24, 0.034, 0xe84d35);
+  }
+
+  // 右侧黑曜石青铜蛇杖
+  drum(g, 0.32, 0.72, 0.10, 0.032, 0.032, 1.26, 0x262220, 8);
+  orb(g, 0.32, 1.39, 0.10, 0.072, 0xc94234);
+  return g;
+}
+
 export function storyPawn(root,name,x,z,scale,pose) {
   if (pose==='hound' || pose==='downDog') return animal(root,x,z,scale,pose==='hound');
   if (pose==='yith') return yithCone(root,x,z,scale);
+  if (pose==='elderThing') return elderThing(root,x,z,scale);
+  if (pose==='serpentMan') return serpentMan(root,x,z,scale);
   if (pose==='cat') return catPawn(root,x,z,scale,false);
   if (pose==='blackCat') return catPawn(root,x,z,scale,true);
   const g=buildCharacterPawn(root,name,x,z,scale);

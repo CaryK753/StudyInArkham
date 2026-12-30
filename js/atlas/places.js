@@ -1,4 +1,4 @@
-import { connectRooms } from './district-rooms.js?v=20270103vert2';
+import { connectRooms } from './district-rooms.js?v=20270103pawn1';
 /**
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
@@ -313,7 +313,7 @@ export const secondVolume = {
       summary: '挨家敲门，走访隔壁的母女和一楼的房东。',
       stops: [
         { key: 'neighbor', label: '邻居家', cast: [[scholar, -1.53, 0.6], [grace, -0.39, 0.94], [DIALOGUE_PORTRAITS.mona.name, 0.58, 0.14], [DIALOGUE_PORTRAITS.lucia.name, 1.52, 0.62]] },
-        { key: 'apartmentDoor', label: '辛普森公寓 · 门前', cast: [[scholar, -0.78, 0.09], [grace, 0.37, 0.11]] }
+        { key: 'apartmentDoor', label: '辛普森公寓 · 门前', cast: [[scholar, -0.93, 0.11], [grace, 0.16, 0.03], [DIALOGUE_PORTRAITS.duraji.name, 1.16, -0.31]] }
       ],
     },
     {
@@ -455,7 +455,7 @@ export const thirdVolume = {
         { key: 'winterCampus', label: '密大校园', cast: [[scholar, 0.55, 2.95], [friend, 1.55, 2.15], [grace, 2.15, 1.45]] },
         { key: 'winterGarden', label: '花园咖啡', cast: [[scholar, -0.9, 1.6], [ann, 0.9, 2.0]] },
         { key: 'pickmanManor', label: '皮克曼老宅 · 外庭', cast: [[scholar, -1.678, 1.622, 'standing', 2.9], [friend, -1.433, 4.533, 'standing', 2.4]] },
-        { key: 'pickmanParlor', label: '皮克曼老宅 · 会客室', cast: [[scholar, -0.4, 1.6]] },
+        { key: 'pickmanParlor', label: '皮克曼老宅 · 会客室', cast: [[scholar, -0.9, 1.6], ['纳尔逊·皮克曼', 0.9, 1.5]] },
       ],
     },
     {
@@ -478,7 +478,7 @@ export const thirdVolume = {
       id: '3.4', title: '幽嘶惊变', date: '2025.12.24',
       summary: '赤红微光笼罩失落的荒原，熟悉的咒语忽然归于沉寂。车厢门外，有什么正在悄然逼近。',
       stops: [
-        { key: 'yothWasteland', label: '幽嘶荒原', cast: [[scholar, -0.9, 2.0], ['让', 1.1, 1.6]] },
+        { key: 'yothWasteland', label: '幽嘶荒原', cast: [[scholar, -1.6, 2.0], ['让', -0.1, 1.8], ['蛇人', 1.7, 1.5, 'serpentMan']] },
       ],
     },
     {
@@ -499,7 +499,7 @@ export const thirdVolume = {
       id: '3.7', title: '撒托斗兽', date: '2025.12.27',
       summary: '从空白的记忆中醒来，掌声与喧嚣如潮水般涌动。铁盔滑落的一瞬，人群之中有人怔在原地。',
       stops: [
-        { key: 'tsathArena', label: '撒托斗兽场', cast: [[scholar, -1.5, 1.8], ['让', 0.1, 2.2], [ann, 1.7, 1.7]] },
+        { key: 'tsathArena', label: '撒托斗兽场', cast: [[scholar, -1.8, 1.8], ['让', -0.3, 2.2], [ann, 1.2, 1.9], ['吉因阿耿', 2.5, 1.5]] },
         { key: 'jianghaiStation', label: '江海火车站', cast: [['李华', -0.9, 2.1], ['林娴', 1.0, 1.9]] },
       ],
     },
@@ -507,7 +507,7 @@ export const thirdVolume = {
       id: '3.8', title: '暗誓归乡', date: '2025.12.28–12.30',
       summary: '有些承诺只能在离开前低声立下。风雪覆满江海站台，两位陌生的迎客者早已在出口等候。',
       stops: [
-        { key: 'tsathCity', label: '撒托议会厅', cast: [[scholar, -1.2, 2.2], [ann, 0.8, 2.4]] },
+        { key: 'tsathCity', label: '撒托议会厅', cast: [[scholar, -1.8, 2.2], [ann, -0.3, 2.4], ['吉因阿耿', 1.3, 2.1], ['昆扬人', 2.7, 1.8]] },
         { key: 'jianghaiStation', label: '江海站广场', cast: [[scholar, -1.5, 2.1], ['李华', 0.2, 2.3], ['林娴', 1.8, 1.9]] },
       ],
     },
@@ -515,7 +515,7 @@ export const thirdVolume = {
       id: '3.9', title: '江海暗流', date: '2026.01.02',
       summary: '冬夜的老街飘着烟火气，旧友重逢本该寻常。只是灯影散去后，有人听见了不该存在的低语。',
       stops: [
-        { key: 'jianghaiStreet', label: '江海老街', cast: [[scholar, -1.4, 2.0], ['闫良', 0.2, 2.3], ['李华', 0.633, 3.067]] },
+        { key: 'jianghaiStreet', label: '江海老街', cast: [[scholar, -1.6, 2.0], ['闫良', -0.2, 2.3], ['李华', 1.0, 2.8], ['林娴', 2.2, 2.2]] },
       ],
     },
     {
@@ -670,7 +670,7 @@ export const fourthVolume = {
       id: '4.13', title: '古老者', date: '白垩纪 · 约一亿年前',
       summary: '穿过极地乳白色的浓雾，星形高塔静静矗立在阴翳苍穹下，风中隐约传来低沉的鸣响。',
       stops: [
-        { key: 'elderCity', label: '古老者之城', cast: [['“伊斯1219”', -2.042, 6.867, 'yith'], ['古老者', 1.200, 6.700]] },
+        { key: 'elderCity', label: '古老者之城', cast: [['“伊斯1219”', -2.042, 6.867, 'yith'], ['古老者', 1.200, 6.700, 'elderThing']] },
         { key: 'yithChamber', label: '精神交换仪室', cast: [['伊斯1096', -0.8, 1.8, 'yith'], ['“伊斯1219”', 0.9, 1.7, 'yith']] },
       ],
     },
@@ -688,14 +688,14 @@ export const fourthVolume = {
       id: '4.16', title: '束缚与审讯', date: '1692',
       summary: '火把映亮冰冷石墙。隔着幽暗栅栏，一个怯生生的声音在十七世纪的黑夜里低低响起。',
       stops: [
-        { key: 'salemPrison', label: '塞勒姆石牢', cast: [[friend, -1.2, 1.6], ['小柯顿·马瑟', 0.350, 1.600], ['凯夏·梅森', 2.4, 1.4]] },
+        { key: 'salemPrison', label: '塞勒姆石牢', cast: [[friend, -2.25, 1.5], ['马瑟大人', -1.20, 1.55], ['小柯顿·马瑟', -0.18, 1.5], ['凯夏·梅森', 2.3, 1.4]] },
         { key: 'salem', label: '塞勒姆密林', cast: [[friend, -0.6, 1.8]] },
       ],
     },
     {
       id: '4.17', title: '睡眠与梦痕', date: '2026.03.10–03.11',
       summary: '夜色笼罩寝室。在梦与清醒交界处，一位陌生的过客正静静打量着这个属于人类的世界。',
-      stops: [{ key: 'winterDorm', label: '男生宿舍', lighting: 'night', season: 'spring', weather: 'none', cast: [['“伊斯1219”', -1.178, 1.022]] }],
+      stops: [{ key: 'winterDorm', label: '男生宿舍', lighting: 'night', season: 'spring', weather: 'none', cast: [['“伊斯1219”', -1.578, 1.022], [friend, 0.022, 1.022]] }],
     },
     {
       id: '4.18', title: '江海与暗流', date: '2026.03.12–04.10',
@@ -718,21 +718,21 @@ export const fourthVolume = {
     {
       id: '4.21', title: '恐怖猎手', date: '2026.04.30',
       summary: '夜色被漆黑的羽翼撕开。人群四散的谷口，一声清脆的银铃迎风响起。',
-      stops: [{ key: 'meadowHill', label: '草甸山谷', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [['伊斯1925', -2.0, 5.2], [seer, 0.2, 5.2]] }],
+      stops: [{ key: 'meadowHill', label: '草甸山谷', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [['伊斯1925', -2.2, 5.2], ['艾莉', -0.7, 5.2], [seer, 0.9, 5.2]] }],
     },
     {
       id: '4.22', title: '对峙詹金', date: '2026.04.30',
       summary: '展馆与山谷在同一时刻亮起异样的光。所有的伏笔，都在今夜汇向同一个焦点。',
       stops: [
         { key: 'exhibitionHall', label: '密大展览馆', cast: [[grace, -0.9, 1.8], [dan, 0.9, 1.8]] },
-        { key: 'meadowHill', label: '草甸山祭坛', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [['伊斯1925', -1.5, 2.2]] },
+        { key: 'meadowHill', label: '草甸山祭坛', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [['伊斯1925', -1.8, 4.6], ['奥伯伦·詹金', 1.4, 4.6]] },
       ],
     },
     {
       id: '4.23', title: '1692 塞勒姆', date: '1692',
       summary: '夜林掩藏了逃亡的足迹。地窖深处泛黄的手记，第一次写下了一个陌生的名字。',
       stops: [
-        { key: 'salemManor', label: '马瑟庄园', cast: [[friend, -1.6, 4.4]] },
+        { key: 'salemManor', label: '马瑟庄园', cast: [[friend, -1.6, 4.4], ['小柯顿·马瑟', 0.4, 4.4]] },
         { key: 'salem', label: '塞勒姆密林', cast: [[friend, -10.948, 0.541]] },
       ],
     },
@@ -749,13 +749,13 @@ export const fourthVolume = {
       summary: '漫长的一夜终究走向尽头。有人等来了黎明的微光，也有人在黑暗里停下了脚步。',
       stops: [
         { key: 'exhibitionHall', label: '密大展览馆', cast: [[dan, -0.7, 1.6], [grace, 0.7, 1.6]] },
-        { key: 'meadowHill', label: '草甸山', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [['伊斯1925', 0.0, 1.8]] },
+        { key: 'meadowHill', label: '草甸山', lighting: 'salem_night', season: 'spring', weather: 'none', cast: [['伊斯1925', -1.6, 4.6], ['德克斯特', 1.4, 4.6]] },
       ],
     },
     {
       id: '4.26', title: '水螅暴走', date: '白垩纪 · 约一亿年前',
       summary: '刺耳的警报声穿透砂岩长廊。这座自诩理性的宏伟之城，迎来了它最仓皇的时刻。',
-      stops: [{ key: 'yithChamber', label: '纳克特医疗点', cast: [[scholar, -0.6, 1.8, 'yith'], ['伊斯1925', 1.0, 1.7, 'yith']] }],
+      stops: [{ key: 'yithChamber', label: '纳克特医疗点', cast: [[scholar, -1.4, 1.8, 'yith'], ['伊斯1925', 0.2, 1.8, 'yith'], ['纳克特管理者', 1.8, 1.7, 'yith']] }],
     },
     {
       id: '4.27', title: '风吹澳洲', date: '1935',
@@ -769,7 +769,7 @@ export const fourthVolume = {
       id: '4.28', title: '约定与归来', date: '████–2026.06',
       summary: '“我会回来的，这是约定。”一句轻声的承诺，越过千万年尘埃，终于落回熟悉的夏夜。',
       stops: [
-        { key: 'yithChamber', label: '纳克特审讯室', cast: [['伊斯1925', 0.0, 1.8, 'yith']] },
+        { key: 'yithChamber', label: '纳克特审讯室', cast: [['伊斯1925', -0.9, 1.8, 'yith'], ['纳克特管理者', 1.0, 1.8, 'yith']] },
         { key: 'ancientYan', label: '苍山山亭', cast: [['伊斯1925', -0.479, 3.416], ['苍山女孩', 1.321, 3.416]] },
         { key: 'meadowHill', sceneState: 'aftermath', label: '草甸山', lighting: 'day', season: 'summer', weather: 'none', cast: [[scholar, -0.8, 2.0]] },
       ],
@@ -804,8 +804,8 @@ const fifthVolume = {
       summary: '出院归乡的盛夏本该闲适。直到夜色里的苍山村口，堂弟拨来了一通语气发颤的电话。',
       stops: [
         { key: 'fair', label: '江海街道', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.4, 2.0]] },
-        { key: 'home', label: '江海家中', cast: [[scholar, 0.2, 0.6]] },
-        { key: 'cangshanVillage', label: '苍山农院', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -0.9, 4.4], ['邵堂', 0.9, 4.4]] },
+        { key: 'home', label: '江海家中', cast: [[scholar, -0.7, 0.5], ['邵母', 0.9, 0.4]] },
+        { key: 'cangshanVillage', label: '苍山农院', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -1.6, 4.4], ['邵堂', 0.0, 4.4], ['大伯', 1.6, 4.4]] },
       ],
     },
     {
@@ -820,14 +820,14 @@ const fifthVolume = {
       id: '5.3', title: '墓穴鳞影', date: '2026.07',
       summary: '农家灯火与山腹黑暗交错。湿冷的石壁深处，某种不属于人间的轮廓悄然显现。',
       stops: [
-        { key: 'cangshanVillage', label: '苍山农院', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [['邵堂', -0.9, 4.4], [scholar, 0.9, 4.4]] },
+        { key: 'cangshanVillage', label: '苍山农院', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [['邵堂', -1.6, 4.4], [scholar, 0.0, 4.4], ['大伯', 1.6, 4.4]] },
         { key: 'cangshanTomb', label: '古墓洞口', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 2.8]] },
       ],
     },
     {
       id: '5.4', title: '苍山之行', date: '2026.07.04',
       summary: '清晨的山雾尚未散去。邵杨带着堂弟沿着陡径重返旧址，身后却响起了熟悉的脚步声。',
-      stops: [{ key: 'cangshanSlope', label: '苍山山径', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [[scholar, -0.8, 1.8], ['邵堂', 0.9, 1.9]] }],
+      stops: [{ key: 'cangshanSlope', label: '苍山山径', lighting: 'alpine_mist', season: 'summer', weather: 'none', cast: [[scholar, -1.4, 1.8], ['邵堂', 0.1, 1.9], ['大伯', 1.6, 1.8]] }],
     },
     {
       id: '5.5', title: '罗伊格尔', date: '2026.07.05',
@@ -845,12 +845,12 @@ const fifthVolume = {
     {
       id: '5.7', title: '蒙布雕塑', date: '2026.07',
       summary: '市郊废厂的寂静里矗立着蒙布雕塑。窗边的光影中，一枚玻璃镇纸折射出异样的色泽。',
-      stops: [{ key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.18, anomalyRadius: 8.5, cast: [[scholar, -0.8, 0.2], ['沈山', 0.8, 0.3]] }],
+      stops: [{ key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.18, anomalyRadius: 8.5, cast: [[scholar, -1.5, 0.2], ['沈山', 0.0, 0.3], ['齐颜', 1.5, 0.2]] }],
     },
     {
       id: '5.8', title: '江海暗调查', date: '2026.07',
       summary: '盛夏的校园树荫浓密，街角却浮动着若有似无的异样色彩。旧友的踪迹似乎近在咫尺。',
-      stops: [{ key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.34, anomalyRadius: 10.0, cast: [[scholar, -0.8, 0.2], ['沈山', 0.8, 0.3]] }],
+      stops: [{ key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.34, anomalyRadius: 10.0, cast: [[scholar, -1.5, 0.2], ['沈山', 0.0, 0.3], ['齐颜', 1.5, 0.2]] }],
     },
     {
       id: '5.9', title: '齐颜的告别', date: '2026.07',
@@ -878,7 +878,7 @@ const fifthVolume = {
       summary: '蝉鸣落满林荫道，阳光下的一草一木显得过于鲜亮。喧嚣尽头，一个意想不到的背影停住了脚步。',
       stops: [
         { key: 'jianghaiUni', label: '江海大学', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.9, 2.0], ['闫良', 0.8, 1.9]] },
-        { key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.74, anomalyRadius: 11.5, cast: [[scholar, -0.9, 0.2], ['沈山', 0.8, 0.3]] },
+        { key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'summer_sun', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.74, anomalyRadius: 11.5, cast: [[scholar, -1.5, 0.2], ['沈山', 0.0, 0.3], ['李华', 1.5, 0.2]] },
       ],
     },
     {
@@ -886,13 +886,13 @@ const fifthVolume = {
       summary: '无法名状的光晕在荒地上空缓缓凝聚。最后的倒计时归零前，夜风里弥漫着焦灼与尘埃。',
       stops: [
         { key: 'jianghaiStreet', label: '雕塑工作室', lighting: 'yoth_crimson', season: 'summer', weather: 'colour_spores', anomaly: 'overgrowth', sporeLevel: 0.88, anomalyRadius: 11.5, cast: [[scholar, -1.2, 0.4], ['沈山', 0.5, 0.4, 'fallen']] },
-        { key: 'jianghaiStreet', label: '江海西区荒地', lighting: 'colour_storm', season: 'summer', weather: 'colour_ascent', anomaly: 'withered', sporeLevel: 1.0, anomalyRadius: 12.5, cast: [[scholar, -0.8, 0.4], ['李华', 0.9, 0.4, 'fallen']] },
+        { key: 'jianghaiStreet', label: '江海西区荒地', lighting: 'colour_storm', season: 'summer', weather: 'colour_ascent', anomaly: 'withered', sporeLevel: 1.0, anomalyRadius: 12.5, cast: [[scholar, -1.5, 0.4], ['李华', 0.1, 0.4, 'fallen'], ['钟辰', 1.7, 0.4]] },
       ],
     },
     {
       id: '5.break', title: '休幕 · 第二幕前夜', date: '████.██.██',
       summary: '灯火通明的桌边笑语未散。纸页翻动一声，幕间之外，下一场序曲正悄然落子。',
-      stops: [{ key: 'boardGameShop', label: '桌游店', cast: [[scholar, -2.1, 1.4], ['李华', 0.0, 3.0], ['林娴', 2.1, 1.4]] }],
+      stops: [{ key: 'boardGameShop', label: '桌游店', cast: [['KP', 0.0, -3.05], [scholar, -2.1, 1.4], ['李华', 0.0, 3.0], ['林娴', 2.1, 1.4]] }],
     },
   ],
 };
@@ -917,7 +917,7 @@ export const sixthVolume = {
       summary: '四爪踏过秋日的草坪，喧闹的校园忽然显得格外高大。在恍惚的缝隙里，旧日教室悄然浮现。',
       stops: [
         { key: 'room', label: '男生宿舍', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.5, 0.5, 'cat']] },
-        { key: 'square', label: '哈尔西广场', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -0.8, 2.0, 'cat'], [friend, 0.7, 2.0], [grace, 1.8, 1.9]] },
+        { key: 'square', label: '哈尔西广场', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -1.4, 2.0, 'cat'], ['乌撒黑猫', -0.4, 2.2, 'blackCat'], [friend, 0.8, 2.0], [grace, 1.9, 1.9]] },
       ],
     },
     {
@@ -961,7 +961,7 @@ export const sixthVolume = {
       stops: [
         { key: 'shipGalley', label: '商船厨房', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -1.2, 2.5, 'simonBuds'], ['乌撒黑猫', 0.3, 2.5, 'blackCat']] },
         { key: 'shipCabin', label: '商船客舱', lighting: 'dusk', weather: 'none', cast: [[scholar, -1.8, 1.5, 'simonBuds'], ['乌撒黑猫', -0.4, 1.9, 'blackCat']] },
-        { key: 'jhSchool', label: '江海中学', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
+        { key: 'jhSchool', label: '江海中学', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -1.4, 1.8], ['闫良', 0.1, 1.9], ['顾玄寒', 1.6, 1.8]] },
       ],
     },
     {
@@ -970,15 +970,15 @@ export const sixthVolume = {
       stops: [
         { key: 'dreamSky', label: '幻梦境高空', lighting: 'starry_night', season: 'winter', weather: 'snow', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.4, 2.0, 'blackCat']] },
         { key: 'basaltAbyss', label: '玄武岩海洞', lighting: 'abyss_indigo', season: 'winter', weather: 'fog', cast: [[scholar, -0.6, 1.8, 'simonBuds'], ['乌撒黑猫', 0.5, 2.0, 'blackCat']] },
-        { key: 'office', label: '地质学系办公室', lighting: 'indoor_warm', weather: 'none', cast: [[mentor, -0.7, 0.4], [friend, 0.6, 0.3], [grace, 1.4, 0.3]] },
+        { key: 'office', label: '地质学系办公室', lighting: 'indoor_warm', weather: 'none', cast: [[mentor, -1.4, 0.4], ['阿米蒂奇', -0.2, 0.3], [friend, 0.9, 0.4], [grace, 1.9, 0.3]] },
       ],
     },
     {
       id: '6.10', title: '原初之水', date: '████.██.██',
       summary: '秋日的校园照常运转，可“他”的一举一动总透着一丝难以言说的违和。营火旁，查理终究开了口。',
       stops: [
-        { key: 'practice', label: '阿卡姆郊外营地', lighting: 'night', season: 'autumn', weather: 'fog', cast: [[scholar, -0.6, 1.8], [friend, 0.7, 1.8]] },
-        { key: 'square', label: '密大校园', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -0.7, 2.0], [friend, 0.6, 2.0]] },
+        { key: 'practice', label: '阿卡姆郊外营地', lighting: 'night', season: 'autumn', weather: 'fog', cast: [[scholar, -1.8, 1.8], [friend, -0.6, 1.8], ['艾莉', 0.7, 1.8], ['威尔女士', 1.9, 1.7]] },
+        { key: 'square', label: '密大校园', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -1.2, 2.0], [friend, 0.2, 2.0], [grace, 1.5, 1.9]] },
       ],
     },
     {
@@ -993,7 +993,7 @@ export const sixthVolume = {
       id: '6.12', title: '心理咨询室', date: '2026.09',
       summary: '咨询室的问话、威德纳地下的书库，以及芝加哥律所门前的脚步——三条线索在秋雨里同时展开。',
       stops: [
-        { key: 'ward', label: '心理咨询室', lighting: 'dusk', weather: 'none', cast: [[scholar, -0.7, 0.4], [seer, 0.8, 0.3]] },
+        { key: 'ward', label: '心理咨询室', lighting: 'dusk', weather: 'none', cast: [[scholar, -0.8, 0.4], [seer, 0.3, -0.2], ['安妮', 1.1, 0.5]] },
         { key: 'harvardQuad', label: '威德纳图书馆', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[friend,-1.5,5],[grace,0,5],['朱诺',1.5,5]] },
         { key:'harvardVault',label:'哈佛地下书库',lighting:'indoor_dim',weather:'none',cast:[[friend,-2,3.4],[grace,0,3.4],['朱诺',2,3.4]] },
         { key: 'harvardLab', label: '哈佛修复室', lighting: 'indoor_dim', weather: 'none', cast: [[friend,-2.2,3.3],[grace,0,3.3],['朱诺',2.2,3.3]] },
@@ -1014,15 +1014,15 @@ export const sixthVolume = {
       stops: [
         { key: 'chicagoRestaurant', label: '芝加哥餐厅', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -1.2, 2.2], ['奥萝拉', 1.8, 2.0]] },
         { key: 'chicagoAlley', label: '餐厅后巷', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'office', label: '地质学系办公室', lighting: 'indoor_dim', weather: 'none', cast: [[mentor, -0.6, 0.4], ['混沌元素调查员', 0.8, 0.4]] },
-        { key: 'jianghaiUni', label: '北荒宿舍楼下', lighting: 'night', season: 'autumn', weather: 'fog', cast: [['李华', -0.6, 1.8], ['宿管大爷', 0.8, 1.8]] },
+        { key: 'office', label: '地质学系办公室', lighting: 'indoor_dim', weather: 'none', cast: [[mentor, -1.3, 0.4], ['混沌元素调查员', -0.1, 0.4], [friend, 1.0, 0.4], [grace, 2.0, 0.3]] },
+        { key: 'jianghaiUni', label: '北荒宿舍楼下', lighting: 'night', season: 'autumn', weather: 'fog', cast: [['李华', -2.0, 4.6], ['宿管大爷', -0.6, 4.6], ['钟辰', 0.8, 4.6], ['顾玄寒', 2.2, 4.6]] },
       ],
     },
     {
       id: '6.14', title: '夕阳之城', date: '████.██.██',
       summary: '空病房里留着一枚红苹果，泛黄书页藏着未知的词条。暮色车站的尽头，橘金色的城池遥遥浮现。',
       stops: [
-        { key: 'ward', label: '圣玛丽副楼病房', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.4]] },
+        { key: 'ward', label: '圣玛丽副楼病房', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.4], [friend, 0.7, 0.4]] },
         { key: 'library', label: '奥恩图书馆古籍区', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.5]] },
         { key: 'ryStation', label: '阿卡姆车站', lighting: 'dusk', season: 'autumn', weather: 'fog', floorY: 0.43, cast: [[scholar, -0.6, 1.6], ['乌撒黑猫', 0.5, 1.6, 'blackCat']] },
         { key:'sunsetTerrace',label:'夕阳之城',canonSunset:true,lighting:'dusk',weather:'none',cast:[['伦道夫·卡特',-.5,-2.8]] },
@@ -1032,9 +1032,9 @@ export const sixthVolume = {
       id: '6.15', title: '旧夏与流淌', date: '████.██',
       summary: '蝉声喧嚣的盛夏午后，少年们走过林间巨石。俯身贴近大地时，幽暗深处似乎有什么正在缓缓流淌。',
       stops: [
-        { key: 'jhClassroom', label: '江海中学教室', lighting: 'indoor_warm', season: 'summer', weather: 'none', cast: [[scholar, -0.6, -2.5]] },
-        { key: 'jhSchool', label: '江海中学球场', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 1.8]] },
-        { key: 'jhMountain', label: '江海山林', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [[scholar, -0.7, 1.6]] },
+        { key: 'jhClassroom', label: '江海中学教室', lighting: 'indoor_warm', season: 'summer', weather: 'none', cast: [[scholar, -1.2, -2.5], ['顾玄寒', 0.3, -2.5], ['闫良', 1.7, -2.5]] },
+        { key: 'jhSchool', label: '江海中学球场', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -1.2, 1.8], ['顾玄寒', 0.3, 1.8], ['闫良', 1.7, 1.8]] },
+        { key: 'jhMountain', label: '江海山林', lighting: 'alpine_mist', season: 'summer', weather: 'fog', cast: [[scholar, -1.3, 1.6], ['顾玄寒', 0.8, 1.6]] },
       ],
     },
     {
@@ -1069,7 +1069,7 @@ export const sixthVolume = {
       id: '6.17', title: '“梦寻秘境卡达斯”', date: '████.██.██', fanfic: true,
       summary: '熟悉的阿卡姆在唇齿间碎成幻影。夕阳之城的露台上，一位久远的梦行者正望向遥远的冰峰。',
       stops: [
-        { key: 'sunsetTerrace', label: '夕阳之城露台', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.6, 3.5], ['乌撒黑猫', 1.4, 3.5, 'blackCat']] },
+        { key: 'sunsetTerrace', label: '夕阳之城露台', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -2.0, 3.5], ['伦道夫·卡特', 0.0, 3.4], ['乌撒黑猫', 1.8, 3.5, 'blackCat']] },
         { key: 'kadathCastle', label: '秘境卡达斯', lighting: 'abyss_indigo', season: 'winter', weather: 'snow', cast: [[scholar, 0, 3.5]] },
         { key: 'sunsetFountain', label: '中央喷泉', lighting: 'yoth_crimson', season: 'summer', weather: 'ash', cast: [[scholar, -4.6, 0.5], ['乌撒黑猫', 4.6, 0.5, 'blackCat']] },
       ],
@@ -1102,7 +1102,7 @@ export const sixthVolume = {
       id: '6.21', title: '雨夜伏击', date: '2026.09', fanfic: true,
       summary: '雨声掩盖了走廊里的动静。待烟尘散去，那枚银灰色的封缄悄然指向了更深处的谜局。',
       stops: [
-        { key: 'pineMotelHall', label: '旅馆二楼走廊', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, 1.4, 3.38], ['奥萝拉', -13.8, 3.38]] },
+        { key: 'pineMotelHall', label: '旅馆二楼走廊', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [['奥萝拉', -4.2, 3.38], [scholar, 0.4, 3.38], ['莫里斯', 3.6, 2.8]] },
         { key: 'pineMotelLot', label: '老松树旅馆', lighting: 'misty_morning', season: 'autumn', weather: 'fog', cast: [[scholar, 1.6, 0.24], ['奥萝拉', -2.0, 0.24]] },
       ],
     },
@@ -1110,14 +1110,14 @@ export const sixthVolume = {
       id: '6.22', title: '不速之客', date: '2026.09', fanfic: true,
       summary: '密大行政楼的气氛陡然紧绷。在一切尚未盖棺定论前，远游归来的门扉被缓缓推开。',
       stops: [
-        { key: 'science', label: '行政楼会议室', lighting: 'indoor_warm', season: 'autumn', weather: 'drizzle', cast: [[mentor, -1.6, 0.1], [friend, 0.4, 0.1], [grace, 1.8, 0.1]] },
+        { key: 'science', label: '行政楼会议室', lighting: 'indoor_warm', season: 'autumn', weather: 'drizzle', cast: [[mentor, -1.65, 0.35], [friend, -0.75, 0.35], [grace, 0.15, 0.35], ['里德', 0.95, 0.35], ['韦恩斯科特', 1.65, 0.35], ['卡特', -1.20, -0.72], ['纳尔逊·皮克曼', -0.25, -0.72]] },
       ],
     },
     {
       id: '6.23', title: '旧配方', date: '2026.09', fanfic: true,
       summary: '地底听证室灯光冷冽，三秒钟的寂静藏着无法外传的叮嘱。一枚旧蜡印悄然改变了风向。',
       stops: [
-        { key: 'archive', label: '地下听证室', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, -1.4, 0.1], [friend, 0.2, 0.1], [grace, 1.6, 0.1]] },
+        { key: 'archive', label: '地下听证室', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, -1.65, 0.55], [friend, -0.80, 0.55], [grace, 0.05, 0.55], ['奥萝拉', 0.85, 0.55], ['卡特', 1.62, 0.55], ['里德', -1.35, -0.55], ['韦恩斯科特', -0.45, -0.55], ['阿米蒂奇', 0.65, -1.20]] },
         { key: 'tunnel', label: '地下关押室', lighting: 'indoor_dim', season: 'autumn', weather: 'fog', cast: [[scholar, -1.2, 0.1], [mentor, 1.2, 0.1]] },
       ],
     },
@@ -1125,7 +1125,7 @@ export const sixthVolume = {
       id: '6.24', title: '空病房', date: '2026.09', fanfic: true,
       summary: '白大褂下的叮嘱温和却不容反驳。走廊尽头的空病房里，仍留着未写完的提醒。',
       stops: [
-        { key: 'ward', label: '圣玛丽病房', lighting: 'indoor_warm', season: 'autumn', weather: 'none', cast: [[scholar, -1.0, 0.1], [friend, 0.8, 0.1], [grace, 2.0, 0.1]] },
+        { key: 'ward', label: '圣玛丽病房', lighting: 'indoor_warm', season: 'autumn', weather: 'none', cast: [[scholar, 0, 0, 'resting'], ['韦斯特', -0.25, -0.35], [friend, 0.55, 0.55], [grace, 1.35, 0.15]] },
         { key: 'quietHall', label: '圣玛丽特护区', lighting: 'indoor_dim', season: 'autumn', weather: 'none', cast: [[scholar, 0, 0.1]] },
         { key: 'clinic', label: '圣玛丽连廊', lighting: 'dusk', season: 'autumn', weather: 'fog', cast: [[scholar, -1.5, 0.1], [seer, 0.6, 0.1], ['安妮', 1.8, 0.1]] },
       ],
