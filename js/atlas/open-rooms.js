@@ -6,8 +6,9 @@ const mattress = .48;
 const bedX = -1.32;
 const bedZ = -.48;
 
-function shell(root, x, z, medical) {
+function shell(root, x, z, medical, elevY = 0) {
   const room = cluster(root,x,z);
+  room.position.y = elevY;
   const wood = medical ? 0x386661 : 0x69402c;
   const wallColor = medical ? 0xe7ddc5 : 0xdfbc88;
   block(room,0,.06,0,4.6,.12,3.6,wood);
@@ -61,18 +62,48 @@ function desk(room,x,z) {
   drum(table,.49,.73,-.12,.075,.075,.19,brass,12);
 }
 
+export const DORM_ELEV_Y = 1.8;
+export const CLINIC_ELEV_Y = 2.8;
+
 export function buildCampusRooms(root, landmarks) {
-  const dorm = shell(root,landmarks.dorm.x,landmarks.dorm.z,false);
+  // 密大东宿舍楼底层红砖楼体（托起二楼男生寝室）
+  const dormBase = cluster(root, landmarks.dorm.x, landmarks.dorm.z);
+  block(dormBase, 0, DORM_ELEV_Y / 2, 0, 4.74, DORM_ELEV_Y, 3.74, 0x7b4538);
+  block(dormBase, 0, DORM_ELEV_Y - 0.06, 0, 4.92, 0.14, 3.92, chalk);
+  block(dormBase, 0, 0.72, 1.90, 0.96, 1.38, 0.12, 0x3b261c); // 一楼宿舍大门
+  for (const wx of [-1.42, 1.42]) block(dormBase, wx, 0.98, 1.89, 0.76, 0.86, 0.08, 0xf2c87c);
+
+  const dorm = shell(root,landmarks.dorm.x,landmarks.dorm.z,false, DORM_ELEV_Y);
   bed(dorm,0x814642);
   desk(dorm,.98,-1.1);
   block(dorm,.45,floor+.011,.49,2.4,.022,1.54,0x345754);
-  const ward = shell(root,landmarks.clinic.x,landmarks.clinic.z,true);
+
+  // 圣玛丽医院两层主楼与北侧翼楼底座（托起顶层诊室、病房与特护区，医院正门留在地面）
+  const hosp = cluster(root, landmarks.clinic.x - 2.37, landmarks.clinic.z);
+  block(hosp, 0, CLINIC_ELEV_Y / 2, 0, 9.54, CLINIC_ELEV_Y, 3.76, 0x8e5648); // 南主楼两层红砖
+  block(hosp, 0, CLINIC_ELEV_Y - 0.08, 0, 9.82, 0.18, 4.02, chalk);           // 石质挑檐
+  block(hosp, 0, 0.20, 0, 9.86, 0.40, 4.06, 0x6e6a62);                        // 花岗岩基座
+  block(hosp, 2.37, CLINIC_ELEV_Y / 2, -3.76, 4.86, CLINIC_ELEV_Y, 3.76, 0x865044); // 北侧特护区翼楼底座
+  block(hosp, 2.37, CLINIC_ELEV_Y - 0.08, -3.76, 5.06, 0.18, 3.96, chalk);
+  // 圣玛丽医院地面正门雨棚与台阶（紧贴 hospitalSteps）
+  block(hosp, 2.37, 0.88, 1.92, 1.48, 1.66, 0.16, 0x2a3b3c);
+  block(hosp, 2.37, 1.78, 2.28, 2.15, 0.16, 0.88, jade);
+  block(hosp, 2.37, 0.18, 2.32, 2.25, 0.24, 0.92, chalk);
+  // 底层与二层成排医院窗户 + 红十字石徽
+  for (const wx of [-3.6, -2.0, -0.4, 1.0, 3.75]) {
+    block(hosp, wx, 0.95, 1.90, 0.72, 0.78, 0.08, 0xf2dca0);
+    block(hosp, wx, 2.02, 1.90, 0.72, 0.78, 0.08, 0xd8eadc);
+  }
+  block(hosp, 2.37, 2.24, 1.92, 0.56, 0.16, 0.08, 0xb8362e);
+  block(hosp, 2.37, 2.24, 1.92, 0.16, 0.56, 0.08, 0xb8362e);
+
+  const ward = shell(root,landmarks.clinic.x,landmarks.clinic.z,true, CLINIC_ELEV_Y);
   bed(ward,jade);
   for (const angle of [0,Math.PI/2]) block(ward,0,1.39,-1.63,.18,.72,.07,0xa53026).rotation.z=angle;
   block(ward,1.59,.48,-1.28,.88,.64,.59,chalk);
   block(ward,1.59,.82,-1.28,.92,.05,.62,jade);
   for (const x of [1.4,1.63]) drum(ward,x,.94,-1.28,.075,.075,.19,0x945126,12);
-  const exam = shell(root,landmarks.clinic.x-4.74,landmarks.clinic.z,true);
+  const exam = shell(root,landmarks.clinic.x-4.74,landmarks.clinic.z,true, CLINIC_ELEV_Y);
   desk(exam,-.65,-1.07);
   block(exam,1.36,.71,-1.22,1.37,1.1,.52,beam);
   for (let i=0;i<8;i++) block(exam,.84+i*.15,1.37,-1.22,.13,.22,.35,i%2 ? jade : ink);

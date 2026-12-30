@@ -1,14 +1,14 @@
 import {syncCanonSunset} from './canon-art-states.js?v=20261228a';
 import {syncSimonApartment} from './simon-companion.js?v=20270102final';
 import { storyPawn, settlePawn } from './pawn-states.js?v=20270102simon';
-import { districtSlot } from './district-rooms.js?v=20261227o';
-import { roomSlot } from './open-rooms.js?v=20261227o';
+import { districtSlot } from './district-rooms.js?v=20270103vert2';
+import { roomSlot } from './open-rooms.js?v=20270103vert1';
 /**
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20261230meadow1';
-import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20261228final1';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=20270103vert5';
+import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270103vert4';
 import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=20270102simon';
 
 const OUTDOOR_PAWN_SCALE = 0.68;
@@ -118,7 +118,7 @@ class VolumeAtlas {
       this.keyLight.castShadow = true;
       this.keyLight.shadow.mapSize.set(2048, 2048);
       this.keyLight.shadow.camera.near = 4;
-      this.keyLight.shadow.camera.far = 175;
+      this.keyLight.shadow.camera.far = 220;
       const d = 64;
       this.keyLight.shadow.camera.left = -d;
       this.keyLight.shadow.camera.right = d;
@@ -166,11 +166,12 @@ class VolumeAtlas {
     if (this.voidFadeTex) { this.voidFadeTex.dispose(); this.voidFadeTex = null; }
     if (this.voidSkirtMat) { this.voidSkirtMat.dispose(); this.voidSkirtMat = null; }
 
-    const sz = this.currentInterior ? [14, 10] : (REGIONS[this.currentRegion]?.size || [48, 36]);
+    const regCfg = this.currentInterior ? null : REGIONS[this.currentRegion];
+    const sz = this.currentInterior ? [14, 10] : (regCfg?.size || [48, 36]);
     const [w, d] = sz;
     const feather = this.currentInterior ? 4.2 : Math.min(16, Math.max(8, Math.min(w, d) * 0.22));
     const apron = 110;
-    const y = this.currentInterior ? 0.14 : 0.26;
+    const y = this.currentInterior ? 0.14 : (regCfg?.skirtY ?? 0.26);
     const totalW = w + feather * 2;
     const totalD = d + feather * 2;
 
@@ -617,7 +618,7 @@ class VolumeAtlas {
     const seed = this.weatherSeed;
     const t = this.weatherClock;
     const w = this.weatherType;
-    this.weatherPoints.position.set(this.focus.x, 0, this.focus.z);
+    this.weatherPoints.position.set(this.focus.x, Math.min(0, this.focus.y - 4.0), this.focus.z);
 
     for (let i = 0; i < seed.length; i++) {
       const i3 = i * 3;
@@ -875,10 +876,10 @@ class VolumeAtlas {
       this.targetPitch = 0.84;
       this.targetDist = 76;
     } else if (this.currentRegion === 'depths') {
-      this.targetFocus.set(0, 0.8, 0);
-      this.targetYaw = 0.05;
-      this.targetPitch = 0.80;
-      this.targetDist = 66;
+      this.targetFocus.set(0, -1.8, 0);
+      this.targetYaw = 0.16;
+      this.targetPitch = 0.56;
+      this.targetDist = 74;
     } else if (this.currentRegion === 'jianghai') {
       this.targetFocus.set(-2, 0.8, 0);
       this.targetYaw = 0.05;
@@ -930,15 +931,15 @@ class VolumeAtlas {
       this.targetPitch = 0.72;
       this.targetDist = 62;
     } else if (this.currentRegion === 'mountain') {
-      this.targetFocus.set(0, 1.5, 8);
-      this.targetYaw = 0.05;
-      this.targetPitch = 0.72;
+      this.targetFocus.set(0, 3.2, 6);
+      this.targetYaw = 0.08;
+      this.targetPitch = 0.56;
       this.targetDist = 92;
     } else if (this.currentRegion === 'meadowHill') {
-      this.targetFocus.set(0, 0.8, -1);
-      this.targetYaw = 0.06;
-      this.targetPitch = 0.76;
-      this.targetDist = 62;
+      this.targetFocus.set(0, 2.2, 0);
+      this.targetYaw = 0.08;
+      this.targetPitch = 0.56;
+      this.targetDist = 60;
     } else if (this.currentRegion === 'boardGameShop') {
       this.targetFocus.set(0, 1.2, 0);
       this.targetYaw = 0.06;
@@ -986,9 +987,17 @@ class VolumeAtlas {
     this.targetDist = anchor.dist;
     const fx = anchor.interior ? 0 : anchor.cx;
     const fz = anchor.interior ? 0 : anchor.cz;
-    const panelShift = anchor.openRoom && this.camera.aspect > 1.1 ? .85 : 0;
-    const fy = anchor.interior ? 0.8 : (anchor.fy ?? 0.8);
-    this.targetFocus.set(fx + panelShift, fy, fz);
+    const drawerOpen = Boolean(this.$drawer && !this.$drawer.classList.contains('hidden'));
+    const shiftAmt = (this.camera.aspect > 1.1)
+      ? (drawerOpen
+          ? (anchor.openRoom ? 1.15 : Math.min(3.6, this.targetDist * 0.085))
+          : (anchor.openRoom ? 0.85 : 0))
+      : 0;
+    const shiftX = Math.cos(this.targetYaw) * shiftAmt;
+    const shiftZ = -Math.sin(this.targetYaw) * shiftAmt;
+    const baseElev = anchor.baseY ?? anchor.floorY ?? 0;
+    const fy = anchor.interior ? 0.8 : (anchor.fy ?? (baseElev + 0.8));
+    this.targetFocus.set(fx + shiftX, fy, fz + shiftZ);
     if (snap) {
       this.focus.copy(this.targetFocus);
       this.yaw = this.targetYaw;
@@ -1132,10 +1141,12 @@ class VolumeAtlas {
       }
       syncSimonApartment(this.activeGroup,chapter.id,stop);
       syncCanonSunset(this.activeGroup,stop);
-      stop.cast.forEach(([name, dx, dz, state = 'standing']) => {
-        const [x,z,height,pose] = anchor.openRoom
+      stop.cast.forEach(([name, dx, dz, state = 'standing', yOverride = null]) => {
+        const baseY = anchor.baseY ?? 0;
+        const [x,z,localH,pose] = anchor.openRoom
           ? anchor.layout ? districtSlot(anchor.layout,dx,dz,state) : roomSlot(dx,dz,state)
           : [dx,dz,stop.floorY ?? anchor.floorY ?? 0,state];
+        const height = yOverride ?? (anchor.openRoom ? baseY + localH : localH);
         const pawn = storyPawn(this.pawnGroup,name,baseX+x,baseZ+z,pawnScale,pose);
         pawn.name = name;
         pawn.userData.pose = pose;

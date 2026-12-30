@@ -1,9 +1,9 @@
-import { connectRooms } from './district-rooms.js?v=20261227o';
+import { connectRooms } from './district-rooms.js?v=20270103vert2';
 /**
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270102cont5';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270103vert4';
 
 export { LIGHTING_MOODS, REGIONS };
 
@@ -35,21 +35,21 @@ export const STOP_ANCHORS = {
   neighbor: ark('simpson', {lighting:'indoor_dim', interior:true}),
   restaurant: ark('boathouse', {lighting:'indoor_warm', interior:true}),
   testHall: ark('llAndA', {lighting:'indoor_warm', interior:true}),
-  checkup: { ...ark('clinic', {lighting:'indoor_warm', dist:8.6}), openRoom:true, cx:L['clinic'].x - 4.74 },
-  ward: { ...ark('clinic', {lighting:'indoor_warm', dist:8.6}), openRoom:true, cx:L['clinic'].x + 0 },
+  checkup: { ...ark('clinic', {lighting:'indoor_warm', dist:10.8}), openRoom:true, cx:L['clinic'].x - 4.74, baseY: 2.8, fy: 3.6, pitch: 0.86 },
+  ward: { ...ark('clinic', {lighting:'indoor_warm', dist:10.8}), openRoom:true, cx:L['clinic'].x + 0, baseY: 2.8, fy: 3.6, pitch: 0.86 },
   quietHall: ark('clinic', {lighting:'indoor_dim', interior:true}),
   lobby: ark('carterMansion', {lighting:'indoor_dim', interior:true}),
   rubble: ark('carterMansion', {lighting:'indoor_dim', interior:true}),
   riverNight: ark('boathouse', {lighting:'night', dist:16.5}),
-  hillslope: ark('carterMansion', {lighting:'dusk', dist:22.0}),
+  hillslope: { ...ark('carterMansion', {lighting:'dusk', dist:22.0}), floorY: 2.2, fy: 3.1, pitch: 0.54 },
 
-  // —— 第三卷 · 昆扬地下大陆（96×64 连续多区域）与江海市冬日全景（84×58） ——
-  depths:          { region: 'depths',   cx: -4,  cz: -4,   dist: 28.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
-  knyanEntry:      { region: 'depths',   cx: -31, cz: 2.0,  dist: 22.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
-  tsathCity:       { region: 'depths',   cx: -4,  cz: -5.5, dist: 27.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
-  tsathArena:      { region: 'depths',   cx: -4,  cz: 16.5, dist: 23.0, lighting: 'subterranean_blue', weather: 'none',   interior: false },
-  yothWasteland:   { region: 'depths',   cx: 26,  cz: 5.5,  dist: 24.0, lighting: 'yoth_crimson',      weather: 'ash',    interior: false },
-  nkaiTemple:      { region: 'depths',   cx: 33,  cz: -10,  dist: 23.0, lighting: 'yoth_crimson',      weather: 'ash',    interior: false },
+  // —— 第三卷 · 昆扬四级阶梯深地（地表 y=+5.6 → 撒托 y=0 → 幽嘶 y=-5.4 → 恩凯 y=-10.4）与江海市冬日全景 ——
+  depths:          { region: 'depths',   cx: -4,  cz: -4,   dist: 28.0, floorY: 0.0,   fy: 1.0,  pitch: 0.54, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  knyanEntry:      { region: 'depths',   cx: -31, cz: 2.0,  dist: 24.0, floorY: 5.6,   fy: 6.6,  pitch: 0.50, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  tsathCity:       { region: 'depths',   cx: -4,  cz: -5.5, dist: 27.0, floorY: 0.0,   fy: 1.0,  pitch: 0.54, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  tsathArena:      { region: 'depths',   cx: -4,  cz: 16.5, dist: 23.0, floorY: 0.0,   fy: 1.0,  pitch: 0.54, lighting: 'subterranean_blue', weather: 'none',   interior: false },
+  yothWasteland:   { region: 'depths',   cx: 26,  cz: 5.5,  dist: 26.0, floorY: -5.4,  fy: -4.2, pitch: 0.52, lighting: 'yoth_crimson',      weather: 'ash',    interior: false },
+  nkaiTemple:      { region: 'depths',   cx: 33.5, cz: -11.0, dist: 23.0, floorY: -10.4, fy: -9.2, pitch: 0.68, lighting: 'yoth_crimson',      weather: 'ash',    interior: false },
 
   jianghaiStation:  { region: 'jianghai', cx: -21, cz: -13.2, dist: 26.5, lighting: 'winter_dusk',       weather: 'snow',   interior: false },
   jianghaiStreet:   { region: 'jianghai', cx: 22,  cz: -12.5, dist: 25.0, lighting: 'winter_night',      weather: 'snow',   interior: false },
@@ -59,32 +59,32 @@ export const STOP_ANCHORS = {
   boardGameShop:    { region: 'boardGameShop', cx: 0, cz: 0,  dist: 19.5, fy: 1.4, floorY: 0.24, pitch: 0.56, lighting: 'indoor_warm',  weather: 'none', interior: false },
   galleryHall:      { region: 'jianghai', cx: 12,  cz: 15,   dist: 13.5, lighting: 'indoor_dim',        weather: 'none',   interior: true  },
 
-  winterCampus:     ark('gate',         { lighting: 'winter_dusk',  weather: 'snow', dist: 19.0 }),
+  winterCampus:     { ...ark('gate',         { lighting: 'winter_dusk',  weather: 'snow', dist: 18.5 }), yaw: 0.28, pitch: 0.72 },
   winterGarden:     ark('garden',       { lighting: 'winter_day',   weather: 'none', dist: 18.0 }),
-  winterDorm:       ark('dorm',         { lighting: 'winter_night', weather: 'none', dist: 18.0 }),
-  pickmanManor:     ark('pickmanManor', { lighting: 'winter_day',   weather: 'snow', dist: 21.5 }),
+  winterDorm:       { ...ark('dorm',         { lighting: 'winter_night', weather: 'none', dist: 13.8 }), floorY: 1.96, fy: 2.6, yaw: -0.68, pitch: 1.12 },
+  pickmanManor:     { ...ark('pickmanManor', { lighting: 'winter_day',   weather: 'snow', dist: 22.5 }), floorY: 2.9,  fy: 3.6, pitch: 0.54 },
   pickmanParlor:    ark('pickmanManor', { lighting: 'indoor_warm',  interior: true }),
 
   // —— 第四至第六卷独立外部 3D 沙盘区域 ——
   cretaceous:     { region: 'cretaceous',    cx: 0, cz: -2.0, dist: 41.5, lighting: 'cretaceous_amber',  interior: false },
   pnakotusTower:  { region: 'cretaceous',    cx: -17.5, cz: -9.5, dist: 27.5, lighting: 'cretaceous_amber', interior: false },
   gondwana:       { region: 'cretaceous',    cx: 19.5, cz: 12.2, dist: 25.0, lighting: 'cretaceous_amber', interior: false },
-  elderCity:      { region: 'elderCity',     cx: 0, cz: -2.5, dist: 43.0, lighting: 'misty_morning',     weather: 'fog', season: 'spring', interior: false },
-  australia1935:  { region: 'australia1935', cx: -3.2, cz: 0.2, dist: 38.5, lighting: 'outback_moon',    weather: 'none', interior: false },
-  ancientYan:     { region: 'ancientYan',    cx: 0.5, cz: -1.8, dist: 42.0, lighting: 'starry_night',      weather: 'none', interior: false },
+  elderCity:      { region: 'elderCity',     cx: 0, cz: -2.5, dist: 42.0, floorY: 0.62, fy: 1.8, pitch: 0.56, lighting: 'misty_morning', weather: 'fog', season: 'spring', interior: false },
+  australia1935:  { region: 'australia1935', cx: -3.2, cz: 0.2, dist: 38.5, floorY: 0.0, fy: 1.0, pitch: 0.56, lighting: 'outback_moon', weather: 'none', interior: false },
+  ancientYan:     { region: 'ancientYan',    cx: 0.5, cz: -1.8, dist: 42.0, floorY: 0.16, fy: 1.6, pitch: 0.54, lighting: 'starry_night', weather: 'none', interior: false },
   yithChamber:    { region: 'cretaceous',    cx: 0, cz: 0.0, dist: 15.0, lighting: 'indoor_warm',       weather: 'none', interior: true },
   salemPrison:    { region: 'salem',         cx: 0, cz: 0.0, dist: 13.5, lighting: 'indoor_dim',        weather: 'none', interior: true },
   witchHouseInterior: { region: 'arkham',    cx: 0, cz: 0.0, dist: 13.5, lighting: 'indoor_dim',        weather: 'none', interior: true },
-  meadowHill:     { region: 'meadowHill',  cx: 1.0, cz: 3.0, dist: 43.0, lighting: 'salem_night',      weather: 'none', season: 'spring', interior: false },
-  meadowBonfire:  { region: 'meadowHill',  cx: 4.0, cz: -1.5, dist: 28.0, lighting: 'salem_night',      weather: 'none', season: 'spring', interior: false },
+  meadowHill:     { region: 'meadowHill',  cx: 0.5, cz: 0.5,  dist: 42.0, floorY: 3.8, fy: 4.8, yaw: 0.36, pitch: 0.52, lighting: 'salem_night', weather: 'none', season: 'spring', interior: false },
+  meadowBonfire:  { region: 'meadowHill',  cx: 4.0, cz: -1.5, dist: 29.0, floorY: 3.8, fy: 4.8, yaw: 0.24, pitch: 0.50, lighting: 'salem_night', weather: 'none', season: 'spring', interior: false },
   exhibitionHall: { region: 'arkham',      cx: 0, cz: 0.0, dist: 14.0, lighting: 'indoor_dim',        weather: 'none', interior: true },
   salem:          { region: 'salem',       cx: -4.0, cz: 0.5, dist: 35.0, lighting: 'salem_night',       interior: false },
   salemManor:     { region: 'salem',       cx: 16.5, cz: -2.0, dist: 25.0, lighting: 'salem_night',      interior: false },
-  mountain:         { region: 'mountain',    cx: -1.0, cz: 4.0,   dist: 62.0, lighting: 'alpine_mist', interior: false },
-  cangshanTown:     { region: 'mountain',    cx: -2.0, cz: 29.5,  dist: 34.0, lighting: 'alpine_mist', interior: false },
-  cangshanVillage:  { region: 'mountain',    cx: -3.5, cz: 16.5,  dist: 28.0, lighting: 'alpine_mist', interior: false },
-  cangshanSlope:    { region: 'mountain',    cx: -2.0, cz: -1.5,  dist: 26.0, lighting: 'alpine_mist', interior: false },
-  cangshanTomb:     { region: 'mountain',    cx: -5.5, cz: -11.5, dist: 24.0, lighting: 'alpine_mist', interior: false },
+  mountain:         { region: 'mountain',    cx: -1.0, cz: 4.0,   dist: 62.0, floorY: 3.2, fy: 4.2, pitch: 0.52, lighting: 'alpine_mist', interior: false },
+  cangshanTown:     { region: 'mountain',    cx: -2.0, cz: 29.5,  dist: 34.0, floorY: 0.0, fy: 1.0, yaw: 0.42, pitch: 0.68, lighting: 'alpine_mist', interior: false },
+  cangshanVillage:  { region: 'mountain',    cx: -3.5, cz: 16.5,  dist: 28.0, floorY: 1.6, fy: 2.6, pitch: 0.54, lighting: 'alpine_mist', interior: false },
+  cangshanSlope:    { region: 'mountain',    cx: -2.0, cz: -1.5,  dist: 26.0, floorY: 4.6, fy: 5.6, pitch: 0.52, lighting: 'alpine_mist', interior: false },
+  cangshanTomb:     { region: 'mountain',    cx: -5.5, cz: -11.5, dist: 25.0, floorY: 7.4, fy: 8.6, pitch: 0.50, lighting: 'alpine_mist', interior: false },
   jianghaiUni: { region: 'jianghaiUni', cx: 0, cz: 0.5, dist: 23.5, lighting: 'summer_sun',        interior: false },
   // —— 第六卷专属：浅层梦境 / 幻梦境 / 江海中学 / 哈佛 / 芝加哥 / 特殊江海（终章三篇与番外） ——
   dreamSteps:       { region: 'shallowDream',   cx: 0,    cz: -2,   dist: 52.0, fy: 9.0,  floorY: 0.4,  pitch: 0.40, lighting: 'starry_night',  weather: 'none', season: 'winter', interior: false },
@@ -100,22 +100,22 @@ export const STOP_ANCHORS = {
   jhSchool:         { region: 'jianghaiSchool', cx: -21,  cz: -7,   dist: 44.0, fy: 2.0,  floorY: 0.10, pitch: 0.58, lighting: 'summer_sun',    weather: 'none', season: 'summer', interior: false },
   jhMountain:       { region: 'jianghaiSchool', cx: 24,   cz: 1,    dist: 44.0, fy: 3.0,  floorY: 0.10, pitch: 0.58, lighting: 'summer_sun',    weather: 'none', season: 'summer', interior: false },
   harvardQuad:      { region: 'harvard',        cx: -10,  cz: -3,   dist: 46.0, fy: 3.5,  floorY: 0.10, pitch: 0.56, lighting: 'day',           weather: 'none', season: 'autumn', interior: false },
-  harvardVault:     { region:'harvard',cx:15,cz:-12,dist:19,fy:1.6,floorY:.44,pitch:.56,lighting:'indoor_dim',weather:'none',interior:false },
-  harvardLab:       { region: 'harvard',        cx: 15,   cz: 10,   dist: 23.0, fy: 1.8,  floorY: 0.44, pitch: 0.56, lighting: 'indoor_dim',    weather: 'none', season: 'autumn', interior: false },
+  harvardVault:     { region: 'harvard',        cx: 15,   cz: -12,  dist: 22.5, fy: -2.0, floorY: -2.96, pitch: 0.76, lighting: 'indoor_dim',   weather: 'none', interior: false },
+  harvardLab:       { region: 'harvard',        cx: 15,   cz: 10,   dist: 24.5, fy: -1.4, floorY: -2.36, pitch: 0.74, lighting: 'indoor_dim',   weather: 'none', season: 'autumn', interior: false },
   aspinwallFirm:    { region: 'chicago',        cx: -14,  cz: 0,    dist: 48.0, fy: 7.0,  floorY: 0.10, pitch: 0.48, lighting: 'dusk',          weather: 'none', season: 'autumn', interior: false },
   chicagoHighway:   { region: 'chicago',        cx: -2,   cz: 14,   dist: 36.0, fy: 1.6,  floorY: 0.16, pitch: 0.52, lighting: 'dusk',          weather: 'none', season: 'autumn', interior: false },
   chicagoRestaurant:{ region: 'chicago',        cx: 11,   cz: 5,    dist: 22.0, fy: 4.8,  floorY: 3.74, pitch: 0.58, lighting: 'dusk',          weather: 'none', season: 'autumn', interior: false },
   chicagoAlley:     { region: 'chicago',        cx: 11,   cz: -5,   dist: 24.0, fy: 2.6,  floorY: 0.10, yaw: -1.48, pitch: 0.36, lighting: 'salem_night', weather: 'none', season: 'autumn', interior: false },
-  altDarkRoom:      { region: 'jianghaiAlt',    cx: -24,  cz: 21,   dist: 20.0, fy: 1.6,  floorY: 0.32, pitch: 0.56, lighting: 'indoor_dim',    weather: 'none', season: 'autumn', interior: false },
-  altSunsetWard:    { region: 'jianghaiAlt',    cx: -22,  cz: -2,   dist: 38.0, fy: 4.0,  floorY: 0.32, pitch: 0.42, lighting: 'dusk',          weather: 'none', season: 'summer', interior: false },
-  altApartment:     { region: 'jianghaiAlt',    cx: 24,   cz: -14,  dist: 27.0, fy: 1.6,  floorY: 0.32, pitch: 0.56, lighting: 'indoor_warm',   weather: 'none', season: 'summer', interior: false },
-  altIronCorridor:  { region: 'jianghaiAlt',    cx: 30,   cz: 14,   dist: 42.0, fy: 2.4,  floorY: 0.32, pitch: 0.46, lighting: 'yoth_crimson',  weather: 'none', season: 'summer', interior: false },
+  altDarkRoom:      { region: 'jianghaiAlt',    cx: -24,  cz: 21,   dist: 22.5, fy: -1.6, floorY: -2.88, pitch: 0.74, lighting: 'indoor_dim',   weather: 'none', season: 'autumn', interior: false },
+  altSunsetWard:    { region: 'jianghaiAlt',    cx: -22,  cz: -2,   dist: 38.0, fy: 7.4,  floorY: 5.52,  pitch: 0.44, lighting: 'dusk',         weather: 'none', season: 'summer', interior: false },
+  altApartment:     { region: 'jianghaiAlt',    cx: 24,   cz: -14,  dist: 28.0, fy: 6.0,  floorY: 4.72,  pitch: 0.56, lighting: 'indoor_warm',  weather: 'none', season: 'summer', interior: false },
+  altIronCorridor:  { region: 'jianghaiAlt',    cx: 30,   cz: 14,   dist: 42.0, fy: 2.4,  floorY: 0.32,  pitch: 0.46, lighting: 'yoth_crimson', weather: 'none', season: 'summer', interior: false },
   sunsetTerrace:    { region: 'kadathSunset',   cx: 0,    cz: -2,   dist: 46.0, fy: 5.5,  floorY: 3.49, yaw: 0.14, pitch: 0.42, lighting: 'dusk', weather: 'none', season: 'summer', interior: false },
   kadathCastle:     { region: 'kadathSunset',   cx: 0,    cz: -18,  dist: 52.0, fy: 11.0, floorY: 3.49, yaw: -0.18, pitch: 0.34, lighting: 'abyss_indigo', weather: 'none', season: 'winter', interior: false },
   sunsetFountain:   { region: 'kadathSunset',   cx: 0,    cz: 12.5, dist: 28.0, fy: 1.8,  floorY: 0.46, yaw: 0.08, pitch: 0.56, lighting: 'yoth_crimson', weather: 'none', season: 'summer', interior: false },
   catStardustBridge:{ region: 'kadathSunset',   cx: 15,   cz: 17,   dist: 34.0, fy: 2.5,  floorY: 0.46, yaw: -0.45, pitch: 0.42, lighting: 'starry_night', weather: 'none', season: 'winter', interior: false },
-  mirrorCorridor:   { region: 'jianghaiAlt',    cx: 3,    cz: 33,   dist: 30.0, fy: 1.8,  floorY: 0.24, yaw: 0.16, pitch: 0.48, lighting: 'yoth_crimson', weather: 'none', season: 'summer', interior: false },
-  mirrorLibrary:    { region: 'jianghaiAlt',    cx: 22.5, cz: 32,   dist: 25.0, fy: 1.8,  floorY: 0.24, yaw: -0.12, pitch: 0.50, lighting: 'dusk', weather: 'none', season: 'summer', interior: false },
+  mirrorCorridor:   { region: 'jianghaiAlt',    cx: 3,    cz: 33,   dist: 30.0, fy: -0.6, floorY: -1.96, yaw: 0.16, pitch: 0.62, lighting: 'yoth_crimson', weather: 'none', season: 'summer', interior: false },
+  mirrorLibrary:    { region: 'jianghaiAlt',    cx: 22.5, cz: 32,   dist: 25.0, fy: -0.6, floorY: -1.96, yaw: -0.12, pitch: 0.62, lighting: 'dusk', weather: 'none', season: 'summer', interior: false },
   pineMotelLot:     { region: 'pineMotel',      cx: 0,    cz: 1,    dist: 34.0, fy: 2.2,  floorY: 0.10, yaw: 0.24, pitch: 0.46, lighting: 'salem_night', weather: 'rain', season: 'autumn', interior: false },
   pineMotel204:     { region: 'pineMotel',      cx: -6.2, cz: -7.5, dist: 20.0, fy: 4.5,  floorY: 3.38, yaw: 0.10, pitch: 0.44, lighting: 'indoor_warm', weather: 'rain', season: 'autumn', interior: false },
   pineMotelHall:    { region: 'pineMotel',      cx: 0.2,  cz: -4.2, dist: 23.0, fy: 4.3,  floorY: 3.38, yaw: -0.14, pitch: 0.42, lighting: 'salem_night', weather: 'rain', season: 'autumn', interior: false },
@@ -136,16 +136,16 @@ export const STOP_ANCHORS = {
 
   // —— 阿卡姆 · 密大 共享沙盘锚点（参照 Lovecraft 1934 原图） ——
   gate:        ark('gate',         { lighting: 'dusk', dist: 17.5 }),
-  clinic:      ark('clinic',       { lighting: 'day', dist: 18.0 }),
-  clinicNight: ark('clinic',       { lighting: 'night', dist: 18.0 }),
+  clinic:      { ...ark('clinic',       { lighting: 'day', dist: 20.5 }), floorY: 2.96, fy: 2.4, pitch: 0.66 },
+  clinicNight: { ...ark('clinic',       { lighting: 'night', dist: 20.5 }), floorY: 2.96, fy: 2.4, pitch: 0.66 },
   archive:     ark('archive',      { lighting: 'indoor_dim', interior: true }),
   library:     ark('library',      { lighting: 'day', dist: 19.0 }),
   midnight:    ark('library',      { lighting: 'night', dist: 18.5 }),
   stacks:      ark('library',      { lighting: 'indoor_warm', interior: true }),
   avenue:      ark('avenue',       { lighting: 'day', dist: 17.0 }),
   square:      ark('square',       { lighting: 'day', dist: 18.5 }),
-  dorm:        ark('dorm',         { lighting: 'dusk', dist: 18.0 }),
-  room:        { ...ark('dorm', {lighting:'indoor_warm', dist:8.6}), openRoom:true, cx:L['dorm'].x + 0 },
+  dorm:        { ...ark('dorm',         { lighting: 'dusk', dist: 13.8 }), floorY: 1.96, fy: 2.6, yaw: -0.68, pitch: 1.12 },
+  room:        { ...ark('dorm', {lighting:'indoor_warm', dist:10.6}), openRoom:true, cx:L['dorm'].x + 0, baseY: 1.8, fy: 2.6, yaw: -0.58, pitch: 1.06 },
   tunnel:      ark('tunnel',       { lighting: 'indoor_dim', interior: true }),
   observatory: ark('observatory',  { lighting: 'day', dist: 18.5 }),
   science:     ark('science',      { lighting: 'indoor_warm', interior: true }),
@@ -162,7 +162,7 @@ export const STOP_ANCHORS = {
   downtown:     ark('christChurch',  { lighting: 'night', dist: 23.5 }),
   witchHouse:   ark('witchHouse',    { lighting: 'dusk', dist: 20.0 }),
   carter:       ark('carterMansion', { lighting: 'indoor_dim', interior: true }),
-  carterGround: ark('carterMansion', { lighting: 'rainy_night', dist: 21.5 }),
+  carterGround: { ...ark('carterMansion', { lighting: 'rainy_night', dist: 21.5 }), floorY: 2.2, fy: 3.1, pitch: 0.54 },
   boathouse:    ark('boathouse',     { lighting: 'winter_dusk', dist: 19.5 }),
   ryStation:    ark('ryStation',     { lighting: 'winter_day', dist: 20.0 }),
 
@@ -452,9 +452,9 @@ export const thirdVolume = {
       id: '3.1', title: '皮克曼的邀约', date: '2025.12.20',
       summary: '初雪落上密大庭院。一封来自皮克曼老宅的请柬，为这个寒假引出了一段地底之行。',
       stops: [
-        { key: 'winterCampus', label: '密大校园', cast: [[scholar, -1.789, 2.189], [friend, 0.750, 2.200], [grace, 1.292, 1.490]] },
+        { key: 'winterCampus', label: '密大校园', cast: [[scholar, 0.55, 2.95], [friend, 1.55, 2.15], [grace, 2.15, 1.45]] },
         { key: 'winterGarden', label: '花园咖啡', cast: [[scholar, -0.9, 1.6], [ann, 0.9, 2.0]] },
-        { key: 'pickmanManor', label: '皮克曼老宅 · 外庭', cast: [[scholar, -1.678, 1.622], [friend, -1.433, 4.533]] },
+        { key: 'pickmanManor', label: '皮克曼老宅 · 外庭', cast: [[scholar, -1.678, 1.622, 'standing', 2.9], [friend, -1.433, 4.533, 'standing', 2.4]] },
         { key: 'pickmanParlor', label: '皮克曼老宅 · 会客室', cast: [[scholar, -0.4, 1.6]] },
       ],
     },
@@ -594,7 +594,7 @@ export const fourthVolume = {
       summary: '医院窗下一次短暂的对视，掀开了七年前的旧事。临行前的夜晚，记忆被谨慎地封上了锁。',
       stops: [
         { key: 'winterCampus', label: '密大街角', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, -0.800, 3.100], [seer, 0.9, 1.9]] },
-        { key: 'clinic', label: '圣玛丽医院', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.9, 3.4], ['简森', 0.8, 0.2]] },
+        { key: 'clinic', label: '圣玛丽医院', lighting: 'day', season: 'spring', weather: 'none', cast: [[scholar, -0.9, 3.4, 'standing', 0], ['简森', 0.8, 0.2, 'standing', 2.96]] },
         { key: 'witchHouse', label: '皮克曼街东197号', lighting: 'night', season: 'spring', weather: 'none', cast: [['简森', -0.7, 2.5], ['小维', 0.9, 2.5]] },
         { key: 'winterDorm', label: '男生宿舍', lighting: 'dusk', season: 'spring', weather: 'none', cast: [[scholar, -0.7, 1.6], [friend, 0.9, 1.6]] },
         { key: 'library', label: '图书馆自习室', cast: [[scholar, -0.9, 0.3], [friend, 1.150, 0.200], [grace, 2.150, 0.100]] },
@@ -838,7 +838,7 @@ const fifthVolume = {
       id: '5.6', title: '祖先的陵墓', date: '2026.07.05',
       summary: '幽暗墓室里沉睡着远古的遗物与旧誓。当最后一声低语落下，山腹深处传来隆隆回响。',
       stops: [
-        { key: 'ancientYan', label: '古墓内室', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 2.1], ['邵堂', 1.0, 2.0]] },
+        { key: 'ancientYan', label: '古墓内室', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 3.5], ['邵堂', 1.0, 3.5]] },
         { key: 'cangshanTomb', label: '古墓废墟', lighting: 'starry_night', season: 'summer', weather: 'none', cast: [[scholar, -0.6, 2.8, 'fallen'], ['邵堂', 1.0, 2.8]] },
       ],
     },
@@ -985,7 +985,7 @@ export const sixthVolume = {
       id: '6.11', title: '乌撒与死灵', date: '2026.09',
       summary: '细雨中的一通电话，隔开了两段错位的清醒。书页之外，失踪的禁忌典籍掀开了新的暗潮。',
       stops: [
-        { key: 'winterCampus', label: '密大校园', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[friend, -0.7, 2.0], [grace, 0.7, 1.8]] },
+        { key: 'winterCampus', label: '密大校园', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[friend, 0.55, 2.75], [grace, 1.65, 1.85]] },
         { key: 'office', label: '地质学系办公室', lighting: 'indoor_warm', weather: 'none', cast: [[scholar, -0.6, 0.4], [mentor, 0.8, 0.3]] },
       ],
     },
@@ -1079,7 +1079,7 @@ export const sixthVolume = {
       summary: '镜面夹层的长廊尽头是一间静谧的私人图书室。两个不曾真正对话的灵魂，终于坐到了同一盏灯下。',
       stops: [
         { key: 'mirrorCorridor', label: '血水走廊', lighting: 'yoth_crimson', season: 'summer', weather: 'ash', cast: [[scholar, -1.2, 0.24], ['乌撒黑猫', 1.4, 0.24, 'blackCat']] },
-        { key: 'mirrorLibrary', label: '私人图书室', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.8, 0.24], ['西蒙', 1.8, 0.24]] },
+        { key: 'mirrorLibrary', label: '私人图书室', lighting: 'dusk', season: 'summer', weather: 'none', cast: [[scholar, -1.8, 1.65], ['西蒙', 1.8, 1.65]] },
       ],
     },
     {
@@ -1143,7 +1143,7 @@ export const sixthVolume = {
       id: '6.26', title: '南行', date: '2026.10', fanfic: true,
       summary: '机场铁丝网外一声短暂的告别，留声机在远方悄悄停转。机翼划破云层，驶向更冷的南方。',
       stops: [
-        { key: 'square', label: '密大广场', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -1.6, 0.1], [mentor, 0.2, 0.1], [friend, 1.5, 0.1], [grace, 2.5, 0.1]] },
+        { key: 'square', label: '密大广场', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -1.6, 1.8], [mentor, -0.3, 1.9], [friend, 1.1, 1.8], [grace, 2.3, 1.7]] },
         { key: 'arkhamAirfieldFence', label: '阿卡姆机场', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, 5.2, 0.25], [dan, 8.2, 0.25]] },
         { key: 'arkhamAirfieldPlane', label: '极地运输机', lighting: 'winter_dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -1.2, 0.25], [friend, 1.0, 0.25], [grace, 2.8, 0.25]] },
         { key: 'flight', label: '南极航线高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, 0, 0.1]] },

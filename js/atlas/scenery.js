@@ -1,6 +1,6 @@
-import { buildHarvardRooms } from './harvard-rooms.js?v=20270102b';
-import { buildDistrictRooms, buildLocalRoom } from './district-rooms.js?v=20261227o';
-import { buildCampusRooms } from './open-rooms.js?v=20261227o';
+import { buildHarvardRooms, HARVARD_PIT_CUTOUTS } from './harvard-rooms.js?v=20270103vert4';
+import { buildDistrictRooms, buildLocalRoom, ARKHAM_PIT_CUTOUTS } from './district-rooms.js?v=20270103vert2';
+import { buildCampusRooms } from './open-rooms.js?v=20270103vert1';
 /**
  * 扩大版连续 3D 区域地图 + 独立 3D 室内剖面场景构建器
  *
@@ -14,7 +14,7 @@ import {
   pineLine, tower, lectern, bookshelf, tree,
   brass, jade, chalk, slate, ink, beam, oxblood,
 } from './models.js?v=20270102simon';
-import { ARKHAM_WORLD } from './world-blueprint.js?v=20270102d';
+import { ARKHAM_WORLD } from './world-blueprint.js?v=20270103vert4';
 
 const sea = 0x2a6872, road = 0xd0af79, grass = 0x717948, forestFloor = 0x485836, stone = 0x9b8c72;
 
@@ -36,6 +36,78 @@ function slab(g, w, d, surface = grass) {
   block(g, 0, -0.01, 0, w, 0.08, d, surface);
 }
 
+// 矩形挖洞工具：在主地表/铺装/道路中精准切出负 y 地下剖面坑洞，避免 y=0 平面遮挡地下室
+function subtractHoles(x1, x2, z1, z2, holes) {
+  let rects = [[x1, x2, z1, z2]];
+  for (const h of holes) {
+    const hx1 = h.cx - h.w / 2, hx2 = h.cx + h.w / 2;
+    const hz1 = h.cz - h.d / 2, hz2 = h.cz + h.d / 2;
+    const next = [];
+    for (const [rx1, rx2, rz1, rz2] of rects) {
+      if (rx2 <= hx1 || rx1 >= hx2 || rz2 <= hz1 || rz1 >= hz2) {
+        next.push([rx1, rx2, rz1, rz2]);
+        continue;
+      }
+      if (hx1 > rx1) next.push([rx1, hx1, rz1, rz2]);
+      if (hx2 < rx2) next.push([hx2, rx2, rz1, rz2]);
+      const mx1 = Math.max(rx1, hx1), mx2 = Math.min(rx2, hx2);
+      if (hz1 > rz1) next.push([mx1, mx2, rz1, hz1]);
+      if (hz2 < rz2) next.push([mx1, mx2, hz2, rz2]);
+    }
+    rects = next;
+  }
+  return rects;
+}
+
+function blockWithHoles(g, cx, y, cz, w, h, d, color, holes) {
+  const pieces = subtractHoles(cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2, holes);
+  for (const [x1, x2, z1, z2] of pieces) {
+    if (x2 - x1 < 0.04 || z2 - z1 < 0.04) continue;
+    block(g, (x1 + x2) / 2, y, (z1 + z2) / 2, x2 - x1, h, z2 - z1, color);
+  }
+}
+
+function slabWithHoles(g, w, d, surface, holes) {
+  blockWithHoles(g, 0, -0.85, 0, w, 1.45, d, 0x1a2627, holes);
+  blockWithHoles(g, 0, -0.01, 0, w, 0.08, d, surface, holes);
+  // 保留外缘沙盘木框与铜线装饰
+  const hw = w / 2, hd = d / 2;
+  for (const side of [-1, 1]) {
+    block(g, 0, -0.15, side * (hd + 0.08), w + 0.34, 0.24, 0.18, 0x563928);
+    block(g, side * (hw + 0.08), -0.15, 0, 0.18, 0.24, d + 0.34, 0x563928);
+    block(g, 0, -0.48, side * (hd + 0.06), w + 0.24, 0.10, 0.14, 0xc3924a);
+    block(g, side * (hw + 0.06), -0.48, 0, 0.14, 0.10, d + 0.24, 0xc3924a);
+  }
+}
+
+function roadStripWithHoles(g, x1, z1, x2, z2, width, color, holes) {
+  if (Math.abs(z1 - z2) < 0.01) {
+    blockWithHoles(g, (x1 + x2) / 2, 0.06, z1, Math.abs(x2 - x1), 0.09, width, color, holes);
+  } else if (Math.abs(x1 - x2) < 0.01) {
+    blockWithHoles(g, x1, 0.06, (z1 + z2) / 2, width, 0.09, Math.abs(z2 - z1), color, holes);
+  } else {
+    roadStrip(g, x1, z1, x2, z2, width, color);
+  }
+}
+
+// 连接两个不同高度点 (x1,y1,z1) -> (x2,y2,z2) 的斜坡道路/梯道
+function slopedStrip(g, x1, y1, z1, x2, y2, z2, width = 1.8, color = road, thickness = 0.14) {
+  const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;
+  const horiz = Math.hypot(dx, dz);
+  const len = Math.hypot(horiz, dy);
+  if (len < 0.05) return;
+  const yaw = Math.atan2(dx, dz);
+  const pitch = -Math.atan2(dy, horiz);
+  const wrap = new T.Group();
+  wrap.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+  wrap.rotation.order = 'YXZ';
+  wrap.rotation.y = yaw;
+  wrap.rotation.x = pitch;
+  block(wrap, 0, 0, 0, width, thickness, len, color);
+  g.add(wrap);
+  return wrap;
+}
+
 function roadStrip(g, x1, z1, x2, z2, width = 1.9, color = road) {
   const dx = x2 - x1, dz = z2 - z1;
   const len = Math.hypot(dx, dz);
@@ -47,6 +119,14 @@ function hillMound(g, x, z, rx, h, rz, color = 0x5e693f) {
   const m = orb(g, x, -h * 0.28, z, 1, color);
   m.scale.set(rx, h, rz);
   return m;
+}
+
+function treeAt(parent, x, y, z, scale = 1, fall = false) {
+  const idx = parent.children.length;
+  tree(parent, x, z, scale, fall);
+  const node = parent.children[idx];
+  if (node) node.position.y = y;
+  return node;
 }
 
 // ==================== 一、炎国 · 江海 / 太平洋 / 东海岸连续区域 ====================
@@ -156,16 +236,17 @@ function buildArkham() {
   const { size, campusWall: cw, river, roads, landmarks: L, forestZones } = ARKHAM_WORLD;
   const rand = mulberry32(19341028);
 
-  // 1) 124×92 大尺度基座与分区地面肌理（让整座阿卡姆城市清晰环抱密大绿茵方院）
-  slab(g, size.w, size.d, grass);
+  // 1) 124×92 大尺度基座与分区地面肌理（精准切出地下教室/地下酒吧坑洞，让负 y 地下剖面完整可见）
+  const pits = ARKHAM_PIT_CUTOUTS;
+  slabWithHoles(g, size.w, size.d, grass, pits);
   // 密大主校区外围的阿卡姆城市整体铺装底色（北岸、市区、西区、南区四面合围）
-  block(g, -2.0, 0.02, -3.5, 92.0, 0.03, 52.0, 0x5d574f);
+  blockWithHoles(g, -2.0, 0.02, -3.5, 92.0, 0.03, 52.0, 0x5d574f, pits);
   block(g, -2.0, 0.02, -41.0, 108.0, 0.03, 8.2, 0x59534c);
   // 密大主校区整洁绿茵方院（被石墙与阿卡姆市区明确隔开，形成城中校园视觉核心）
-  block(g, (cw.minX + cw.maxX) / 2, 0.04, (cw.minZ + cw.maxZ) / 2, cw.maxX - cw.minX, 0.06, cw.maxZ - cw.minZ, 0x678146);
+  blockWithHoles(g, (cw.minX + cw.maxX) / 2, 0.04, (cw.minZ + cw.maxZ) / 2, cw.maxX - cw.minX, 0.06, cw.maxZ - cw.minZ, 0x678146, pits);
   // Downtown 商业区石板铺装（北侧与东侧，完全位于校外）
-  block(g, 19.0, 0.035, -20.0, 56.0, 0.05, 13.5, 0x54504a);
-  block(g, -2.0, 0.035, -20.5, 48.0, 0.05, 10.5, 0x59544d);
+  blockWithHoles(g, 19.0, 0.035, -20.0, 56.0, 0.05, 13.5, 0x54504a, pits);
+  blockWithHoles(g, -2.0, 0.035, -20.5, 48.0, 0.05, 10.5, 0x59544d, pits);
   // 低地南区污暗石砖街区
   block(g, 29.0, 0.035, 18.8, 22.0, 0.05, 13.0, 0x524c44);
   // 东南法术实践森林腐殖苔原底色
@@ -201,9 +282,9 @@ function buildArkham() {
   hillMound(g, 28.0, 39.2,  12.5, 1.9, 5.8, 0x465636);
   hillMound(g, 48.5, 35.5,   9.5, 2.0, 8.2, 0x435434);
 
-  // 4) 正交阿卡姆街道网（Main / Church / Garrison / Peabody / Pickman / High）
-  for (const r of roads.eastWest) roadStrip(g, r.x1, r.z, r.x2, r.z, r.w);
-  for (const r of roads.northSouth) roadStrip(g, r.x, r.z1, r.x, r.z2, r.w);
+  // 4) 正交阿卡姆街道网（Main / Church / Garrison / Peabody / Pickman / High，自动避开地下酒吧剖面坑口）
+  for (const r of roads.eastWest) roadStripWithHoles(g, r.x1, r.z, r.x2, r.z, r.w, road, pits);
+  for (const r of roads.northSouth) roadStripWithHoles(g, r.x, r.z1, r.x, r.z2, r.w, road, pits);
   roadStrip(g, 12.0, 22.8, 12.0, 34.2, 1.2, 0x8f7a58);
   roadStrip(g, 12.0, 34.2, 34.0, 32.5, 1.2, 0x8f7a58);
   roadStrip(g, 35.0, 22.8, 34.0, 32.5, 1.2, 0x8f7a58);
@@ -293,8 +374,18 @@ function buildArkham() {
     orb(g, lx, 2.3, -17.8, 0.14, 0xffd27a);
   }
 
-  // 10) 围墙之外 —— 殖民地老住宅区、魔女之屋、古墓地、法兰西山与皮克曼老宅
+  // 10) 围墙之外 —— 殖民地老住宅区、魔女之屋、古墓地、法兰西山高台与皮克曼老宅
+  // 法兰西山双层岩土高台（托起皮克曼老宅至 y = 2.4，含石砌挡墙与登山台阶）
+  block(g, 44.8, 0.60, -20.6, 16.4, 1.20, 13.2, 0x4f5642);
+  block(g, 44.5, 1.80, -21.0, 13.6, 1.20, 10.4, 0x5d644d);
+  block(g, 44.5, 2.34, -15.72, 13.8, 0.24, 0.34, 0x7b756b); // 南缘石砌挡墙顶盖
+  block(g, 37.62, 1.80, -21.0, 0.34, 1.28, 10.6, 0x6f6a61); // 西缘挡土石墙
+  // 沿法兰西山南坡攀升至老宅铁门的石阶坡道
+  for (let s = 0; s < 6; s++) {
+    block(g, 44.5, 0.20 + s * 0.40, -14.2 - s * 0.38, 3.2, 0.40, 0.46, 0x827b6e);
+  }
   const pm = cluster(g, L.pickmanManor.x, L.pickmanManor.z, -0.06, 1.05);
+  pm.position.y = 2.4;
   block(pm, 0, 0.25, 0, 11.2, 0.5, 8.6, 0x7b756b);
   block(pm, 0, 1.9, -0.8, 7.8, 3.3, 4.8, 0x5c554c);
   block(pm, 0, 3.85, -0.8, 8.4, 0.72, 5.4, 0x2a2d30);
@@ -346,8 +437,8 @@ function buildArkham() {
     [-36.5, -14.2, 4.0, 2.7, 0x6a635b, 0x2b2928],
     [-44.5,  -6.5, 3.8, 2.5, 0x5d6869, 0x252a2d],
     [-44.5,   2.0, 4.0, 2.6, 0x72695f, 0x2c2725],
-    [-43.5,   9.8, 3.8, 2.5, 0x636c64, 0x282d2b],
-    [-36.5,  17.2, 4.0, 2.6, 0x6b645c, 0x2c2927],
+    [-43.5,   6.8, 3.8, 2.5, 0x636c64, 0x282d2b],
+    [-33.2,  17.2, 4.0, 2.6, 0x6b645c, 0x2c2927],
     [-35.0,  22.8, 3.8, 2.5, 0x5f686c, 0x262b2e],
     // 紧贴密大南墙外的 Pickman St. / High St. / Miskatonic Ave. 完整南城住宅带
     [-25.5,  15.6, 4.0, 2.6, 0x6f675d, 0x2d2926],
@@ -389,9 +480,16 @@ function buildArkham() {
   const bh = cluster(g, L.boathouse.x, L.boathouse.z, 0, 1.22);
   block(bh, 0, 0.15, -2.0, 2.4, 0.18, 3.0, 0x6b472d);
   for (const px of [-0.95, 0.95]) block(bh, px, 0.35, -3.3, 0.14, 0.65, 0.14, beam);
-  // 13) 西南山坡：旧卡特公馆庄园（围墙铁栅、歪斜烟囱、枯树）
+  // 13) 西南山坡：旧卡特公馆庄园（双层草坡台地 y = 2.2 + 挡土石墙 + 上坡石径 + 铁门）
   // 屋前铁门留出中间的入口，避免与两侧的棋子重合。
+  block(g, -43.4, 0.55, 15.2, 18.6, 1.10, 12.6, 0x4b583b); // 底层山坡基座
+  block(g, -43.2, 1.65, 15.0, 15.4, 1.10, 10.6, 0x5b6645); // 上层公馆台地 (top y = 2.2)
+  block(g, -43.2, 2.16, 20.32, 15.6, 0.22, 0.34, 0x747067); // 南坡石砌挡墙檐
+  block(g, -35.42, 1.65, 15.0, 0.34, 1.16, 10.8, 0x6d6960); // 东坡挡土石墙
+  // 由 Miskatonic Ave. 爬升至旧卡特公馆铁门的斜坡车道
+  slopedStrip(g, -45.5, 0.08, 22.8, -45.5, 2.22, 19.6, 2.4, 0x9b8e78, 0.22);
   const cm = cluster(g,L.carterMansion.x,L.carterMansion.z);
+  cm.position.y = 2.2;
   for (const x of [-2.32,2.32]) {
     block(cm,x,.55,2.02,.22,1.1,.22,ink);
     orb(cm,x,1.16,2.02,.14,brass);
@@ -869,23 +967,80 @@ export function buildInteriorMap(stopKey) {
 // ==================== 三、后续卷（3–6卷）专属大型 3D 沙盘区域 ====================
 
 function buildDepths() {
-  // 第三卷 / 第六卷：完整昆扬地下大陆（96×64）
-  // 西侧：宾格镇西侧土丘地下入口与戈扬山脉 | 中央：黄金城撒托王城、最高议会、斗兽场与地下列车站 | 东侧：幽嘶红光荒原与恩凯撒托古亚神庙
+  // 第三卷 / 第六卷：完整昆扬四级阶梯深地剖面（96×64，从地表逐层深入地底）
+  // Tier 0 地表 (y=+5.6): 宾格镇西侧土丘入口与戈扬山脉
+  // Tier 1 第一深层 (y=0.0): 蓝光昆扬 · 黄金城撒托、最高议会、斗兽场与地下列车站
+  // Tier 2 第二深层 (y=-5.4): 红光幽嘶荒原（悬崖斜坡铁道、脱轨车厢、蛇人岗哨）
+  // Tier 3 最深层 (y=-10.4): 无光深渊 · 恩凯玄武岩撒托古亚神庙与祭坛
   const g = new T.Group();
   const rand = mulberry32(3030605);
-  slab(g, 96, 64, 0x18212a);
+  const Y_SURFACE = 5.6;
+  const Y_TSATH   = 0.0;
+  const Y_YOTH    = -5.4;
+  const Y_NKAI    = -10.4;
+  const Y_BASE    = -13.0;
 
-  // 东侧幽嘶红光荒原地表铺层（区分蓝光昆扬与红光幽嘶）
-  block(g, 31, 0.03, 0, 32, 0.07, 60, 0x2a181c);
+  const depthsY = (x, z) => {
+    if (x < -23.5) return Y_SURFACE;
+    if (x <= 16.5) return Y_TSATH;
+    return z < 0.2 ? Y_NKAI : Y_YOTH;
+  };
 
-  // 地下荧光冥河（纵贯昆扬西中交界）
+  // —— 地质剖面四级实体岩层底座（每层向下延伸至统一底板 y=-13.0，形成震撼的厚切地质模型） ——
+  const addStratum = (x1, x2, z1, z2, topY, rockCol, topCol, trimCol) => {
+    const w = x2 - x1, d = z2 - z1, cx = (x1 + x2) / 2, cz = (z1 + z2) / 2;
+    const h = topY - Y_BASE;
+    block(g, cx, Y_BASE + h / 2 - 0.05, cz, w, h, d, rockCol);
+    block(g, cx, topY - 0.02, cz, w, 0.14, d, topCol);
+    if (trimCol) block(g, cx, topY - 0.35, cz, w + 0.16, 0.16, d + 0.16, trimCol);
+  };
+  // Tier 0: 西侧地表土丘高原 (x: -48..-23.5)
+  addStratum(-48, -23.5, -32, 32, Y_SURFACE, 0x26282a, 0x5c533c, 0x7a684a);
+  // Tier 1: 中央蓝光昆扬撒托层 (x: -23.5..16.5)
+  addStratum(-23.5, 16.5, -32, 32, Y_TSATH, 0x141d26, 0x18212a, 0x2a4858);
+  // Tier 2: 东南红光幽嘶层 (x: 16.5..48, z: 0.2..32)
+  addStratum(16.5, 48, 0.2, 32, Y_YOTH, 0x201216, 0x2e181d, 0x6b2c2a);
+  // Tier 3: 东北无光深渊恩凯层 (x: 16.5..48, z: -32..0.2)
+  addStratum(16.5, 48, -32, 0.2, Y_NKAI, 0x0b070a, 0x120b0f, 0x3b1822);
+
+  // 岩层断崖横向沉积岩纹带（强化从地表→撒托→幽嘶→恩凯的深度层次感）
+  for (const sy of [3.8, 2.0, -2.4, -7.8]) {
+    if (sy > 0) block(g, -23.42, sy, 0, 0.18, 0.28, 63.6, 0x3c3730);
+    else if (sy > -5) block(g, 16.58, sy, 0, 0.18, 0.30, 63.6, 0x3c2228);
+    else {
+      block(g, 16.58, sy, -15.9, 0.18, 0.30, 31.8, 0x2b141a);
+      block(g, 32.25, sy, 0.12, 31.2, 0.30, 0.18, 0x381920);
+    }
+  }
+
+  // —— 1. Tier 0 地表 (y=+5.6)：俄克拉荷马州宾格镇西侧土丘入口与下沉隧道斜坡 ——
+  // 地表荒原草甸色块
+  block(g, -35.8, Y_SURFACE + 0.06, 0, 23.0, 0.08, 56.0, 0x4b563a);
+  const h1 = hillMound(g, -38.5, -15, 9.5, 4.8, 8.8, 0x5c523c); h1.position.y += Y_SURFACE;
+  const h2 = hillMound(g, -37.5,  16, 10.0, 4.6, 8.5, 0x554c38); h2.position.y += Y_SURFACE;
+  const entry = cluster(g, -33, 2.0, 0, 1.1);
+  entry.position.y = Y_SURFACE;
+  block(entry, -1.8, 2.4, -2.6, 1.6, 4.8, 1.6, 0x36404a);
+  block(entry, -1.8, 2.4,  2.6, 1.6, 4.8, 1.6, 0x36404a);
+  block(entry, -1.8, 4.9,  0.0, 2.0, 1.2, 7.2, 0x46525e);
+  block(entry, -1.5, 2.2,  0.0, 0.3, 3.8, 3.6, 0x4ae0d4); // 蓝光洞口通道
+  // 地表通向蓝光撒托的凿岩下沉石阶与斜坡引道 (y: +5.6 -> 0.0)
+  block(g, -28.0, Y_SURFACE + 0.08, 2.0, 9.4, 0.12, 3.2, 0x625a48);
+  slopedStrip(g, -23.6, Y_SURFACE + 0.05, 2.0, -21.2, Y_TSATH + 0.15, 2.0, 3.2, 0x465460, 0.28);
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8;
+    const sx = -24.2 + t * 3.4;
+    const sy = Y_SURFACE * (1 - t) + 0.18;
+    block(g, sx, sy, 2.0, 0.52, 0.34, 3.3, 0x5a6876);
+    if (i % 3 === 0) orb(g, sx, sy + 0.85, 0.35, 0.16, 0x6cf5e8);
+  }
+
+  // —— 2. Tier 1 第一深层 (y=0.0)：蓝光昆扬 · 地下荧光冥河与黄金城撒托 ——
   block(g, -18.5, 0.05, 0, 6.4, 0.08, 60, 0x176272);
   for (let i = 0; i < 28; i++) {
     block(g, -18.5 + Math.sin(i * 0.9) * 1.6, 0.11, -26 + i * 1.9, 0.16, 0.03, 1.1, 0x62efe4);
   }
-
-  // 主干引道与跨河石桥
-  roadStrip(g, -40, 2.0, 12, 2.0, 3.0, 0x3b4754);
+  roadStrip(g, -21.5, 2.0, 14.5, 2.0, 3.0, 0x3b4754);
   roadStrip(g, -4, -20, -4, 22, 2.8, 0x3b4754);
   block(g, -18.5, 0.34, 2.0, 8.2, 0.36, 3.6, 0x546270);
   for (const sz of [0.4, 3.6]) {
@@ -895,21 +1050,11 @@ function buildDepths() {
     }
   }
 
-  // —— 1. 西侧：宾格镇西侧土丘地下入口 & 戈扬山脉 (-32, 2) ——
-  hillMound(g, -37, -14, 10.5, 5.2, 9.0, 0x222c36);
-  hillMound(g, -36,  15, 11.0, 4.8, 8.5, 0x202a34);
-  const entry = cluster(g, -33, 2.0, 0, 1.1);
-  block(entry, -1.8, 2.4, -2.6, 1.6, 4.8, 1.6, 0x2d3a46);
-  block(entry, -1.8, 2.4,  2.6, 1.6, 4.8, 1.6, 0x2d3a46);
-  block(entry, -1.8, 4.9,  0.0, 2.0, 1.2, 7.2, 0x384756);
-  block(entry, -1.5, 2.2,  0.0, 0.3, 3.8, 3.6, 0x4ae0d4); // 蓝光洞口通道
-
-  // —— 2. 中央偏北：黄金城撒托 · 最高议会黑玄武岩金顶神殿 (-4, -10) ——
+  // 中央偏北：黄金城撒托 · 最高议会黑玄武岩金顶神殿 (-4, -10.5)
   const council = cluster(g, -4.0, -10.5, 0, 1.2);
   block(council, 0, 0.6, 0, 15.6, 1.2, 10.4, 0x2a333e);
   block(council, 0, 1.65, -0.4, 12.0, 1.1, 7.8, 0x333f4c);
   block(council, 0, 2.75, -0.7, 8.2, 1.2, 5.4, 0x3d4b5a);
-  // 黄金饰带与青铜章鱼拱门
   block(council, 0, 1.22, 0, 15.8, 0.14, 10.6, brass);
   block(council, 0, 2.22, -0.4, 12.2, 0.14, 8.0, brass);
   block(council, 0, 3.4, -0.7, 8.4, 0.16, 5.6, brass);
@@ -920,7 +1065,7 @@ function buildDepths() {
     orb(council, ox, 5.25, 3.0, 0.32, 0x76f6ea);
   }
 
-  // —— 3. 撒托王城 · 黄金阶梯宫殿群与地下街区（环绕中央大道） ——
+  // 撒托王城 · 黄金阶梯宫殿群
   const tsathBlocks = [
     [-12.5, -4.5, 4.4, 3.2, 3.6], [-12.5, 8.0, 4.2, 2.6, 3.4],
     [4.5, -4.2, 4.6, 3.6, 3.8],   [4.5, 8.2, 4.4, 2.8, 3.4],
@@ -930,13 +1075,13 @@ function buildDepths() {
   ];
   for (const [bx, bz, w, h, d] of tsathBlocks) {
     block(g, bx, h / 2, bz, w, h, d, 0x2c3642);
-    block(g, bx, h + 0.12, bz, w + 0.2, 0.16, d + 0.2, brass); // 黄金城饰顶
-    block(g, bx, h * 0.55, bz + d / 2 + 0.05, w * 0.45, h * 0.35, 0.08, 0x4ae0d4); // 蓝光窗扉
+    block(g, bx, h + 0.12, bz, w + 0.2, 0.16, d + 0.2, brass);
+    block(g, bx, h * 0.55, bz + d / 2 + 0.05, w * 0.45, h * 0.35, 0.08, 0x4ae0d4);
   }
 
-  // —— 4. 中央偏南：撒托斗兽场 (-4, 17.5) ——
+  // 中央偏南：撒托斗兽场 (-4, 17.5)
   const arena = cluster(g, -4.0, 17.5, 0, 1.05);
-  drum(arena, 0, 0.18, 0, 6.8, 6.8, 0.36, 0x8f7c5c, 20); // 斗兽场沙地
+  drum(arena, 0, 0.18, 0, 6.8, 6.8, 0.36, 0x8f7c5c, 20);
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
     const ax = Math.cos(a) * 6.8, az = Math.sin(a) * 6.8;
@@ -945,58 +1090,84 @@ function buildDepths() {
     if (i % 4 === 0) orb(arena, ax, 2.85, az, 0.24, 0x6cf5e8);
   }
 
-  // —— 5. 撒托地下蒸汽列车站与铁轨（向东延伸至幽嘶） ——
-  roadStrip(g, 11, 2.0, 38, 2.0, 1.2, 0x484240); // 地下铁轨路基
-  const station = cluster(g, 12.5, 2.0, 0, 1.0);
-  block(station, 0, 0.4, -2.2, 7.6, 0.8, 2.2, 0x4a5562); // 站台
-  block(station, 0, 2.4, -2.2, 7.8, 0.24, 2.4, brass);   // 铜顶棚
-  for (const sx of [-3.2, 0, 3.2]) drum(station, sx, 1.4, -2.2, 0.12, 0.12, 2.0, 0x627080, 6);
-  // 停靠的青铜蒸汽列车
+  // 撒托地下蒸汽列车站（立于东崖边缘）+ 向下俯冲至红光幽嘶的高架铁道斜桥！
+  const station = cluster(g, 11.8, 2.0, 0, 1.0);
+  block(station, 0, 0.4, -2.2, 7.2, 0.8, 2.2, 0x4a5562);
+  block(station, 0, 2.4, -2.2, 7.4, 0.24, 2.4, brass);
+  for (const sx of [-3.0, 0, 3.0]) drum(station, sx, 1.4, -2.2, 0.12, 0.12, 2.0, 0x627080, 6);
   block(station, -1.6, 1.05, 0.2, 3.2, 1.2, 1.35, 0x3b4856);
-  block(station,  2.2, 1.05, 0.2, 3.2, 1.2, 1.35, 0x3b4856);
+  block(station,  2.0, 1.05, 0.2, 3.2, 1.2, 1.35, 0x3b4856);
   drum(station, -2.8, 1.9, 0.2, 0.22, 0.28, 0.8, brass, 8);
+  // 俯冲栈桥：从撒托东崖 (x=15.4, y=0.05) 倾斜下沉至幽嘶红光层 (x=24.0, y=-5.35)
+  slopedStrip(g, 15.2, 0.08, 2.0, 24.2, Y_YOTH + 0.12, 2.6, 1.75, 0x4b3f3d, 0.28);
+  slopedStrip(g, 15.2, 0.24, 1.5, 24.2, Y_YOTH + 0.28, 2.1, 0.16, 0x8a7d72, 0.10);
+  slopedStrip(g, 15.2, 0.24, 2.5, 24.2, Y_YOTH + 0.28, 3.1, 0.16, 0x8a7d72, 0.10);
+  for (const [px, pyTop] of [[18.2, -1.8], [21.0, -3.5]]) {
+    const ph = pyTop - Y_YOTH;
+    block(g, px, Y_YOTH + ph / 2, 2.25, 0.55, ph, 1.6, 0x3a282c);
+  }
 
-  // —— 6. 东侧：幽嘶红光荒原（脱轨车厢 + 蛇人岗哨）与恩凯玄武岩神庙 ——
-  // 脱轨倾斜的地下列车车厢 (26, 3.5)
+  // —— 3. Tier 2 第二深层 (y=-5.4)：红光幽嘶荒原（脱轨车厢 + 蛇人岗哨） ——
+  block(g, 31.0, Y_YOTH + 0.06, 2.8, 14.5, 0.10, 1.5, 0x483836); // 幽嘶层铁轨残段
   const wreckCar = cluster(g, 26.5, 3.5, 0.35, 1.0);
+  wreckCar.position.y = Y_YOTH;
   wreckCar.rotation.z = 0.22;
   block(wreckCar, 0, 0.85, 0, 4.2, 1.3, 1.5, 0x483236);
   block(wreckCar, 0, 0.9, 0.78, 3.0, 0.45, 0.08, 0xe86448);
 
-  // 蛇人岗哨废墟 (28, 13)
   const outpost = cluster(g, 28.0, 13.0, -0.2, 1.0);
+  outpost.position.y = Y_YOTH;
   block(outpost, 0, 1.1, 0, 4.8, 2.2, 4.2, 0x3d2a2d);
   for (const [px, pz] of [[-2.0, 2.4], [2.0, 2.4]]) {
     drum(outpost, px, 1.6, pz, 0.32, 0.24, 3.2, 0x4c3438, 6);
     orb(outpost, px, 3.35, pz, 0.22, 0xff6b4a);
   }
+  const yothGlow = new T.PointLight(0xff6b4a, 4.4, 36);
+  yothGlow.position.set(27.0, Y_YOTH + 4.8, 7.5);
+  g.add(yothGlow);
 
-  // 东北深处：恩凯玄武岩撒托古亚神庙与祭坛 (34, -12)
-  const nkai = cluster(g, 34.0, -12.0, -0.15, 1.1);
+  // —— 4. Tier 3 最深层 (y=-10.4)：无光深渊 · 恩凯撒托古亚神庙 + 悬崖下沉黑石阶 ——
+  // 沿幽嘶北崖 (z=0.2, y=-5.4) 盘旋下切至恩凯深渊 (z=-6.2, y=-10.4) 的绝壁石阶
+  for (let i = 0; i < 10; i++) {
+    const t = i / 9;
+    const sx = 21.5 + t * 5.2;
+    const sy = Y_YOTH - t * (Y_YOTH - Y_NKAI);
+    const sz = -0.1 - t * 6.0;
+    block(g, sx, sy - 0.16, sz, 2.2, 0.36, 0.9, 0x2a1820);
+    if (i % 3 === 0) orb(g, sx - 0.85, sy + 0.35, sz, 0.14, 0xff5a3c);
+  }
+  const nkai = cluster(g, 34.0, -14.8, -0.12, 1.1);
+  nkai.position.y = Y_NKAI;
   block(nkai, 0, 0.6, 0, 10.5, 1.2, 8.2, 0x22161a);
   block(nkai, 0, 1.7, -0.5, 7.2, 1.4, 5.4, 0x2d1b20);
   block(nkai, 0, 2.6, -0.8, 4.2, 1.8, 3.2, 0x1a1014);
-  orb(nkai, 0, 3.9, -0.8, 0.65, 0xff5a3c); // 幽嘶红光祭坛核心
+  orb(nkai, 0, 3.9, -0.8, 0.65, 0xff5a3c); // 恩凯祭坛红光核心
   for (const ox of [-4.2, 4.2]) {
     drum(nkai, ox, 2.0, 2.4, 0.48, 0.26, 4.0, 0x382026, 6);
     orb(nkai, ox, 4.2, 2.4, 0.25, 0xff6e4a);
   }
+  const nkaiGlow = new T.PointLight(0xff8462, 8.0, 38);
+  nkaiGlow.position.set(33.5, Y_NKAI + 5.6, -8.5);
+  g.add(nkaiGlow);
 
-  // 四周洞窟岩壁石笋 & 蓝/红荧光晶簇
+  // 四周洞窟岩壁石笋 & 蓝/红荧光晶簇（全部自动贴合各自深度的真实地层高度）
   for (let i = 0; i < 48; i++) {
     const a = (i / 48) * Math.PI * 2;
     const x = Math.cos(a) * (41 + (rand() - 0.5) * 5.5);
     const z = Math.sin(a) * (27 + (rand() - 0.5) * 4.5);
-    const h = 3.0 + rand() * 6.0;
-    const isEast = x > 16;
-    drum(g, x, h / 2, z, 1.5 + rand() * 1.1, 0.45 + rand() * 0.5, h, isEast ? 0x2d1a1e : 0x1e2833, 6);
+    const base = depthsY(x, z);
+    const h = 3.0 + rand() * 5.8;
+    const isEast = x > 16.5;
+    drum(g, x, base + h / 2, z, 1.5 + rand() * 1.1, 0.45 + rand() * 0.5, h, isEast ? 0x2d1a1e : (x < -23.5 ? 0x3f3c36 : 0x1e2833), 6);
   }
   for (const [cx, cz, col] of [
     [-27, -10, 0x4de2d4], [-26, 12, 0x4de2d4], [-10, -21, 0x4de2d4],
-    [16, -18, 0x4de2d4],  [22, -6, 0xff6b4a],  [36, 8, 0xff6b4a], [20, 18, 0xff6b4a],
+    [13, -18, 0x4de2d4],  [22, 18, 0xff6b4a],  [36, 8, 0xff6b4a],
+    [24, -18, 0xff5a3c],  [41, -10, 0xff5a3c],
   ]) {
+    const base = depthsY(cx, cz);
     for (let j = 0; j < 4; j++) {
-      const c = drum(g, cx + (j - 1.5) * 0.5, 0.8 + (j % 2) * 0.45, cz + (j % 2 - 0.5) * 0.45, 0.3, 0.08, 1.6 + (j % 2) * 0.9, col, 5);
+      const c = drum(g, cx + (j - 1.5) * 0.5, base + 0.8 + (j % 2) * 0.45, cz + (j % 2 - 0.5) * 0.45, 0.3, 0.08, 1.6 + (j % 2) * 0.9, col, 5);
       c.rotation.z = (j - 1.5) * 0.22;
     }
   }
@@ -1280,34 +1451,79 @@ function buildCretaceous() {
 }
 
 function buildMountain() {
-  // 第四/五卷复用：炎国 · 苍山镇村与群峰全景（108×84）
-  // 北：巍峨主峰群（围脖状山雾）、飞瀑幽潭、泥石流陡坡与悬崖古墓洞口 | 东崖：古观与夜星亭
-  // 中南：苍山河、石桥、大伯家河边农院、大片田地与苍山村 | 南：苍山镇（汽车站、小镇主街、镇小学、卫生院）
+  // 第四/五卷复用：炎国 · 苍山镇村与群峰四级抬升地形（108×84，自南向北逐级攀升）
+  // Tier 0 谷底平坝 (y=0.0, z>=23): 苍山镇（汽车站、小镇主街、镇小学、卫生院）
+  // Tier 1 河谷缓台 (y=1.6, 8<=z<23): 苍山村（大伯家河边农院、麦田、村口牌坊、木桥）
+  // Tier 2 半山陡坡 (y=3.2..4.6, -6.5<=z<8): 上山古道与倾斜泥石流冲沟
+  // Tier 3 巍峨高崖 (y=7.4, z<-6.5): 悬崖古墓洞口、高崖飞瀑幽潭、东崖苍山古观与夜星亭
   const g = new T.Group();
   const rand = mulberry32(5051926);
+  const Y_TOWN    = 0.0;
+  const Y_VILLAGE = 1.6;
+  const Y_MID_LOW = 3.2;
+  const Y_SLOPE   = 4.6;
+  const Y_CLIFF   = 7.4;
+
+  const mountainY = (x, z) => {
+    if (z >= 23.0) return Y_TOWN;
+    if (z >= 8.0)  return Y_VILLAGE;
+    if (z >= 1.5)  return Y_MID_LOW;
+    if (z >= -6.5) return Y_SLOPE;
+    return Y_CLIFF;
+  };
+
+  // 基础谷底大地板
   slab(g, 108, 84, 0x4b6442);
 
-  // —— 1. 北部巍峨苍山主峰群与山腰薄雾 ——
-  hillMound(g, -38, -28, 22.0, 13.8, 16.5, 0x2f4630);
-  hillMound(g, -14, -31, 25.0, 16.8, 18.0, 0x293f2a); // 苍山主峰
-  hillMound(g,  12, -30, 24.0, 15.2, 17.0, 0x2d432e);
-  hillMound(g,  37, -27, 21.0, 12.6, 15.5, 0x334b33);
+  // —— 四级逐层抬升山地台地与天然断崖岩壁 ——
+  // Tier 1: 苍山村河谷缓台 (z: 8..23, y=1.6)
+  block(g, 0, Y_VILLAGE / 2, 15.5, 108, Y_VILLAGE, 15.0, 0x48603f);
+  block(g, 0, Y_VILLAGE - 0.14, 23.08, 108, 0.28, 0.36, 0x5c684c); // 村镇坡坎
+  // Tier 2a: 山脚第一级坡台 (z: 1.5..8, y=3.2)
+  block(g, 0, Y_MID_LOW / 2, 4.75, 108, Y_MID_LOW, 6.5, 0x405838);
+  block(g, 0, Y_MID_LOW - 0.65, 8.08, 108, 1.30, 0.36, 0x52584c); // 坡坎岩壁
+  // Tier 2b: 半山泥石流坡台 (z: -6.5..1.5, y=4.6)
+  block(g, 0, Y_SLOPE / 2, -2.5, 108, Y_SLOPE, 8.0, 0x3b5235);
+  block(g, 0, Y_SLOPE - 0.72, 1.58, 108, 1.44, 0.36, 0x545950);
+  // Tier 3: 悬崖古墓与东崖古观高崖平台 (z: -42..-6.5, y=7.4)
+  block(g, 0, Y_CLIFF / 2, -24.25, 108, Y_CLIFF, 35.5, 0x344930);
+  block(g, 0, Y_CLIFF - 1.42, -6.42, 108, 2.84, 0.56, 0x525752); // 裸露峭壁悬崖岩面！
+  // 悬崖立面参差岩柱（强化陡崖层次）
+  for (let rx = -46; rx <= 46; rx += 9.5) {
+    if (Math.abs(rx + 22.5) < 4.5 || Math.abs(rx + 4.5) < 4.5) continue;
+    drum(g, rx + (rand() - 0.5) * 2.0, Y_SLOPE + 1.4, -6.2, 1.8, 1.3, 3.0, 0x4f554f, 6);
+  }
+
+  // —— 1. 北部巍峨苍山主峰群（坐落在 y=7.4 高崖之上直入云雾） ——
+  for (const [mx, mz, rx, h, rz, col] of [
+    [-38, -28, 22.0, 13.8, 16.5, 0x2f4630],
+    [-14, -31, 25.0, 16.8, 18.0, 0x293f2a],
+    [ 12, -30, 24.0, 15.2, 17.0, 0x2d432e],
+    [ 37, -27, 21.0, 12.6, 15.5, 0x334b33],
+    [-12, -23, 14.5, 8.6, 10.5, 0x495348],
+    [ 24, -18, 12.5, 6.2,  9.5, 0x3b5338],
+  ]) {
+    const pk = hillMound(g, mx, mz, rx, h, rz, col);
+    pk.position.y += Y_CLIFF;
+  }
   // 东西翼群峰合抱成天然屏障
-  hillMound(g, -43,  -4, 15.5, 8.8, 16.0, 0x395238);
-  hillMound(g,  43,  -2, 16.0, 9.2, 16.5, 0x385037);
-  hillMound(g, -42,  16, 13.0, 5.2, 12.0, 0x415c3d);
-  hillMound(g,  42,  18, 13.5, 5.6, 12.5, 0x3f593b);
-  // 山峰高处淡色岩脊与柔和半透明“围脖”状薄雾带
-  hillMound(g, -12, -23, 14.5, 8.6, 10.5, 0x495348);
-  hillMound(g,  24, -18, 12.5, 6.2,  9.5, 0x3b5338);
+  for (const [mx, mz, rx, h, rz, col] of [
+    [-43, -4, 15.5, 8.8, 16.0, 0x395238],
+    [ 43, -2, 16.0, 9.2, 16.5, 0x385037],
+    [-42, 16, 13.0, 5.2, 12.0, 0x415c3d],
+    [ 42, 18, 13.5, 5.6, 12.5, 0x3f593b],
+  ]) {
+    const pk = hillMound(g, mx, mz, rx, h, rz, col);
+    pk.position.y += mountainY(mx, mz);
+  }
   const mistMat = new T.MeshBasicMaterial({
     color: 0xd8e5e8, transparent: true, opacity: 0.32, depthWrite: false,
   });
   for (const [cx, cy, cz, sx, sz] of [
-    [-26, 9.6, -23, 4.4, 1.5],
-    [ -8, 11.2, -24, 5.2, 1.6],
-    [ 16, 10.0, -22, 4.8, 1.5],
-    [ 34, 8.4, -20, 3.6, 1.3],
+    [-26, 16.2, -23, 4.4, 1.5],
+    [ -8, 17.8, -24, 5.2, 1.6],
+    [ 16, 16.6, -22, 4.8, 1.5],
+    [ 34, 15.0, -20, 3.6, 1.3],
   ]) {
     const mist = new T.Mesh(new T.SphereGeometry(2.5, 14, 10), mistMat);
     mist.position.set(cx, cy, cz);
@@ -1315,84 +1531,78 @@ function buildMountain() {
     g.add(mist);
   }
 
-  // —— 2. 高崖飞瀑、幽潭与平滑连续的苍山河 ——
-  block(g, -22.5, 5.6, -21.5, 3.2, 10.2, 1.0, 0x9cdce8);
-  drum(g, -22.5, 0.12, -16.2, 5.2, 5.6, 0.18, 0x266f7a, 16); // 深潭
-  // 连续弯曲河道（每段端点无缝连接，不再有断裂台阶）
-  const riverPts = [
-    [-22.5, -16.2], [-22.5, -3.5], [-19.5, 6.5], [-15.2, 15.0],
-    [-12.2, 23.0], [-10.4, 31.0], [-9.2, 41.0],
+  // —— 2. 高崖飞瀑、山腰幽潭与逐级跌落的苍山河 ——
+  block(g, -22.5, Y_CLIFF + 5.6, -21.5, 3.2, 10.6, 1.0, 0x9cdce8); // 顶峰飞瀑
+  drum(g, -22.5, Y_CLIFF + 0.10, -16.2, 5.2, 5.6, 0.18, 0x266f7a, 16); // 高崖深潭
+  // 分级跌水河道：每层水面贴合当前台地高度，台地交界处化作白色叠水急流！
+  const riverSegs = [
+    [-22.5, Y_CLIFF,   -16.2, -22.5, Y_CLIFF,   -6.6, 4.6, 0x2b7986],
+    [-22.5, Y_CLIFF,    -6.6, -22.5, Y_SLOPE,   -6.0, 4.4, 0x9cdce8], // 悬崖叠瀑
+    [-22.5, Y_SLOPE,    -6.0, -22.0, Y_SLOPE,    1.4, 4.8, 0x2b7986],
+    [-22.0, Y_SLOPE,     1.4, -21.6, Y_MID_LOW,  2.1, 4.6, 0x8fd2e0], // 中坡跌水
+    [-21.6, Y_MID_LOW,   2.1, -19.2, Y_MID_LOW,  7.9, 5.0, 0x2b7986],
+    [-19.2, Y_MID_LOW,   7.9, -18.5, Y_VILLAGE,  8.6, 4.8, 0x8fd2e0], // 村北急滩
+    [-18.5, Y_VILLAGE,   8.6, -15.2, Y_VILLAGE, 15.0, 5.2, 0x2b7986],
+    [-15.2, Y_VILLAGE,  15.0, -12.2, Y_VILLAGE, 22.8, 5.4, 0x2b7986],
+    [-12.2, Y_VILLAGE,  22.8, -11.6, Y_TOWN,    23.6, 5.2, 0x8fd2e0], // 村镇叠水
+    [-11.6, Y_TOWN,     23.6, -10.4, Y_TOWN,    31.0, 5.6, 0x2b7986],
+    [-10.4, Y_TOWN,     31.0,  -9.2, Y_TOWN,    41.5, 5.8, 0x2b7986],
   ];
-  const riverMat = new T.MeshStandardMaterial({ color: 0x2b7986, roughness: 0.38, metalness: 0.08 });
-  for (let i = 0; i < riverPts.length - 1; i++) {
-    const [x1, z1] = riverPts[i];
-    const [x2, z2] = riverPts[i + 1];
-    const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
-    const len = Math.hypot(x2 - x1, z2 - z1) + 0.4;
-    const ang = Math.atan2(x2 - x1, z2 - z1);
-    const rw = 4.6 + i * 0.22;
-    const seg = new T.Mesh(new T.BoxGeometry(rw, 0.12, len), riverMat);
-    seg.position.set(mx, 0.08, mz);
-    seg.rotation.y = ang;
-    seg.receiveShadow = true;
-    g.add(seg);
-    const joint = new T.Mesh(new T.CylinderGeometry(rw * 0.5, rw * 0.5, 0.12, 16), riverMat);
-    joint.position.set(x2, 0.08, z2);
-    g.add(joint);
+  for (const [x1, y1, z1, x2, y2, z2, rw, col] of riverSegs) {
+    slopedStrip(g, x1, y1 + 0.08, z1, x2, y2 + 0.08, z2, rw, col, 0.16);
   }
 
-  // —— 3. 悬崖古墓洞口、保护线、残碑与泥石流痕迹 ——
+  // —— 3. 高崖悬崖古墓洞口 (y=7.4)、保护线、残碑与倾斜泥石流冲沟 ——
   const tomb = cluster(g, -5.5, -13.5, 0, 1.15);
-  hillMound(tomb, 0, -2.5, 7.2, 5.6, 5.2, 0x4b514a); // 冲塌封土后的陡峭山壁
-  // 黑黝黝的孤立洞口
+  tomb.position.y = Y_CLIFF;
+  hillMound(tomb, 0, -2.5, 7.2, 5.6, 5.2, 0x4b514a);
   block(tomb, 0, 1.45, 0.55, 2.8, 2.7, 2.2, 0x101416);
   block(tomb, 0, 2.95, 0.72, 3.6, 0.48, 2.5, 0x616760);
-  // 古墓残碑（褪色红字感）与倒下的伊斯石像
   block(tomb, -2.2, 0.95, 2.2, 0.78, 1.85, 0.30, 0x82847e);
   block(tomb, -2.2, 1.05, 2.38, 0.46, 0.95, 0.05, 0x8f4c42);
   const fallenStatue = block(tomb, 2.6, 0.42, 2.4, 1.9, 0.68, 0.78, 0x6e756d);
   fallenStatue.rotation.set(0.12, 0.38, 0.25);
-  // 黄色保护线立桩与横线
   for (const [px, pz] of [[-3.4, 3.6], [0.0, 4.0], [3.5, 3.5]]) {
     drum(tomb, px, 0.55, pz, 0.06, 0.06, 1.1, 0xd8a832, 6);
   }
   block(tomb, -1.7, 0.88, 3.8, 3.4, 0.06, 0.06, 0xe8c448);
   block(tomb,  1.75, 0.88, 3.75, 3.5, 0.06, 0.06, 0xe8c448);
 
-  // 泥石流冲沟（长长泥条 + 散落巨石 + 压折树干）
-  const mudTrace = [
-    [-4.8, -8.5, 5.2, 8.2, 0.22],
-    [-3.0, -2.0, 4.6, 8.4, 0.32],
-    [-0.4,  4.0, 3.8, 7.6, 0.28],
-  ];
-  for (const [mx, mz, mw, ml, rotY] of mudTrace) {
-    const strip = block(g, mx, 0.11, mz, mw, 0.10, ml, 0x6c5a44);
-    strip.rotation.y = rotY;
-  }
+  // 倾斜下泻的泥石流冲沟（紧贴各层坡面与断崖，避免穿插悬浮）
+  slopedStrip(g, -4.6, Y_CLIFF + 0.10, -7.2, -3.6, Y_SLOPE + 0.12, -4.6, 4.6, 0x6c5a44, 0.22);
+  slopedStrip(g, -3.6, Y_SLOPE + 0.10, -4.6, -2.4, Y_SLOPE + 0.10,  1.2, 4.4, 0x6c5a44, 0.14);
+  slopedStrip(g, -2.4, Y_SLOPE + 0.10,  1.2, -1.6, Y_MID_LOW + 0.10, 2.8, 4.2, 0x6c5a44, 0.20);
+  slopedStrip(g, -1.6, Y_MID_LOW + 0.10, 2.8, 0.2, Y_MID_LOW + 0.10, 7.6, 4.0, 0x6c5a44, 0.14);
+  slopedStrip(g,  0.2, Y_MID_LOW + 0.10, 7.6, 0.8, Y_VILLAGE + 0.10, 9.2, 3.8, 0x6c5a44, 0.18);
   const boulders = [
     [-8.6, -7.2, 1.4], [-2.8, -5.8, 1.8], [-5.2, -2.4, 1.2],
     [-1.2, -1.2, 2.0], [ 0.6,  1.8, 1.6], [-2.6,  3.4, 1.2],
     [ 1.4,  5.0, 1.4], [-9.2, -9.8, 1.1],
   ];
   for (const [bx, bz, br] of boulders) {
-    const rock = orb(g, bx, br * 0.42, bz, br, 0x6f726c);
+    const by = mountainY(bx, bz);
+    const rock = orb(g, bx, by + br * 0.42, bz, br, 0x6f726c);
     rock.scale.set(1.15, 0.72, 0.96);
   }
-  // 被巨石压折的横倒树干
   for (const [lx, lz, ry] of [[-1.6, -4.2, 0.65], [-3.6, 1.6, -0.52], [0.8, 3.4, 0.88]]) {
-    const log = drum(g, lx, 0.32, lz, 0.20, 0.14, 3.8, beam, 6);
+    const ly = mountainY(lx, lz);
+    const log = drum(g, lx, ly + 0.32, lz, 0.20, 0.14, 3.8, beam, 6);
     log.rotation.set(0, ry, Math.PI / 2 - 0.14);
   }
 
-  // —— 4. 东崖苍山古观与八角夜星亭 ——
+  // —— 4. 东崖苍山古观 (y=7.4) 与凌空岩台八角夜星亭 (y=6.2) ——
   const hall = cluster(g, 24.0, -13.0, 0, 1.15);
+  hall.position.y = Y_CLIFF;
   block(hall, 0, 0.35, 0, 10.6, 0.7, 7.2, 0x8a8275);
   block(hall, 0, 1.75, -0.6, 7.6, 2.1, 4.6, 0xd8cbb2);
   for (const px of [-3.2, -1.0, 1.0, 3.2]) drum(hall, px, 1.7, 1.8, 0.15, 0.14, 2.1, 0x9e3428, 8);
   block(hall, 0, 3.05, -0.4, 9.2, 0.44, 5.8, 0x2a3338);
   block(hall, 0, 3.62, -0.4, 6.4, 0.54, 3.8, 0x242c30);
   drum(hall, 0, 0.92, 2.6, 0.4, 0.52, 0.62, brass, 8);
+  // 东崖八角夜星亭：坐落在突出山岩台座上 (y = 6.2)
+  drum(g, 35.5, Y_SLOPE + 0.8, -5.0, 3.8, 3.1, 1.65, 0x525750, 8);
   const pav = cluster(g, 35.5, -5.0, 0, 1.05);
+  pav.position.y = Y_SLOPE + 1.6;
   drum(pav, 0, 0.24, 0, 2.4, 2.1, 0.48, 0x8a8275, 8);
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
@@ -1401,62 +1611,62 @@ function buildMountain() {
   drum(pav, 0, 2.55, 0, 2.6, 0.24, 1.15, 0x2a3338, 8);
   orb(pav, 0, 1.85, 0, 0.20, 0xdcf0ff);
 
-  // —— 5. 山路、村道、镇道与三座过河桥 ——
-  // 镇道南北主干（苍山镇 → 苍山村 → 村口牌坊 → 山脚古道）
-  roadStrip(g, -2.0, 37.5, -2.0, 24.0, 3.0, 0x767b7c); // 镇上水泥路
-  roadStrip(g, -2.0, 24.0,  2.5, 11.0, 2.2, 0x9e9584); // 进村土石路
-  roadStrip(g, -28.0, 14.5, 30.0, 14.5, 1.9, 0x9a9080); // 苍山村东西村道
-  roadStrip(g, -30.0, 30.0, 32.0, 30.0, 2.8, 0x767b7c); // 苍山镇主街
-  roadStrip(g,  2.5, 11.0,  2.5,  1.0, 1.6, 0x8f826b); // 上山泥路
-  roadStrip(g,  2.5,  1.0, -4.5, -9.0, 1.4, 0x867860); // 陡坡小径通向古墓
-  roadStrip(g,  2.5,  1.0, 21.0, -8.5, 1.5, 0x948b7c); // 东崖石阶通往古观
-  // 两座正对道路的过河桥（村西木桥、镇西公路桥，精准压在河道与道路交点）
-  for (const [bx, bz, bw, bd, col] of [
-    [-15.4, 14.5, 7.6, 2.7, 0x8c5636],
-    [-10.6, 30.0, 8.2, 3.2, 0x8a9094],
-  ]) {
-    block(g, bx, 0.34, bz, bw, 0.30, bd, col);
-  }
+  // —— 5. 逐级攀升的镇道、村道、盘山古道与两座过河桥 ——
+  slopedStrip(g, -2.0, Y_TOWN + 0.08, 37.5, -2.0, Y_TOWN + 0.08, 23.6, 3.0, 0x767b7c, 0.12); // 镇上水泥路
+  slopedStrip(g, -2.0, Y_TOWN + 0.08, 23.8, -1.2, Y_VILLAGE + 0.08, 21.8, 2.6, 0x8e8678, 0.18); // 镇→村爬坡道
+  slopedStrip(g, -1.2, Y_VILLAGE + 0.08, 22.0, 2.5, Y_VILLAGE + 0.08, 10.5, 2.2, 0x9e9584, 0.12); // 进村土石路
+  slopedStrip(g, -28.0, Y_VILLAGE + 0.08, 14.5, 30.0, Y_VILLAGE + 0.08, 14.5, 1.9, 0x9a9080, 0.12); // 苍山村东西村道
+  slopedStrip(g, -30.0, Y_TOWN + 0.08, 30.0, 32.0, Y_TOWN + 0.08, 30.0, 2.8, 0x767b7c, 0.12); // 苍山镇主街
+  // 村口牌坊 → 半山陡坡 → 悬崖古墓 & 东崖古观（全部贴地延伸至崖脚，再沿悬崖凿石阶攀升）
+  slopedStrip(g, 2.5, Y_VILLAGE + 0.08, 9.2, 2.5, Y_MID_LOW + 0.10, 6.8, 1.8, 0x8f826b, 0.20);
+  slopedStrip(g, 2.5, Y_MID_LOW + 0.08, 6.8, 2.5, Y_MID_LOW + 0.08, 2.4, 1.7, 0x8f826b, 0.12);
+  slopedStrip(g, 2.5, Y_MID_LOW + 0.08, 2.4, 2.5, Y_SLOPE + 0.10, 0.5, 1.7, 0x8f826b, 0.20);
+  // 通往悬崖古墓的半山贴地路径 + 攀崖石阶
+  slopedStrip(g, 2.5, Y_SLOPE + 0.08, 0.5, -2.5, Y_SLOPE + 0.08, -5.2, 1.5, 0x867860, 0.12);
+  slopedStrip(g, -2.5, Y_SLOPE + 0.08, -5.2, -4.5, Y_CLIFF + 0.10, -7.8, 1.6, 0x8a8274, 0.24);
+  // 通往东崖古观的半山贴地石道 + 攀崖石阶
+  slopedStrip(g, 2.5, Y_SLOPE + 0.08, 0.5, 19.5, Y_SLOPE + 0.08, -5.2, 1.5, 0x948b7c, 0.12);
+  slopedStrip(g, 19.5, Y_SLOPE + 0.08, -5.2, 21.5, Y_CLIFF + 0.10, -8.2, 1.6, 0x9b9282, 0.24);
+  // 两座过河桥（村西木桥位于 y=1.6 河谷层，镇西公路桥位于 y=0.0 谷底层）
+  block(g, -15.4, Y_VILLAGE + 0.34, 14.5, 7.6, 0.30, 2.7, 0x8c5636);
+  block(g, -10.6, Y_TOWN + 0.34, 30.0, 8.2, 0.30, 3.2, 0x8a9094);
 
-  // —— 6. 苍山村：大伯家河边农院、大片田地与粉墙黛瓦民居 ——
+  // —— 6. Tier 1 苍山村 (y=1.6)：大伯家河边农院、成片农田与村口牌坊 ——
   const uncleHome = cluster(g, -5.2, 16.5, 0, 1.0);
-  block(uncleHome, 0, 0.08, 0, 9.6, 0.14, 7.2, 0x9b9282); // 水泥院坪
-  block(uncleHome, 0, 1.6, -1.6, 6.4, 3.0, 4.0, 0xe2dcd0); // 主屋粉墙
-  block(uncleHome, 0, 3.25, -1.6, 7.0, 0.42, 4.6, 0x353e44); // 黛瓦屋顶
-  block(uncleHome, -3.5, 1.15, 0.6, 2.2, 2.1, 2.8, 0xd8d0c2); // 灶房厢屋
+  uncleHome.position.y = Y_VILLAGE;
+  block(uncleHome, 0, 0.08, 0, 9.6, 0.14, 7.2, 0x9b9282);
+  block(uncleHome, 0, 1.6, -1.6, 6.4, 3.0, 4.0, 0xe2dcd0);
+  block(uncleHome, 0, 3.25, -1.6, 7.0, 0.42, 4.6, 0x353e44);
+  block(uncleHome, -3.5, 1.15, 0.6, 2.2, 2.1, 2.8, 0xd8d0c2);
   block(uncleHome, -3.5, 2.35, 0.6, 2.5, 0.30, 3.1, 0x3c454a);
-  for (const wx of [-1.6, 1.6]) block(uncleHome, wx, 1.5, 0.44, 0.95, 0.95, 0.08, 0xffcc78); // 暖灯窗
-  // 院墙与木门
+  for (const wx of [-1.6, 1.6]) block(uncleHome, wx, 1.5, 0.44, 0.95, 0.95, 0.08, 0xffcc78);
   block(uncleHome, -4.6, 0.55, 0.8, 0.24, 1.1, 5.8, 0xcac2b4);
   block(uncleHome,  4.6, 0.55, 0.8, 0.24, 1.1, 5.8, 0xcac2b4);
   block(uncleHome, -2.6, 0.55, 3.5, 3.8, 1.1, 0.24, 0xcac2b4);
   block(uncleHome,  2.6, 0.55, 3.5, 3.8, 1.1, 0.24, 0xcac2b4);
 
-  // 大伯家承包的成片麦苗/韭菜田地（紧挨河边与农院）
   const fieldColors = [0x4c7c3e, 0x5c8c44, 0x3f6f36, 0x628f4a];
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 4; col++) {
       const fx = 5.0 + col * 3.8;
       const fz = 11.2 + row * 2.9;
-      block(g, fx, 0.09, fz, 3.3, 0.14, 2.3, fieldColors[(row + col) % fieldColors.length]);
+      block(g, fx, Y_VILLAGE + 0.09, fz, 3.3, 0.14, 2.3, fieldColors[(row + col) % fieldColors.length]);
     }
   }
-  // 村中另外成片菜地与水田
   for (let row = 0; row < 2; row++) {
     for (let col = 0; col < 3; col++) {
-      block(g, -30.5 + col * 3.9, 0.09, 17.5 + row * 2.8, 3.4, 0.14, 2.3, fieldColors[(row * 2 + col) % fieldColors.length]);
+      block(g, -30.5 + col * 3.9, Y_VILLAGE + 0.09, 17.5 + row * 2.8, 3.4, 0.14, 2.3, fieldColors[(row * 2 + col) % fieldColors.length]);
     }
   }
 
-  // 苍山村口牌坊（衔接山脚与村庄）
   const arch = cluster(g, 2.2, 8.8, 0, 1.05);
+  arch.position.y = Y_VILLAGE;
   for (const px of [-1.8, 1.8]) drum(arch, px, 1.4, 0, 0.16, 0.14, 2.8, 0x9e3428, 8);
   block(arch, 0, 2.7, 0, 4.4, 0.36, 0.55, 0x9e3428);
   block(arch, 0, 3.08, 0, 5.2, 0.28, 1.1, 0x2b3438);
   orb(arch, -1.5, 2.08, 0.38, 0.16, 0xffbe6b);
   orb(arch,  1.5, 2.08, 0.38, 0.16, 0xffbe6b);
 
-  // 苍山村成排民居（白墙灰瓦，暖黄灯火）
   const villageHouses = [
     [-25.5, 11.5, 4.8, 2.6, 3.6], [-19.8, 10.6, 4.4, 2.4, 3.4], [-25.0, 21.5, 5.0, 2.5, 3.5],
     [ -5.8,  9.8, 4.6, 2.6, 3.4], [ 11.5, 18.8, 4.8, 2.6, 3.6], [ 21.5, 12.0, 5.2, 2.7, 3.8],
@@ -1464,28 +1674,26 @@ function buildMountain() {
     [ 15.8, 10.2, 4.2, 2.4, 3.2],
   ];
   for (const [hx, hz, hw, hh, hd] of villageHouses) {
-    block(g, hx, hh / 2, hz, hw, hh, hd, 0xddd6c9);
-    block(g, hx, hh + 0.18, hz, hw + 0.45, 0.34, hd + 0.45, 0x3b444a);
-    block(g, hx, hh * 0.52, hz + hd / 2 + 0.05, 0.85, 0.85, 0.08, 0xf2c672);
+    block(g, hx, Y_VILLAGE + hh / 2, hz, hw, hh, hd, 0xddd6c9);
+    block(g, hx, Y_VILLAGE + hh + 0.18, hz, hw + 0.45, 0.34, hd + 0.45, 0x3b444a);
+    block(g, hx, Y_VILLAGE + hh * 0.52, hz + hd / 2 + 0.05, 0.85, 0.85, 0.08, 0xf2c672);
   }
 
-  // —— 7. 南部苍山镇：汽车站、小镇主街、镇卫生院与镇中心小学 ——
-  // 汽车站与停靠班车
+  // —— 7. Tier 0 南部苍山镇 (y=0.0)：汽车站、小镇主街、镇卫生院与镇中心小学 ——
   const bus = cluster(g, -22.5, 29.8, 0, 1.0);
-  block(bus, 0, 0.1, 0, 11.8, 0.16, 7.6, 0x8f9290); // 站前水泥坪
+  block(bus, 0, 0.1, 0, 11.8, 0.16, 7.6, 0x8f9290);
   block(bus, 0, 1.75, -1.8, 9.2, 3.2, 3.6, 0xc8ccd0);
   block(bus, 0, 3.55, -1.8, 9.8, 0.42, 4.2, 0x3a5264);
-  block(bus, 0, 2.1, 0.75, 8.2, 0.22, 1.9, 0x4b6376); // 候车雨棚
+  block(bus, 0, 2.1, 0.75, 8.2, 0.22, 1.9, 0x4b6376);
   for (const bx of [-2.4, 1.8]) {
-    block(bus, bx, 0.9, 2.4, 3.0, 1.35, 1.35, bx < 0 ? 0xd9a846 : 0x4d7e8a); // 苍山班车
+    block(bus, bx, 0.9, 2.4, 3.0, 1.35, 1.35, bx < 0 ? 0xd9a846 : 0x4d7e8a);
   }
 
-  // 苍山镇主街商铺（低矮青灰/米白镇楼）
   const townBlocks = [
     [-2.0, 26.2, 5.2, 3.4, 3.6, 0xcbc6bc], [ 4.2, 26.2, 4.8, 3.8, 3.6, 0xc2b8a8],
     [10.2, 26.2, 5.0, 3.2, 3.6, 0xd0c9bc], [-3.2, 34.4, 5.4, 3.6, 3.8, 0xbec2c4],
     [ 3.6, 34.4, 4.6, 3.2, 3.6, 0xc8c0b4], [10.0, 34.4, 5.2, 4.0, 3.8, 0xd2cbc0],
-    [-19.5, 36.2, 6.2, 3.6, 3.6, 0xd0d4d6], // 镇卫生院（邵杨/邵堂住院处）
+    [-19.5, 36.2, 6.2, 3.6, 3.6, 0xd0d4d6],
     [-28.5, 34.5, 5.0, 3.0, 3.6, 0xc8c2b8],
   ];
   for (const [tx, tz, tw, th, td, tcol] of townBlocks) {
@@ -1495,38 +1703,38 @@ function buildMountain() {
       block(g, tx + wx, th * 0.56, tz + td / 2 + 0.05, 0.85, 0.9, 0.08, 0xffd284);
     }
   }
-  // 卫生院屋顶红十字微标
   block(g, -19.5, 3.9, 36.2, 1.3, 0.2, 0.36, 0xb83c32);
   block(g, -19.5, 3.9, 36.2, 0.36, 0.2, 1.3, 0xb83c32);
 
-  // 镇中心小学（邵堂寄宿就读处，带操场与旗杆）
   const school = cluster(g, 24.0, 31.0, 0, 1.0);
-  block(school, 0, 0.08, 2.0, 13.5, 0.12, 8.2, 0xb6a484); // 沙土操场
-  block(school, 0, 2.1, -2.2, 11.4, 3.8, 3.4, 0xdbd3c2); // 教学楼
+  block(school, 0, 0.08, 2.0, 13.5, 0.12, 8.2, 0xb6a484);
+  block(school, 0, 2.1, -2.2, 11.4, 3.8, 3.4, 0xdbd3c2);
   block(school, 0, 4.18, -2.2, 12.0, 0.38, 3.9, 0x4b5c68);
-  block(school, -5.0, 1.5, 1.4, 2.8, 2.8, 4.8, 0xd4ccbc); // 宿舍侧楼
-  drum(school, 0, 2.4, 0.6, 0.05, 0.05, 4.6, 0xdce0e4, 6); // 旗杆
+  block(school, -5.0, 1.5, 1.4, 2.8, 2.8, 4.8, 0xd4ccbc);
+  drum(school, 0, 2.4, 0.6, 0.05, 0.05, 4.6, 0xdce0e4, 6);
   block(school, 0.55, 4.2, 0.6, 1.05, 0.65, 0.05, 0xc23832);
 
-  // —— 8. 西麓翠竹林与全山苍松/樟树 ——
+  // —— 8. 西麓翠竹林、古碑与全山随地形落位的苍松/樟树 ——
   for (let i = 0; i < 16; i++) {
     const bx = -36 + rand() * 11;
     const bz = -4 + rand() * 14;
-    drum(g, bx, 1.8, bz, 0.11, 0.08, 3.6, 0x4b7840, 6);
+    const by = mountainY(bx, bz);
+    drum(g, bx, by + 1.8, bz, 0.11, 0.08, 3.6, 0x4b7840, 6);
   }
-  block(g, -30.0, 0.9, 7.6, 0.72, 1.8, 0.28, 0x7c8280); // 西坡古碑
+  block(g, -30.0, mountainY(-30.0, 7.6) + 0.9, 7.6, 0.72, 1.8, 0.28, 0x7c8280);
 
   for (let i = 0; i < 145; i++) {
     const x = (rand() - 0.5) * 98;
     const z = (rand() - 0.5) * 76;
-    if (z > 23) continue; // 避开苍山镇区
-    if (z > 8.5 && z < 23 && x > -34 && x < 34) continue; // 避开村庄与农田
-    if (Math.hypot(x + 5.5, z + 13.5) < 7.5) continue; // 避开古墓洞口
-    if (Math.hypot(x - 24.0, z + 13.0) < 9.0) continue; // 避开古观
-    if (Math.hypot(x + 22.5, z + 16.2) < 6.5) continue; // 避开深潭
-    if (Math.abs(x + 20) < 4.5 && z > -16 && z < 10) continue; // 避开溪流
-    if (Math.abs(x + 2.5) < 3.6 && z > -10 && z < 10) continue; // 避开泥石流冲沟
-    tree(g, x, z, 0.92 + rand() * 1.05, rand() < 0.16);
+    if (z > 22.5) continue;
+    if (z > 8.2 && z < 23 && x > -34 && x < 34) continue;
+    if (Math.hypot(x + 5.5, z + 13.5) < 7.8) continue;
+    if (Math.hypot(x - 24.0, z + 13.0) < 9.0) continue;
+    if (Math.hypot(x - 35.5, z + 5.0) < 5.2) continue;
+    if (Math.hypot(x + 22.5, z + 16.2) < 6.5) continue;
+    if (Math.abs(x + 20) < 4.5 && z > -16 && z < 10) continue;
+    if (Math.abs(x + 2.5) < 3.6 && z > -10 && z < 10) continue;
+    treeAt(g, x, mountainY(x, z), z, 0.92 + rand() * 1.05, rand() < 0.16);
   }
   return g;
 }
@@ -1728,71 +1936,100 @@ function buildJianghaiUni() {
 }
 
 function buildMeadowHill() {
-  // 第四卷重头戏：阿卡姆北郊 · 草甸山（白石溪谷，68×52，完整还原 4.14/4.18/4.20/4.21/4.22/4.24/4.25）
+  // 第四卷重头戏：阿卡姆北郊 · 草甸山（68×52，山脚溪谷 y=0 → 阶梯草坡 → 山顶白石祭坛高台 y=3.8）
   const g = new T.Group();
   const rand = mulberry32(4042026);
-  slab(g, 68, 52, 0x2e3b31);
+  const Y_HILL = 3.8;
+  slab(g, 68, 52, 0x2a362c);
 
-  // 合围谷地的黑色山峦（4.20 原文：如同沉默的围墙，将阿卡姆与外界隔绝）
-  hillMound(g, -25, -18, 14.0, 7.2, 10.5, 0x1e2220);
-  hillMound(g,   0, -21, 16.5, 6.8, 9.2, 0x212624);
-  hillMound(g,  24, -17, 14.5, 7.6, 10.8, 0x1c201e);
-  hillMound(g, -28,   8, 11.5, 4.4, 9.0, 0x242c26);
-  hillMound(g,  28,   8, 11.2, 4.2, 8.8, 0x242c26);
+  // 逐级抬升的草甸山丘台地（山脚溪谷在南侧 z>=10，山顶草甸高台位于北中段 y=3.8）
+  block(g, 0, 0.65, -7.8, 66, 1.30, 35.6, 0x2e3b31);  // 第一阶山脚缓坡 (z <= 10.0, top y=1.3)
+  block(g, 0, 1.95, -9.0, 56, 1.30, 33.0, 0x334136);  // 第二阶山腰草坡 (z <= 7.5,  top y=2.6)
+  block(g, 0, 3.20, -9.6, 44, 1.20, 30.8, 0x38473a);  // 山顶草甸高台   (z <= 5.8,  top y=3.8)
+  // 山坡草坎边缘岩石点缀
+  for (const [rx, ry, rz] of [[-18, 2.6, 7.6], [-9, 1.3, 10.1], [10, 1.3, 10.1], [17, 2.6, 7.6], [-13, 3.8, 5.9], [14, 3.8, 5.9]]) {
+    orb(g, rx, ry + 0.25, rz, 0.95, 0x626b62).scale.set(1.4, 0.65, 1.0);
+  }
 
-  // 蜿蜒溪谷与白石带（4.1 车窗外掠过的白色石块）
-  block(g, 0, 0.05, 8.2, 60, 0.08, 3.8, 0x2a5a66);
+  const meadowY = (x, z) => {
+    if (z <= 5.8 && Math.abs(x) <= 22) return Y_HILL;
+    if (z <= 7.5 && Math.abs(x) <= 28) return 2.6;
+    if (z <= 10.0 && Math.abs(x) <= 33) return 1.3;
+    return 0.0;
+  };
+
+  // 合围谷地的黑色山峦（随山体底座一起抬升，仍巍峨环抱草甸山顶）
+  for (const [mx, mz, rx, h, rz, col] of [
+    [-25, -18, 14.0, 8.0, 10.5, 0x1e2220],
+    [  0, -21, 16.5, 7.6,  9.2, 0x212624],
+    [ 24, -17, 14.5, 8.4, 10.8, 0x1c201e],
+    [-28,   2, 11.5, 5.0,  9.0, 0x242c26],
+    [ 28,   2, 11.2, 4.8,  8.8, 0x242c26],
+  ]) {
+    const m = hillMound(g, mx, mz, rx, h, rz, col);
+    m.position.y += meadowY(mx, mz);
+  }
+
+  // 山脚低地溪谷与白石带 (z = 12.2, y = 0.0)
+  block(g, 0, 0.05, 12.2, 64, 0.08, 3.6, 0x2a5a66);
   for (let i = 0; i < 20; i++) {
     const sx = -24 + i * 2.5 + (rand() - 0.5) * 0.6;
-    const sz = 8.2 + (rand() - 0.5) * 2.6;
+    const sz = 12.2 + (rand() - 0.5) * 2.4;
     const w = 0.65 + rand() * 0.7;
     const h = 0.45 + rand() * 1.1;
     block(g, sx, h / 2, sz, w, h, w * 0.85, 0xd8dfd8).rotation.y = rand() * Math.PI;
   }
 
-  // 上山土径、溪谷石桥与谷外临时停车场（4.20 艾莉的轿车与 4.21 撤离防线）
-  roadStrip(g, 0, 22, 0, -4, 2.8, 0x625a48);
-  block(g, 0, 0.25, 8.2, 3.8, 0.34, 4.8, 0x706c64); // 溪谷石桥
-  const festiveStart=g.children.length;
-  block(g, -11.5, 0.06, 16.5, 13.0, 0.08, 7.6, 0x45433b); // 临时停车坪
-  for (const [cx, cz, col, ang] of [[-14.2, 15.8, 0x4a6268, 0.15], [-9.8, 15.4, 0x6e443b, -0.08], [-12.0, 18.6, 0x5c5b52, 0.05]]) {
+  // 谷底石桥、爬坡上山土径与山顶引道 (y=0 -> y=3.8)
+  roadStrip(g, 0, 24, 0, 10.2, 2.8, 0x625a48);
+  block(g, 0, 0.25, 12.2, 3.8, 0.34, 4.6, 0x706c64); // 溪谷石桥
+  slopedStrip(g, 0, 0.14, 10.2, 0, Y_HILL + 0.08, 5.6, 3.0, 0x6e644e, 0.24); // 登山斜坡土径
+  for (let s = 0; s < 7; s++) {
+    const t = s / 6;
+    block(g, 0, 0.30 + t * (Y_HILL - 0.25), 9.9 - t * 4.2, 3.1, 0.16, 0.46, 0x7e7664); // 登山石阶踏步
+  }
+  block(g, 0, Y_HILL + 0.05, 2.2, 2.8, 0.09, 6.8, 0x625a48); // 山顶引道
+
+  const festiveStart = g.children.length;
+  // 谷底临时停车坪与撤离防线 (y = 0.0)
+  block(g, -12.5, 0.06, 18.8, 13.0, 0.08, 7.2, 0x45433b);
+  for (const [cx, cz, col, ang] of [[-15.2, 18.0, 0x4a6268, 0.15], [-10.8, 17.6, 0x6e443b, -0.08], [-13.0, 20.6, 0x5c5b52, 0.05]]) {
     const car = cluster(g, cx, cz, ang, 1.0);
     block(car, 0, 0.52, 0, 1.7, 0.62, 3.2, col);
     block(car, 0, 1.02, -0.1, 1.5, 0.56, 1.8, 0x35383c);
   }
-  // 撤离木质护栏与约书亚改装无人机（4.21）
-  for (const fx of [-6.0, -3.5, 3.5, 6.0]) block(g, fx, 0.55, 12.2, 1.8, 0.18, 0.18, 0x8a7048);
-  const drone = cluster(g, -5.8, 10.6, 0.4, 1.0);
-  drone.position.y = 4.6;
+  for (const fx of [-6.0, -3.5, 3.5, 6.0]) block(g, fx, 0.55, 15.2, 1.8, 0.18, 0.18, 0x8a7048);
+  const drone = cluster(g, -5.8, 12.8, 0.4, 1.0);
+  drone.position.y = 5.4;
   block(drone, 0, 0, 0, 0.72, 0.18, 0.72, 0x3b4448);
-  orb(drone, 0, -0.18, 0, 0.16, 0xd8ecff); // 悬吊的银铃
+  orb(drone, 0, -0.18, 0, 0.16, 0xd8ecff);
 
-  // 白石核心区与临时五朔节广场木地板 + 炽光灯铁架圆环（4.20 原文）
-  drum(g, 0, 0.14, -3.5, 8.6, 8.2, 0.28, 0x5c4f3a, 16); // 覆盖湿土的临时木地板
+  // 山顶草甸高台 (y = 3.8)：白石核心区 + 临时五朔节广场木地板 + 炽光灯铁架圆环
+  const summit = cluster(g, 0, 0, 0, 1.0);
+  summit.position.y = Y_HILL;
+  drum(summit, 0, 0.14, -3.2, 8.6, 8.2, 0.28, 0x5c4f3a, 16);
   for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
+    const a = ((i + 0.5) / 8) * Math.PI * 2;
     const lx = Math.cos(a) * 8.2;
-    const lz = -3.5 + Math.sin(a) * 8.2;
-    drum(g, lx, 1.8, lz, 0.08, 0.07, 3.6, 0x363b3e, 6); // 炽光灯铁架
-    orb(g, lx, 3.65, lz, 0.22, 0xfff0c8);
-    // 八块白石环形石阵
+    const lz = -3.2 + Math.sin(a) * 8.2;
+    drum(summit, lx, 1.8, lz, 0.08, 0.07, 3.6, 0x363b3e, 6);
+    orb(summit, lx, 3.65, lz, 0.22, 0xfff0c8);
     const px = Math.cos(a) * 5.6;
-    const pz = -3.5 + Math.sin(a) * 5.6;
-    block(g, px, 1.35, pz, 0.92, 2.7, 0.72, 0xd4dcd4).rotation.y = -a;
+    const pz = -3.2 + Math.sin(a) * 5.6;
+    block(summit, px, 1.35, pz, 0.92, 2.7, 0.72, 0xd4dcd4).rotation.y = -a;
   }
-  // 居中巨大白石祭坛与赤印环（4.22 / 4.24 / 4.25）
-  const whiteStone=block(g, 0, 0.65, -3.5, 2.6, 0.95, 1.8, 0xd4dad2);
+  const whiteStone = block(g, 0, Y_HILL + 0.65, -3.2, 2.6, 0.95, 1.8, 0xd4dad2);
   const redSign = new T.Mesh(
     new T.TorusGeometry(3.6, 0.065, 6, 32),
     new T.MeshStandardMaterial({ color: 0xe05872, emissive: 0x5c1828, roughness: 0.35 }),
   );
   redSign.rotation.x = Math.PI / 2;
-  redSign.position.set(0, 0.32, -3.5);
-  g.add(redSign);
-  orb(g, 0, 1.55, -3.5, 0.44, 0xc880f0);
+  redSign.position.set(0, 0.32, -3.2);
+  summit.add(redSign);
+  orb(summit, 0, 1.55, -3.2, 0.44, 0xc880f0);
 
-  // 巨型五朔节杉木篝火（4.20 原文：7–8 米高赤色火舌！）
-  const fire = cluster(g, 11.8, 0.4, 0, 1.1);
+  // 山顶东侧巨型五朔节杉木篝火 (y = 3.8)
+  const fire = cluster(summit, 11.4, -0.4, 0, 1.1);
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
     const log = drum(fire, Math.cos(a) * 0.95, 1.35, Math.sin(a) * 0.95, 0.16, 0.11, 3.0, 0x4e3522, 6);
@@ -1802,26 +2039,26 @@ function buildMeadowHill() {
   drum(fire, 0, 1.9, 0, 1.15, 0.22, 3.2, 0xff6b2e, 10);
   drum(fire, 0, 2.8, 0, 0.65, 0.10, 2.4, 0xffd270, 8);
 
-  // 笼罩山谷的古老封锁光罩轮廓（4.21 淡淡的透明防护环）
   const domeRing = new T.Mesh(
-    new T.TorusGeometry(18.5, 0.12, 6, 48),
+    new T.TorusGeometry(15.2, 0.11, 6, 48),
     new T.MeshStandardMaterial({ color: 0x72e0d4, emissive: 0x1c5c58, transparent: true, opacity: 0.55 }),
   );
   domeRing.rotation.x = Math.PI / 2;
-  domeRing.position.set(0, 0.45, -1.5);
+  domeRing.position.set(0.8, Y_HILL + 0.32, -2.6);
   g.add(domeRing);
 
-  g.userData.festivalProps=g.children.slice(festiveStart).filter(node=>node!==whiteStone);
-  // 山坡密林
+  g.userData.festivalProps = g.children.slice(festiveStart).filter(node => node !== whiteStone);
+
+  // 山坡与谷地密林（全部按真实草坡高度落位）
   for (let i = 0; i < 68; i++) {
     const x = (rand() - 0.5) * 60;
     const z = (rand() - 0.5) * 44;
-    if (Math.hypot(x, z + 3.5) < 10.6) continue;
-    if (Math.hypot(x - 11.8, z - 0.4) < 4.5) continue;
-    if (Math.hypot(x + 11.5, z - 16.5) < 8.5) continue;
-    if (Math.abs(z - 8.2) < 3.0) continue;
+    if (Math.hypot(x, z + 3.2) < 10.6) continue;
+    if (Math.hypot(x - 11.4, z + 0.4) < 4.5) continue;
+    if (Math.hypot(x + 12.5, z - 18.8) < 8.5) continue;
+    if (Math.abs(z - 12.2) < 2.8) continue;
     if (Math.abs(x) < 2.8 && z > -2) continue;
-    tree(g, x, z, 0.85 + rand() * 0.78, false);
+    treeAt(g, x, meadowY(x, z), z, 0.85 + rand() * 0.78, false);
   }
   return g;
 }
@@ -1882,38 +2119,64 @@ function buildAncientYan() {
     orb(h, 0, 1.25, 1.56, 0.18, 0xffc070);
   }
 
-  // 北侧苍山山坡与夜星亭（1925 与女孩立约处，修正亭顶方向！）
-  hillMound(g, -13.5, -14.5, 14.5, 6.8, 9.2, 0x26312a);
-  hillMound(g,  14.5, -14.0, 14.0, 6.2, 8.8, 0x232d28);
-  hillMound(g,   2.0, -15.6, 15.5, 5.4, 7.6, 0x2b362f);
-  roadStrip(g, 2.0, -4.8, 2.0, -13.8, 1.8, 0x7c807a);
+  // 北侧苍山阶梯山坡、半山石台、逐级攀升石阶与夜星亭（1925 与女孩立约处）
+  block(g, 2.0, 1.3, -10.8, 34.0, 2.6, 8.0, 0x2b362f);  // 半山第一级草岩坡台 (top y=2.6)
+  block(g, 2.0, 3.9, -15.6, 26.0, 2.6, 7.6, 0x26312a);  // 山顶夜星亭高台底座 (top y=5.2)
+  hillMound(g, -14.5, -14.5, 13.5, 7.4, 9.2, 0x26312a);
+  hillMound(g,  15.5, -14.0, 13.0, 6.8, 8.8, 0x232d28);
+  hillMound(g,   2.0, -18.2, 14.5, 6.2, 6.8, 0x2b362f);
+  // 第一段上山石阶（邵府后园 y=0.1 -> 半山石台 y=2.6）
+  slopedStrip(g, 2.0, 0.14, -4.6, 2.0, 2.66, -7.2, 2.1, 0x80847e, 0.24);
+  for (let s = 0; s < 6; s++) {
+    const t = s / 5;
+    block(g, 2.0, 0.30 + t * 2.25, -4.8 - t * 2.2, 2.2, 0.16, 0.42, 0x929690);
+  }
+  // 半山石台休憩平台与石灯笼 (y=2.6)
+  block(g, 2.0, 2.68, -8.8, 4.4, 0.24, 3.2, 0x767a74);
+  drum(g, 0.2, 3.35, -8.8, 0.16, 0.14, 1.1, 0x626660, 6);
+  orb(g, 0.2, 4.02, -8.8, 0.20, 0xffd088);
+  // 第二段攀崖石阶（半山石台 y=2.6 -> 山顶夜星亭 y=5.2）
+  slopedStrip(g, 2.0, 2.72, -10.2, 2.0, 5.26, -12.4, 2.0, 0x80847e, 0.24);
+  for (let s = 0; s < 6; s++) {
+    const t = s / 5;
+    block(g, 2.0, 2.86 + t * 2.30, -10.4 - t * 1.9, 2.1, 0.16, 0.38, 0x929690);
+  }
+  // 山顶八角夜星亭 (y=5.2)
   drum(g, 2.0, 5.4, -14.4, 2.9, 2.6, 0.45, 0x646864, 6);
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
     drum(g, 2.0 + Math.cos(a) * 2.0, 6.7, -14.4 + Math.sin(a) * 2.0, 0.15, 0.14, 2.3, 0x7c342b, 6);
   }
-  drum(g, 2.0, 8.1, -14.4, 3.1, 0.18, 1.25, 0x263036, 6); // 修正为下宽上尖飞檐顶！
+  drum(g, 2.0, 8.1, -14.4, 3.1, 0.18, 1.25, 0x263036, 6);
   orb(g, 2.0, 7.1, -14.4, 0.30, 0xd8ecff);
 
-  // 苍山古松与翠竹
+  // 苍山古松与翠竹（山坡上的古松自动贴合北山阶梯坡度落位）
+  const yanY = (x, z) => {
+    if (z < -11.8 && Math.abs(x - 2.0) < 13) return 5.2;
+    if (z < -6.8 && Math.abs(x - 2.0) < 17) return 2.6;
+    return 0.0;
+  };
   for (let i = 0; i < 54; i++) {
     const x = (rand() - 0.5) * 56;
     const z = (rand() - 0.5) * 40;
     if (x > -10 && x < 14 && z > -6 && z < 13.5) continue;
     if (Math.hypot(x - 2.0, z + 14.4) < 5.0) continue;
+    if (Math.abs(x - 2.0) < 2.8 && z < -4.5 && z > -13) continue;
     if (Math.abs(x + 18.5) < 3.0) continue;
     if (x < -21 && z > 6) continue;
     if (x > 16 && z > 1) continue;
-    tree(g, x, z, 0.9 + rand() * 0.72, false);
+    treeAt(g, x, yanY(x, z), z, 0.9 + rand() * 0.72, false);
   }
   return g;
 }
 
 function buildAustralia1935() {
-  // 第四卷 4.27：1935 澳大利亚大沙沙漠 · 半埋的纳克特玄武岩残垣、活板门地窟与西南方风吹帐篷营地
+  // 第四卷 4.27：1935 澳大利亚大沙沙漠 · 半埋纳克特玄武岩残垣、真实下沉活板门地下地窟与西南方风吹帐篷营地
   const g = new T.Group();
   const rand = mulberry32(19350427);
-  slab(g, 68, 50, 0x9b6d46);
+  const Y_CRYPT = -3.6;
+  const cryptHoles = [{ cx: 3.6, cz: -7.8, w: 7.4, d: 6.4 }];
+  slabWithHoles(g, 68, 50, 0x9b6d46, cryptHoles);
 
   // 赤红新月形风蚀沙丘与荒漠岩脊
   hillMound(g, -22, -16, 13.0, 5.2, 9.8, 0x8a5b37);
@@ -1922,91 +2185,106 @@ function buildAustralia1935() {
   hillMound(g,  26,  12, 10.5, 3.8, 8.4, 0x91603a);
   hillMound(g, -28,   3,  9.2, 3.4, 7.6, 0x8d5d38);
 
-  // 半掩在黄沙下的多边形玄武岩铺装砖石（独特数学规律）
+  // 半掩在黄沙下的多边形玄武岩铺装砖石（避开地下地窟坑口）
   for (let px = -6; px <= 14; px += 2.6) {
     for (let pz = -10; pz <= 4; pz += 2.6) {
+      if (px > -0.6 && px < 7.8 && pz > -11.4 && pz < -4.2) continue;
       if (rand() < 0.36) continue;
       drum(g, px + (rand() - 0.5) * 0.4, 0.05, pz + (rand() - 0.5) * 0.4, 1.05, 1.08, 0.10, 0x56544e, 6);
     }
   }
 
-  // 倒坍的中央档案室废墟（最坚固的残存拱门、扇形女墙残块、断裂高柱与黑色无窗塔基）
+  // 倒坍的中央档案室废墟（最坚固的残存拱门、断裂高柱与黑色无窗塔基）
   const ruinColor = 0x3b3d3e;
   const sandstone = 0x8e7652;
   block(g, -3.2, 2.8, -5.2, 2.4, 6.0, 2.4, ruinColor).rotation.z = 0.14;
-  block(g,  2.2, 2.1, -6.8, 2.5, 4.4, 2.2, ruinColor).rotation.z = -0.18;
-  block(g,  9.6, 3.2, -5.0, 2.8, 6.6, 2.6, ruinColor).rotation.z = 0.08;
+  block(g, -0.8, 2.1, -6.8, 2.2, 4.4, 2.0, ruinColor).rotation.z = -0.18;
+  block(g,  9.8, 3.2, -5.0, 2.8, 6.6, 2.6, ruinColor).rotation.z = 0.08;
   block(g, 14.5, 1.5, -1.8, 3.8, 2.6, 2.0, ruinColor).rotation.y = 0.42;
-  block(g, -0.6, 4.9, -6.0, 7.2, 0.9, 1.8, sandstone).rotation.z = -0.10;
-  // 倾倒的八角形石柱鼓与碎裂拱门
+  block(g, -2.0, 4.9, -6.0, 5.2, 0.9, 1.8, sandstone).rotation.z = -0.10;
   drum(g,  6.2, 0.65, -0.8, 0.85, 0.85, 3.4, sandstone, 8).rotation.z = Math.PI / 2 - 0.12;
   drum(g, 11.4, 0.52,  2.4, 0.72, 0.72, 2.2, ruinColor, 8).rotation.x = Math.PI / 2;
-  // 露出黄沙、刻着花纹的大石头（4.27：人类最初发现废墟处）
   for (const [rx, rz, a] of [[11.0, 7.6, 0.3], [14.2, 5.4, -0.5], [7.8, 8.8, 0.8]]) {
     const slabStone = block(g, rx, 0.65, rz, 2.4, 1.4, 0.6, 0x766246);
     slabStone.rotation.set(0.22, a, -0.16);
     block(g, rx, 0.7, rz + 0.25, 1.6, 0.6, 0.08, brass).rotation.set(0.22, a, -0.16);
   }
-  // 幽暗地下通道入口与碎裂活板门（4.27：苍青色光芒从缝隙透出）
-  block(g, 3.6, 1.7, -8.2, 6.4, 3.6, 2.8, 0x262829);
-  block(g, 3.6, 1.15, -6.7, 3.8, 2.5, 0.5, 0x0b0e12);
-  orb(g, 3.6, 0.65, -6.3, 0.75, 0x62d8e4).scale.y = 0.5;
-  block(g, 2.0, 0.18, -4.6, 2.2, 0.28, 1.6, 0x454749).rotation.set(0.1, 0.4, 0.2);
-  block(g, 5.4, 0.22, -4.2, 1.9, 0.26, 1.5, 0x454749).rotation.set(-0.1, -0.35, -0.18);
+
+  // —— 真实向下挖开的玄武岩活板门地下地窟剖面 (y = 0 -> y = -3.6) ——
+  const crypt = cluster(g, 3.6, -7.8);
+  const cw = 7.4, cd = 6.4, ch = -Y_CRYPT;
+  block(crypt, 0, Y_CRYPT - 0.35, 0, cw + 1.0, 0.72, cd + 1.0, 0x101318); // 地窟玄武岩底板
+  // 四周沙岩→黑玄武岩地质切面挡墙
+  block(crypt, 0, -ch / 2, -cd / 2 - 0.22, cw + 0.88, ch + 0.12, 0.44, 0x26292d);
+  block(crypt, -cw / 2 - 0.22, -ch / 2, 0, 0.44, ch + 0.12, cd + 0.44, 0x2d2f33);
+  block(crypt,  cw / 2 + 0.22, -ch / 2, 0, 0.44, ch + 0.12, cd + 0.44, 0x2d2f33);
+  block(crypt, 0, -ch / 2 - 0.08, cd / 2 + 0.22, cw + 0.88, ch - 0.14, 0.44, 0x4b3b2c);
+  // 坑口地表风蚀砂岩断缘与倾斜碎裂活板门
+  block(crypt, 0, 0.14, -cd / 2 - 0.32, cw + 1.2, 0.30, 0.65, 0x5c5850);
+  block(crypt, -1.8, 0.22, cd / 2 + 0.38, 2.4, 0.30, 1.7, 0x454749).rotation.set(0.18, 0.35, 0.22);
+  block(crypt,  1.9, 0.26, cd / 2 + 0.42, 2.1, 0.28, 1.5, 0x454749).rotation.set(-0.14, -0.32, -0.18);
+  // 盘旋下沉的巨型玄武岩石阶（直抵地下地窟深处）
+  for (let i = 0; i < 9; i++) {
+    const t = (i + 0.5) / 9;
+    block(crypt, -cw / 2 + 0.85, -t * ch, cd / 2 - 0.55 - i * 0.58, 1.45, 0.34, 0.62, 0x3b3e42);
+  }
+  // 地下深窟内部：苍青能量裂隙、残破伊斯石柱与向上浮现的魔力金环
+  block(crypt, 0.6, Y_CRYPT + 0.08, -0.6, 3.8, 0.16, 2.4, 0x0b161c);
+  orb(crypt, 0.6, Y_CRYPT + 0.55, -0.6, 0.92, 0x62e2ec).scale.set(1.4, 0.45, 1.1);
+  for (const [px, pz] of [[-1.6, -2.2], [2.4, -2.2], [2.6, 1.4]]) {
+    drum(crypt, px, Y_CRYPT + 1.4, pz, 0.46, 0.38, 2.8, 0x2c3035, 6);
+  }
+  for (let i = 0; i < 2; i++) {
+    const chain = new T.Mesh(
+      new T.TorusGeometry(1.25 + i * 0.36, 0.055, 6, 24),
+      new T.MeshStandardMaterial({ color: 0xffe09c, emissive: 0x6a4e1c, roughness: 0.3, metalness: 0.7 }),
+    );
+    chain.position.set(0.6, Y_CRYPT + 2.2 + i * 0.75, -0.4);
+    chain.rotation.set(0.8 + i * 0.45, i * 0.9, 0.3);
+    crypt.add(chain);
+  }
+  const cryptLight = new T.PointLight(0x62e4f0, 5.2, 22);
+  cryptLight.position.set(0.6, Y_CRYPT + 3.2, 0.2);
+  crypt.add(cryptLight);
 
   // 叙事核心道具：金属盒子、邵杨手记与发光水晶立方体
   block(g, 0.4, 0.46, 2.4, 1.6, 0.92, 1.2, 0x5c646a);
-  block(g, 0.4, 0.96, 2.4, 0.82, 0.14, 0.60, 0xe8dec2); // 摊开的炎国文字手记
+  block(g, 0.4, 0.96, 2.4, 0.82, 0.14, 0.60, 0xe8dec2);
   block(g, 1.9, 0.40, 2.6, 0.92, 0.68, 0.72, 0x5e442c);
-  block(g, 1.9, 0.92, 2.6, 0.42, 0.42, 0.42, 0x74f5f0); // 被带走的水晶立方体
+  block(g, 1.9, 0.92, 2.6, 0.42, 0.42, 0.42, 0x74f5f0);
   orb(g, 1.2, 1.15, 2.1, 0.26, 0xffd07a);
-  // 束缚飞天水螅的魔力金环剪影（4.27 月夜对峙）
-  for (let i = 0; i < 2; i++) {
-    const chain = new T.Mesh(
-      new T.TorusGeometry(1.15 + i * 0.32, 0.045, 6, 24),
-      new T.MeshStandardMaterial({ color: 0xffe09c, emissive: 0x5a4218, roughness: 0.3, metalness: 0.7 }),
-    );
-    chain.position.set(3.6, 2.0 + i * 0.45, -3.5);
-    chain.rotation.set(0.8 + i * 0.5, i * 0.9, 0.3);
-    g.add(chain);
-  }
 
-  // 西南方人类科考营地（4.27：恶作剧吹翻的三顶帐篷 + 货箱 + 提灯 + 科考卡车，收入主镜）
+  // 西南方人类科考营地（4.27：恶作剧吹翻的三顶帐篷 + 货箱 + 提灯 + 科考卡车）
   const camp = cluster(g, -11.8, 6.2, 0.24, 1.0);
-  // 三顶被狂风掀斜的帆布帐篷
   for (const [tx, tz, tiltZ, yaw] of [[-4.2, -1.8, 0.28, 0.2], [0.2, -2.6, -0.34, -0.4], [-2.0, 2.4, 0.24, 0.65]]) {
     const tent = cluster(camp, tx, tz, yaw, 1.0);
     const body = drum(tent, 0, 0.95, 0, 1.85, 0.14, 1.9, 0xd8cdb4, 4);
     body.rotation.y = Math.PI / 4;
     tent.rotation.z = tiltZ;
   }
-  // 1930s 荒漠科考卡车
   const truck = cluster(camp, 4.8, 2.0, -0.65, 1.0);
   block(truck, 0, 0.68, 0, 1.8, 0.75, 3.8, 0x4b5848);
   block(truck, 0, 1.32, 0.9, 1.72, 0.85, 1.45, 0x3b4639);
-  block(truck, 0, 1.34, -0.8, 1.75, 0.9, 2.1, 0xcabfa6); // 帆布车篷
+  block(truck, 0, 1.34, -0.8, 1.75, 0.9, 2.1, 0xcabfa6);
   for (const wx of [-0.95, 0.95]) {
     for (const wz of [-1.2, 1.2]) {
       drum(truck, wx, 0.36, wz, 0.36, 0.36, 0.22, ink, 12).rotation.z = Math.PI / 2;
     }
   }
-  // 营地木箱、折叠地图桌与暖黄提灯
   block(camp, 2.4, 0.38, -0.8, 1.4, 0.76, 1.0, 0x6b4e34);
   block(camp, 2.4, 0.80, -0.8, 0.9, 0.06, 0.65, 0xe8ddc2);
   drum(camp, -5.8, 1.1, 1.4, 0.05, 0.06, 2.2, ink, 6);
   orb(camp, -5.8, 2.25, 1.4, 0.20, 0xffc668);
   drum(camp, 4.0, 1.1, -1.6, 0.05, 0.06, 2.2, ink, 6);
   orb(camp, 4.0, 2.25, -1.6, 0.20, 0xffc668);
-  // 营地通向废墟的沙地车辙与足迹
   for (let t = 0; t < 5; t++) {
     block(g, -6.5 + t * 1.65, 0.04, 4.8 - t * 0.62, 0.85, 0.03, 0.3, 0x6e4a2e).rotation.y = 0.36;
   }
 
-  // 澳洲荒漠矮灌木与风蚀砾石
   for (let i = 0; i < 36; i++) {
     const sx = (rand() - 0.5) * 58;
     const sz = (rand() - 0.5) * 42;
-    if (Math.hypot(sx - 2, sz + 2) < 9.5) continue;
+    if (Math.hypot(sx - 2, sz + 4) < 11.2) continue;
     if (Math.hypot(sx + 11.8, sz - 6.2) < 8.5) continue;
     const s = 0.4 + rand() * 0.9;
     if (i % 4 === 0) {
@@ -2019,12 +2297,37 @@ function buildAustralia1935() {
 }
 
 function buildElderCity() {
-  // 第四卷 4.13：白垩纪 · 南极古老者极地巨城（疯狂山脉、深渊、大瀑布、岩洞神殿、修格斯与乳白雾墙）
+  // 第四卷 4.13：白垩纪 · 南极古老者极地巨城（高崖北城 y=+2.4 + 深切万丈深渊 y=-8.5 + 11 单位落差大瀑布 + 凌空观景石桥）
   const g = new T.Group();
   const rand = mulberry32(4130000);
-  slab(g, 68, 52, 0x3a4a52);
+  const Y_NORTH = 2.4;
+  const Y_SOUTH = 0.0;
+  const Y_ABYSS = -8.4;
+  const Y_BASE  = -9.6;
 
-  // 横贯世界北缘的极高黑石山脉（疯狂山脉：远高于所有城塔，如直顶天空的墓碑）
+  // —— 真实劈开的南北双崖台地与深切万丈深渊 ——
+  // 北侧极地高崖 (z: -26..+0.4, top y=+2.4)
+  const northH = Y_NORTH - Y_BASE;
+  block(g, 0, Y_BASE + northH / 2, -12.8, 68, northH, 26.4, 0x26323a);
+  block(g, 0, Y_NORTH - 0.02, -12.8, 68, 0.14, 26.4, 0x3f5058);
+  // 南侧观景台地 (z: +7.4..+26, top y=0.0)
+  const southH = Y_SOUTH - Y_BASE;
+  block(g, 0, Y_BASE + southH / 2, 16.7, 68, southH, 18.6, 0x222c34);
+  block(g, 0, Y_SOUTH - 0.02, 16.7, 68, 0.14, 18.6, 0x3a4a52);
+  // 中央深切万丈深渊底板与地下海洋微光 (z: +0.4..+7.4, floor y=-8.4)
+  block(g, 0, Y_BASE + (Y_ABYSS - Y_BASE) / 2, 3.9, 68, Y_ABYSS - Y_BASE, 7.0, 0x070d12);
+  block(g, 0, Y_ABYSS + 0.06, 3.9, 68, 0.12, 6.8, 0x0c2430);
+  block(g, 0, Y_ABYSS + 0.14, 3.9, 26, 0.08, 5.4, 0x1a4858); // 瀑布落点荧光地下海
+  // 深渊两侧裸露层理岩纹
+  for (const sy of [-1.2, -4.4, -7.0]) {
+    block(g, 0, sy, 0.46, 67.6, 0.28, 0.18, 0x36444e);
+    block(g, 0, sy, 7.34, 67.6, 0.28, 0.18, 0x2c3842);
+  }
+  const abyssGlow = new T.PointLight(0x4cb8cc, 4.6, 32);
+  abyssGlow.position.set(0, Y_ABYSS + 4.2, 3.9);
+  g.add(abyssGlow);
+
+  // 横贯世界北缘的极高黑石山脉（疯狂山脉：矗立于 y=+2.4 高崖之上直顶苍穹）
   for (const [mx, mz, mw, mh, md] of [
     [-26, -20, 12.5, 16.5, 10.0],
     [-14, -22, 13.5, 20.5, 10.5],
@@ -2034,86 +2337,92 @@ function buildElderCity() {
     [-31, -10,  9.5, 13.0, 11.0],
     [ 31, -10,  9.5, 13.5, 11.0],
   ]) {
-    const peak = drum(g, mx, mh / 2, mz, mw * 0.55, 1.4, mh, 0x262e34, 6);
+    const peak = drum(g, mx, Y_NORTH + mh / 2, mz, mw * 0.55, 1.4, mh, 0x262e34, 6);
     peak.rotation.y = rand() * 0.6;
-    drum(g, mx, mh * 0.78, mz, mw * 0.24, 0.8, mh * 0.42, 0x3c4a52, 5);
+    drum(g, mx, Y_NORTH + mh * 0.78, mz, mw * 0.24, 0.8, mh * 0.42, 0x3c4a52, 5);
   }
 
-  // 深不见底的黑色深渊（劈开极地与城市）+ 地下海洋微光
-  block(g, 0, 0.04, 3.8, 66.0, 0.08, 6.8, 0x090f14);
-  block(g, 0, 0.07, 3.8, 16.0, 0.05, 5.2, 0x163846);
+  // 贯穿群山直坠万丈深渊的白色大河与 11 单位壮观大瀑布！
+  block(g, 0, Y_NORTH + 0.12, -8.2, 6.4, 0.16, 17.6, 0xcbe4ea);
+  const fallH = Y_NORTH - Y_ABYSS + 0.2;
+  block(g, 0, Y_ABYSS + fallH / 2, 0.72, 6.2, fallH, 0.75, 0xe2f4f8); // 垂直飞瀑白练
+  for (const [mx, my, mz, mr] of [[-2.0, Y_ABYSS + 0.8, 1.6, 1.6], [0, Y_ABYSS + 1.1, 1.9, 1.9], [2.1, Y_ABYSS + 0.8, 1.6, 1.5], [-1.2, Y_NORTH - 0.1, 0.9, 1.0], [1.2, Y_NORTH - 0.1, 0.9, 1.0]]) {
+    orb(g, mx, my, mz, mr, 0xe2f4f8).scale.y = 0.36;
+  }
 
-  // 贯穿群山直坠深渊的白色大河与大瀑布（4.13 原文）
-  block(g, 0, 0.14, -7.2, 6.4, 0.14, 17.5, 0xcbe4ea);
-  // 垂直跌入深渊的瀑布白练
-  block(g, 0, -0.5, 1.3, 6.2, 1.8, 0.7, 0xdff2f6);
-  orb(g, -1.6, 0.35, 2.2, 1.1, 0xdff2f6).scale.y = 0.32;
-  orb(g,  1.6, 0.35, 2.2, 1.2, 0xdff2f6).scale.y = 0.32;
-  // 瀑布两侧岬角上的壮观入口高塔
+  // 瀑布两侧北崖岬角上的壮观入口高塔 (y=+2.4 起算)
   for (const hx of [-6.8, 6.8]) {
-    drum(g, hx, 4.6, 1.0, 2.1, 1.4, 9.2, 0x4b5c66, 5);
-    drum(g, hx, 9.6, 1.0, 1.3, 0.55, 1.4, 0x7c929c, 5);
-    drum(g, hx, 10.6, 1.0, 0.16, 0.12, 2.2, 0xb8ccd4, 6);
-    orb(g, hx, 11.7, 1.0, 0.32, 0xa2eef2);
+    drum(g, hx, Y_NORTH + 4.6, -0.8, 2.1, 1.4, 9.2, 0x4b5c66, 5);
+    drum(g, hx, Y_NORTH + 9.6, -0.8, 1.3, 0.55, 1.4, 0x7c929c, 5);
+    drum(g, hx, Y_NORTH + 10.6, -0.8, 0.16, 0.12, 2.2, 0xb8ccd4, 6);
+    orb(g, hx, Y_NORTH + 11.7, -0.8, 0.32, 0xa2eef2);
   }
-  // 跨越深渊中央的外交观景石桥与平台（供 4.13 棋子立足俯瞰瀑布与深渊）
-  block(g, 0, 0.38, 6.6, 7.6, 0.46, 3.8, 0x566872);
-  block(g, 0, 0.68, 4.78, 7.4, 0.24, 0.22, 0x3a4850);
-  // 跨越深渊的架空石桥（两座）
+
+  // 跨越深渊中央的凌空外交观景石台（top y = 0.62，巨型桥墩直插 y=-8.4 深渊底！）
+  block(g, 0, 0.38, 5.4, 8.4, 0.48, 5.2, 0x566872);
+  block(g, 0, 0.72, 2.92, 8.2, 0.24, 0.22, 0x3a4850); // 俯瞰深渊护栏
+  for (const px of [-3.2, 3.2]) {
+    const pierH = 0.2 - Y_ABYSS;
+    block(g, px, Y_ABYSS + pierH / 2, 4.4, 1.15, pierH, 1.45, 0x36444e);
+  }
+  // 跨越深渊的两座高架石桥（带深插深渊底的巨型石墩，斜连北崖 y=+2.4 与南崖 y=0.0）
   for (const bx of [-13.5, 13.5]) {
-    block(g, bx, 0.42, 3.8, 3.4, 0.42, 8.6, 0x566872);
-    block(g, bx - 1.5, 0.72, 3.8, 0.28, 0.36, 8.4, 0x3a4850);
-    block(g, bx + 1.5, 0.72, 3.8, 0.28, 0.36, 8.4, 0x3a4850);
+    slopedStrip(g, bx, Y_NORTH + 0.12, 0.2, bx, Y_SOUTH + 0.12, 7.6, 3.4, 0x566872, 0.44);
+    for (const [pz, pyTop] of [[2.2, 1.6], [5.4, 0.7]]) {
+      const ph = pyTop - Y_ABYSS;
+      block(g, bx, Y_ABYSS + ph / 2, pz, 1.2, ph, 1.2, 0x34424c);
+    }
   }
 
-  // 岩洞神殿（两侧山体开凿）
+  // 北崖岩洞神殿 (y=+2.4)
   for (const sx of [-11.5, 11.5]) {
-    block(g, sx, 2.1, -13.5, 6.4, 4.2, 3.6, 0x46565e);
-    block(g, sx, 1.5, -11.6, 3.2, 2.8, 0.5, 0x10181d);
-    drum(g, sx - 2.2, 1.8, -11.5, 0.32, 0.36, 3.4, 0x7e949c, 5);
-    drum(g, sx + 2.2, 1.8, -11.5, 0.32, 0.36, 3.4, 0x7e949c, 5);
+    block(g, sx, Y_NORTH + 2.1, -13.5, 6.4, 4.2, 3.6, 0x46565e);
+    block(g, sx, Y_NORTH + 1.5, -11.6, 3.2, 2.8, 0.5, 0x10181d);
+    drum(g, sx - 2.2, Y_NORTH + 1.8, -11.5, 0.32, 0.36, 3.4, 0x7e949c, 5);
+    drum(g, sx + 2.2, Y_NORTH + 1.8, -11.5, 0.32, 0.36, 3.4, 0x7e949c, 5);
   }
 
-  // 精密五角 / 四方 / 圆柱混合城塔群 + 天线与叠盘饰物（4.13 原文）
+  // 精密五角 / 四方 / 圆柱混合城塔群（北塔立于 y=+2.4 高崖，南塔立于 y=0.0）
   const towers = [
-    [-12.0, -4.0, 9.8, 2.6, 5, true],  // 外交主塔（停靠伊斯飞船）
-    [-19.5, -7.0, 7.6, 2.2, 4, true],
-    [-22.5, -1.5, 5.8, 1.9, 8, false],
-    [-16.5, -10.5, 6.6, 2.0, 5, true],
-    [ 12.2, -4.2, 10.4, 2.5, 5, true],
-    [ 19.6, -6.8, 7.8, 2.2, 4, true],
-    [ 22.8, -1.2, 6.0, 2.0, 8, false],
-    [ 16.8, -10.6, 7.0, 2.1, 5, true],
-    [-15.5,  9.8, 5.4, 1.9, 5, false],
-    [ 15.8,  9.8, 5.8, 2.0, 5, true],
+    [-12.0, -4.4, 9.8, 2.6, 5, true,  Y_NORTH],
+    [-19.5, -7.0, 7.6, 2.2, 4, true,  Y_NORTH],
+    [-22.5, -2.0, 5.8, 1.9, 8, false, Y_NORTH],
+    [-16.5, -10.5, 6.6, 2.0, 5, true, Y_NORTH],
+    [ 12.2, -4.4, 10.4, 2.5, 5, true, Y_NORTH],
+    [ 19.6, -6.8, 7.8, 2.2, 4, true,  Y_NORTH],
+    [ 22.8, -1.8, 6.0, 2.0, 8, false, Y_NORTH],
+    [ 16.8, -10.6, 7.0, 2.1, 5, true, Y_NORTH],
+    [-15.5, 11.2, 5.4, 1.9, 5, false, Y_SOUTH],
+    [ 15.8, 11.2, 5.8, 2.0, 5, true,  Y_SOUTH],
   ];
-  for (const [tx, tz, h, r, sides, antenna] of towers) {
-    drum(g, tx, h / 2, tz, r, r * 0.72, h, sides === 4 ? 0x43545c : 0x4d6068, sides);
-    drum(g, tx, h + 0.5, tz, r * 0.72, r * 0.36, 1.1, 0x748892, sides);
+  for (const [tx, tz, h, r, sides, antenna, baseY] of towers) {
+    drum(g, tx, baseY + h / 2, tz, r, r * 0.72, h, sides === 4 ? 0x43545c : 0x4d6068, sides);
+    drum(g, tx, baseY + h + 0.5, tz, r * 0.72, r * 0.36, 1.1, 0x748892, sides);
     if (antenna) {
-      drum(g, tx, h + 2.1, tz, 0.12, 0.08, 2.4, 0xb6cad2, 6);
+      drum(g, tx, baseY + h + 2.1, tz, 0.12, 0.08, 2.4, 0xb6cad2, 6);
       for (const dy of [1.45, 2.0, 2.55]) {
-        drum(g, tx, h + dy, tz, 0.68 - (dy - 1.45) * 0.3, 0.68 - (dy - 1.45) * 0.3, 0.12, 0x9ab0b8, 12);
+        drum(g, tx, baseY + h + dy, tz, 0.68 - (dy - 1.45) * 0.3, 0.68 - (dy - 1.45) * 0.3, 0.12, 0x9ab0b8, 12);
       }
     }
-    orb(g, tx, h + (antenna ? 3.35 : 1.3), tz, 0.28, 0x9ee6ec);
+    orb(g, tx, baseY + h + (antenna ? 3.35 : 1.3), tz, 0.28, 0x9ee6ec);
   }
 
-  // 主外交高塔顶停靠的伊斯飞船（4.13 原文）
-  hoverShip(g, -12.0, 10.7, -1.0, 0.3, 0.72);
+  // 主外交高塔顶停靠的伊斯飞船
+  hoverShip(g, -12.0, Y_NORTH + 10.7, -1.2, 0.3, 0.72);
 
-  // 黑曜石水池与搬运黑石的修格斯奴隶群（4.13：塔—克—利—利—）
-  drum(g, 11.2, 0.14, 10.6, 3.6, 3.8, 0.24, 0x111a20, 12);
-  for (const [sx, sz, carry] of [[11.0, 10.6, false], [13.5, 4.0, true], [-13.5, 5.2, true], [8.8, 12.2, true]]) {
+  // 南岸黑曜石水池与修格斯奴隶群
+  drum(g, 11.2, 0.14, 11.6, 3.6, 3.8, 0.24, 0x111a20, 12);
+  for (const [sx, sz, carry] of [[11.0, 11.6, false], [13.5, 9.2, true], [-13.5, 9.4, true], [8.8, 13.2, true]]) {
     orb(g, sx, 0.42, sz, 0.52, 0x1a262c).scale.set(1.25, 0.72, 1.0);
     if (carry) block(g, sx, 0.92, sz, 0.55, 0.45, 0.55, 0x3b444a);
   }
 
-  // 南缘及外围 towering 乳白色浓雾高墙（4.13：飞船穿透的乳白雾墙）
+  // 南缘及外围乳白色浓雾高墙
   for (let i = 0; i < 24; i++) {
     const a = Math.PI * 0.08 + (i / 23) * Math.PI * 0.84;
     const x = Math.cos(a) * 30.0;
-    const z = Math.sin(a) * 20.5 + 1.5;
+    const z = Math.sin(a) * 20.5 + 2.5;
+    if (z < 8.5) continue;
     hillMound(g, x, z, 5.4 + rand() * 1.8, 3.8 + rand() * 2.4, 4.2, 0xd4dfe4);
   }
   return g;
@@ -2784,11 +3093,11 @@ function buildChicago() {
   return g;
 }
 
-// 5) 哈佛大学 · 威德纳图书馆红砖广场与死灵书地下修复室剖面（72×54，6.12）
+// 5) 哈佛大学 · 威德纳图书馆红砖广场与死灵书地下修复室下沉剖面（72×54，6.12）
 function buildHarvard() {
   const g = new T.Group();
   const rand = mulberry32(6012);
-  slab(g, 72, 54, 0x4e6840);
+  slabWithHoles(g, 72, 54, 0x4e6840, HARVARD_PIT_CUTOUTS);
 
   // 十字砖石步道与铸铁校灯
   roadStrip(g, -30, 10, 4, 10, 2.8, 0xb8a492);
@@ -2841,10 +3150,18 @@ function buildHarvard() {
   return g;
 }
 
-// 6) 特殊江海市 · 玻璃城夕阳大道/海风病房、密封暗室、公寓与血色铁门长廊（6.extra / 6.ne1 / 6.15.alt / 6.16.alt）
+// 6) 特殊江海市 · 高层玻璃城病房(y=+5.2)、高层公寓(y=+4.4)、地下密封暗室(y=-3.2)、铁门长廊(y=0)与下沉血水夹层(y=-2.2)
 function buildJianghaiAlt() {
   const g = new T.Group();
-  slab(g, 112, 98, 0x222832);
+  const Y_WARD = 5.2;
+  const Y_APT  = 4.4;
+  const Y_DARK = -3.2;
+  const Y_RIFT = -2.2;
+  const altHoles = [
+    { id: 'darkRoom', cx: -24.0, cz: 21.0, w: 15.0, d: 12.2 },
+    { id: 'rift',     cx:  11.2, cz: 33.0, w: 40.0, d: 12.4 },
+  ];
+  slabWithHoles(g, 112, 98, 0x222832, altHoles);
 
   // ——— 西北：海风洁白病房（开放剖面）与笔直宽阔的蓝黑玻璃幕墙大道 + 燃烧落日（6.15.alt） ———
   const cityZone = cluster(g, -22, -14);
@@ -2880,8 +3197,17 @@ function buildJianghaiAlt() {
   sunsetGlow.position.set(0, 10, -14);
   cityZone.add(sunsetGlow);
 
-  // 医院洁白病房（开放剖面：位于大道南端近景，面向玻璃城与夕阳）
+  // 医院高层洁白海风病房（抬升至 y=+5.2，下方为多层现代玻璃幕墙住院楼体，俯瞰玻璃城落日大道！）
+  const wardBase = cluster(g, -22, 2);
+  block(wardBase, 0, Y_WARD / 2, 0, 12.2, Y_WARD, 8.4, 0x2d3f50); // 下层蓝灰玻璃住院部
+  block(wardBase, 0, Y_WARD - 0.12, 0, 12.6, 0.24, 8.8, 0xdce4ea);
+  for (let wy = 1.2; wy < Y_WARD - 0.6; wy += 1.6) {
+    for (const wx of [-4.0, -1.4, 1.4, 4.0]) {
+      block(wardBase, wx, wy, 4.24, 1.8, 0.92, 0.08, wy > 2.5 ? 0x8cb8d6 : 0xffcf88);
+    }
+  }
   const ward = cluster(g, -22, 2);
+  ward.position.y = Y_WARD;
   block(ward, 0, 0.16, 0, 12.0, 0.32, 8.2, 0xe8edf0);
   block(ward, 0, 2.15, -3.9, 12.0, 3.8, 0.36, 0xf2f5f7);
   block(ward, -5.82, 2.15, 0, 0.36, 3.8, 8.0, 0xe4eaee);
@@ -2893,29 +3219,48 @@ function buildJianghaiAlt() {
   block(ward, -2.6, 1.24, -2.3, 1.6, 0.18, 0.72, 0xf4f0e4);
   block(ward, 0.2, 0.66, -2.6, 1.1, 0.85, 1.0, 0xd8dfe4);
   drum(ward, -4.2, 1.4, -2.1, 0.06, 0.06, 2.6, 0x9aa4ac, 6);
-  const wardLight = new T.PointLight(0xffcf98, 2.6, 20);
+  const wardLight = new T.PointLight(0xffcf98, 2.8, 22);
   wardLight.position.set(0, 3.6, 0.8);
   ward.add(wardLight);
 
-  // ——— 西南：未知密封暗室（6.extra / 6.ne1 开放剖面，拆掉天花板与正面墙） ———
+  // ——— 西南：真实下沉的地下未知密封暗室 (y=-3.2，钢筋混凝土深井 + 检修竖梯 + 冷蓝手表微光) ———
+  const darkPit = cluster(g, -24, 21);
+  const dpw = 15.0, dpd = 12.2, dph = -Y_DARK;
+  block(darkPit, 0, Y_DARK - 0.35, 0, dpw + 1.0, 0.72, dpd + 1.0, 0x0d1015);
+  block(darkPit, 0, -dph / 2, -dpd / 2 - 0.22, dpw + 0.88, dph + 0.12, 0.44, 0x1d222b);
+  block(darkPit, -dpw / 2 - 0.22, -dph / 2, 0, 0.44, dph + 0.12, dpd + 0.44, 0x1d222b);
+  block(darkPit,  dpw / 2 + 0.22, -dph / 2, 0, 0.44, dph + 0.12, dpd + 0.44, 0x1d222b);
+  block(darkPit, 0, -dph / 2 - 0.08, dpd / 2 + 0.22, dpw + 0.88, dph - 0.14, 0.44, 0x161a22);
+  block(darkPit, 0, 0.10, -dpd / 2 - 0.28, dpw + 1.1, 0.20, 0.56, 0x3b424d);
+  block(darkPit, -dpw / 2 - 0.28, 0.10, 0, 0.56, 0.20, dpd + 0.56, 0x3b424d);
+  block(darkPit,  dpw / 2 + 0.28, 0.10, 0, 0.56, 0.20, dpd + 0.56, 0x3b424d);
   const darkRoom = cluster(g, -24, 21);
+  darkRoom.position.y = Y_DARK;
   block(darkRoom, 0, 0.16, 0, 14.0, 0.32, 11.2, 0x22262e);
   block(darkRoom, 0, 2.35, -5.4, 14.0, 4.2, 0.45, 0x2c323c);
   block(darkRoom, -6.78, 2.35, 0, 0.45, 4.2, 11.0, 0x282d36);
   block(darkRoom,  6.78, 2.35, 0, 0.45, 4.2, 11.0, 0x282d36);
-  // 厚重钢制气密门与凸出黑色墙面感应器
   block(darkRoom, 0, 1.95, -5.12, 3.4, 3.5, 0.26, 0x454c56);
   block(darkRoom, 2.5, 2.05, -5.06, 0.65, 0.85, 0.28, 0x101318);
   addEmissiveOrb(darkRoom, 2.5, 2.25, -4.88, 0.1, 0x62d0e6, 0x1c7a96, 1.2);
-  // SPECIES 手表 23:14:32 微弱蓝白光点
   addGlowRing(darkRoom, 0, 0.34, 0.4, 1.6, 0.04, 0x7cb8e8, 0x26486e, 0.62);
   addEmissiveOrb(darkRoom, 0, 0.45, 0.4, 0.22, 0xd8f0ff, 0x5c9ee0, 1.15);
-  const watchGlow = new T.PointLight(0x88c4ff, 2.2, 16);
-  watchGlow.position.set(0, 2.6, 1.2);
+  const watchGlow = new T.PointLight(0x88c4ff, 3.4, 20);
+  watchGlow.position.set(0, 3.2, 1.2);
   darkRoom.add(watchGlow);
 
-  // ——— 东北：邵杨的公寓开放剖面（6.16.alt 客厅餐桌 + 渗血厨房/冰箱 + 卧室） ———
+  // ——— 东北：邵杨高层公寓开放剖面 (抬升至 y=+4.4，下方为三层城市居民楼主体与暖灯邻户) ———
+  const aptBase = cluster(g, 24, -14);
+  block(aptBase, 0, Y_APT / 2, 0, 22.4, Y_APT, 15.4, 0x4c4a48);
+  block(aptBase, 0, Y_APT - 0.12, 0, 22.8, 0.24, 15.8, 0x6e6a64);
+  block(aptBase, 0, 1.15, 7.74, 3.2, 2.2, 0.18, 0x25282c); // 一楼单元门厅
+  for (const wy of [1.5, 3.1]) {
+    for (const wx of [-8.2, -4.4, 4.4, 8.2]) {
+      block(aptBase, wx, wy, 7.74, 2.2, 1.0, 0.10, (wx > 0 && wy > 2) ? 0x3b4856 : 0xffcb80);
+    }
+  }
   const apt = cluster(g, 24, -14);
+  apt.position.y = Y_APT;
   block(apt, 0, 0.16, 0, 22.0, 0.32, 15.0, 0x6e543e);
   block(apt, 0, 2.25, -7.28, 22.0, 4.0, 0.45, 0xaba292);
   block(apt, -10.78, 2.25, 0, 0.45, 4.0, 14.8, 0x9c9282);
@@ -2976,17 +3321,20 @@ function buildJianghaiAlt() {
   redSunGlow.position.set(14.5, 3.2, 0);
   corr.add(redSunGlow);
 
-  // ——— 正南延伸翼（与 6.16.alt 铁门长廊相连）：6.18 血水走廊与平行私人图书室 ———
-  // 血色通道连接桥（铁门长廊南侧 -> 6.18 血水走廊）
-  block(g, 11, 0.14, 26.0, 6.4, 0.16, 7.6, 0x281318);
-  const linkBlood = new T.Mesh(
-    new T.BoxGeometry(5.6, 0.08, 7.2),
-    new T.MeshStandardMaterial({ color: 0x6c1119, emissive: 0x2b0508, emissiveIntensity: 0.65, roughness: 0.14, metalness: 0.5 }),
-  );
-  linkBlood.position.set(11, 0.24, 26.0);
-  g.add(linkBlood);
+  // ——— 正南下沉夹层 (y=-2.2)：6.18 血水走廊与平行私人图书室（经血色下沉阶梯桥接入） ———
+  slopedStrip(g, 11, 0.16, 22.6, 11, Y_RIFT + 0.18, 29.0, 6.2, 0x281318, 0.28);
+  slopedStrip(g, 11, 0.28, 22.6, 11, Y_RIFT + 0.28, 29.0, 5.4, 0x6c1119, 0.10);
+  // 下沉镜面夹层坑壁与底板
+  const riftPit = cluster(g, 11.2, 33.0);
+  const rpw = 40.0, rpd = 12.4, rph = -Y_RIFT;
+  block(riftPit, 0, Y_RIFT - 0.35, 0, rpw + 1.0, 0.72, rpd + 1.0, 0x120a0d);
+  block(riftPit, 0, -rph / 2, -rpd / 2 - 0.22, rpw + 0.88, rph + 0.10, 0.44, 0x28181c);
+  block(riftPit, -rpw / 2 - 0.22, -rph / 2, 0, 0.44, rph + 0.10, rpd + 0.44, 0x28181c);
+  block(riftPit,  rpw / 2 + 0.22, -rph / 2, 0, 0.44, rph + 0.10, rpd + 0.44, 0x28181c);
+  block(riftPit, 0, -rph / 2 - 0.08, rpd / 2 + 0.22, rpw + 0.88, rph - 0.12, 0.44, 0x201216);
 
   const rift = cluster(g, 14, 33);
+  rift.position.y = Y_RIFT;
   const wallAged = 0x5c5042;
   const woodDark = 0x3b261b;
   const woodWarm = 0x523424;
