@@ -743,6 +743,7 @@ class VolumeAtlas {
 
     window.addEventListener('keydown', (e) => {
       if (!this.isOpen) return;
+      if (document.getElementById('archive')?.open) return;
       if (this.$mapRefModal && !this.$mapRefModal.classList.contains('hidden')) {
         if (e.key === 'Escape') this.$mapRefModal.classList.add('hidden');
         return;

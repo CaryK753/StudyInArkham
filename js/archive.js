@@ -45,7 +45,7 @@ function openArchive(engine, writing, fromRoute = false) {
   archive.dataset.view = 'save';
   archive._lightboxNav = null;
   archive._zoomKey = null;
-  if (!writing && !fromRoute) window.VNRouter?.sync('saves');
+  if (!writing && !fromRoute && !engine?.atlas?.isOpen) window.VNRouter?.sync('saves');
   heading(writing ? '保存阅读位置' : '读取存档', 'ARKHAM ARCHIVE · BOOKMARKS');
   if (writing) archive.append(action('切换到读取', () => openArchive(engine, false)));
   const slots = ['auto', 0, 1, 2, 3, 4, 5];
@@ -118,6 +118,7 @@ function openArchive(engine, writing, fromRoute = false) {
           return;
         }
         archive.close();
+        engine.atlas?.close();
         engine.$title.classList.add('hidden');
         engine.closeAllModals();
       }));
@@ -793,6 +794,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
 window.openArtGallery = (kind, fromRoute, focusId, focusForm) => gallery(kind, fromRoute, focusId, focusForm);
 window.openSaveArchive = openArchive;
 document.getElementById('archive-load').onclick = () => openArchive(window.vnEngine, false);
+document.getElementById('btn-atlas-saves')?.addEventListener('click', () => openArchive(window.vnEngine, false));
 document.getElementById('archive-art').onclick = () => gallery('chars');
 
 archive.addEventListener('keydown', (event) => {
@@ -813,7 +815,7 @@ archive.addEventListener('keydown', (event) => {
 archive.addEventListener('close', () => {
   stopArchiveMedia();
   const engine = window.vnEngine;
-  if (!archive._closingByRouter && engine && !engine.$title?.classList.contains('hidden')) {
+  if (!archive._closingByRouter && engine && !engine.atlas?.isOpen && !engine.$title?.classList.contains('hidden')) {
     window.VNRouter?.sync('bookshelf');
   }
   if (engine?.autoPlay && !engine.typing && engine.currentNode) engine.scheduleAuto();
