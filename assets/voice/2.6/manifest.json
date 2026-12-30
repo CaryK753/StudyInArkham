@@ -5,6 +5,42 @@
   "model": "eleven_v4",
   "note": "仅挂载 Tier 0/Tier 1 高频可复用短句，完整章节对白待后续单章精配。",
   "clips": {
+    "0": {
+      "file": "0_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "stability": 0.42,
+      "style": 0.22,
+      "direction": "焦急冲进",
+      "subtitle": "“医生！格蕾，格蕾她怎么样了？”",
+      "spokenText": "Doctor! How's Grace?"
+    },
+    "158": {
+      "file": "158_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.94,
+      "stability": 0.42,
+      "style": 0.22,
+      "direction": "连声呼唤",
+      "subtitle": "“邵杨！邵杨！”",
+      "spokenText": "Yang! Yang!"
+    },
+    "186": {
+      "file": "186_charlie_en.mp3",
+      "speaker": "charlie",
+      "lang": "en",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "speed": 0.91,
+      "stability": 0.46,
+      "style": 0.16,
+      "direction": "安抚催促",
+      "subtitle": "“格蕾中了法术，但没有大碍，现在已经醒过来了，邵杨…你在听吗？”",
+      "spokenText": "She got hit by a spell, she's awake—Yang, are you listening?"
+    },
     "407": {
       "file": "assets/voice/shared/shao_en_grace_q.mp3",
       "speaker": "shao_yang",
@@ -14,6 +50,18 @@
       "subtitle": "“格蕾？”",
       "spokenText": "Grace?",
       "reusedFrom": "shared/shao_en_grace_q"
+    },
+    "434": {
+      "file": "434_grace_en.mp3",
+      "speaker": "grace",
+      "lang": "en",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "speed": 0.89,
+      "stability": 0.72,
+      "style": 0.02,
+      "direction": "冷淡打趣",
+      "subtitle": "“你看样子像是来参加葬礼的。”",
+      "spokenText": "You look like you're at a funeral."
     },
     "493": {
       "file": "assets/voice/shared/shao_en_grace.mp3",
