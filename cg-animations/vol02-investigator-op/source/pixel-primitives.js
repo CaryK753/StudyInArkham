@@ -197,7 +197,7 @@ window.PixelPrimitives = (() => {
   }
 
   // 参考图 2 风格：5 层大气纵深阿卡姆维多利亚全景屋海（支持暮色暖调或满月冷调！）
-  function arkhamPanorama(c, baseY, scrollX, mode = 'dusk', seed = 1) {
+  function arkhamPanorama(c, baseY, scrollX, mode = 'dusk', seed = 1, midDraw = null) {
     const isDusk = mode === 'dusk';
     // 5 层由远及近的大气雾化色板
     const layers = isDusk ? [
@@ -250,6 +250,7 @@ window.PixelPrimitives = (() => {
           chim: L.roof,
         }, i * 17 + li * 101 + seed, L.lit);
       }
+      if (li === 2 && typeof midDraw === 'function') midDraw();
     }
 
     // Layer 4: 前景压暗深黑斜顶屋脊、大烟囱与圆顶钟塔剪影（参考图 2 下缘强烈剪影压框！）

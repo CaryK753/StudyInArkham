@@ -9,7 +9,7 @@ function dossiers(c,A,random,ease) {
   ['查理·皮克曼','Charlie Pickman'],
   ['格蕾·匹斯里','Grace Peaslee'],
   ['约书亚·沃特雷','Joshua Whateley'],
-  ['邵杨','邵杨'],['演员名单','CAST']
+  ['邵杨','邵杨'],['领衔主演','STARRING']
  ]
  function layer(){
    const a=document.createElement('canvas');a.width=W;a.height=H
@@ -38,8 +38,8 @@ function dossiers(c,A,random,ease) {
    q.beginPath();q.moveTo(27,78);q.lineTo(873,78);q.stroke()
    q.fillStyle='#312b24';q.font='bold 18px Georgia';q.fillText('M I S K A T O N I C    /    A R C H I V E S',51,60)
    if(i===8){
-     q.textAlign='center';q.font='bold 92px "Songti SC"';q.fillText('演 员 名 单',450,290)
-     q.font='24px Georgia';q.fillText('D R A M A T I S    P E R S O N A E',450,365)
+     q.textAlign='center';q.font='bold 92px "Songti SC"';q.fillText('领 衔 主 演',450,290)
+     q.font='28px Georgia';q.fillText('S T A R R I N G',450,365)
      q.textAlign='left';q.font='18px Georgia';q.fillText('VOL. I     /     ARKHAM',636,60)
    }else{
    q.font='18px Courier';q.fillText('VOL. I     No. 00'+(i+1),630,60)

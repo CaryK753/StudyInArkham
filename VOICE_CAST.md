@@ -212,7 +212,7 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
 
 ## 六、已精配完整章节进度（29 章 + `2.16` 高潮精选）
 
-`1.1`, `1.2`, `1.3`, `1.4`, `1.5`, `1.6`, `1.7`, `1.8`, `1.9`, `1.10`, `1.11`, `1.12`, `1.13`, `2.1`, `2.2`, `2.3`, `2.4`, `2.5`, `2.8`, `2.11`, `2.12`, `2.16（高潮62/225）`, `2.interlude`, `3.1`, `3.14`, `4.1`, `4.17`, `4.28`, `5.1`, `5.2`, `5.3`, `5.4`, `5.6`, `5.7`, `5.12`
+`1.1`, `1.2`, `1.3`, `1.4`, `1.5`, `1.6`, `1.7`, `1.8`, `1.9`, `1.10`, `1.11`, `1.12`, `1.13`, `2.1`, `2.2`, `2.3`, `2.4`, `2.5`, `2.6`, `2.8`, `2.11`, `2.12`, `2.16（高潮62/225）`, `2.interlude`, `3.1`, `3.14`, `4.1`, `4.17`, `4.28`, `5.1`, `5.2`, `5.3`, `5.4`, `5.6`, `5.7`, `5.12`
 
 第一卷 13 章已覆盖 858 个有文字的开口对白节点，另保留 1.13 原有 19 个内心独白录音。纯标点、非人音效及旁白不计入开口对白。本轮使用 Starter 套餐，按原文章节偏移绑定。
 
@@ -243,7 +243,7 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
 后续 Free 新账号（`10,000` 字符，统一 `eleven_v4` 干声，已接入 `VN_ShaoYang_Muye`）：
 - `2.5 北区地下酒吧`（[配音稿](docs/voice/2.5.md)）：补齐剩余 136 句新录 + 2 句复用，总进度 **187/187 = 100%**（跳过 `@454`/`@5806`/`@6575` 纯标点及全部心理活动）。
 - `2.8 鹌鹑乡旧案`（[配音稿](docs/voice/2.8.md)）：补齐剩余 84 句新录（连同原有 6 句复用），总进度 **90/90 = 100%**。
-- `2.6` 开篇（`@0`/`@158`/`@186`/`@434`/`@451`）：补录 5 句 / **141** 字符（现进度 **10/117**，待下个账号从 `@520` 续配）。
+- `2.6`（[配音稿](docs/voice/2.6.md)）：开篇 5 句（`@0`/`@158`/`@186`/`@434`/`@451`，`eleven_v4`）+ 5 句复用，其余 **107 句由本机 VoiceStudio / `OmniVoice-GGUF Q8_0` Metal（`steps=48`，精调时长）补齐**，现进度 **117/117 = 100%**（病房走廊独处 5 句走中文）。
 - 合计用满 **10,000 / 10,000** 字符（`2.5` + `2.8` + `2.6` 5 句，零浪费）。
 
 待办术语同步：`1.13` 约书亚 `@952`/`@1138` 仍使用旧译 `fetish`、`@991` 使用 `dowsing spell`、`@1480` 漏译 `dragon-seeking`，因定制音色 `VN_Joshua_Theo`（`NyrRLaUa44ITSnjwDo9k`）不在当前 Starter 账号中（`voice_not_found`），暂保留原音频避免同一章换声线，待原音色可用后一并按 `conduit` / `dragon-seeking` 术语重录。
@@ -251,3 +251,26 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
 抽屉按对白节点统计，不能代替逐句内容核验。
 
 正文、说话人或配音范围变动后，运行 `node tools/export-story.cjs --write-voice-index` 刷新抽屉索引。仅补录时，抽屉直接比对章节清单，无需重建索引。
+
+---
+
+## 七、本地配音引擎规范（VoiceStudio / OmniVoice-GGUF）
+
+自 `2.6` 起新增并切换为本机 **Apple Silicon Metal** 本地配音方案（零额度、无云端风控，干声质量与停顿感经精调对齐 `eleven_v4`）：
+
+- **应用与模型**：
+  - 应用：`/Applications/VoiceStudio.app`（`v0.6.3`）
+  - 权重：`~/.cache/omnivoice-gguf/omnivoice-base-Q8_0.gguf`（`626 MB`）+ `omnivoice-tokenizer-Q8_0.gguf`（`276 MB`）
+  - 运行时注记：`v0.6.3` DMG 打包二进制的 `LC_RPATH` 指向 CI 临时目录且启用了 Hardened Runtime，须在独立副本上补加 `@executable_path` rpath 并 ad-hoc 重签后运行（不改动 `/Applications/VoiceStudio.app` 本体）
+- **核心精调参数**：
+  - `steps`: **`48`**（高于默认 `32`，显著改善重音、停顿与气口自然度）
+  - `duration`: 依据台词词数/汉字数与标点停顿显式指定（整体较自动估算放慢约 **1.24×–1.40×**，消除赶读感）
+  - `output`: 统一转码为 **`44.1 kHz / 128 kbps MP3` 干声**（`ffmpeg -ar 44100 -b:a 128k`），混响/失真仍由 `SceneAcoustics` 运行时叠加，响度落差由 `VoiceManager` 运行时均衡
+- **基准参考干声（`ref-wav` + `ref-text`，与既有 `voiceId` 严格一一对应）**：
+  - `shao_yang`（`en` · 轻松/常态）：`assets/voice/2.5/210_shao_yang_en.mp3`（`4.48s`）
+  - `shao_yang`（`en` · 沉稳/决意）：`assets/voice/2.5/1224_shao_yang_en.mp3`（`4.48s`）
+  - `shao_yang`（`zh` · 独处中文）：`assets/voice/5.1/3039_shao_yang_zh.mp3`（`8.24s`）
+  - `grace`（`en` · 冷淡克制）：`assets/voice/2.4/176_grace_en.mp3`（`5.84s`）
+  - `charlie`（`en` · 温暖仗义）：`assets/voice/2.5/3390_charlie_en.mp3`（`4.24s`）
+  - `walters`（`en` · 威严沉稳）：`assets/voice/2.1/6906_walters_en.mp3`（`5.52s`）
+- **授权提示**：`VoiceStudio` 应用本体为 `AGPL-3.0`，默认 `k2-fsa/OmniVoice` 权重为非商用许可（`CC-BY-NC`；`Serveurperso/OmniVoice-GGUF` 说明页标注 `Apache-2.0`，公开发布/商用前请以对应模型卡为准）；若未来需公开发布且涉及 ElevenLabs 服务条款顾虑，可将参考干声替换为自录或开源许可音频重跑。

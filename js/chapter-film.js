@@ -89,9 +89,9 @@ window.ChapterFilm = (() => {
     video.preload = 'auto';
     video.dataset.chapter = node.chapterId;
     video.src = intro
-      ? 'assets/video/welcome-ink-v4.mp4'
+      ? 'assets/video/welcome-ink-v4.mp4?v=20261230starring'
       : v2op
-        ? 'assets/video/vol02-investigator-op-v1.mp4'
+        ? 'assets/video/vol02-investigator-op-v1.mp4?v=20261230starring'
         : 'assets/video/sacred-geometry-v06.mp4';
   }
 

@@ -7,9 +7,9 @@ window.createDossiersV2 = function createDossiersV2(sheets) {
   const clamp = x => (x < 0 ? 0 : x > 1 ? 1 : x);
   const ease = x => { const u = clamp(x); return u * u * (3 - 2 * u); };
 
-  // 10 张羊皮纸卷宗：「演员名单」置于最开头烟囱黑鸦特写右侧（黑鸦起飞时翻离），随后 9 位人物严格同步各景别出场！
+  // 10 张羊皮纸卷宗：「领衔主演」置于最开头烟囱黑鸦特写右侧（黑鸦起飞时翻离），随后 9 位人物严格同步各景别出场！
   const RECORDS = [
-    { type: 'title', cn: '演员名单', en: 'DRAMATIS PERSONAE', start: 8, end: 70, side: 'right' },
+    { type: 'title', cn: '领衔主演', en: 'STARRING', start: 8, end: 70, side: 'right' },
     { no: '001', cn: '查理·皮克曼', en: 'CHARLIE PICKMAN', portrait: [0, 0, 0], sig: 1, start: 182, end: 280, side: 'right' },
     { no: '002', cn: '邵杨', en: 'YANG SHAO', portrait: [0, 1, 1], sig: 0, start: 296, end: 404, side: 'right' },
     { no: '003', cn: '格蕾·匹斯里', en: 'GRACE PEASLEE', portrait: [0, 1, 0], sig: 2, start: 420, end: 528, side: 'left' },
@@ -69,9 +69,9 @@ window.createDossiersV2 = function createDossiersV2(sheets) {
     if (rec.type === 'title') {
       q.textAlign = 'center';
       q.font = 'bold 92px "Songti SC", serif';
-      q.fillText('演 员 名 单', 450, 290);
-      q.font = '24px Georgia';
-      q.fillText('D R A M A T I S    P E R S O N A E', 450, 365);
+      q.fillText('领 衔 主 演', 450, 290);
+      q.font = '28px Georgia';
+      q.fillText('S T A R R I N G', 450, 365);
       q.textAlign = 'left';
       q.font = '18px Georgia';
       q.fillText('VOL. II     /     ARKHAM', 626, 60);

@@ -89,24 +89,27 @@ window.PixelWorld = (() => {
     }
   }
 
-  // ---- S01B (F82..164): 参考图 2 致敬 · 橙暮翻涌云海下的阿卡姆大远景全景 + 奈亚极远伏笔 ----
+  // ---- S01B (F82..164): 参考图 2 致敬 · 橙暮翻涌云海下的阿卡姆大远景全景 ----
   function sceneArkhamDuskPanorama(c, frame) {
     const t = (frame - 82) / 24;
     const pan = (frame - 82) * 0.22;
     painterlyCloudSky(c, 0, 96, SKY_DUSK, pan * 1.4, 21);
-    arkhamPanorama(c, 112, pan * 2.2, 'dusk', 15);
-    // 远方右侧密大哥特钟楼尖顶（在橙暮雾气中剪影分明）
+    // 远方右侧密大哥特钟楼尖顶（插在远景屋海与近景屋脊之间，底座稳稳落地至画底，避免悬浮）
     const tx = Math.round(198 - pan * 0.45);
-    rect(c, tx - 5, 42, 10, 48, '#261e21');
-    rect(c, tx - 7, 40, 14, 2, '#3d2e2d');
-    for (let dy = 0; dy < 14; dy++) {
-      const hw = Math.max(1, Math.round((dy / 14) * 6));
-      rect(c, tx - hw, 26 + dy, hw * 2, 1, '#261e21');
-    }
-    rect(c, tx - 1, 48, 2, 4, '#d9a452');
-    // 钟楼露台边缘的极淡修长远影（奈亚拉托提普 S01 伏笔）
-    const g = frame > 108 && frame < 154 ? Math.sin(((frame - 108) / 46) * Math.PI) : 0;
-    S.drawNyarlathotep(c, tx + 5, 40, t, g * 0.65);
+    const drawBellTower = () => {
+      rect(c, tx - 5, 42, 10, H - 42, '#261e21');
+      rect(c, tx - 5, 42, 2, H - 42, '#342729');
+      rect(c, tx + 3, 42, 2, H - 42, '#1c1518');
+      rect(c, tx - 6, 62, 12, 1, '#3b2c2b');
+      rect(c, tx - 6, 86, 12, 1, '#312526');
+      rect(c, tx - 7, 40, 14, 2, '#3d2e2d');
+      for (let dy = 0; dy < 14; dy++) {
+        const hw = Math.max(1, Math.round((dy / 14) * 6));
+        rect(c, tx - hw, 26 + dy, hw * 2, 1, '#261e21');
+      }
+      rect(c, tx - 1, 48, 2, 4, '#d9a452');
+    };
+    arkhamPanorama(c, 112, pan * 2.2, 'dusk', 15, drawBellTower);
     // 一两只远鸦顺着晚风滑过橙云
     S.drawCrow(c, 34 + t * 28, 34 + Math.sin(t * 3) * 4, t * 9, 0.65);
     S.drawCrow(c, 12 + t * 22, 46 + Math.cos(t * 2.5) * 3, t * 8 + 1, 0.55);
