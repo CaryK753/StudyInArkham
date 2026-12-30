@@ -156,12 +156,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 #hud-right {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 6px;
   pointer-events: auto;
-  background: rgba(24, 34, 38, 0.9);
-  border: 1px solid #d7be8f6e;
-  backdrop-filter: blur(6px);
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  background: transparent;
+  border: 0;
+  opacity: 0.82;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+#hud-right:hover,
+#hud-right:focus-within {
+  opacity: 1;
 }
 
 #vn-root.hud-controls-hidden #hud-right {
@@ -185,32 +192,43 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hud-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 8px 12px;
-  min-height: 34px;
-  background: transparent;
-  border: 0;
-  border-inline-end: 1px solid #dfcfac38;
-  color: var(--paper-light);
-  font: 500 12px var(--font-serif);
-  letter-spacing: 0.06em;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: rgba(14, 20, 23, 0.36);
+  border: 1px solid rgba(215, 190, 143, 0.22);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(244, 235, 214, 0.88);
   cursor: pointer;
-  white-space: nowrap;
+  flex: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .hud-icon {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex: none;
 }
 
 .hud-btn-icon {
-  padding: 8px 9px;
+  padding: 0;
 }
 
-.hud-btn:last-child { border-inline-end: 0; }
-.hud-btn:hover, .hud-btn.active { background: #3e5250; }
-.hud-btn.active { box-shadow: inset 0 -2px #d5b68c; color: #f7e4bc; }
+.hud-btn:hover {
+  background: rgba(34, 48, 50, 0.64);
+  border-color: rgba(215, 190, 143, 0.54);
+  color: #fbf2dc;
+}
+.hud-btn.active,
+.hud-btn.saved {
+  background: rgba(140, 62, 48, 0.62);
+  border-color: rgba(232, 196, 136, 0.78);
+  color: #f9e8c3;
+  box-shadow: 0 0 12px rgba(213, 182, 140, 0.24);
+}
 
 #dialogue-shell {
   position: absolute;
@@ -340,10 +358,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     overflow-x: auto;
     scrollbar-width: none;
     justify-content: flex-start;
+    gap: 5px;
   }
   #hud-right::-webkit-scrollbar { display: none; }
-  .hud-btn { padding: 6px 7px; min-height: 29px; font-size: 11px; white-space: nowrap; }
-  .hud-btn-icon { padding: 6px 6px; }
+  .hud-btn { width: 31px; height: 31px; border-radius: 7px; }
+  .hud-btn-icon { padding: 0; }
+  .hud-icon { width: 15px; height: 15px; }
   #dialogue-shell { inset-inline: 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
   #dialogue-box { height: 132px; min-height: 132px; max-height: min(46dvh, 340px); padding: 8px 14px 8px; }
   #dialogue-text { max-height: calc(min(46dvh, 340px) - 18px); }

@@ -3,7 +3,7 @@ import { connectRooms } from './district-rooms.js?v=20261227o';
  * 分卷 3D 地图停靠点与档案数据注册表
  * 所有阿卡姆锚点直接引用 world-blueprint.js 中的标准地标坐标，避免硬编码漂移。
  */
-import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270102cont4';
+import { LIGHTING_MOODS, REGIONS, ARKHAM_WORLD } from './world-blueprint.js?v=20270102cont5';
 
 export { LIGHTING_MOODS, REGIONS };
 

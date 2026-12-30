@@ -105,6 +105,7 @@ window.expandedArtForm=(id,key,n)=>{
     if(key==='3.6' && n>=4400 && n<5061 || key==='3.7' && n>=6792 && n<6809) return 'hopeful';
     if(key==='4.1') return 'bandaged';
   }
+  if(key==='4.27' && id==='zhong_chen') return 'mystery_veil';
   if(key==='4.28' && n>=834 && n<5785) {
     if(id==='yith_1925') return 'ancient_yan';
     if(id==='gu_daxia') return 'human';
@@ -123,6 +124,14 @@ window.expandedArtPage=page=>{
     if(n<2654) page.bg='pnakotus_citadel';
     if(n>=2654 && n<4685) page.bg='australia_1935';
     if(n===0 || n===133) show('nakotusDeparture');
+    if(page.speaker==='zhong_chen') {
+      page.speakerLabel='神秘男子';
+      page.speakerForm='mystery_veil';
+    }
+    if(page.speaker==='shao_yang') {
+      page.remote=true;
+    }
+    if(n>=4613 && n<4674) page.prop=null;
   }
   if(key==='4.28') {
     if(n>=834 && n<5785) {
@@ -147,7 +156,23 @@ const knyanPriorBlocking=window.expandedArtBlocking;
 window.expandedArtBlocking=pages=>{
   knyanPriorBlocking?.(pages);
   for(const p of pages) {
-    if(p.chapterId==='4.27' && p.offset<4685 || p.chapterId==='4.bonus') p.actors=[];
+    if(p.chapterId==='4.27' && p.offset<4685) {
+      const mysteryStage=(p.offset>=3321 && p.offset<3942) || (p.offset>=4613 && p.offset<4674);
+      if(mysteryStage && !p.cutaway && !p.prop && !p.cinema) {
+        p.actors=[{
+          id:'zhong_chen',
+          form:'mystery_veil',
+          x:0,
+          active:!p.speaker || p.speaker==='zhong_chen',
+          label:'神秘男子',
+          emotion:'neutral',
+        }];
+        p.shot=null;
+      } else {
+        p.actors=[];
+      }
+    }
+    if(p.chapterId==='4.bonus') p.actors=[];
     if(p.chapterId==='4.28' && p.offset>=834 && p.offset<5785) {
       for(const a of p.actors) {
         const f=window.expandedArtForm(a.id,p.chapterId,p.offset);

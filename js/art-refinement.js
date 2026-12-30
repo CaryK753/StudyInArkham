@@ -28,7 +28,15 @@
     bio:'原著写明年轻俊朗、温文尔雅、笔挺西装；具体五官为改编设计。正文仍在筹备。',
     forms:{default:{label:'温文尔雅'},reverence:{label:'自称眷属 · 跪拜',
       sprite:'assets/sprites/zhong-chen-kneel.webp',scale:.84,offsetY:.10,
-      face:{eyes:.18,mouth:.245},avatar:{x:.5,span:.34}}},
+      face:{eyes:.18,mouth:.245},avatar:{x:.5,span:.34}},
+      mystery_veil:{label:'神秘男子',hiddenInArchive:true,upperShadow:[
+        [0.00,'rgba(10, 12, 17, 0.95)'],
+        [0.15,'rgba(10, 12, 17, 0.93)'],
+        [0.23,'rgba(10, 12, 17, 0.86)'],
+        [0.32,'rgba(11, 13, 19, 0.56)'],
+        [0.44,'rgba(11, 13, 19, 0.24)'],
+        [0.58,'rgba(11, 13, 19, 0)'],
+      ]}},
   };
   DIALOGUE_PORTRAITS.zhong_chen={name:'钟辰',color:'#7d8295',src:CHARACTERS.zhong_chen.sprite};
   for(const [id,file,label] of [

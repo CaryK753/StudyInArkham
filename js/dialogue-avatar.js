@@ -80,6 +80,20 @@ class DialogueAvatar {
       snapshot = document.createElement('canvas');
       snapshot.width = snapshot.height = this.canvas.width;
       const ctx = snapshot.getContext('2d');
+      let drawImg = img;
+      if (Array.isArray(variant?.upperShadow) && variant.upperShadow.length > 0) {
+        const masked = document.createElement('canvas');
+        masked.width = img.naturalWidth;
+        masked.height = img.naturalHeight;
+        const mctx = masked.getContext('2d');
+        mctx.drawImage(img, 0, 0);
+        mctx.globalCompositeOperation = 'source-atop';
+        const grad = mctx.createLinearGradient(0, 0, 0, masked.height);
+        for (const [stop, color] of variant.upperShadow) grad.addColorStop(stop, color);
+        mctx.fillStyle = grad;
+        mctx.fillRect(0, 0, masked.width, masked.height);
+        drawImg = masked;
+      }
       if (variant?.creature || !actor) {
         const cropSpan = variant?.avatar?.span ?? meta.avatar?.span ?? meta.crop ?? 1;
         const side = Math.min(img.naturalWidth, img.naturalHeight) * cropSpan;
@@ -89,9 +103,9 @@ class DialogueAvatar {
         const y = ey
           ? Math.max(0, Math.min(img.naturalHeight - side, ey * img.naturalHeight - side * 0.45))
           : 0;
-        ctx.drawImage(img, x, y, side, side, 0, 0, snapshot.width, snapshot.height);
+        ctx.drawImage(drawImg, x, y, side, side, 0, 0, snapshot.width, snapshot.height);
       } else {
-        this.drawPose(snapshot, ctx, img, meta, emotion);
+        this.drawPose(snapshot, ctx, drawImg, meta, emotion);
       }
       this.cache.set(key, snapshot);
     }

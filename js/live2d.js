@@ -235,9 +235,11 @@ class Live2DSpriteActor {
       this.drawFormAura(ctx, formMeta.aura, centerX, baseY, baseW, baseH, dpr, this.time);
     }
 
-    // 若当前形态带专属色彩氛围且暂无独立异化立绘，生成一次缓存着色纹理
+    // 若当前形态带专属色彩氛围或上半身渐暗遮罩，生成一次缓存着色纹理（严格裁切于立绘 Alpha 轮廓内）
     let baseTex = activeImg;
-    if (formMeta?.tint && !formMeta.sprite) {
+    const needsTint = Boolean(formMeta?.tint && !formMeta.sprite);
+    const needsUpperShadow = Array.isArray(formMeta?.upperShadow) && formMeta.upperShadow.length > 0;
+    if (needsTint || needsUpperShadow) {
       const tintKey = `${this.form}:${activeImg.src}`;
       let tinted = this.tintedCache.get(tintKey);
       if (!tinted) {
@@ -247,8 +249,16 @@ class Live2DSpriteActor {
         const tctx = tinted.getContext('2d');
         tctx.drawImage(activeImg, 0, 0);
         tctx.globalCompositeOperation = 'source-atop';
-        tctx.fillStyle = formMeta.tint;
-        tctx.fillRect(0, 0, tinted.width, tinted.height);
+        if (needsTint) {
+          tctx.fillStyle = formMeta.tint;
+          tctx.fillRect(0, 0, tinted.width, tinted.height);
+        }
+        if (needsUpperShadow) {
+          const grad = tctx.createLinearGradient(0, 0, 0, tinted.height);
+          for (const [stop, color] of formMeta.upperShadow) grad.addColorStop(stop, color);
+          tctx.fillStyle = grad;
+          tctx.fillRect(0, 0, tinted.width, tinted.height);
+        }
         this.tintedCache.set(tintKey, tinted);
       }
       baseTex = tinted;

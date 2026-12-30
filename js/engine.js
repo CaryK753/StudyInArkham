@@ -1688,15 +1688,16 @@ class VNEngine {
         backlog: this.state.backlog,
       }));
       const btn = document.getElementById('btn-save');
-      const labelEl = btn?.querySelector('span');
-      if (labelEl) {
-        labelEl.textContent = '已保存';
+      if (btn) {
+        btn.classList.add('saved');
+        btn.title = '已保存';
+        btn.setAttribute('aria-label', '已保存');
         clearTimeout(this.saveTimer);
-        this.saveTimer = setTimeout(() => { labelEl.textContent = '存档'; }, 1200);
-      } else if (btn) {
-        btn.textContent = '已保存';
-        clearTimeout(this.saveTimer);
-        this.saveTimer = setTimeout(() => { btn.textContent = '存档'; }, 1200);
+        this.saveTimer = setTimeout(() => {
+          btn.classList.remove('saved');
+          btn.title = '存取进度';
+          btn.setAttribute('aria-label', '存取进度');
+        }, 1200);
       }
       this.updateSaveIndicator();
       return true;

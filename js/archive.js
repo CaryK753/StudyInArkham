@@ -156,7 +156,7 @@ function inferVolumeTag(key, src, label) {
 
 function collectBookData() {
   const chars = Object.values(window.CHARACTERS || {}).map((ch) => {
-    const rawForms = Object.entries(ch.forms || {});
+    const rawForms = Object.entries(ch.forms || {}).filter(([, fm]) => !fm?.hiddenInArchive);
     const forms = rawForms.length
       ? rawForms.map(([fk, fm]) => ({
           key: fk,
