@@ -156,23 +156,7 @@ const knyanPriorBlocking=window.expandedArtBlocking;
 window.expandedArtBlocking=pages=>{
   knyanPriorBlocking?.(pages);
   for(const p of pages) {
-    if(p.chapterId==='4.27' && p.offset<4685) {
-      const mysteryStage=(p.offset>=3321 && p.offset<3942) || (p.offset>=4613 && p.offset<4674);
-      if(mysteryStage && !p.cutaway && !p.prop && !p.cinema) {
-        p.actors=[{
-          id:'zhong_chen',
-          form:'mystery_veil',
-          x:0,
-          active:!p.speaker || p.speaker==='zhong_chen',
-          label:'神秘男子',
-          emotion:'neutral',
-        }];
-        p.shot=null;
-      } else {
-        p.actors=[];
-      }
-    }
-    if(p.chapterId==='4.bonus') p.actors=[];
+    if(p.chapterId==='4.27' && p.offset<4685 || p.chapterId==='4.bonus') p.actors=[];
     if(p.chapterId==='4.28' && p.offset>=834 && p.offset<5785) {
       for(const a of p.actors) {
         const f=window.expandedArtForm(a.id,p.chapterId,p.offset);

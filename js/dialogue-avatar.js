@@ -123,14 +123,16 @@ class DialogueAvatar {
   drawPose(snapshot, ctx, img, meta, emotion) {
     const pose = new window.Live2DPose(meta.face);
     pose.update(1, emotion, 0);
-    const side = img.naturalHeight * (meta.avatar?.span || 0.26);
-    const eyeCenter = img.naturalWidth * (meta.avatar?.x || 0.5);
-    const x = Math.max(0, Math.min(img.naturalWidth - side, eyeCenter - side / 2));
-    const y = Math.max(0, meta.face.eyes * img.naturalHeight - side * 0.47);
+    const imgW = img.naturalWidth || img.width;
+    const imgH = img.naturalHeight || img.height;
+    const side = imgH * (meta.avatar?.span || 0.26);
+    const eyeCenter = imgW * (meta.avatar?.x || 0.5);
+    const x = Math.max(0, Math.min(imgW - side, eyeCenter - side / 2));
+    const y = Math.max(0, meta.face.eyes * imgH - side * 0.47);
     const step = side / snapshot.height;
     const edge = (i) => {
       const row = y + i * step;
-      return Math.round(i + pose.yOffset(row / img.naturalHeight) * img.naturalHeight / step);
+      return Math.round(i + pose.yOffset(row / imgH) * imgH / step);
     };
     for (let i = 0; i < snapshot.height; i++) {
       const top = edge(i);
