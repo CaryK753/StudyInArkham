@@ -210,9 +210,11 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
 
 ---
 
-## 六、已精配完整章节进度（29 章 + `2.16` 高潮精选）
+## 六、已精配完整章节进度（第二卷已 100% 收官）
 
-`1.1`, `1.2`, `1.3`, `1.4`, `1.5`, `1.6`, `1.7`, `1.8`, `1.9`, `1.10`, `1.11`, `1.12`, `1.13`, `2.1`, `2.2`, `2.3`, `2.4`, `2.5`, `2.6`, `2.8`, `2.11`, `2.12`, `2.16（高潮62/225）`, `2.interlude`, `3.1`, `3.14`, `4.1`, `4.17`, `4.28`, `5.1`, `5.2`, `5.3`, `5.4`, `5.6`, `5.7`, `5.12`
+- **第一卷（13/13 = 100%）**：`1.1`–`1.13`
+- **第二卷（17/17 = 100%）**：`2.1`–`2.16` + `2.interlude`（其中 `2.6` 后段及 `2.7`/`2.9`/`2.10`/`2.13`/`2.14`/`2.15`/`2.16` 余量由本机 `OmniVoice-GGUF Q8_0` 补齐；既有 `eleven_v4` 与共享复用条目全量保留）
+- **其他已配章节**：`3.1`, `3.14`, `4.1`, `4.17`, `4.28`, `5.1`, `5.2`, `5.3`, `5.4`, `5.6`, `5.7`, `5.12`
 
 第一卷 13 章已覆盖 858 个有文字的开口对白节点，另保留 1.13 原有 19 个内心独白录音。纯标点、非人音效及旁白不计入开口对白。本轮使用 Starter 套餐，按原文章节偏移绑定。
 
@@ -262,15 +264,21 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
   - 应用：`/Applications/VoiceStudio.app`（`v0.6.3`）
   - 权重：`~/.cache/omnivoice-gguf/omnivoice-base-Q8_0.gguf`（`626 MB`）+ `omnivoice-tokenizer-Q8_0.gguf`（`276 MB`）
   - 运行时注记：`v0.6.3` DMG 打包二进制的 `LC_RPATH` 指向 CI 临时目录且启用了 Hardened Runtime，须在独立副本上补加 `@executable_path` rpath 并 ad-hoc 重签后运行（不改动 `/Applications/VoiceStudio.app` 本体）
-- **核心精调参数**：
-  - `steps`: **`48`**（高于默认 `32`，显著改善重音、停顿与气口自然度）
-  - `duration`: 依据台词词数/汉字数与标点停顿显式指定（整体较自动估算放慢约 **1.24×–1.40×**，消除赶读感）
+- **核心精调参数与新规则**：
+  - `steps`: 常规 **`48`**，高潮/重情绪句（`痛楚/沉痛/决意/哀/吼/颤抖/自白/告诫/叹息/泪/自责/低哑/战栗/揭露/郑重`）提升至 **`56`**
+  - `duration`:
+    - **中文（`zh`）**：遵循常规母语者语速 **`hanzi / 4.20 + 标点停顿 + 0.24`**（`……=0.28s`，`，/。=0.14s`，短句下限 `1.0s`），再乘以情景 `pace`（急切/怒 `0.90`、轻松 `0.95`、沉郁/低声 `1.12`）
+    - **英文（`en`）**：按角色基础语速（`2.25–2.68 words/s`）叠加句末/破折号/省略号停顿与情景 `pace`
+  - **长独白自动分段拼接**：单句自然时长 `>16.0s` 时按句末标点自动拆分、锁定同一 `ref`/`steps` 逐段生成并用 `0.24s` 气口拼接为完整 MP3
   - `output`: 统一转码为 **`44.1 kHz / 128 kbps MP3` 干声**（`ffmpeg -ar 44100 -b:a 128k`），混响/失真仍由 `SceneAcoustics` 运行时叠加，响度落差由 `VoiceManager` 运行时均衡
-- **基准参考干声（`ref-wav` + `ref-text`，与既有 `voiceId` 严格一一对应）**：
-  - `shao_yang`（`en` · 轻松/常态）：`assets/voice/2.5/210_shao_yang_en.mp3`（`4.48s`）
-  - `shao_yang`（`en` · 沉稳/决意）：`assets/voice/2.5/1224_shao_yang_en.mp3`（`4.48s`）
-  - `shao_yang`（`zh` · 独处中文）：`assets/voice/5.1/3039_shao_yang_zh.mp3`（`8.24s`）
-  - `grace`（`en` · 冷淡克制）：`assets/voice/2.4/176_grace_en.mp3`（`5.84s`）
-  - `charlie`（`en` · 温暖仗义）：`assets/voice/2.5/3390_charlie_en.mp3`（`4.24s`）
-  - `walters`（`en` · 威严沉稳）：`assets/voice/2.1/6906_walters_en.mp3`（`5.52s`）
+- **多情绪参考干声库（`ref-wav` + `ref-text`，与既有 `voiceId` 严格一一对应）**：
+  - `shao_yang`（`en` × 4）：`shao_en`（`2.5@210`）、`shao_en_calm`（`2.5@1224`）、`shao_en_tense`（`1.10@3044`）、`shao_en_warm`（`1.12@4025`）
+  - `shao_yang`（`zh` × 4）：`shao_zh`（`5.12@6899` 沉稳平实）、`shao_zh_grave`（`3.14@4948` 沉郁）、`shao_zh_angry`（`1.1@3885` 怒喝）、`shao_zh_light`（`5.1@3039` 轻快）
+  - `grace`（`en` × 3）：`grace_en`（`2.4@176`）、`grace_en_stern`（`2.5@315`）、`grace_en_soft`（`2.5@2972`）
+  - `charlie`（`en` × 3）：`charlie_en`（`2.5@3390`）、`charlie_en_exc`（`1.7@3570`）、`charlie_en_weak`（`2.11@4369`）
+  - `dan`（`en` × 5）：`dan_en`（`2.interlude@1690` 锋利警告）、`dan_cold`（`2.8@5918` 冰冷幽沉）、`dan_calm`（`2.16@12298` 深沉克制）、`dan_warm`（`2.16@12571` 温和从容）、`dan_panic`（`2.8@4018` 喘息慌乱）
+  - `dyer`（`en` × 2）：`dyer_en`（`1.3@1017`）、`dyer_grave`（`1.3@3493`）；`carter`（`en` × 2）：`carter_en`（`1.5@5582`）、`carter_stern`（`1.5@5752`）
+  - `li_hua`（`zh` × 3）：`li_hua_zh`（`3.14@993`）、`li_hua_light`（`3.14@736`）、`li_hua_grave`（`3.14@4370`）
+  - 其他既有干声：`walters`、`joshua`、`ann`、`joe`、`hunger`（×2）、`shen_shan`（×2）、`qi_yan`（×2）、`zhong_chen`、`aunt`、`uncle`、`shao_father`、`mother`、`shao_tang`、`village_chief`、`gu_daxia`、`armitage`、`dexter`、`piloson`、`stewart`、`hills`、`douglas`、`will`、`annie`、`west`、`nelson_pickman`
+  - 固定语音设计参考（`DESIGN_REFS`，无既有录音角色）：`editor`（女）、`nurse`、`jean`、`gien_agen`、`benniu`、`yan_liang`（×3）、`lin_xian`、`kp`、`reporter`、`gu_xuanhan`
 - **授权提示**：`VoiceStudio` 应用本体为 `AGPL-3.0`，默认 `k2-fsa/OmniVoice` 权重为非商用许可（`CC-BY-NC`；`Serveurperso/OmniVoice-GGUF` 说明页标注 `Apache-2.0`，公开发布/商用前请以对应模型卡为准）；若未来需公开发布且涉及 ElevenLabs 服务条款顾虑，可将参考干声替换为自录或开源许可音频重跑。

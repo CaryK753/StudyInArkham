@@ -43,7 +43,7 @@ window.VOICE_CAST = {
     larry:         'CwhRBWXzGAHq8TQ4Fs17', // Roger - Laid-Back, Casual, Resonant（随性幽默）
     west:          'XrExE9yKIg1WjnnlVkGX', // Matilda - Knowledgable, Professional（女声，原文 2.4.txt:383 明确为“她”，温柔而坚定）
     nurse:         'XrExE9yKIg1WjnnlVkGX', // Matilda - Knowledgable, Professional（利落护士）
-    editor:        'CwhRBWXzGAHq8TQ4Fs17', // Roger（圆滑老编辑）
+    editor:        'Xb7hH8MSUJpSbSDYk0k2', // Alice（《鹌鹑乡小报》女总编，原文 2.7.txt:1 明确为“她”）
     pottero:       'pNInz6obpgDQGcFmaJgB', // Adam（粗犷冷硬）
 
     // ── 炎国 / 江海 / 苍山人物（原生普通话/京腔共享音色） ──
