@@ -63,6 +63,18 @@
       "subtitle": "“你看样子像是来参加葬礼的。”",
       "spokenText": "You look like you're at a funeral."
     },
+    "451": {
+      "file": "451_shao_yang_en.mp3",
+      "speaker": "shao_yang",
+      "lang": "en",
+      "voiceId": "NQeNmZaYigdXrzsGNA9w",
+      "speed": 0.92,
+      "stability": 0.5,
+      "style": 0.15,
+      "direction": "无奈吐槽",
+      "subtitle": "“这话可不吉利啊。”",
+      "spokenText": "That's bad luck."
+    },
     "493": {
       "file": "assets/voice/shared/shao_en_grace.mp3",
       "speaker": "shao_yang",
