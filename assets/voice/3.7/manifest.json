@@ -336,14 +336,20 @@
       "spokenText": "You must be amazing there, Mr. Shao."
     },
     "1936": {
-      "file": "assets/voice/shared/shao_zh_no.mp3",
+      "file": "1936_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.92,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 1.2,
+      "actualDuration": 1.26,
+      "refStem": "shao_en_calm",
+      "direction": "平静否定",
       "subtitle": "“不。”",
-      "spokenText": "不是。",
-      "reusedFrom": "shared/shao_zh_no"
+      "spokenText": "No."
     },
     "1941": {
       "file": "1941_jean_en.mp3",
@@ -362,14 +368,20 @@
       "spokenText": "I've decided—in two years, I'm going to Miskatonic too!"
     },
     "1964": {
-      "file": "assets/voice/shared/shao_zh_oh.mp3",
+      "file": "1964_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 1.2,
+      "actualDuration": 1.24,
+      "refStem": "shao_en_calm",
+      "direction": "轻声应声",
       "subtitle": "“哦。”",
-      "spokenText": "哦。",
-      "reusedFrom": "shared/shao_zh_oh"
+      "spokenText": "Oh."
     },
     "1969": {
       "file": "1969_jean_en.mp3",
@@ -526,14 +538,20 @@
       "spokenText": "Feed for the Gyaa-yothn."
     },
     "2840": {
-      "file": "assets/voice/shared/shao_zh_ann.mp3",
+      "file": "2840_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.94,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 1.2,
+      "actualDuration": 1.4,
+      "refStem": "shao_en_tense",
+      "direction": "急切喊叫",
       "subtitle": "[安学姐！]",
-      "spokenText": "安学姐！",
-      "reusedFrom": "shared/shao_zh_ann"
+      "spokenText": "Ann!"
     },
     "2862": {
       "file": "2862_ann_en.mp3",
@@ -681,14 +699,20 @@
       "spokenText": "Maybe don't call me that in front of Ann..."
     },
     "3259": {
-      "file": "assets/voice/shared/shao_zh_i_will.mp3",
+      "file": "3259_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 1.3,
+      "actualDuration": 0.9,
+      "refStem": "shao_en_calm",
+      "direction": "郑重承诺",
       "subtitle": "[会的。]",
-      "spokenText": "会的。",
-      "reusedFrom": "shared/shao_zh_i_will"
+      "spokenText": "I will."
     },
     "3435": {
       "file": "3435_shao_yang_en.mp3",
@@ -925,11 +949,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.1,
-      "actualDuration": 1.27,
+      "actualDuration": 1.01,
       "refStem": "lin_xian_zh",
       "direction": "冷淡关心",
       "subtitle": "“快穿上。”",
-      "spokenText": "快穿上。"
+      "spokenText": "快穿上。",
+      "refReplaced": true
     },
     "4359": {
       "file": "4359_lin_xian_zh.mp3",
@@ -941,11 +966,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.3,
-      "actualDuration": 2.44,
+      "actualDuration": 2.16,
       "refStem": "lin_xian_zh",
       "direction": "没好气质问",
       "subtitle": "“为什么穿的这么少？”",
-      "spokenText": "为什么穿的这么少？"
+      "spokenText": "为什么穿的这么少？",
+      "refReplaced": true
     },
     "4421": {
       "file": "4421_li_hua_zh.mp3",
@@ -973,11 +999,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 7.9,
-      "actualDuration": 8.06,
+      "actualDuration": 7.43,
       "refStem": "lin_xian_zh",
       "direction": "无奈吐槽",
       "subtitle": "“唔，一个戴墨镜，穿西装的陌生人，你现在好歹是个领导人，能不能稍微稳重点。”",
-      "spokenText": "唔，一个戴墨镜，穿西装的陌生人，你现在好歹是个领导人，能不能稍微稳重点。"
+      "spokenText": "唔，一个戴墨镜，穿西装的陌生人，你现在好歹是个领导人，能不能稍微稳重点。",
+      "refReplaced": true
     },
     "4505": {
       "file": "4505_li_hua_zh.mp3",
@@ -1021,11 +1048,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.1,
-      "actualDuration": 1.23,
+      "actualDuration": 1.13,
       "refStem": "lin_xian_zh",
       "direction": "恼怒嗔怪",
       "subtitle": "“你骗我！”",
-      "spokenText": "你骗我！"
+      "spokenText": "你骗我！",
+      "refReplaced": true
     },
     "4590": {
       "file": "4590_li_hua_zh.mp3",
@@ -1053,11 +1081,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.3,
-      "actualDuration": 2.47,
+      "actualDuration": 1.9,
       "refStem": "lin_xian_zh",
       "direction": "皱眉不满",
       "subtitle": "“我讨厌被人盯着看。”",
-      "spokenText": "我讨厌被人盯着看。"
+      "spokenText": "我讨厌被人盯着看。",
+      "refReplaced": true
     },
     "4657": {
       "file": "4657_lin_xian_zh.mp3",
@@ -1069,11 +1098,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 2.95,
+      "actualDuration": 2.36,
       "refStem": "lin_xian_zh",
       "direction": "转移追问",
       "subtitle": "“你的学弟怎么还不回来。”",
-      "spokenText": "你的学弟怎么还不回来。"
+      "spokenText": "你的学弟怎么还不回来。",
+      "refReplaced": true
     },
     "4672": {
       "file": "4672_li_hua_zh.mp3",
@@ -1100,12 +1130,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.6,
-      "actualDuration": 5.68,
+      "targetDuration": 5.4,
+      "actualDuration": 5.19,
       "refStem": "lin_xian_zh",
       "direction": "吃惊追问",
       "subtitle": "“昆扬？他在昆扬！你怎么知道，不…你之前怎么没说？”",
-      "spokenText": "昆扬？他在昆扬！你怎么知道，不…你之前怎么没说？"
+      "spokenText": "昆扬？他在昆扬！你怎么知道……不，你之前怎么没说？",
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "4732": {
       "file": "4732_li_hua_zh.mp3",
@@ -1133,11 +1165,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.5,
-      "actualDuration": 2.14,
+      "actualDuration": 1.84,
       "refStem": "lin_xian_zh",
       "direction": "质疑发问",
       "subtitle": "“你好像，不怎么担心？”",
-      "spokenText": "你好像，不怎么担心？"
+      "spokenText": "你好像，不怎么担心？",
+      "refReplaced": true
     },
     "4767": {
       "file": "4767_li_hua_zh.mp3",
@@ -1181,11 +1214,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.3,
-      "actualDuration": 1.88,
+      "actualDuration": 1.64,
       "refStem": "lin_xian_zh",
       "direction": "冷静询问",
       "subtitle": "“不帮忙联系密大吗？”",
-      "spokenText": "不帮忙联系密大吗？"
+      "spokenText": "不帮忙联系密大吗？",
+      "refReplaced": true
     },
     "4954": {
       "file": "4954_li_hua_zh.mp3",
@@ -1213,11 +1247,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.0,
-      "actualDuration": 1.2,
+      "actualDuration": 0.79,
       "refStem": "lin_xian_zh",
       "direction": "无语",
       "subtitle": "“你…”",
-      "spokenText": "你…"
+      "spokenText": "你…",
+      "refReplaced": true
     },
     "4998": {
       "file": "4998_li_hua_zh.mp3",
@@ -1245,11 +1280,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.6,
-      "actualDuration": 5.75,
+      "actualDuration": 5.36,
       "refStem": "lin_xian_zh",
       "direction": "好奇试探",
       "subtitle": "“我还是不吐槽了…对了，李组，你是不是也去过昆扬？”",
-      "spokenText": "我还是不吐槽了…对了，李组，你是不是也去过昆扬？"
+      "spokenText": "我还是不吐槽了…对了，李组，你是不是也去过昆扬？",
+      "refReplaced": true
     },
     "5050": {
       "file": "5050_li_hua_zh.mp3",
@@ -1293,11 +1329,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.0,
-      "actualDuration": 2.94,
+      "actualDuration": 2.91,
       "refStem": "lin_xian_zh",
       "direction": "严肃汇报",
       "subtitle": "“是的，李组，又有人失踪了。”",
-      "spokenText": "是的，李组，又有人失踪了。"
+      "spokenText": "是的，李组，又有人失踪了。",
+      "refReplaced": true
     },
     "5153": {
       "file": "5153_li_hua_zh.mp3",
@@ -1329,7 +1366,8 @@
       "refStem": "lin_xian_zh",
       "direction": "沉声确认",
       "subtitle": "“是的。”",
-      "spokenText": "是的。"
+      "spokenText": "是的。",
+      "refReplaced": true
     },
     "5192": {
       "file": "5192_li_hua_zh.mp3",
@@ -1357,11 +1395,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 2.0,
-      "actualDuration": 2.19,
+      "actualDuration": 1.72,
       "refStem": "lin_xian_zh",
       "direction": "轻声猜测",
       "subtitle": "“也许只是巧合。”",
-      "spokenText": "也许只是巧合。"
+      "spokenText": "也许只是巧合。",
+      "refReplaced": true
     },
     "5224": {
       "file": "5224_li_hua_zh.mp3",

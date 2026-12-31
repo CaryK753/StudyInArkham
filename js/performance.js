@@ -87,25 +87,30 @@ function storyForm(id, {chapterId:key,offset:n}) {
   if (key === '1.4' && id === 'stewart' && inRange(2633,3634)) return 'shoggoth';
   if (key.startsWith('3.')) {
     if (id === 'shao_yang') {
-      if (key === '3.1' || key === '3.9' || key === '3.10' || key === '3.12') return 'winter'; // 寒假：密大冬装 / 江海冬夜与艺术馆常态
+      // 3.3 在包厢甩下披肩；3.5 重新系上，直到斗兽场受伤。
+      if ((key === '3.3' && n < 4735) || (key === '3.5' && n >= 2072) ||
+          (key === '3.6' && n < 5073) || (key === '3.7' && !inRange(4073,5274)) ||
+          (key === '3.8' && n < 2200)) return 'binger';
+      if (key === '3.2') return n < 3742 ? 'winter' : 'binger';
+      if (key === '3.1' || key === '3.9' || key === '3.10') return 'winter'; // 寒假：密大冬装 / 江海冬夜与艺术馆常态
       if (key === '3.5' || key === '3.6') return 'heart'; // 幽嘶/恩凯：银黑意识同化态
       if (key === '3.8') {
         if (n >= 2200 && n < 5409) return 'tired'; // 斗兽场激战至安学姐发现其伤口已自愈前
         if (n >= 8240) return 'winter'; // 回到冬雪江海火车站
         return 'default';
       }
-      if (key === '3.11') return n >= 1300 ? 'tired' : 'winter'; // 蜡像苦战体力透支后才切战损态
-      if (key === '3.13') return n >= 7822 ? 'heart' : (n >= 7280 ? 'tired' : 'winter'); // 仅在被黑袍人重创与银黑覆体时切换
+      if (key === '3.11') return n >= 728 ? 'wax' : 'winter';
+      if (key === '3.12') return 'wax';
+      if (key === '3.13') return n >= 7822 ? 'heart' : 'wax';
       if (key === '3.14') return 'ward'; // 江海医院住院病号服
       return 'default';
     }
     if (key === '3.1' && (id === 'charlie' || id === 'grace')) return 'winter';
     if (id === 'ann') {
       if (key === '3.1') return 'winter';
-      if (key === '3.2') return n < 3719 ? 'winter' : 'explorer';
+      if (key === '3.2') return 'knyan';
       if (key === '3.3' || key === '3.7' || key === '3.8') return 'knyan';
     }
-    if (id === 'lin_xian' && key === '3.9' && n >= 6353) return 'home';
     if (id === 'li_hua' && key === '3.13' && n >= 7440) return 'worn';
     if (id === 'jean' && key === '3.6' && n >= 5061) return 'resonance';
     // 让·雅布伊莫比合改造形态：3.7 于 6749 起露脸立绘，6792 是改造前明亮眼神的回忆插叙（保留 default），6809 回到现实。
@@ -113,7 +118,10 @@ function storyForm(id, {chapterId:key,offset:n}) {
     // 3.8 救治前为带伤改造体；5409 起安已为他绑好绷带，7194 起邵杨离开昆扬、让留在安处救治。
     if (id === 'jean' && key === '3.8' && n >= 5409 && n < 7194) return 'bandaged';
     if (id === 'jean' && key === '3.8' && n < 5371) return 'imobihuo';
-    if (id === 'yan_liang' && (key === '3.11' || key === '3.12' || key === '3.13')) return 'cultist';
+    if (id === 'yan_liang') {
+      if ((key === '3.10' && n >= 3122) || (key === '3.11' && n < 5418)) return 'bound';
+      if (['3.9','3.10','3.11','3.12','3.13'].includes(key)) return 'knit';
+    }
     return 'default';
   }
   // 第四卷：白垩纪使用伊斯圆锥本体（yith）；伊斯邵使用冷静版邵杨（yith_shao）；2月末-3月中旬阿卡姆用冬装，3月27日后用常服。
@@ -176,6 +184,14 @@ function finishBlocking(pages) {
     if (key.startsWith('3.')) {
       if (p.remote || p.stageOnly) p.actors = [];
       else if (!p.cutaway && !p.prop && !p.cinema) {
+        // 饥饿的意识借邵杨的身体说话，保留原说话人与配音。
+        if (((key === '3.5' && n >= 2072) || (key === '3.6' && n < 5073)) &&
+            (p.speaker === 'hunger' || p.speaker === 'jean' || (key === '3.5' && n === 2072))) {
+          if (p.speaker === 'hunger') p.stageBody = 'shao_yang';
+          p.actors.unshift({ id: 'shao_yang', form: storyForm('shao_yang', p), active: p.speaker !== 'jean', emotion: 'neutral' });
+          p.actors.forEach((a,i) => { a.x = (i+.5)*2/p.actors.length-1; });
+          p.shot = null;
+        }
         const jeanImobihuoActor = { id: 'jean', form: 'imobihuo', x: 0, active: true, emotion: 'neutral' };
         // 3.7 摘盔 CG 后：现实中空茫的让 → 记忆中明亮的让（6792）→ 现实中伊莫比合的让
         if (key === '3.7' && (n === 6749 || n === 6809)) {

@@ -97,6 +97,20 @@ class SceneTransition {
       }
       if (id !== this.runId) return false;
       const minHold = isChapter && !reduced ? new Promise(resolve => setTimeout(resolve, 1050)) : Promise.resolve();
+      if (options.afterTitle) {
+        await Promise.all([preloadPromise, minHold]);
+        if (id !== this.runId) return false;
+        loaderWrap?.classList.add('is-ready');
+        const release = await options.afterTitle();
+        if (id !== this.runId) return false;
+        try {
+          await changeScene();
+        } finally {
+          if (id === this.runId) this.veil.hidden = true;
+          await release?.();
+        }
+        return id === this.runId;
+      }
       await Promise.all([changeScene(), preloadPromise, minHold]);
       if (id !== this.runId) return false;
       if (loaderWrap) loaderWrap.classList.add('is-ready');

@@ -259,7 +259,7 @@ class VNEngine {
     }) : null;
 
     this.voice.onSpeakingChange = (speaking, level) => {
-      this.live2d.setSpeaking(this.currentSpeaker, speaking, level);
+      this.live2d.setSpeaking(this.currentNode?.stageBody || this.currentSpeaker, speaking, level);
     };
 
     this.bindUI();
@@ -732,6 +732,7 @@ class VNEngine {
   }
 
   disableAuto() {
+    if (window.ForcedPlayback?.active) return;
     this.autoPlay = false;
     clearTimeout(this.autoTimer);
     const autoBtn = document.getElementById('btn-auto');
@@ -742,6 +743,7 @@ class VNEngine {
   }
 
   resetStageState(preserveOutro = false) {
+    window.ForcedPlayback?.stop();
     window.ChapterFilm?.reset();
     this.chapterLoader?.cancel();
     if (this.assetQueue) this.assetQueue.ticket++;
@@ -836,6 +838,7 @@ class VNEngine {
   }
 
   stepBack() {
+    if (window.ForcedPlayback?.active) return;
     if (this.paused || this.transition.busy || !this.$outro.hidden) return;
     if (this.$dialogueShell.classList.contains('hidden')) {
       this.$dialogueShell.classList.remove('hidden');
@@ -1206,6 +1209,7 @@ class VNEngine {
         tone,
         {
           skipFadeIn,
+          afterTitle: chapterChanged && node.id === '4.4:0' ? () => window.ChapterFilm.afterTitle(this) : null,
           preloadTask: chapterChanged ? (onProgress) => this.preloadChapterAssets(node.chapterId, onProgress) : null,
         },
       );
@@ -1272,7 +1276,7 @@ class VNEngine {
       this.showLocationOnce(loc);
     }
     const background = node.bg === this.state.bg ? null : this.setBackground(node.bg);
-    if (node.bgm !== 'carolDistant' && node.bgm !== 'crowsPrelude') {
+    if (!window.ForcedPlayback?.enter(this, node) && node.bgm !== 'carolDistant' && node.bgm !== 'crowsPrelude') {
       if (node.bgm !== undefined) this.audio.playBGM(node.bgm);
       window.ChapterFilm?.prepare(node);
     }
@@ -1307,7 +1311,7 @@ class VNEngine {
       ? []
       : (isRemoteSpeaker ? node.actors.filter(actor => actor.id !== stageSpeakerId) : node.actors);
     const hiddenStage = !visibleActors.length || this.cinemaActive;
-    this.live2d.setSceneActors(visibleActors, isRemoteSpeaker ? null : stageSpeakerId);
+    this.live2d.setSceneActors(visibleActors, isRemoteSpeaker ? null : (node.stageBody || stageSpeakerId));
     const speaker = window.CHARACTERS[node.speaker] || window.DIALOGUE_PORTRAITS[node.speaker];
     const label = node.speakerLabel || speaker?.name;
     this.$speakerTag.classList.toggle('narrator', !speaker);
@@ -1695,6 +1699,7 @@ class VNEngine {
   }
 
   scheduleAuto() {
+    if (window.ForcedPlayback?.active) return;
     clearTimeout(this.autoTimer);
     const delay = Math.max(650, Math.min(2400, 380 + this.fullText.trim().length * 24));
     const node = this.currentNode;
@@ -1707,6 +1712,7 @@ class VNEngine {
   }
 
   advance() {
+    if (window.ForcedPlayback?.active) return;
     if (window.ChapterFilm?.active) return;
     if (archive.open || this.paused || this.transition.busy || !this.$outro.hidden || this.currentNode?.ending) return;
     if (this.$dialogueShell.classList.contains('hidden')) {

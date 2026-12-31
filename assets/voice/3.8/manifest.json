@@ -262,14 +262,20 @@
       "spokenText": "Yang! Don't!"
     },
     "3417": {
-      "file": "assets/voice/shared/shao_zh_ann.mp3",
+      "file": "3417_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.94,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 1.2,
+      "actualDuration": 1.39,
+      "refStem": "shao_en_tense",
+      "direction": "担忧轻唤",
       "subtitle": "“安学姐？”",
-      "spokenText": "安学姐！",
-      "reusedFrom": "shared/shao_zh_ann"
+      "spokenText": "Ann?"
     },
     "3467": {
       "file": "3467_shao_yang_en.mp3",
@@ -800,24 +806,36 @@
       "spokenText": "Thank you for your mercy, Gien-Agen."
     },
     "4949": {
-      "file": "assets/voice/shared/shao_zh_thanks.mp3",
+      "file": "4949_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.88,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 1.4,
+      "actualDuration": 1.04,
+      "refStem": "shao_en_warm",
+      "direction": "轻声道谢",
       "subtitle": "“谢谢…”",
-      "spokenText": "谢谢……",
-      "reusedFrom": "shared/shao_zh_thanks"
+      "spokenText": "Thank you..."
     },
     "5103": {
-      "file": "assets/voice/shared/shao_zh_ann.mp3",
+      "file": "5103_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.94,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 1.3,
+      "actualDuration": 1.44,
+      "refStem": "shao_en_warm",
+      "direction": "虚弱轻唤",
       "subtitle": "“安学姐…”",
-      "spokenText": "安学姐！",
-      "reusedFrom": "shared/shao_zh_ann"
+      "spokenText": "Ann..."
     },
     "5149": {
       "file": "5149_ann_en.mp3",
@@ -1375,14 +1393,20 @@
       "spokenText": "Leave K'n-yan soon—it isn't safe here. I'll get Jean to Miskatonic and write when we arrive."
     },
     "7182": {
-      "file": "assets/voice/shared/shao_zh_ok.mp3",
+      "file": "7182_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 1.2,
+      "actualDuration": 1.32,
+      "refStem": "shao_en_calm",
+      "direction": "平静答应",
       "subtitle": "“好。”\n\n————",
-      "spokenText": "好。",
-      "reusedFrom": "shared/shao_zh_ok"
+      "spokenText": "Okay."
     },
     "7756": {
       "file": "7756_dyer_en.mp3",

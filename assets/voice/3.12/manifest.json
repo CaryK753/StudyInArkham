@@ -12,11 +12,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 8.5,
-      "actualDuration": 8.58,
+      "actualDuration": 8.57,
       "refStem": "yan_liang_mad",
       "direction": "幽冷诱哄",
       "subtitle": "“哨子，你不信是不？你可以看看那人的皮肤，是不是已经开始蜡质化了？”",
-      "spokenText": "哨子，你不信是不？你可以看看那人的皮肤，是不是已经开始蜡质化了？"
+      "spokenText": "哨子，你不信是不？你可以看看那人的皮肤，是不是已经开始蜡质化了？",
+      "refReplaced": true
     },
     "405": {
       "file": "405_yan_liang_zh.mp3",
@@ -27,13 +28,15 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 26.8,
-      "actualDuration": 26.8,
+      "targetDuration": 25.1,
+      "actualDuration": 22.78,
       "refStem": "yan_liang_mad",
       "direction": "幽冷诱哄",
       "subtitle": "“哨子怎么样，信了吧？实话告诉你，因为没有及时完成吾主的活祭，他的内部会被空鬼蚕食，而皮肉会慢慢转换成蜡像，直至成为吾主的一部分。所以快开门吧，哨子，里面那家伙会在不久后变成空鬼，还是快点逃出来比较好。”",
       "spokenText": "哨子怎么样，信了吧？实话告诉你，因为没有及时完成吾主的活祭，他的内部会被空鬼蚕食，而皮肉会慢慢转换成蜡像，直至成为吾主的一部分。所以快开门吧，哨子，里面那家伙会在不久后变成空鬼，还是快点逃出来比较好。",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "659": {
       "file": "659_yan_liang_zh.mp3",
@@ -45,11 +48,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 6.3,
-      "actualDuration": 6.16,
+      "actualDuration": 5.74,
       "refStem": "yan_liang_mad",
       "direction": "幽冷诱哄",
       "subtitle": "“哨子，你为什么还不说话，你…不愿意相信我吗？”",
-      "spokenText": "哨子，你为什么还不说话，你……不愿意相信我吗？"
+      "spokenText": "哨子，你为什么还不说话，你……不愿意相信我吗？",
+      "refReplaced": true
     },
     "685": {
       "file": "685_yan_liang_zh.mp3",
@@ -61,11 +65,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 10.6,
-      "actualDuration": 9.91,
+      "actualDuration": 9.16,
       "refStem": "yan_liang_mad",
       "direction": "幽冷诱哄",
       "subtitle": "“我晓得了，你一定很奇怪我为什么会知道你在这里面吧，那是因为从一开始我就看着全程。”",
-      "spokenText": "我晓得了，你一定很奇怪我为什么会知道你在这里面吧，那是因为从一开始我就看着全程。"
+      "spokenText": "我晓得了，你一定很奇怪我为什么会知道你在这里面吧，那是因为从一开始我就看着全程。",
+      "refReplaced": true
     },
     "729": {
       "file": "729_yan_liang_zh.mp3",
@@ -77,11 +82,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 12.6,
-      "actualDuration": 12.62,
+      "actualDuration": 12.04,
       "refStem": "yan_liang_mad",
       "direction": "幽冷诱哄",
       "subtitle": "“啊还有你是不是担心空鬼，它们已经回到地下去了，但是里面的那个…哨子，我是在担心你的安全…”",
-      "spokenText": "啊还有你是不是担心空鬼，它们已经回到地下去了，但是里面的那个……哨子，我是在担心你的安全……"
+      "spokenText": "啊还有你是不是担心空鬼，它们已经回到地下去了，但是里面的那个……哨子，我是在担心你的安全……",
+      "refReplaced": true
     },
     "777": {
       "file": "777_yan_liang_zh.mp3",
@@ -97,7 +103,8 @@
       "refStem": "yan_liang_mad",
       "direction": "幽冷诱哄",
       "subtitle": "“哨子…”",
-      "spokenText": "哨子……"
+      "spokenText": "哨子……",
+      "refReplaced": true
     },
     "1278": {
       "file": "1278_yan_liang_zh.mp3",
@@ -113,7 +120,8 @@
       "refStem": "yan_liang_mad",
       "direction": "幽冷催促",
       "subtitle": "“哨子，还有件事我忘说了。”",
-      "spokenText": "哨子，还有件事我忘说了。"
+      "spokenText": "哨子，还有件事我忘说了。",
+      "refReplaced": true
     },
     "1318": {
       "file": "1318_yan_liang_zh.mp3",
@@ -125,11 +133,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 16.0,
-      "actualDuration": 15.54,
+      "actualDuration": 14.24,
       "refStem": "yan_liang_mad",
       "direction": "幽冷催促",
       "subtitle": "“你该不会是想，就在这个房间里熬到天亮吧？可是哨子，不知你看过时间没有，从零点开始，时间就陷入了停滞，这里，已经是永远的夜晚。”",
-      "spokenText": "你该不会是想，就在这个房间里熬到天亮吧？可是哨子，不知你看过时间没有，从零点开始，时间就陷入了停滞，这里，已经是永远的夜晚。"
+      "spokenText": "你该不会是想，就在这个房间里熬到天亮吧？可是哨子，不知你看过时间没有，从零点开始，时间就陷入了停滞，这里，已经是永远的夜晚。",
+      "refReplaced": true
     },
     "1384": {
       "file": "1384_yan_liang_zh.mp3",
@@ -141,11 +150,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 8.5,
-      "actualDuration": 8.16,
+      "actualDuration": 8.19,
       "refStem": "yan_liang_mad",
       "direction": "幽冷催促",
       "subtitle": "“哨子，不要再逃避了，出来吧，只有为吾主献上活祭，我们才有机会离开。”",
-      "spokenText": "哨子，不要再逃避了，出来吧，只有为吾主献上活祭，我们才有机会离开。"
+      "spokenText": "哨子，不要再逃避了，出来吧，只有为吾主献上活祭，我们才有机会离开。",
+      "refReplaced": true
     },
     "1421": {
       "file": "1421_yan_liang_zh.mp3",
@@ -157,11 +167,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 1.9,
-      "actualDuration": 2.0,
+      "actualDuration": 2.08,
       "refStem": "yan_liang_mad",
       "direction": "幽冷催促",
       "subtitle": "“出来吧，哨子。”",
-      "spokenText": "出来吧，哨子。"
+      "spokenText": "出来吧，哨子。",
+      "refReplaced": true
     },
     "1452": {
       "file": "1452_shao_yang_zh.mp3",
@@ -189,11 +200,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 2.4,
-      "actualDuration": 2.59,
+      "actualDuration": 2.11,
       "refStem": "yan_liang_zh",
       "direction": "惊喜装乖",
       "subtitle": "“哨子，你终于吭声了啊！”",
-      "spokenText": "哨子，你终于吭声了啊！"
+      "spokenText": "哨子，你终于吭声了啊！",
+      "refReplaced": true
     },
     "1485": {
       "file": "1485_shao_yang_zh.mp3",
@@ -221,11 +233,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 11.9,
-      "actualDuration": 10.24,
+      "actualDuration": 11.14,
       "refStem": "yan_liang_tired",
       "direction": "恳切虚弱",
       "subtitle": "“当然是啊，你不信我可以和你说说咱以前的事儿，还记得在学校我们玩游戏的事情吗，那时候你…”",
-      "spokenText": "当然是啊，你不信我可以和你说说咱以前的事儿，还记得在学校我们玩游戏的事情吗，那时候你……"
+      "spokenText": "当然是啊，你不信我可以和你说说咱以前的事儿，还记得在学校我们玩游戏的事情吗，那时候你……",
+      "refReplaced": true
     },
     "1544": {
       "file": "1544_shao_yang_zh.mp3",
@@ -253,11 +266,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 6.9,
-      "actualDuration": 6.32,
+      "actualDuration": 5.93,
       "refStem": "yan_liang_tired",
       "direction": "恳切虚弱",
       "subtitle": "“…哨子，我不是说了吗，他是蜡像，而且还会变成空鬼。”",
-      "spokenText": "……哨子，我不是说了吗，他是蜡像，而且还会变成空鬼。"
+      "spokenText": "……哨子，我不是说了吗，他是蜡像，而且还会变成空鬼。",
+      "refReplaced": true
     },
     "1613": {
       "file": "1613_shao_yang_zh.mp3",
@@ -285,11 +299,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 8.6,
-      "actualDuration": 7.11,
+      "actualDuration": 7.25,
       "refStem": "yan_liang_tired",
       "direction": "恳切虚弱",
       "subtitle": "“…好吧，哨子，只是我怕你不相信，这件事实在是太匪夷所思了…”",
-      "spokenText": "……好吧，哨子，只是我怕你不相信，这件事实在是太匪夷所思了……"
+      "spokenText": "……好吧，哨子，只是我怕你不相信，这件事实在是太匪夷所思了……",
+      "refReplaced": true
     },
     "1654": {
       "file": "1654_shao_yang_zh.mp3",
@@ -333,11 +348,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.0,
-      "actualDuration": 0.82,
+      "actualDuration": 1.2,
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“是的。”",
-      "spokenText": "是的。"
+      "spokenText": "是的。",
+      "refReplaced": true
     },
     "4872": {
       "file": "4872_yan_liang_zh.mp3",
@@ -353,7 +369,8 @@
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“在3号时，5号闫良已经是祭品了，他在5号的行为就是让这一事实闭合而已。”",
-      "spokenText": "在3号时，5号闫良已经是祭品了，他在5号的行为就是让这一事实闭合而已。"
+      "spokenText": "在3号时，5号闫良已经是祭品了，他在5号的行为就是让这一事实闭合而已。",
+      "refReplaced": true
     },
     "4911": {
       "file": "4911_shao_yang_zh.mp3",
@@ -382,11 +399,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 1.4,
-      "actualDuration": 1.59,
+      "actualDuration": 1.6,
       "refStem": "yan_liang_zh",
       "direction": "轻松笑意",
       "subtitle": "“哈哈，哨子。”",
-      "spokenText": "哈哈，哨子。"
+      "spokenText": "哈哈，哨子。",
+      "refReplaced": true
     },
     "5028": {
       "file": "5028_yan_liang_zh.mp3",
@@ -398,11 +416,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 11.6,
-      "actualDuration": 11.05,
+      "actualDuration": 11.67,
       "refStem": "yan_liang_zh",
       "direction": "轻松笑意",
       "subtitle": "“有时候你可真冷血啊，这种时候，你居然还在分析么？而且你说错啦，我是在6号晚进入艺术馆的，而你那边的，则是7号。”",
-      "spokenText": "有时候你可真冷血啊，这种时候，你居然还在分析么？而且你说错啦，我是在6号晚进入艺术馆的，而你那边的，则是7号。"
+      "spokenText": "有时候你可真冷血啊，这种时候，你居然还在分析么？而且你说错啦，我是在6号晚进入艺术馆的，而你那边的，则是7号。",
+      "refReplaced": true
     },
     "5102": {
       "file": "5102_shao_yang_zh.mp3",
@@ -430,11 +449,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.9,
-      "actualDuration": 3.81,
+      "actualDuration": 4.08,
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“没错，哨子，这就是我接下来要说的——”",
-      "spokenText": "没错，哨子，这就是我接下来要说的——"
+      "spokenText": "没错，哨子，这就是我接下来要说的——",
+      "refReplaced": true
     },
     "5182": {
       "file": "5182_yan_liang_zh.mp3",
@@ -446,11 +466,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 13.2,
-      "actualDuration": 12.16,
+      "actualDuration": 12.49,
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“6号我从床上醒来，再次听到系统提示时，我已经彻底麻木了。这个循环还是没有结束吗？我究竟要怎样才能找到最后一个祭品？”",
-      "spokenText": "6号我从床上醒来，再次听到系统提示时，我已经彻底麻木了。这个循环还是没有结束吗？我究竟要怎样才能找到最后一个祭品？"
+      "spokenText": "6号我从床上醒来，再次听到系统提示时，我已经彻底麻木了。这个循环还是没有结束吗？我究竟要怎样才能找到最后一个祭品？",
+      "refReplaced": true
     },
     "5243": {
       "file": "5243_yan_liang_zh.mp3",
@@ -462,12 +483,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 19.7,
-      "actualDuration": 20.12,
+      "actualDuration": 19.77,
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“我那天没做什么准备，只是在脑中翻来覆去地想，如果这真的是个循环，所有的事情都发生在3号那天，那么结果岂不是已经注定？吾主必然缺少一个祭品，不是3，4，5，那么，就是我了吧…”",
       "spokenText": "我那天没做什么准备，只是在脑中翻来覆去地想，如果这真的是个循环，所有的事情都发生在3号那天，那么结果岂不是已经注定？吾主必然缺少一个祭品，不是3，4，5，那么，就是我了吧……",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5333": {
       "file": "5333_yan_liang_zh.mp3",
@@ -479,11 +501,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 11.5,
-      "actualDuration": 11.66,
+      "actualDuration": 11.03,
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“晚上我去了艺术馆之后，在空鬼的帮助下隐藏住身形，我没有做什么，只是默默地等待着我所熟知的事情发生。”",
-      "spokenText": "晚上我去了艺术馆之后，在空鬼的帮助下隐藏住身形，我没有做什么，只是默默地等待着我所熟知的事情发生。"
+      "spokenText": "晚上我去了艺术馆之后，在空鬼的帮助下隐藏住身形，我没有做什么，只是默默地等待着我所熟知的事情发生。",
+      "refReplaced": true
     },
     "5386": {
       "file": "5386_yan_liang_zh.mp3",
@@ -499,7 +522,8 @@
       "refStem": "yan_liang_tired",
       "direction": "疲惫麻木",
       "subtitle": "“最后，我想到了我唯一能补的漏子，我派出空鬼，把4号闫良抓住，献给了吾主。”",
-      "spokenText": "最后，我想到了我唯一能补的漏子，我派出空鬼，把4号闫良抓住，献给了吾主。"
+      "spokenText": "最后，我想到了我唯一能补的漏子，我派出空鬼，把4号闫良抓住，献给了吾主。",
+      "refReplaced": true
     },
     "5426": {
       "file": "5426_yan_liang_zh.mp3",
@@ -516,7 +540,8 @@
       "direction": "疲惫麻木",
       "subtitle": "“之后我把吾主的蜡像搬到了正厅，我看着蜡像，听着祂吮食4号的我的鲜血，麻木地想着，最后一个就是我了吧，接下来我只要等7号的我到来，这一切就可以结束了…”",
       "spokenText": "之后我把吾主的蜡像搬到了正厅，我看着蜡像，听着祂吮食4号的我的鲜血，麻木地想着，最后一个就是我了吧，接下来我只要等7号的我到来，这一切就可以结束了……",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5504": {
       "file": "5504_yan_liang_zh.mp3",
@@ -528,11 +553,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.7,
-      "actualDuration": 5.69,
+      "actualDuration": 5.88,
       "refStem": "yan_liang_tired",
       "direction": "低沉震惊",
       "subtitle": "“就在我百无聊赖地等待时，突然，地面剧烈震动起来。”",
-      "spokenText": "就在我百无聊赖地等待时，突然，地面剧烈震动起来。"
+      "spokenText": "就在我百无聊赖地等待时，突然，地面剧烈震动起来。",
+      "refReplaced": true
     },
     "5532": {
       "file": "5532_yan_liang_zh.mp3",
@@ -544,12 +570,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 16.8,
-      "actualDuration": 15.68,
+      "actualDuration": 15.81,
       "refStem": "yan_liang_tired",
       "direction": "低沉震惊",
       "subtitle": "“我跌坐在地上，脑内的系统突然发出了尖锐的，警报般的声音，我能感受到，正有一股强大的力量，在震撼着整个艺术馆，不，是在震撼着这个属于副本的世界！”",
       "spokenText": "我跌坐在地上，脑内的系统突然发出了尖锐的，警报般的声音，我能感受到，正有一股强大的力量，在震撼着整个艺术馆，不，是在震撼着这个属于副本的世界！",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5607": {
       "file": "5607_yan_liang_zh.mp3",
@@ -561,11 +588,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.4,
-      "actualDuration": 10.17,
+      "actualDuration": 10.09,
       "refStem": "yan_liang_tired",
       "direction": "低沉震惊",
       "subtitle": "“我没捱过去，在这力量的威压下，我晕了过去，等我再次醒来时，我在正厅的地面上发现了你，哨子。”",
-      "spokenText": "我没捱过去，在这力量的威压下，我晕了过去，等我再次醒来时，我在正厅的地面上发现了你，哨子。"
+      "spokenText": "我没捱过去，在这力量的威压下，我晕了过去，等我再次醒来时，我在正厅的地面上发现了你，哨子。",
+      "refReplaced": true
     },
     "5656": {
       "file": "5656_yan_liang_zh.mp3",
@@ -577,11 +605,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 4.61,
+      "actualDuration": 4.51,
       "refStem": "yan_liang_tired",
       "direction": "低沉震惊",
       "subtitle": "“但不仅如此，哨子，你还带来了新的变化。”",
-      "spokenText": "但不仅如此，哨子，你还带来了新的变化。"
+      "spokenText": "但不仅如此，哨子，你还带来了新的变化。",
+      "refReplaced": true
     },
     "5679": {
       "file": "5679_yan_liang_zh.mp3",
@@ -593,11 +622,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 11.2,
-      "actualDuration": 11.4,
+      "actualDuration": 10.8,
       "refStem": "yan_liang_tired",
       "direction": "低沉震惊",
       "subtitle": "“就在我走向你，打算看看这是怎么回事时，我不经意瞥见了自己的手表，那里的时间已经不再是零点！而是——\n\n11：10！”",
-      "spokenText": "就在我走向你，打算看看这是怎么回事时，我不经意瞥见了自己的手表，那里的时间已经不再是零点！而是——11：10！"
+      "spokenText": "就在我走向你，打算看看这是怎么回事时，我不经意瞥见了自己的手表，那里的时间已经不再是零点！而是——11：10！",
+      "refReplaced": true
     }
   },
   "note": "已覆盖 3.12 全部 37/39 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。"

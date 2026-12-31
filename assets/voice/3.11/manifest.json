@@ -15,11 +15,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 3.1,
-      "actualDuration": 3.26,
+      "actualDuration": 3.04,
       "refStem": "yan_liang_mad",
       "direction": "幽冷劝降",
       "subtitle": "“哨子，别折腾了，放弃吧。”",
-      "spokenText": "哨子，别折腾了，放弃吧。"
+      "spokenText": "哨子，别折腾了，放弃吧。",
+      "refReplaced": true
     },
     "816": {
       "file": "816_shao_yang_en.mp3",
@@ -79,11 +80,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.7,
-      "actualDuration": 2.88,
+      "actualDuration": 2.09,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“哨子，你已经没劲了吧。”",
-      "spokenText": "哨子，你已经没劲了吧。"
+      "spokenText": "哨子，你已经没劲了吧。",
+      "refReplaced": true
     },
     "1637": {
       "file": "1637_shao_yang_zh.mp3",
@@ -111,11 +113,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 12.4,
-      "actualDuration": 11.5,
+      "actualDuration": 11.63,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“它们是吾主奖赏我的小帮手，当然，它们没什么脑子，需要我时刻保持束缚它们的意识，不然它们甚至会害怕你的链子。”",
-      "spokenText": "它们是吾主奖赏我的小帮手，当然，它们没什么脑子，需要我时刻保持束缚它们的意识，不然它们甚至会害怕你的链子。"
+      "spokenText": "它们是吾主奖赏我的小帮手，当然，它们没什么脑子，需要我时刻保持束缚它们的意识，不然它们甚至会害怕你的链子。",
+      "refReplaced": true
     },
     "1757": {
       "file": "1757_shao_yang_zh.mp3",
@@ -143,12 +146,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 17.7,
-      "actualDuration": 15.42,
+      "actualDuration": 16.69,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“哨子，不要再逞强了，你知道我现在我啥感觉吗？我就像在恐怖片一样，一个人类和三个蜡像怪物在搏斗。哨子，你已经坚持得够久了，我也不希望你受伤，乖乖投降吧。”",
       "spokenText": "哨子，不要再逞强了，你知道我现在我啥感觉吗？我就像在恐怖片一样，一个人类和三个蜡像怪物在搏斗。哨子，你已经坚持得够久了，我也不希望你受伤，乖乖投降吧。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "1884": {
       "file": "1884_shao_yang_zh.mp3",
@@ -176,11 +180,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 15.2,
-      "actualDuration": 15.17,
+      "actualDuration": 14.39,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“哨子，反抗是没用的，天亮前你都无法离开，不，你知道吗？这里的夜晚根本不会那么容易结束，你迟早会累趴下，为什么不选择舒服一点的方式呢？”",
-      "spokenText": "哨子，反抗是没用的，天亮前你都无法离开，不，你知道吗？这里的夜晚根本不会那么容易结束，你迟早会累趴下，为什么不选择舒服一点的方式呢？"
+      "spokenText": "哨子，反抗是没用的，天亮前你都无法离开，不，你知道吗？这里的夜晚根本不会那么容易结束，你迟早会累趴下，为什么不选择舒服一点的方式呢？",
+      "refReplaced": true
     },
     "1970": {
       "file": "1970_shao_yang_zh.mp3",
@@ -208,11 +213,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 3.8,
-      "actualDuration": 3.89,
+      "actualDuration": 4.0,
       "refStem": "yan_liang_tired",
       "direction": "叹息劝降",
       "subtitle": "“哨子，你真是不到黄河不死心。”",
-      "spokenText": "哨子，你真是不到黄河不死心。"
+      "spokenText": "哨子，你真是不到黄河不死心。",
+      "refReplaced": true
     },
     "2034": {
       "file": "2034_yan_liang_zh.mp3",
@@ -228,7 +234,8 @@
       "refStem": "yan_liang_tired",
       "direction": "叹息劝降",
       "subtitle": "“我本以为你很快就会认清现实。”",
-      "spokenText": "我本以为你很快就会认清现实。"
+      "spokenText": "我本以为你很快就会认清现实。",
+      "refReplaced": true
     },
     "2115": {
       "file": "2115_yan_liang_zh.mp3",
@@ -240,11 +247,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.9,
-      "actualDuration": 2.06,
+      "actualDuration": 2.0,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“认个怂吧，哨子。”",
-      "spokenText": "认个怂吧，哨子。"
+      "spokenText": "认个怂吧，哨子。",
+      "refReplaced": true
     },
     "2223": {
       "file": "2223_shao_yang_zh.mp3",
@@ -272,11 +280,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 2.2,
+      "actualDuration": 1.78,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“哨子，你认怂了？”",
-      "spokenText": "哨子，你认怂了？"
+      "spokenText": "哨子，你认怂了？",
+      "refReplaced": true
     },
     "2298": {
       "file": "2298_shao_yang_zh.mp3",
@@ -320,11 +329,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.1,
-      "actualDuration": 3.1,
+      "actualDuration": 2.96,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“我了解你，你从来不肯认输。”",
-      "spokenText": "我了解你，你从来不肯认输。"
+      "spokenText": "我了解你，你从来不肯认输。",
+      "refReplaced": true
     },
     "2377": {
       "file": "2377_shao_yang_zh.mp3",
@@ -352,11 +362,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 2.4,
-      "actualDuration": 2.06,
+      "actualDuration": 2.6,
       "refStem": "yan_liang_tired",
       "direction": "叹息劝降",
       "subtitle": "“人是会变的，哨子。”",
-      "spokenText": "人是会变的，哨子。"
+      "spokenText": "人是会变的，哨子。",
+      "refReplaced": true
     },
     "2456": {
       "file": "2456_shao_yang_zh.mp3",
@@ -384,11 +395,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 3.77,
+      "actualDuration": 2.7,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“摘掉他的那把刀就好，别伤到他。”",
-      "spokenText": "摘掉他的那把刀就好，别伤到他。"
+      "spokenText": "摘掉他的那把刀就好，别伤到他。",
+      "refReplaced": true
     },
     "2585": {
       "file": "2585_shao_yang_zh.mp3",
@@ -416,11 +428,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.0,
-      "actualDuration": 8.85,
+      "actualDuration": 8.02,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“因为你肯定在盘算着怎么脱身，不过，我怎么不知道你这么会打架？你什么时候练的？”",
-      "spokenText": "因为你肯定在盘算着怎么脱身，不过，我怎么不知道你这么会打架？你什么时候练的？"
+      "spokenText": "因为你肯定在盘算着怎么脱身，不过，我怎么不知道你这么会打架？你什么时候练的？",
+      "refReplaced": true
     },
     "2672": {
       "file": "2672_shao_yang_zh.mp3",
@@ -448,12 +461,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 18.6,
-      "actualDuration": 18.59,
+      "actualDuration": 19.0,
       "refStem": "yan_liang_mad",
       "direction": "狂热虔诚",
       "subtitle": "“哨子，这可是莫大的荣誉啊，吾主只需要最后一个人的血液便可苏醒，祂会引领旧日的归来，让世界重获新生，那时候我会成为祂的第一名祭祀，而你将会成为他不朽的一部分！”",
       "spokenText": "哨子，这可是莫大的荣誉啊，吾主只需要最后一个人的血液便可苏醒，祂会引领旧日的归来，让世界重获新生，那时候我会成为祂的第一名祭祀，而你将会成为他不朽的一部分！",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2798": {
       "file": "2798_shao_yang_zh.mp3",
@@ -481,11 +495,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.6,
-      "actualDuration": 5.63,
+      "actualDuration": 5.78,
       "refStem": "yan_liang_mad",
       "direction": "狂热虔诚",
       "subtitle": "“当然了，哨子，你看，这就是吾主伟大而美丽的样貌！”",
-      "spokenText": "当然了，哨子，你看，这就是吾主伟大而美丽的样貌！"
+      "spokenText": "当然了，哨子，你看，这就是吾主伟大而美丽的样貌！",
+      "refReplaced": true
     },
     "3423": {
       "file": "3423_shao_yang_zh.mp3",
@@ -496,12 +511,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
-      "targetDuration": 4.3,
-      "actualDuration": 3.9,
+      "targetDuration": 2.8,
+      "actualDuration": 2.78,
       "refStem": "shao_zh_grave",
       "direction": "沉痛悲凉",
       "subtitle": "“闫良…你的叔叔…他…”",
-      "spokenText": "闫良……你的叔叔……他……"
+      "spokenText": "闫良……你的叔叔……他……",
+      "pacingTightened": true
     },
     "3454": {
       "file": "3454_yan_liang_zh.mp3",
@@ -513,11 +529,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 4.16,
+      "actualDuration": 4.68,
       "refStem": "yan_liang_mad",
       "direction": "狂热虔诚",
       "subtitle": "“哨子，你会得到比他更好的待遇，我保证！”",
-      "spokenText": "哨子，你会得到比他更好的待遇，我保证！"
+      "spokenText": "哨子，你会得到比他更好的待遇，我保证！",
+      "refReplaced": true
     },
     "3483": {
       "file": "3483_yan_liang_zh.mp3",
@@ -528,13 +545,15 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 18.0,
-      "actualDuration": 17.66,
+      "targetDuration": 16.0,
+      "actualDuration": 15.74,
       "refStem": "yan_liang_mad",
       "direction": "狂热虔诚",
       "subtitle": "“他没有及时为吾主献上祭品，所以受到了惩罚…啊，这同时也是一种奖赏…哨子，我会为你找到一个好位置，一个最显眼的位置，就在吾主美丽高贵的螯下，咋样？”",
       "spokenText": "他没有及时为吾主献上祭品，所以受到了惩罚……啊，这同时也是一种奖赏……哨子，我会为你找到一个好位置，一个最显眼的位置，就在吾主美丽高贵的螯下，咋样？",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "3594": {
       "file": "3594_shao_yang_zh.mp3",
@@ -562,11 +581,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 12.1,
-      "actualDuration": 11.91,
+      "actualDuration": 12.28,
       "refStem": "yan_liang_mad",
       "direction": "狂热虔诚",
       "subtitle": "“哨子，只需要一点小小的准备，你就会为吾主献上所有的鲜血，而你的皮囊将会成为蜡像的一部分，怎么样，很棒吧？”",
-      "spokenText": "哨子，只需要一点小小的准备，你就会为吾主献上所有的鲜血，而你的皮囊将会成为蜡像的一部分，怎么样，很棒吧？"
+      "spokenText": "哨子，只需要一点小小的准备，你就会为吾主献上所有的鲜血，而你的皮囊将会成为蜡像的一部分，怎么样，很棒吧？",
+      "refReplaced": true
     },
     "3661": {
       "file": "3661_shao_yang_zh.mp3",
@@ -610,11 +630,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.5,
-      "actualDuration": 8.6,
+      "actualDuration": 9.33,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“不，我一个人无法完成，所以吾主为我派下了帮手，它们名为空鬼，这些蜡像是它们的外壳。”",
-      "spokenText": "不，我一个人无法完成，所以吾主为我派下了帮手，它们名为空鬼，这些蜡像是它们的外壳。"
+      "spokenText": "不，我一个人无法完成，所以吾主为我派下了帮手，它们名为空鬼，这些蜡像是它们的外壳。",
+      "refReplaced": true
     },
     "3744": {
       "file": "3744_shao_yang_zh.mp3",
@@ -658,11 +679,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 13.8,
-      "actualDuration": 13.23,
+      "actualDuration": 13.22,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“放心，哨子，我会好好命令它们的，毕竟没了我的命令，它们又会变成漫无目的的状态。学习驾驭这些玩意儿，花了我好一阵子工夫呢。”",
-      "spokenText": "放心，哨子，我会好好命令它们的，毕竟没了我的命令，它们又会变成漫无目的的状态。学习驾驭这些玩意儿，花了我好一阵子工夫呢。"
+      "spokenText": "放心，哨子，我会好好命令它们的，毕竟没了我的命令，它们又会变成漫无目的的状态。学习驾驭这些玩意儿，花了我好一阵子工夫呢。",
+      "refReplaced": true
     },
     "3844": {
       "file": "3844_yan_liang_zh.mp3",
@@ -674,11 +696,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 13.8,
-      "actualDuration": 13.17,
+      "actualDuration": 12.97,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“哨子，你既然知道空鬼那也应该明白它们的强大，之前它们可是一直没有真的出力，所以你也就别打什么歪主意了，你打不过它们的。”",
-      "spokenText": "哨子，你既然知道空鬼那也应该明白它们的强大，之前它们可是一直没有真的出力，所以你也就别打什么歪主意了，你打不过它们的。"
+      "spokenText": "哨子，你既然知道空鬼那也应该明白它们的强大，之前它们可是一直没有真的出力，所以你也就别打什么歪主意了，你打不过它们的。",
+      "refReplaced": true
     },
     "3907": {
       "file": "assets/voice/shared/shao_zh_laoyan.mp3",
@@ -700,11 +723,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.9,
-      "actualDuration": 8.03,
+      "actualDuration": 8.08,
       "refStem": "yan_liang_mad",
       "direction": "狂热虔诚",
       "subtitle": "“吾主啊，我已为您准备好了祭品，是我最好的朋友邵杨，您很快就能苏醒了。”",
-      "spokenText": "吾主啊，我已为您准备好了祭品，是我最好的朋友邵杨，您很快就能苏醒了。"
+      "spokenText": "吾主啊，我已为您准备好了祭品，是我最好的朋友邵杨，您很快就能苏醒了。",
+      "refReplaced": true
     },
     "3994": {
       "file": "3994_shao_yang_zh.mp3",
@@ -748,11 +772,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 3.26,
+      "actualDuration": 3.4,
       "refStem": "yan_liang_mad",
       "direction": "冷厉斥责",
       "subtitle": "“哨子，不可直呼吾主的名讳！”",
-      "spokenText": "哨子，不可直呼吾主的名讳！"
+      "spokenText": "哨子，不可直呼吾主的名讳！",
+      "refReplaced": true
     },
     "4081": {
       "file": "4081_yan_liang_zh.mp3",
@@ -764,11 +789,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 2.18,
+      "actualDuration": 1.79,
       "refStem": "yan_liang_zh",
       "direction": "戏谑压迫",
       "subtitle": "“你说什么，哨子？”",
-      "spokenText": "你说什么，哨子？"
+      "spokenText": "你说什么，哨子？",
+      "refReplaced": true
     },
     "4117": {
       "file": "assets/voice/shared/shao_en_evil_begone.mp3",
@@ -800,11 +826,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 4.4,
-      "actualDuration": 4.6,
+      "actualDuration": 4.12,
       "refStem": "yan_liang_zh",
       "direction": "惊恐大喊",
       "subtitle": "“哨子，快开门！你带进去的不是我！是蜡像啊！”",
-      "spokenText": "哨子，快开门！你带进去的不是我！是蜡像啊！"
+      "spokenText": "哨子，快开门！你带进去的不是我！是蜡像啊！",
+      "refReplaced": true
     }
   }
 }

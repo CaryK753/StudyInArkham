@@ -28,19 +28,20 @@ const vol3Illustrations = {
   '3.1': [[2292, 2701, 'gardenCafeTrio']],
   '3.3': [[1802, 2038, 'tsathVista']],
   // 盖艾幽嘶掀飞铁头盔（6435 页内动作）至露出少年面容的揭示段；6749 起切回立绘与回忆对照。
-  '3.7': [[6435, 6749, 'jeanUnmask']],
+  '3.7': [[3689, 3715, 'bingerClosedGate'], [6435, 6749, 'jeanUnmask']],
+  '3.8': [[7105, 7164, 'bingerClosedPassage']],
   '3.11': [[2917, 3423, 'langTergos']],
   '3.13': [[7545, 7822, 'nyarlathotep']],
 };
 
 // 道具焦点：只展示翻到该页时手中确实拿着/正在发生的物件。
 const vol3Props = {
-  '3.2': [[441, 'nyarlathotepKnife'], [1543, 'nyarlathotepKnife'], [6254, 'knyanPass']],
+  '3.2': [[439, 'nyarlathotepKnife'], [1543, 'nyarlathotepKnife'], [6254, 'knyanPass']],
   '3.3': [[3344, 'knyanPass'], [4825, 'nyarlathotepKnife']],
   '3.4': [[4256, 'nyarlathotepKnife'], [5975, 'nyarlathotepKnife']],
   '3.7': [[5357, 'knyanCoin']],
-  '3.10': [[2118, 'nyarlathotepKnife']],
-  '3.11': [[4841, 'talisman']],
+  '3.10': [[2116, 'nyarlathotepKnife']],
+  '3.11': [[4839, 'talisman']],
   '3.12': [[0, 'talisman']],
 };
 
@@ -55,7 +56,7 @@ const vol3Beats = {
   '3.7': [[5878, 'applause']],
   '3.8': [[397, 'applause'], [7288, 'night']],
   '3.9': [[0, 'night'], [3459, 'sip']],
-  '3.10': [[2118, 'drip'], [2799, 'knock'], [3238, 'breath'], [6088, 'clock']],
+  '3.10': [[2116, 'drip'], [2799, 'knock'], [3238, 'breath'], [6088, 'clock']],
   '3.11': [[1038, 'wind'], [2917, 'chimes'], [4533, 'sip'], [4624, 'burst'], [4995, 'door'], [5418, 'knock']],
   '3.12': [[1129, 'tick'], [2098, 'alarm'], [3264, 'clock'], [4422, 'clock'], [5504, 'thunder']],
   '3.13': [[6403, 'clock'], [6893, 'fire'], [7440, 'burst'], [7446, 'glass']],

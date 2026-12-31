@@ -258,6 +258,14 @@ function collectBookData() {
       bio: '第二卷《2.12 天圣几何》片尾过场动画。邵杨用粉笔补完圆弧，意识坠入犹格的无穷泡影。猎犬的利爪逼近颈侧，邵杨猛然睁眼。卡特公馆在风压下崩塌，白光照亮半座阿卡姆。\n\n对应章节：2.12 天圣几何\n配乐：Dies irae（Giuseppe Verdi · Tullio Serafin 1939）',
       search: '天圣几何 2.12 过场动画 片尾 犹格 索托斯 第二卷 sacred geometry dies irae verdi',
     },
+    window.bingerGallery.video,
+    {
+      id: 'vol04-hymn', name: '他来自白垩纪', sub: '第四卷 · 4.4 开场动画',
+      tag: '过场动画 · OPENING FILM', volTag: '第四卷',
+      poster: 'assets/video/vol04-hymn-poster.webp', src: 'assets/video/vol04-hymn.mp4',
+      bio: '一束光离开密大，穿越一亿年的海陆变迁，落入纳克特城。邵杨睁开了三只眼睛。\n\n对应章节：4.4 初醒白垩纪\n配乐：Hymnus Ad Bacchum（Tyrtarion）',
+      search: '第四卷 他来自白垩纪 4.4 op 伊斯 纳克特 酒神颂 tyrtarion hymnus ad bacchum he came from the cretaceous',
+    },
   ];
 
   const music = [
@@ -293,6 +301,14 @@ function collectBookData() {
       src: 'assets/bgm/dies-irae-prelude.mp3',
       bio: '第二卷《2.12 天圣几何》高潮颂词与片尾动画使用的背景音乐，节选自朱塞佩·威尔第《安魂曲》（Messa da Requiem）第一段《震怒之日》，由图利奥·塞拉芬于 1939 年指挥罗马皇家歌剧院合唱团与乐团录制（F. Reeder 修复转制，CC BY-NC-SA 3.0）。\n\n作曲：Giuseppe Verdi\n指挥 / 年份：Tullio Serafin · 1939\n对应章节：2.12 天圣几何',
       search: 'dies irae 震怒之日 安魂曲 威尔第 giuseppe verdi tullio serafin 1939 2.12 第二卷 背景音乐 配乐 天圣几何',
+    },
+    window.bingerGallery.music,
+    {
+      id: 'hymnus-ad-bacchum', name: 'Hymnus Ad Bacchum', sub: '第四卷 · 4.4 背景音乐',
+      tag: '背景音乐 · Tyrtarion', volTag: '第四卷',
+      poster: 'assets/video/vol04-hymn-poster.webp', src: 'assets/bgm/hymnus-ad-bacchum.mp3',
+      bio: '《酒神颂》 · Tyrtarion\n第四卷《他来自白垩纪》开场动画选用本曲后段，此处收录完整录音。',
+      search: '第四卷 他来自白垩纪 4.4 酒神颂 tyrtarion horatius hymnus ad bacchum',
     },
   ];
 

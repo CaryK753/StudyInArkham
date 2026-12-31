@@ -47,11 +47,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 1.28,
+      "actualDuration": 0.92,
       "refStem": "lin_xian_zh",
       "direction": "无奈轻唤",
       "subtitle": "“李组…”",
-      "spokenText": "李组……"
+      "spokenText": "李组……",
+      "refReplaced": true
     },
     "1247": {
       "file": "1247_li_hua_zh.mp3",
@@ -115,11 +116,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 2.5,
-      "actualDuration": 2.68,
+      "actualDuration": 2.26,
       "refStem": "yan_liang_zh",
       "direction": "慌张惊惧",
       "subtitle": "“你…你…哨子！？”",
-      "spokenText": "你……你……哨子！？"
+      "spokenText": "你……你……哨子！？",
+      "refReplaced": true
     },
     "3274": {
       "file": "3274_shao_yang_zh.mp3",
@@ -147,11 +149,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 6.8,
-      "actualDuration": 6.98,
+      "actualDuration": 6.93,
       "refStem": "yan_liang_zh",
       "direction": "慌张惊惧",
       "subtitle": "“你…你咋会在这里！不对，你是蜡像！和他们一样都是蜡像！你，你！”",
-      "spokenText": "你……你咋会在这里！不对，你是蜡像！和他们一样都是蜡像！你，你！"
+      "spokenText": "你……你咋会在这里！不对，你是蜡像！和他们一样都是蜡像！你，你！",
+      "refReplaced": true
     },
     "3383": {
       "file": "3383_shao_yang_zh.mp3",
@@ -179,11 +182,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 9.2,
-      "actualDuration": 9.4,
+      "actualDuration": 9.07,
       "refStem": "yan_liang_zh",
       "direction": "慌张惊惧",
       "subtitle": "“哨子，真是你？这是咋回事？你咋在这里，欸我的手？哨子，是你绑的？开啥玩笑啊，这是！快松开！”",
-      "spokenText": "哨子，真是你？这是咋回事？你咋在这里，欸我的手？哨子，是你绑的？开啥玩笑啊，这是！快松开！"
+      "spokenText": "哨子，真是你？这是咋回事？你咋在这里，欸我的手？哨子，是你绑的？开啥玩笑啊，这是！快松开！",
+      "refReplaced": true
     },
     "3501": {
       "file": "3501_shao_yang_zh.mp3",
@@ -211,11 +215,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 5.7,
-      "actualDuration": 5.78,
+      "actualDuration": 5.11,
       "refStem": "yan_liang_zh",
       "direction": "慌张惊惧",
       "subtitle": "“哨子你搞啥玩意啊！喂你这么喜欢玩警察与小偷的游戏吗？”",
-      "spokenText": "哨子你搞啥玩意啊！喂你这么喜欢玩警察与小偷的游戏吗？"
+      "spokenText": "哨子你搞啥玩意啊！喂你这么喜欢玩警察与小偷的游戏吗？",
+      "refReplaced": true
     },
     "3574": {
       "file": "3574_shao_yang_zh.mp3",
@@ -259,11 +264,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 4.8,
-      "actualDuration": 4.89,
+      "actualDuration": 5.0,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“哨子…你明明来劲儿了吧，算了，你问吧…”",
-      "spokenText": "哨子……你明明来劲儿了吧，算了，你问吧……"
+      "spokenText": "哨子……你明明来劲儿了吧，算了，你问吧……",
+      "refReplaced": true
     },
     "3662": {
       "file": "3662_shao_yang_zh.mp3",
@@ -291,11 +297,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 9.5,
-      "actualDuration": 9.53,
+      "actualDuration": 9.64,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“我…哨子你不会信的…我必须要在晚上来这里，来这里度过一个夜晚，这样我才能离开…”",
-      "spokenText": "我……哨子你不会信的……我必须要在晚上来这里，来这里度过一个夜晚，这样我才能离开……"
+      "spokenText": "我……哨子你不会信的……我必须要在晚上来这里，来这里度过一个夜晚，这样我才能离开……",
+      "refReplaced": true
     },
     "3720": {
       "file": "3720_shao_yang_zh.mp3",
@@ -323,11 +330,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 2.3,
-      "actualDuration": 2.48,
+      "actualDuration": 2.35,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“你怎么知道，哨子，你？”",
-      "spokenText": "你怎么知道，哨子，你？"
+      "spokenText": "你怎么知道，哨子，你？",
+      "refReplaced": true
     },
     "3757": {
       "file": "3757_shao_yang_zh.mp3",
@@ -355,11 +363,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 7.7,
-      "actualDuration": 7.84,
+      "actualDuration": 7.67,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“别那么沉着脸啊…哨子，很吓人的…在江海艺术馆度过一个夜晚，就这样。”",
-      "spokenText": "别那么沉着脸啊……哨子，很吓人的……在江海艺术馆度过一个夜晚，就这样。"
+      "spokenText": "别那么沉着脸啊……哨子，很吓人的……在江海艺术馆度过一个夜晚，就这样。",
+      "refReplaced": true
     },
     "3841": {
       "file": "3841_shao_yang_zh.mp3",
@@ -387,11 +396,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 1.4,
-      "actualDuration": 1.6,
+      "actualDuration": 1.04,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“可不是咋的。”",
-      "spokenText": "可不是咋的。"
+      "spokenText": "可不是咋的。",
+      "refReplaced": true
     },
     "3871": {
       "file": "3871_shao_yang_zh.mp3",
@@ -418,13 +428,15 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.9,
-      "targetDuration": 42.2,
-      "actualDuration": 42.38,
+      "targetDuration": 38.4,
+      "actualDuration": 42.88,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“我…我本来想在监控室撑过去的，还买了咖啡，咖啡真难喝啊，好啦，我知道我会简单说的，哨子…后来我在监控室看到了蜡像动了起来，你，你一定以为我在扯犊子，但我真瞅着了…啥？你信，你还真信？成我继续说，我认出那蜡像是地下的，所以去了地下展厅看看。结果…我看到了我的叔叔，但他其实不是我的叔叔，他…他是蜡像…会说话的蜡像。哨子，多亏了你给我的项链，那项链突然发起光来，然后蜡像的动作停住了。”",
       "spokenText": "我……我本来想在监控室撑过去的，还买了咖啡，咖啡真难喝啊，好啦，我知道我会简单说的，哨子……后来我在监控室看到了蜡像动了起来，你，你一定以为我在扯犊子，但我真瞅着了……啥？你信，你还真信？成我继续说，我认出那蜡像是地下的，所以去了地下展厅看看。结果……我看到了我的叔叔，但他其实不是我的叔叔，他……他是蜡像……会说话的蜡像。哨子，多亏了你给我的项链，那项链突然发起光来，然后蜡像的动作停住了。",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "4086": {
       "file": "4086_shao_yang_zh.mp3",
@@ -451,13 +463,15 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.9,
-      "targetDuration": 21.2,
-      "actualDuration": 21.44,
+      "targetDuration": 18.6,
+      "actualDuration": 19.62,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“我一紧张，就…就不知道搞丢到哪里了…然后我趁他僵住的时候，我跑掉了，但地下的那些蜡像都动了起来，我用撬棍砸坏了一些…但它们还能动，我最后找了个角落躲了起来…过了一会，它们没动静了…”",
       "spokenText": "我一紧张，就……就不知道搞丢到哪里了……然后我趁他僵住的时候，我跑掉了，但地下的那些蜡像都动了起来，我用撬棍砸坏了一些……但它们还能动，我最后找了个角落躲了起来……过了一会，它们没动静了……",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "4199": {
       "file": "4199_yan_liang_zh.mp3",
@@ -468,13 +482,15 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.9,
-      "targetDuration": 17.2,
-      "actualDuration": 17.56,
+      "targetDuration": 15.0,
+      "actualDuration": 16.83,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“我…我觉得不能再在地下呆下去了，那里都是蜡像，所以我实在忍不住了，就从地下展厅走了出来，想看看正厅的情况，然后…你就突然出现了，哨子，这到底咋回事啊…”",
       "spokenText": "我……我觉得不能再在地下呆下去了，那里都是蜡像，所以我实在忍不住了，就从地下展厅走了出来，想看看正厅的情况，然后……你就突然出现了，哨子，这到底咋回事啊……",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "4299": {
       "file": "4299_yan_liang_zh.mp3",
@@ -486,11 +502,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 2.0,
-      "actualDuration": 1.97,
+      "actualDuration": 2.2,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“哨子你干嘛！疼啊！”",
-      "spokenText": "哨子你干嘛！疼啊！"
+      "spokenText": "哨子你干嘛！疼啊！",
+      "refReplaced": true
     },
     "4335": {
       "file": "4335_shao_yang_zh.mp3",
@@ -518,11 +535,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 3.2,
-      "actualDuration": 3.23,
+      "actualDuration": 3.4,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“当然不是，哨子，你怎么怪怪的。”",
-      "spokenText": "当然不是，哨子，你怎么怪怪的。"
+      "spokenText": "当然不是，哨子，你怎么怪怪的。",
+      "refReplaced": true
     },
     "4376": {
       "file": "4376_shao_yang_zh.mp3",
@@ -551,11 +569,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 3.4,
-      "actualDuration": 3.4,
+      "actualDuration": 3.6,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“哨子，你咋的啦到底，你先松开我。”",
-      "spokenText": "哨子，你咋的啦到底，你先松开我。"
+      "spokenText": "哨子，你咋的啦到底，你先松开我。",
+      "refReplaced": true
     },
     "4467": {
       "file": "4467_shao_yang_zh.mp3",
@@ -583,11 +602,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 9.6,
-      "actualDuration": 9.7,
+      "actualDuration": 9.73,
       "refStem": "yan_liang_tired",
       "direction": "急促求救",
       "subtitle": "“哨子，你就要把我一个人留在这里？回来啊！我…那些蜡像…哨子，我会完犊子的，哨子，哨子！”",
-      "spokenText": "哨子，你就要把我一个人留在这里？回来啊！我……那些蜡像……哨子，我会完犊子的，哨子，哨子！"
+      "spokenText": "哨子，你就要把我一个人留在这里？回来啊！我……那些蜡像……哨子，我会完犊子的，哨子，哨子！",
+      "refReplaced": true
     },
     "4711": {
       "file": "4711_yan_liang_zh.mp3",
@@ -599,11 +619,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.7,
-      "actualDuration": 2.87,
+      "actualDuration": 2.88,
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“哨子，你已经发现了吧？”",
-      "spokenText": "哨子，你已经发现了吧？"
+      "spokenText": "哨子，你已经发现了吧？",
+      "refReplaced": true
     },
     "4789": {
       "file": "4789_yan_liang_zh.mp3",
@@ -615,11 +636,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.6,
-      "actualDuration": 7.18,
+      "actualDuration": 6.46,
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“怎么不说话了，哨子，我太了解你了，你曾经犹豫过，要不要对我动手吧？”",
-      "spokenText": "怎么不说话了，哨子，我太了解你了，你曾经犹豫过，要不要对我动手吧？"
+      "spokenText": "怎么不说话了，哨子，我太了解你了，你曾经犹豫过，要不要对我动手吧？",
+      "refReplaced": true
     },
     "4885": {
       "file": "4885_yan_liang_zh.mp3",
@@ -631,11 +653,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 13.2,
-      "actualDuration": 12.97,
+      "actualDuration": 13.15,
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“你的手一直都握着刀子，还特意把我的武器拿走。既然你已经有了判断，为什么不动手呢，难道你心软了？这可不像你啊，哨子。”",
-      "spokenText": "你的手一直都握着刀子，还特意把我的武器拿走。既然你已经有了判断，为什么不动手呢，难道你心软了？这可不像你啊，哨子。"
+      "spokenText": "你的手一直都握着刀子，还特意把我的武器拿走。既然你已经有了判断，为什么不动手呢，难道你心软了？这可不像你啊，哨子。",
+      "refReplaced": true
     },
     "4946": {
       "file": "4946_yan_liang_zh.mp3",
@@ -647,11 +670,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.3,
-      "actualDuration": 3.43,
+      "actualDuration": 3.35,
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“还是不吭声么，哨子，你…”",
-      "spokenText": "还是不吭声么，哨子，你……"
+      "spokenText": "还是不吭声么，哨子，你……",
+      "refReplaced": true
     },
     "4962": {
       "file": "4962_shao_yang_zh.mp3",
@@ -683,7 +707,8 @@
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“嘿，为啥呢，是不是因为——发现自己的朋友不是善茬？我倒是有点好奇了，你是怎么发现的？”",
-      "spokenText": "嘿，为啥呢，是不是因为——发现自己的朋友不是善茬？我倒是有点好奇了，你是怎么发现的？"
+      "spokenText": "嘿，为啥呢，是不是因为——发现自己的朋友不是善茬？我倒是有点好奇了，你是怎么发现的？",
+      "refReplaced": true
     },
     "5034": {
       "file": "5034_shao_yang_zh.mp3",
@@ -712,11 +737,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.3,
-      "actualDuration": 4.42,
+      "actualDuration": 4.48,
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“嚯，这么明显么？我还出什么漏子了吗？”",
-      "spokenText": "嚯，这么明显么？我还出什么漏子了吗？"
+      "spokenText": "嚯，这么明显么？我还出什么漏子了吗？",
+      "refReplaced": true
     },
     "5129": {
       "file": "5129_shao_yang_zh.mp3",
@@ -744,11 +770,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.1,
-      "actualDuration": 0.92,
+      "actualDuration": 1.28,
       "refStem": "yan_liang_mad",
       "direction": "阴冷狂笑",
       "subtitle": "“什么事？”",
-      "spokenText": "什么事？"
+      "spokenText": "什么事？",
+      "refReplaced": true
     },
     "5158": {
       "file": "5158_shao_yang_zh.mp3",
@@ -777,11 +804,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.9,
-      "actualDuration": 7.96,
+      "actualDuration": 8.03,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“不错，只要有足够的幸运，我的踪迹不会被他人察觉，也就没必要小心翼翼。”",
-      "spokenText": "不错，只要有足够的幸运，我的踪迹不会被他人察觉，也就没必要小心翼翼。"
+      "spokenText": "不错，只要有足够的幸运，我的踪迹不会被他人察觉，也就没必要小心翼翼。",
+      "refReplaced": true
     },
     "5278": {
       "file": "5278_shao_yang_zh.mp3",
@@ -809,11 +837,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.9,
-      "actualDuration": 7.98,
+      "actualDuration": 7.17,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“那都不叫事儿，到那时，我已经是吾主的第一个祭祀，我会享有无上的权能。”",
-      "spokenText": "那都不叫事儿，到那时，我已经是吾主的第一个祭祀，我会享有无上的权能。"
+      "spokenText": "那都不叫事儿，到那时，我已经是吾主的第一个祭祀，我会享有无上的权能。",
+      "refReplaced": true
     },
     "5368": {
       "file": "5368_shao_yang_zh.mp3",
@@ -841,11 +870,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.8,
-      "actualDuration": 10.96,
+      "actualDuration": 10.24,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“正是，吾主的苏醒，是旧日支配者归来的开端，邵杨，你是我最好的哥们，所以我也想让你享有这份荣誉。”",
-      "spokenText": "正是，吾主的苏醒，是旧日支配者归来的开端，邵杨，你是我最好的哥们，所以我也想让你享有这份荣誉。"
+      "spokenText": "正是，吾主的苏醒，是旧日支配者归来的开端，邵杨，你是我最好的哥们，所以我也想让你享有这份荣誉。",
+      "refReplaced": true
     },
     "5444": {
       "file": "5444_shao_yang_zh.mp3",
@@ -873,11 +903,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 3.78,
+      "actualDuration": 3.8,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“他太闷了，不适合当吾主的祭品。”",
-      "spokenText": "他太闷了，不适合当吾主的祭品。"
+      "spokenText": "他太闷了，不适合当吾主的祭品。",
+      "refReplaced": true
     },
     "5488": {
       "file": "5488_shao_yang_zh.mp3",
@@ -905,11 +936,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 11.7,
-      "actualDuration": 11.84,
+      "actualDuration": 11.31,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“哨子，你会被做成不朽的蜡像，成为吾主的一部分供人敬仰，这是多大的荣誉啊，我可是把这机会一直留给了你！”",
-      "spokenText": "哨子，你会被做成不朽的蜡像，成为吾主的一部分供人敬仰，这是多大的荣誉啊，我可是把这机会一直留给了你！"
+      "spokenText": "哨子，你会被做成不朽的蜡像，成为吾主的一部分供人敬仰，这是多大的荣誉啊，我可是把这机会一直留给了你！",
+      "refReplaced": true
     },
     "5572": {
       "file": "5572_shao_yang_zh.mp3",
@@ -937,11 +969,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.9,
-      "actualDuration": 10.03,
+      "actualDuration": 9.98,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“哈哈，还有功夫关心别人么，哨子？不必露出那种表情，我知道，你不忍心伤害你的朋友，对不？”",
-      "spokenText": "哈哈，还有功夫关心别人么，哨子？不必露出那种表情，我知道，你不忍心伤害你的朋友，对不？"
+      "spokenText": "哈哈，还有功夫关心别人么，哨子？不必露出那种表情，我知道，你不忍心伤害你的朋友，对不？",
+      "refReplaced": true
     },
     "5642": {
       "file": "5642_shao_yang_zh.mp3",
@@ -969,11 +1002,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 11.7,
-      "actualDuration": 11.25,
+      "actualDuration": 11.88,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“哨子，你可真愣，我做的明明是正确的事啊，旧日们终将支配这个世界，而我们可是有机会成为祂们的垫脚石啊！”",
-      "spokenText": "哨子，你可真愣，我做的明明是正确的事啊，旧日们终将支配这个世界，而我们可是有机会成为祂们的垫脚石啊！"
+      "spokenText": "哨子，你可真愣，我做的明明是正确的事啊，旧日们终将支配这个世界，而我们可是有机会成为祂们的垫脚石啊！",
+      "refReplaced": true
     },
     "5721": {
       "file": "5721_shao_yang_zh.mp3",
@@ -1001,11 +1035,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 12.0,
-      "actualDuration": 12.2,
+      "actualDuration": 11.96,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“哨子，你被自己束缚太久了，正视你的内心，和我一样，投入伟大的怀抱吧，黑暗和混沌，才是真正光明的道路…”",
-      "spokenText": "哨子，你被自己束缚太久了，正视你的内心，和我一样，投入伟大的怀抱吧，黑暗和混沌，才是真正光明的道路……"
+      "spokenText": "哨子，你被自己束缚太久了，正视你的内心，和我一样，投入伟大的怀抱吧，黑暗和混沌，才是真正光明的道路……",
+      "refReplaced": true
     },
     "5798": {
       "file": "5798_shao_yang_zh.mp3",
@@ -1032,13 +1067,15 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 22.8,
-      "actualDuration": 22.93,
+      "targetDuration": 21.8,
+      "actualDuration": 21.26,
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“不要逞英雄了，哨子，拔出刀也没用。你什么都做不到的，就算找到了她们又如何呢？你无法逃离这里的，哨子，你逃不掉的！你现在一定很迷茫吧，不如试着对我动手看看，你瞧，除掉幕后黑手的话，事情不就结束了吗？”",
       "spokenText": "不要逞英雄了，哨子，拔出刀也没用。你什么都做不到的，就算找到了她们又如何呢？你无法逃离这里的，哨子，你逃不掉的！你现在一定很迷茫吧，不如试着对我动手看看，你瞧，除掉幕后黑手的话，事情不就结束了吗？",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true,
+      "pacingTightened": true
     },
     "5928": {
       "file": "5928_shao_yang_zh.mp3",
@@ -1070,7 +1107,8 @@
       "refStem": "yan_liang_mad",
       "direction": "扭曲狂热",
       "subtitle": "“哈哈，哨子，你是在给我找理由，还是在给自己找借口呢，不过，现在已经没机会了，哨子，你还没发现么，我为什么要和你扯这么久的话？”",
-      "spokenText": "哈哈，哨子，你是在给我找理由，还是在给自己找借口呢，不过，现在已经没机会了，哨子，你还没发现么，我为什么要和你扯这么久的话？"
+      "spokenText": "哈哈，哨子，你是在给我找理由，还是在给自己找借口呢，不过，现在已经没机会了，哨子，你还没发现么，我为什么要和你扯这么久的话？",
+      "refReplaced": true
     },
     "6268": {
       "file": "6268_yan_liang_zh.mp3",
@@ -1082,11 +1120,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 2.37,
+      "actualDuration": 2.6,
       "refStem": "yan_liang_mad",
       "direction": "疯狂冷笑",
       "subtitle": "“哨子，已经不赶趟了。”",
-      "spokenText": "哨子，已经不赶趟了。"
+      "spokenText": "哨子，已经不赶趟了。",
+      "refReplaced": true
     },
     "6299": {
       "file": "6299_yan_liang_zh.mp3",
@@ -1098,11 +1137,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 2.47,
+      "actualDuration": 2.6,
       "refStem": "yan_liang_mad",
       "direction": "疯狂冷笑",
       "subtitle": "“现在，夜晚正要开始。”",
-      "spokenText": "现在，夜晚正要开始。"
+      "spokenText": "现在，夜晚正要开始。",
+      "refReplaced": true
     }
   }
 }

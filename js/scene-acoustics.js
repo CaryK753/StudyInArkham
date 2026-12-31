@@ -205,9 +205,9 @@
       this.eldritchPostLp=ctx.createBiquadFilter();
       this.eldritchPostLp.type='lowpass'; this.eldritchPostLp.frequency.value=1650; this.eldritchPostLp.Q.value=1.4;
       this.eldritchDry=ctx.createGain();
-      this.eldritchDry.gain.value=.28;
+      this.eldritchDry.gain.value=.08;
       this.eldritchWetSend=ctx.createGain();
-      this.eldritchWetSend.gain.value=1.15;
+      this.eldritchWetSend.gain.value=.33;
       // 轻微失谐颤动延迟（非人异质感）
       this.eldritchWobble=ctx.createDelay(.1);
       this.eldritchWobble.delayTime.value=.024;

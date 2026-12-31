@@ -60,13 +60,43 @@ class VividNovelHandler(SimpleHTTPRequestHandler):
             return "file", "/index.html"
         return "404", None
 
+    def serve_video_range(self):
+        # Chrome needs byte ranges to resume a music-timed scene at its saved page.
+        match = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        if not self.path.endswith(".mp4") or not match or not any(match.groups()):
+            return False
+        with open(self.translate_path(self.path), "rb") as stream:
+            size = os.fstat(stream.fileno()).st_size
+            left, right = match.groups()
+            start = int(left) if left else max(0, size - int(right))
+            end = min(size - 1, int(right)) if left and right else size - 1
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.end_headers()
+                return True
+            self.send_response(206)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(end - start + 1))
+            self.end_headers()
+            stream.seek(start)
+            while stream.tell() <= end:
+                chunk = stream.read(min(65536, end + 1 - stream.tell()))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+        return True
+
     def do_GET(self):
         kind, target = self._resolve_target()
         if kind == "404":
             self.send_custom_404()
             return
         self.path = target
-        super().do_GET()
+        if not self.serve_video_range():
+            super().do_GET()
 
     def do_HEAD(self):
         kind, target = self._resolve_target()
