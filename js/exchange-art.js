@@ -16,10 +16,8 @@
   window.expandedArtForm = (id,key,n) => {
     if (key==='4.4' && n>=2572) {
       if (id==='yith_1219') return 'human';
-      if (id==='grace') return 'unarmed';
     }
     if (key==='4.3' && n>=5582) {
-      if (id==='grace') return 'unarmed';
       if (id==='charlie'||id==='shao_yang') return 'default';
     }
     return form?.(id,key,n);

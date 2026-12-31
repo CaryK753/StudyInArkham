@@ -231,7 +231,7 @@ function collectBookData() {
       sub: '第一卷 · 1.2 过场动画',
       tag: '过场动画 · OPENING FILM',
       volTag: '第一卷',
-      poster: 'assets/cg/cg-1-plane-breakup.webp',
+      poster: 'assets/video/welcome-ink-poster.webp',
       src: 'assets/video/welcome-ink-v4.mp4?v=20261230starring',
       bio: '第一卷《1.2 欢迎来到密大》开场过场动画。客机在高空骤然解体，墨色卷云与人物剪影交错坠落，伴随《The Carol of the Old Ones》的合唱将读者带入阿卡姆与密斯卡托尼克大学的序幕。\n\n对应章节：1.2 欢迎来到密大\n配乐：The Carol of the Old Ones（HPLHS）',
       search: '欢迎来到密大 1.2 过场动画 开场 飞机 墨色 第一卷 welcome carol hplhs',
@@ -275,7 +275,7 @@ function collectBookData() {
       sub: '第一卷 · 1.2 背景音乐',
       tag: '背景音乐 · HPLHS',
       volTag: '第一卷',
-      poster: 'assets/cg/cg-1-plane-breakup.webp',
+      poster: 'assets/video/welcome-ink-poster.webp',
       src: 'assets/bgm/carol-distant.mp3',
       bio: '第一卷《1.2 欢迎来到密大》开场与过场动画使用的背景音乐，由 HPLHS 演绎。本版本取原曲前 39.65 秒，经低通滤波、混响与交叉淡化循环处理，营造隔云飘来的诡谲颂歌质感。\n\n演唱 / 来源：HPLHS\n对应章节：1.2 欢迎来到密大',
       search: 'the carol of the old ones hplhs 1.2 第一卷 背景音乐 配乐 欢迎来到密大',
@@ -773,7 +773,10 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
       if (isMediaTab) {
         const badge = document.createElement('span');
         badge.className = 'tome-media-badge';
-        badge.textContent = state.mode === 'videos' ? '▶ 过场动画' : '♪ 配乐';
+        const iconSvg = state.mode === 'videos'
+          ? '<svg class="tome-media-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.8a.5.5 0 0 1 .76-.43l7 4.2a.5.5 0 0 1 0 .86l-7 4.2a.5.5 0 0 1-.76-.43V1.8z" fill="currentColor"/></svg>'
+          : '<svg class="tome-media-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M9.5 1.5v6.2a1.8 1.8 0 1 1-1-1.62V3.6L4.5 4.4v4.3a1.8 1.8 0 1 1-1-1.62V3.1a.6.6 0 0 1 .48-.59l4.8-.96a.6.6 0 0 1 .72.59z" fill="currentColor"/></svg>';
+        badge.innerHTML = `${iconSvg}<span>${state.mode === 'videos' ? '过场动画' : '配乐'}</span>`;
         thumb.append(badge);
       }
       const meta = document.createElement('div');

@@ -642,12 +642,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
-      "targetDuration": 10.7,
-      "actualDuration": 9.33,
+      "targetDuration": 9.8,
+      "actualDuration": 8.85,
       "refStem": "dyer_grave",
       "direction": "沉痛自责",
       "subtitle": "“对不起，邵杨，身为你的指导老师，我失职了，我不该同意丹的计划，让你去当诱饵的。”",
-      "spokenText": "I'm sorry, Mr. Shao. As your advisor, I failed you—I never should've approved using you as bait."
+      "spokenText": "I'm sorry, Shao. As your advisor, I failed you—I never should've approved using you as bait.",
+      "dyerShaoUpdated": true
     },
     "1453": {
       "file": "1453_shao_yang_en.mp3",
@@ -738,12 +739,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.5,
-      "actualDuration": 3.68,
+      "targetDuration": 2.7,
+      "actualDuration": 2.68,
       "refStem": "dyer_grave",
       "direction": "沉思引导",
       "subtitle": "“邵杨，说下你的推测。”",
-      "spokenText": "Tell us your theory, Mr. Shao."
+      "spokenText": "Tell us your theory, Shao.",
+      "dyerShaoUpdated": true
     },
     "1778": {
       "file": "1778_shao_yang_en.mp3",
@@ -866,12 +868,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.6,
-      "actualDuration": 6.75,
+      "targetDuration": 5.9,
+      "actualDuration": 6.08,
       "refStem": "dyer_grave",
       "direction": "凝重反问",
       "subtitle": "“奈亚最近的一次大动作，你应该已经学过了，祂化身为安布罗斯.德克斯特，启发了人类研制出核武，邵杨，你觉得这对人类而言，是福是祸？”",
-      "spokenText": "As Ambrose Dexter, He sparked nuclear weapons. Blessing or curse, Mr. Shao?"
+      "spokenText": "As Ambrose Dexter, He sparked nuclear weapons. Blessing or curse, Shao?",
+      "dyerShaoUpdated": true
     },
     "2347": {
       "file": "2347_shao_yang_en.mp3",
@@ -914,12 +917,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 12.9,
-      "actualDuration": 12.69,
+      "targetDuration": 12.1,
+      "actualDuration": 12.28,
       "refStem": "dyer_grave",
       "direction": "沉稳宽慰",
       "subtitle": "“所以，奈亚的意图其实很难理解，如果说祂是希望见到人类绝望，那么到了现在，核能并没有做到，不是么。回到你的问题，邵杨，奈亚在信中的说法是希望你能成为一名出色的调查员，所以我认为，这次事件也许是祂的一次考验，祂希望能看到你在事件中展现出色的品质和能力，这样才不会让祂感到无趣，你无疑是做到了，邵杨。”",
-      "spokenText": "So His motives stay opaque. His letter wanted you to become a fine investigator—perhaps this was His test. Either way, you passed, Mr. Shao."
+      "spokenText": "So His motives stay opaque. His letter wanted you to become a fine investigator—perhaps this was His test. Either way, you passed, Shao.",
+      "dyerShaoUpdated": true
     },
     "2738": {
       "file": "2738_shao_yang_en.mp3",
@@ -1580,12 +1584,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.0,
-      "actualDuration": 5.64,
+      "targetDuration": 5.2,
+      "actualDuration": 5.31,
       "refStem": "dyer_grave",
       "direction": "严肃收束",
       "subtitle": "“邵杨，千万不能松懈，克系课程都会是你保命的资本…”",
-      "spokenText": "Never slack off, Mr. Shao. These classes will save your life."
+      "spokenText": "Never slack off, Shao. These classes will save your life.",
+      "dyerShaoUpdated": true
     },
     "5330": {
       "file": "5330_joshua_en.mp3",
@@ -1644,12 +1649,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.7,
-      "actualDuration": 6.31,
+      "targetDuration": 6.0,
+      "actualDuration": 6.09,
       "refStem": "dyer_en",
       "direction": "温和征询",
       "subtitle": "“既然沃特雷这么说，那么应该就没问题了，沃特雷，关于你的事情，我不知道你愿不愿意告诉邵杨？”",
-      "spokenText": "That settles it, then. Whateley—mind sharing your side with Mr. Shao?"
+      "spokenText": "That settles it, then. Whateley—mind sharing your side with Shao?",
+      "dyerShaoUpdated": true
     },
     "5563": {
       "file": "5563_joshua_en.mp3",
@@ -1942,12 +1948,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.6,
-      "actualDuration": 5.16,
+      "targetDuration": 4.8,
+      "actualDuration": 4.04,
       "refStem": "dyer_en",
       "direction": "温厚收场",
       "subtitle": "“我想，今天到这里就可以了，邵杨，你应该已经累了吧。”",
-      "spokenText": "That's enough for today. You must be tired, Mr. Shao."
+      "spokenText": "That's enough for today. You must be tired, Shao.",
+      "dyerShaoUpdated": true
     },
     "6558": {
       "file": "6558_shao_yang_en.mp3",

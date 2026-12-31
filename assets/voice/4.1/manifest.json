@@ -1587,11 +1587,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.9,
-      "actualDuration": 1.6,
+      "actualDuration": 2.98,
       "refStem": "jensen_en",
       "direction": "冷静传音",
       "subtitle": "[不必进来，学弟。]",
-      "spokenText": "No need to come in, kid."
+      "spokenText": "No need to come in, kid.",
+      "realCloneUpgraded": true
     },
     "5988": {
       "file": "5988_shao_yang_en.mp3",
@@ -1619,11 +1620,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 14.3,
-      "actualDuration": 11.97,
+      "actualDuration": 14.48,
       "refStem": "jensen_en",
       "direction": "沉稳提醒",
       "subtitle": "[寒暄就不必了，干得不错，学弟，你掌握了昆扬的交流术。上学期尽管你很小心，但你意图探望我这件事本身便会引起怀疑，希望你下次能够注意。]",
-      "spokenText": "Skip the small talk. Well done, kid—you picked up K'n-yan mind-speech. You were careful last term, yet just trying to visit me draws suspicion. Be smarter next time."
+      "spokenText": "Skip the small talk. Well done, kid—you picked up K'n-yan mind-speech. You were careful last term, yet just trying to visit me draws suspicion. Be smarter next time.",
+      "realCloneUpgraded": true
     },
     "6068": {
       "file": "6068_shao_yang_en.mp3",
@@ -1651,12 +1653,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 21.2,
-      "actualDuration": 18.5,
+      "actualDuration": 21.31,
       "refStem": "jensen_en",
       "direction": "冷静嘱咐",
       "subtitle": "[我会的，但不是今天，明天同一时间，一个人来到这个病房的窗下，我会告诉你我的经历和我搜集到的情报。现在，查房的人员还有五分钟会从你的右侧出现，保持脚步的稳定，不要慌乱，离开这里。]",
       "spokenText": "I will, just not today. Same time tomorrow, come alone beneath this ward's window. I'll tell you what I lived through and what I've gathered. Now—rounds will turn the corner on your right in five minutes. Keep your pace steady, don't panic, and walk away.",
-      "chunks": 2
+      "chunks": 2,
+      "realCloneUpgraded": true
     },
     "6420": {
       "file": "6420_dyer_en.mp3",
@@ -1699,12 +1702,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.2,
-      "actualDuration": 2.57,
+      "targetDuration": 2.7,
+      "actualDuration": 2.88,
       "refStem": "dyer_en",
       "direction": "温和开场",
       "subtitle": "“邵杨，关于你的成绩…”",
-      "spokenText": "Mr. Shao, regarding your grades..."
+      "spokenText": "Shao, regarding your grades...",
+      "dyerShaoUpdated": true
     },
     "6969": {
       "file": "6969_dyer_en.mp3",
@@ -1747,13 +1751,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 32.4,
-      "actualDuration": 28.12,
+      "targetDuration": 31.6,
+      "actualDuration": 29.46,
       "refStem": "dyer_en",
       "direction": "赞许转严肃",
       "subtitle": "“吉尔曼对你评价很不错，说总算有个长脑子的了，这在他嘴里已经是很高的赞赏了，你的超维几何成绩仅次于格蕾。不过其他的课程，邵杨，我希望你能有更高的分数。不，不要误会，你的成绩已经相当不错，可身为特殊入学的学生，你应当更加优秀，不光是在实践方面，书面成绩也是如此。”",
-      "spokenText": "Gilman spoke well of you—said it's refreshing to see someone with a brain, which is high praise from him. Your hypergeometry score was second only to Miss Peaslee's. Still, in your other classes, Mr. Shao, I'd like to see better marks. Don't misunderstand—you did well. Yet as a special-admission student, you must excel on paper just as you do in the field.",
-      "chunks": 3
+      "spokenText": "Gilman spoke well of you—said it's refreshing to see someone with a brain, which is high praise from him. Your hypergeometry score was second only to Miss Peaslee's. Still, in your other classes, Shao, I'd like to see better marks. Don't misunderstand—you did well. Yet as a special-admission student, you must excel on paper just as you do in the field.",
+      "chunks": 3,
+      "dyerShaoUpdated": true
     },
     "7199": {
       "file": "7199_shao_yang_en.mp3",

@@ -1041,6 +1041,22 @@
         "send_level": 0.14
       }
     },
+    "5720": {
+      "file": "5720_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.9,
+      "targetDuration": 6.1,
+      "actualDuration": 6.27,
+      "refStem": "shen_shan_tease",
+      "direction": "轻笑自嘲",
+      "subtitle": "“嘛，不过也快了，不然我也不至于闲得没事用法术把自己困在这里。”",
+      "spokenText": "嘛，不过也快了，不然我也不至于闲得没事用法术把自己困在这儿。"
+    },
     "5753": {
       "file": "5753_shao_yang_zh.mp3",
       "speaker": "shao_yang",

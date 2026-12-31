@@ -511,7 +511,13 @@ class VNEngine {
         if (e.key === 'Escape' || e.key === ' ') { e.preventDefault(); this.setPaused(false); }
         return;
       }
-      if (e.target.closest?.('button, a, input, select, textarea')) return;
+      if (e.target.closest?.('input, select, textarea')) return;
+      if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        this.toggleFullscreen();
+        return;
+      }
+      if (e.target.closest?.('button, a')) return;
       if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
         e.preventDefault();
         this.audio.unlock();
@@ -528,9 +534,6 @@ class VNEngine {
         e.preventDefault();
         this.audio.unlock();
         this.adjustVolume(-0.05);
-      } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        this.toggleFullscreen();
       }
     });
 
@@ -2059,7 +2062,7 @@ class VNEngine {
         </div>
         <input class="field-input" data-voice-char="${ch.id}" placeholder="ElevenLabs / OpenAI Voice ID" value="${boundId}">
         <div class="field-hint">${ch.voice?.hint || ''}${zhAlt ? `<br>中文共享备选：<code>${zhAlt.id}</code>（${zhAlt.name}）` : ''}</div>
-        <button class="inspector-chip" style="margin-top:6px;" data-test-char="${ch.id}">▶ 单次试听</button>
+        <button class="inspector-chip" style="margin-top:6px;display:inline-flex;align-items:center;gap:5px;" data-test-char="${ch.id}"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 1.8a.5.5 0 0 1 .76-.43l7 4.2a.5.5 0 0 1 0 .86l-7 4.2a.5.5 0 0 1-.76-.43V1.8z" fill="currentColor"/></svg><span>单次试听</span></button>
       `;
       card.querySelector('[data-test-char]').addEventListener('click', () => {
         this.saveVoiceFromForm();

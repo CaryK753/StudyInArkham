@@ -929,11 +929,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 1.36,
+      "actualDuration": 2.2,
       "refStem": "oberon_en",
       "direction": "冷笑",
       "subtitle": "“不再白费力气了么？”",
-      "spokenText": "Done wasting your breath?"
+      "spokenText": "Done wasting your breath?",
+      "realCloneUpgraded": true
     },
     "4899": {
       "file": "4899_shao_yang_en.mp3",
@@ -977,11 +978,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 2.83,
+      "actualDuration": 3.4,
       "refStem": "oberon_en",
       "direction": "不屑",
       "subtitle": "“如果只是小小的电击，完全不用借助吾主的伟力。”",
-      "spokenText": "Mere sparks hardly warrant my Lord's might."
+      "spokenText": "Mere sparks hardly warrant my Lord's might.",
+      "realCloneUpgraded": true
     },
     "5023": {
       "file": "5023_shao_yang_en.mp3",
@@ -1009,11 +1011,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 1.92,
+      "actualDuration": 3.0,
       "refStem": "oberon_en",
       "direction": "冷傲",
       "subtitle": "“看来你已经知道了我们的目的。”",
-      "spokenText": "So you already know our aim."
+      "spokenText": "So you already know our aim.",
+      "realCloneUpgraded": true
     },
     "5086": {
       "file": "5086_shao_yang_en.mp3",
@@ -1041,11 +1044,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.9,
-      "actualDuration": 2.58,
+      "actualDuration": 3.99,
       "refStem": "oberon_en",
       "direction": "淡笑",
       "subtitle": "“看来我们真是思路相同，你说的也许不错。”",
-      "spokenText": "Great minds think alike. You're not far off."
+      "spokenText": "Great minds think alike. You're not far off.",
+      "realCloneUpgraded": true
     },
     "5226": {
       "file": "5226_shao_yang_en.mp3",
@@ -1089,11 +1093,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 2.02,
+      "actualDuration": 2.77,
       "refStem": "oberon_en",
       "direction": "冷笑",
       "subtitle": "“我不关心展览馆的进展。”",
-      "spokenText": "I don't care what happens at the museum."
+      "spokenText": "I don't care what happens at the museum.",
+      "realCloneUpgraded": true
     },
     "5327": {
       "file": "5327_oberon_en.mp3",
@@ -1105,11 +1110,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 6.6,
-      "actualDuration": 5.75,
+      "actualDuration": 6.71,
       "refStem": "oberon_en",
       "direction": "得意",
       "subtitle": "“她的成败并不重要，不是吗？邵杨，你应该明白，我们的目的永远不止一个。”",
-      "spokenText": "Win or lose, she doesn't matter, Yang Shao. We never settle for one goal."
+      "spokenText": "Win or lose, she doesn't matter, Yang Shao. We never settle for one goal.",
+      "realCloneUpgraded": true
     },
     "5492": {
       "file": "5492_oberon_en.mp3",
@@ -1121,11 +1127,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.3,
-      "actualDuration": 2.54,
+      "actualDuration": 3.48,
       "refStem": "oberon_en",
       "direction": "冷笑",
       "subtitle": "“邵杨，沉默拖不了时间。”",
-      "spokenText": "Silence won't buy you time, Yang Shao."
+      "spokenText": "Silence won't buy you time, Yang Shao.",
+      "realCloneUpgraded": true
     },
     "5580": {
       "file": "5580_oberon_en.mp3",
@@ -1137,11 +1144,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.4,
-      "actualDuration": 3.55,
+      "actualDuration": 3.6,
       "refStem": "oberon_en",
       "direction": "不屑",
       "subtitle": "“事到如今，你还在挣扎些什么，这些电浆对我来说…”",
-      "spokenText": "Still struggling? That plasma means nothing to—"
+      "spokenText": "Still struggling? That plasma means nothing to—",
+      "realCloneUpgraded": true
     },
     "5638": {
       "file": "5638_shao_yang_en.mp3",
@@ -1185,11 +1193,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 1.49,
+      "actualDuration": 2.2,
       "refStem": "oberon_en",
       "direction": "嗤笑",
       "subtitle": "“就凭你三脚猫的法术？”",
-      "spokenText": "With your parlor tricks?"
+      "spokenText": "With your parlor tricks?",
+      "realCloneUpgraded": true
     },
     "5794": {
       "file": "5794_oberon_en.mp3",
@@ -1201,11 +1210,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.9,
-      "actualDuration": 2.33,
+      "actualDuration": 3.08,
       "refStem": "oberon_en",
       "direction": "收起敌意假温和",
       "subtitle": "“我们之间存在着误会，邵杨。”",
-      "spokenText": "There's been a misunderstanding, Yang Shao."
+      "spokenText": "There's been a misunderstanding, Yang Shao.",
+      "realCloneUpgraded": true
     },
     "5827": {
       "file": "5827_oberon_en.mp3",
@@ -1217,11 +1227,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.3,
-      "actualDuration": 3.44,
+      "actualDuration": 4.48,
       "refStem": "oberon_en",
       "direction": "庄重蛊惑",
       "subtitle": "“你是吾主眷顾的人，我不会对你做什么的。”",
-      "spokenText": "You're favored by our Lord. I won't harm you."
+      "spokenText": "You're favored by our Lord. I won't harm you.",
+      "realCloneUpgraded": true
     },
     "5885": {
       "file": "5885_oberon_en.mp3",
@@ -1233,11 +1244,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 6.2,
-      "actualDuration": 4.33,
+      "actualDuration": 6.34,
       "refStem": "oberon_en",
       "direction": "低声诱导",
       "subtitle": "“邵杨，你知道为什么这次我们会耗费这么多…祭品，在草甸山制造这么大的动静吗？”",
-      "spokenText": "Do you know why we spent so many offerings tonight at Meadow Hill?"
+      "spokenText": "Do you know why we spent so many offerings tonight at Meadow Hill?",
+      "realCloneUpgraded": true
     },
     "5936": {
       "file": "assets/voice/1.13/1027_shao_yang_en.mp3",
@@ -1259,11 +1271,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 2.34,
+      "actualDuration": 3.01,
       "refStem": "oberon_en",
       "direction": "压低",
       "subtitle": "“因为这里有我们需要的东西。”",
-      "spokenText": "Because something we need is right here."
+      "spokenText": "Because something we need is right here.",
+      "realCloneUpgraded": true
     },
     "5971": {
       "file": "5971_shao_yang_en.mp3",
@@ -1291,11 +1304,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.6,
-      "actualDuration": 2.8,
+      "actualDuration": 2.68,
       "refStem": "oberon_en",
       "direction": "摇头微笑",
       "subtitle": "“不，是更有价值的，应该说，是价值远在其之上的东西。”",
-      "spokenText": "No—something infinitely more precious."
+      "spokenText": "No—something infinitely more precious.",
+      "realCloneUpgraded": true
     },
     "6087": {
       "file": "6087_oberon_en.mp3",
@@ -1307,11 +1321,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 2.0,
-      "actualDuration": 1.22,
+      "actualDuration": 2.2,
       "refStem": "oberon_en",
       "direction": "低声揭晓",
       "subtitle": "“是你，邵杨。”",
-      "spokenText": "You, Yang Shao."
+      "spokenText": "You, Yang Shao.",
+      "realCloneUpgraded": true
     },
     "6102": {
       "file": "6102_oberon_en.mp3",
@@ -1323,11 +1338,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 12.2,
-      "actualDuration": 10.79,
+      "actualDuration": 12.27,
       "refStem": "oberon_en",
       "direction": "热切张开双臂",
       "subtitle": "“我们事先当然在多处设下了准备，那个复制品也是我们所需要的，但是这些都不如你重要，邵杨。因为你选择了来到草甸山，所以我们才会把大部分资源投放在了这里。准备这么大规模的场面。今晚的骚动都是因为你哦，本来想制造混乱然后请你过来的，但没想到你自己过来了。这都是命运的选择，邵杨，我们需要坦诚地聊一聊。”",
-      "spokenText": "All of tonight's chaos was for you! The moment you walked onto Meadow Hill, we shifted everything here. Destiny brought us face to face—let's speak honestly."
+      "spokenText": "All of tonight's chaos was for you! The moment you walked onto Meadow Hill, we shifted everything here. Destiny brought us face to face—let's speak honestly.",
+      "realCloneUpgraded": true
     },
     "6264": {
       "file": "6264_shao_yang_en.mp3",
@@ -1355,11 +1371,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 7.3,
-      "actualDuration": 6.2,
+      "actualDuration": 7.41,
       "refStem": "oberon_en",
       "direction": "狂热劝诱",
       "subtitle": "“邵杨，你是被吾主所眷顾的人。吾主的神谕告诉我，你讲会引领教团走向兴盛。所以邵杨，加入我们吧，你注定会加入我们的！你属于我们这边，总有一天，你会投入混沌和黑暗的怀抱，你会在吾主的指引下…”",
-      "spokenText": "Our Lord's oracle names you our future leader! Join us—you belong in chaos and darkness!"
+      "spokenText": "Our Lord's oracle names you our future leader! Join us—you belong in chaos and darkness!",
+      "realCloneUpgraded": true
     },
     "6426": {
       "file": "6426_shao_yang_en.mp3",
@@ -1403,11 +1420,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.6,
-      "actualDuration": 1.51,
+      "actualDuration": 1.8,
       "refStem": "oberon_en",
       "direction": "低沉",
       "subtitle": "“摆脱束缚。”",
-      "spokenText": "Freedom from chains."
+      "spokenText": "Freedom from chains.",
+      "realCloneUpgraded": true
     },
     "6503": {
       "file": "6503_shao_yang_en.mp3",
@@ -1435,11 +1453,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 1.4,
-      "actualDuration": 1.21,
+      "actualDuration": 1.6,
       "refStem": "oberon_en",
       "direction": "亢奋",
       "subtitle": "“是的，是的！”",
-      "spokenText": "Yes! Yes!"
+      "spokenText": "Yes! Yes!",
+      "realCloneUpgraded": true
     },
     "6570": {
       "file": "6570_oberon_en.mp3",
@@ -1455,7 +1474,8 @@
       "refStem": "oberon_en",
       "direction": "激昂布道",
       "subtitle": "“道德，世俗，你也感觉到了吧！我们人类为自己制造的牢笼！我们将世界装点成糖果屋，又自怨自艾钻进它的陷阱！邵杨，你是明白的，不是吗！不要被密大欺骗，加入教团，释放你的本能吧！”",
-      "spokenText": "Morality, society—humanity's self-made cage! You feel it too! Break free and unleash your instinct!"
+      "spokenText": "Morality, society—humanity's self-made cage! You feel it too! Break free and unleash your instinct!",
+      "realCloneUpgraded": true
     },
     "6659": {
       "file": "6659_oberon_en.mp3",
@@ -1467,11 +1487,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 8.1,
-      "actualDuration": 8.22,
+      "actualDuration": 8.25,
       "refStem": "oberon_en",
       "direction": "狂热高呼",
       "subtitle": "“好好想想吧，邵杨，人类的一生是为了什么？为了将别人踩在脚下！人类的快乐又源自何方？源自他人的痛苦！这本是根植于我们心中的本能，却又被我们虚伪地遮掩！邵杨，你能感受到对吧！践踏规则，突破世俗的快感！我们亲手将自己牢牢束缚，于是在摆脱之时，我们才能获得极致地快乐！”",
-      "spokenText": "Human joy feeds on another's pain—crushing the rules feels intoxicating! Shed your shackles and taste true ecstasy!"
+      "spokenText": "Human joy feeds on another's pain—crushing the rules feels intoxicating! Shed your shackles and taste true ecstasy!",
+      "realCloneUpgraded": true
     },
     "6793": {
       "file": "6793_oberon_en.mp3",
@@ -1483,11 +1504,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 10.0,
-      "actualDuration": 8.32,
+      "actualDuration": 10.18,
       "refStem": "oberon_en",
       "direction": "疯狂大笑",
       "subtitle": "“哈哈，但这也是谎言，也是我们为自己编造的谎言！看看这片天空吧，邵杨！看看我们所处的这个世界！这个世界注定是黑暗的，混沌的！我们伪造出虚假的光明，又去窥探冰冷的黑暗，我们以良善要求自己，却又撩拨内心黑色的愿望！我们是矛盾的，人类是矛盾的！邵杨，这就是我们永远无法摆脱的束缚！”",
-      "spokenText": "Ha! Yet even that's a lie! Look at the dark sky! Humanity plays at light while craving the abyss—endless contradiction!"
+      "spokenText": "Ha! Yet even that's a lie! Look at the dark sky! Humanity plays at light while craving the abyss—endless contradiction!",
+      "realCloneUpgraded": true
     },
     "6933": {
       "file": "6933_oberon_en.mp3",
@@ -1499,11 +1521,12 @@
       "steps": 56,
       "pace": 0.9,
       "targetDuration": 7.3,
-      "actualDuration": 7.41,
+      "actualDuration": 7.48,
       "refStem": "oberon_en",
       "direction": "虔诚嘶吼",
       "subtitle": "“吾主…吾主为我指出了道路！我看到了，诸神苏醒后破灭的世界！邵杨，那才是真正的自由和幸福！所有人都变成了原本的样子，不需要道德，不需要规则，在那迎来毁灭的世界中，人类迎来了终极的盛宴！”",
-      "spokenText": "Our Lord showed me the shattered world after the gods wake—no laws, no lies, humanity's ultimate feast!"
+      "spokenText": "Our Lord showed me the shattered world after the gods wake—no laws, no lies, humanity's ultimate feast!",
+      "realCloneUpgraded": true
     },
     "7028": {
       "file": "7028_oberon_en.mp3",
@@ -1515,11 +1538,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 8.2,
-      "actualDuration": 7.73,
+      "actualDuration": 8.36,
       "refStem": "oberon_en",
       "direction": "张狂呼唤",
       "subtitle": "“回来吧，邵杨，你原本就属于这里！然后，指引我们吧！我会向你臣服，所有人都会向你臣服！带领我们吧，邵杨，以吾主的名义，让人类迎接毁灭，和永远的解放！”",
-      "spokenText": "Come home, Yang Shao! Lead us! In our Lord's name, deliver humanity to ruin and eternal release!"
+      "spokenText": "Come home, Yang Shao! Lead us! In our Lord's name, deliver humanity to ruin and eternal release!",
+      "realCloneUpgraded": true
     },
     "7277": {
       "file": "7277_shao_yang_en.mp3",
@@ -1547,11 +1571,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 2.15,
+      "actualDuration": 3.98,
       "refStem": "oberon_en",
       "direction": "耐心微笑",
       "subtitle": "“哦，邵杨，我们有充足的时间，你可以好好想一想。”",
-      "spokenText": "Oh, we have plenty of time. Think it over."
+      "spokenText": "Oh, we have plenty of time. Think it over.",
+      "realCloneUpgraded": true
     },
     "7428": {
       "file": "7428_shao_yang_en.mp3",
@@ -1579,11 +1604,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.2,
-      "actualDuration": 3.35,
+      "actualDuration": 4.21,
       "refStem": "oberon_en",
       "direction": "阴笑",
       "subtitle": "“不要自欺欺人了，你完全可以代表邵杨的意志。”",
-      "spokenText": "Don't fool yourself—you speak for him just fine."
+      "spokenText": "Don't fool yourself—you speak for him just fine.",
+      "realCloneUpgraded": true
     },
     "7601": {
       "file": "7601_oberon_en.mp3",
@@ -1595,11 +1621,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 1.8,
+      "actualDuration": 3.0,
       "refStem": "oberon_en",
       "direction": "冷笑逼近",
       "subtitle": "“是的，你完全可以，因为…”",
-      "spokenText": "Yes, you do—because..."
+      "spokenText": "Yes, you do—because...",
+      "realCloneUpgraded": true
     },
     "7666": {
       "file": "7666_oberon_en.mp3",
@@ -1611,11 +1638,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 1.12,
+      "actualDuration": 1.4,
       "refStem": "oberon_en",
       "direction": "冷脸",
       "subtitle": "“好了，小孩子游戏时间也差不多结束了。”",
-      "spokenText": "Playtime's over."
+      "spokenText": "Playtime's over.",
+      "realCloneUpgraded": true
     },
     "7697": {
       "file": "7697_oberon_en.mp3",
@@ -1627,11 +1655,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 8.5,
-      "actualDuration": 7.52,
+      "actualDuration": 8.5,
       "refStem": "oberon_en",
       "direction": "冷傲揭穿",
       "subtitle": "“我知道的有很多，比如你一直在用谈话拖时间，但那是没有用的，邵杨。不过我可以再给你一次机会，最后一次机会。加入教团，邵杨，或者说，伊斯1925？”",
-      "spokenText": "I know you're stalling. One last chance—join us, Yang Shao... or should I say, Yith 1925?"
+      "spokenText": "I know you're stalling. One last chance—join us, Yang Shao... or should I say, Yith 1925?",
+      "realCloneUpgraded": true
     },
     "7829": {
       "file": "7829_shao_yang_en.mp3",
@@ -1691,11 +1720,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 0.68,
+      "actualDuration": 1.4,
       "refStem": "oberon_en",
       "direction": "微讶",
       "subtitle": "“哦？”",
-      "spokenText": "Oh?"
+      "spokenText": "Oh?",
+      "realCloneUpgraded": true
     },
     "8040": {
       "file": "8040_shao_yang_en.mp3",
@@ -1723,11 +1753,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 3.48,
+      "actualDuration": 4.68,
       "refStem": "oberon_en",
       "direction": "猖狂嘲笑",
       "subtitle": "“哈哈，我还以为有多厉害呢？结果只有这种程度吗？”",
-      "spokenText": "Ha! All that hype, and that's all you've got?"
+      "spokenText": "Ha! All that hype, and that's all you've got?",
+      "realCloneUpgraded": true
     },
     "8377": {
       "file": "8377_oberon_en.mp3",
@@ -1739,11 +1770,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.5,
-      "actualDuration": 5.78,
+      "actualDuration": 7.26,
       "refStem": "oberon_en",
       "direction": "轻蔑",
       "subtitle": "“因为吾主的神谕，我本来还对你有所期待。担心你会反抗所以才费了一番口舌，现在看来，根本没这个必要，早知道直接拿走寄宿在你心里的…呵，那本来就是属于我们的！”",
-      "spokenText": "I wasted my breath expecting a fight. I should've just ripped out what's ours from the start!"
+      "spokenText": "I wasted my breath expecting a fight. I should've just ripped out what's ours from the start!",
+      "realCloneUpgraded": true
     },
     "8457": {
       "file": "8457_oberon_en.mp3",
@@ -1755,11 +1787,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.1,
-      "actualDuration": 2.16,
+      "actualDuration": 3.28,
       "refStem": "oberon_en",
       "direction": "戏谑",
       "subtitle": "“真可笑啊，看你现在挣扎的样子…”",
-      "spokenText": "Pathetic—look at you squirming..."
+      "spokenText": "Pathetic—look at you squirming...",
+      "realCloneUpgraded": true
     },
     "8514": {
       "file": "8514_oberon_en.mp3",
@@ -1771,11 +1804,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.7,
-      "actualDuration": 2.27,
+      "actualDuration": 3.88,
       "refStem": "oberon_en",
       "direction": "阴冷",
       "subtitle": "“但是时候物归原主了，小朋友。”",
-      "spokenText": "Time to return what belongs to us, kid."
+      "spokenText": "Time to return what belongs to us, kid.",
+      "realCloneUpgraded": true
     },
     "8574": {
       "file": "assets/voice/shared/shao_en_evil_begone.mp3",
@@ -1797,11 +1831,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 2.12,
+      "actualDuration": 3.0,
       "refStem": "oberon_en",
       "direction": "冷笑",
       "subtitle": "“这样的偷袭，已经没有第二次了。”",
-      "spokenText": "That cheap shot won't work twice."
+      "spokenText": "That cheap shot won't work twice.",
+      "realCloneUpgraded": true
     },
     "8880": {
       "file": "assets/voice/shared/shao_en_who_knows.mp3",
@@ -1855,11 +1890,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 1.86,
+      "actualDuration": 2.59,
       "refStem": "oberon_en",
       "direction": "嗤笑",
       "subtitle": "“事到如今，还在虚张声势？”",
-      "spokenText": "Still bluffing at death's door?"
+      "spokenText": "Still bluffing at death's door?",
+      "realCloneUpgraded": true
     },
     "9053": {
       "file": "9053_oberon_en.mp3",
@@ -1871,11 +1907,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.6,
-      "actualDuration": 1.32,
+      "actualDuration": 2.8,
       "refStem": "oberon_en",
       "direction": "冷喝",
       "subtitle": "“如果你只有这种手段…”",
-      "spokenText": "If that's all you have—"
+      "spokenText": "If that's all you have—",
+      "realCloneUpgraded": true
     },
     "9067": {
       "file": "9067_shao_yang_en.mp3",
@@ -1919,11 +1956,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 3.4,
-      "actualDuration": 3.55,
+      "actualDuration": 3.6,
       "refStem": "oberon_en",
       "direction": "恼羞冷笑",
       "subtitle": "“你！呵，你其实是在硬撑吧，中了我的法术…”",
-      "spokenText": "You—! You're barely standing after my curse!"
+      "spokenText": "You—! You're barely standing after my curse!",
+      "realCloneUpgraded": true
     },
     "9137": {
       "file": "9137_shao_yang_en.mp3",

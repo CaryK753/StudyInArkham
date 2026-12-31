@@ -1922,13 +1922,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 20.8,
-      "actualDuration": 18.42,
+      "targetDuration": 20.0,
+      "actualDuration": 17.61,
       "refStem": "dyer_en",
       "direction": "温和解释",
       "subtitle": "“我并不清楚事情的全貌，我只能告诉你我的推测，邵杨。你和你的朋友似乎想进行一次小小的探险，你很不走运地与他们走散，摔倒了山洞里。我和我的考察队发现了你，把你送到了医院。幸运的是，你没有受什么伤。”",
-      "spokenText": "I don't know the whole story, Mr. Shao—only my guess. Looks like you and your friends went exploring, you got separated, and fell into a cavern. My expedition found you and brought you to the hospital. Fortunately, you pulled through.",
-      "chunks": 2
+      "spokenText": "I don't know the whole story, Shao—only my guess. Looks like you and your friends went exploring, you got separated, and fell into a cavern. My expedition found you and brought you to the hospital. Fortunately, you pulled through.",
+      "chunks": 2,
+      "dyerShaoUpdated": true
     },
     "10212": {
       "file": "10212_dyer_en.mp3",
@@ -1955,12 +1956,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.1,
-      "actualDuration": 1.51,
+      "targetDuration": 2.3,
+      "actualDuration": 1.98,
       "refStem": "dyer_en",
       "direction": "微笑停顿",
       "subtitle": "“还有一件事，邵杨。”",
-      "spokenText": "One more thing, Mr. Shao."
+      "spokenText": "One more thing, Shao.",
+      "dyerShaoUpdated": true
     },
     "10293": {
       "file": "10293_dyer_en.mp3",

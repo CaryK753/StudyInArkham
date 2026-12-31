@@ -32,7 +32,7 @@
 })();
 
 window.bingerGallery = (() => {
-  const poster = 'assets/video/vol03-road-poster.webp';
+  const poster = 'assets/video/vol03-road-poster.webp?v=title1';
   const search = '第三卷 寒假生活 winter break 3.2 宾格镇与土丘 邵杨 安 wicked games ramin djawadi 西部世界 westworld';
   return {
     video: {

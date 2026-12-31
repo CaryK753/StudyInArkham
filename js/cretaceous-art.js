@@ -20,7 +20,6 @@
     if(key==='4.7' && n>=3692 && id==='yith_1096') return 'injured';
     if(['4.11','4.12','4.14','4.15','4.17','4.18'].includes(key)){
       if(id==='charlie') return 'default';
-      if(id==='grace') return 'unarmed';
       if(id==='shao_yang' && (key==='4.11'||key==='4.14')) return 'default';
     }
     return form?.(id,key,n);

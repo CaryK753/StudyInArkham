@@ -30,13 +30,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.9,
-      "actualDuration": 2.08,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.6,
+      "actualDuration": 1.8,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“是的，纯属偶然。”",
-      "spokenText": "是的，纯属偶然。"
+      "spokenText": "是的，纯属偶然。",
+      "v5PacingUpgraded": true
     },
     "181": {
       "file": "181_shao_yang_zh.mp3",
@@ -46,13 +47,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 10.1,
-      "actualDuration": 10.11,
-      "refStem": "shao_zh",
+      "pace": 0.94,
+      "targetDuration": 8.4,
+      "actualDuration": 8.56,
+      "refStem": "shao_zh_grave",
       "direction": "平静自然",
       "subtitle": "“总之，很抱歉，学姐…我一开始遇到您的时候，选择了说谎，我以为这样能更好的…套话？”",
-      "spokenText": "总之，很抱歉，学姐……我一开始遇到您的时候，选择了说谎，我以为这样能更好的……套话？"
+      "spokenText": "总之，很抱歉，学姐……我一开始遇到您的时候，选择了说谎，我以为这样能更好的……套话？",
+      "v5PacingUpgraded": true
     },
     "236": {
       "file": "236_qi_yan_zh.mp3",
@@ -79,13 +81,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.1,
-      "actualDuration": 0.82,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 1.02,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“呃…”",
-      "spokenText": "呃……"
+      "spokenText": "呃……",
+      "v5PacingUpgraded": true
     },
     "320": {
       "file": "320_shao_yang_zh.mp3",
@@ -95,13 +98,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 9.7,
-      "actualDuration": 9.88,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 8.2,
+      "actualDuration": 8.4,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“因为我以为证据还不够，如果只是我认错人了呢，比如那其实只是和闫良长得很像的某个人？”",
-      "spokenText": "因为我以为证据还不够，如果只是我认错人了呢，比如那其实只是和闫良长得很像的某个人？"
+      "spokenText": "因为我以为证据还不够，如果只是我认错人了呢，比如那其实只是和闫良长得很像的某个人？",
+      "v5PacingUpgraded": true
     },
     "365": {
       "file": "365_qi_yan_zh.mp3",
@@ -127,13 +131,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 4.9,
-      "actualDuration": 4.33,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 4.1,
+      "actualDuration": 4.28,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“您说的对，学姐，这事儿是该交给专业人士办。”",
-      "spokenText": "您说的对，学姐，这事儿是该交给专业人士办。"
+      "spokenText": "您说的对，学姐，这事儿是该交给专业人士办。",
+      "v5PacingUpgraded": true
     },
     "466": {
       "file": "466_qi_yan_zh.mp3",
@@ -169,13 +174,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 12.5,
-      "actualDuration": 12.63,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 10.6,
+      "actualDuration": 10.8,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“嗯，是的，我的名字就是邵杨。一开始是想用个假名字的，但那样太容易露馅了，谎言就是要半真半假才不容易被戳穿吧？”",
-      "spokenText": "嗯，是的，我的名字就是邵杨。一开始是想用个假名字的，但那样太容易露馅了，谎言就是要半真半假才不容易被戳穿吧？"
+      "spokenText": "嗯，是的，我的名字就是邵杨。一开始是想用个假名字的，但那样太容易露馅了，谎言就是要半真半假才不容易被戳穿吧？",
+      "v5PacingUpgraded": true
     },
     "570": {
       "file": "570_qi_yan_zh.mp3",
@@ -201,13 +207,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.5,
-      "actualDuration": 1.67,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.2,
+      "actualDuration": 1.4,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“是的，学姐。”",
-      "spokenText": "是的，学姐。"
+      "spokenText": "是的，学姐。",
+      "v5PacingUpgraded": true
     },
     "611": {
       "file": "611_qi_yan_zh.mp3",
@@ -233,13 +240,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 4.1,
-      "actualDuration": 4.28,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 3.5,
+      "actualDuration": 3.68,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“我在密斯卡托尼克大学留学，念地质学。”",
-      "spokenText": "我在密斯卡托尼克大学留学，念地质学。"
+      "spokenText": "我在密斯卡托尼克大学留学，念地质学。",
+      "v5PacingUpgraded": true
     },
     "643": {
       "file": "643_qi_yan_zh.mp3",
@@ -265,13 +273,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.6,
-      "actualDuration": 3.26,
-      "refStem": "shao_zh",
+      "pace": 0.86,
+      "targetDuration": 2.6,
+      "actualDuration": 2.77,
+      "refStem": "shao_zh_snarky",
       "direction": "平静自然",
       "subtitle": "“哈哈，不是怎么有名的学校…”",
-      "spokenText": "哈哈，不是怎么有名的学校……"
+      "spokenText": "哈哈，不是怎么有名的学校……",
+      "v5PacingUpgraded": true
     },
     "847": {
       "file": "847_qi_yan_zh.mp3",
@@ -313,13 +322,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 6.6,
-      "actualDuration": 6.02,
+      "pace": 0.94,
+      "targetDuration": 5.0,
+      "actualDuration": 5.2,
       "refStem": "shao_zh_grave",
       "direction": "无奈轻叹",
       "subtitle": "“收获…不能说没有，沈山学长承认他和闫良有联系。”",
-      "spokenText": "收获……不能说没有，沈山学长承认他和闫良有联系。"
+      "spokenText": "收获……不能说没有，沈山学长承认他和闫良有联系。",
+      "v5PacingUpgraded": true
     },
     "949": {
       "file": "949_qi_yan_zh.mp3",
@@ -345,13 +355,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 2.3,
-      "actualDuration": 1.51,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.6,
+      "actualDuration": 1.47,
+      "refStem": "shao_zh_casual",
       "direction": "惊讶疑惑",
       "subtitle": "“但沈山学长说…”",
-      "spokenText": "但沈山学长说……"
+      "spokenText": "但沈山学长说……",
+      "v5PacingUpgraded": true
     },
     "1018": {
       "file": "1018_shao_yang_zh.mp3",
@@ -361,13 +372,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.2,
-      "actualDuration": 3.17,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 2.7,
+      "actualDuration": 2.81,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“更多的他暂时不能告诉我了。”",
-      "spokenText": "更多的他暂时不能告诉我了。"
+      "spokenText": "更多的他暂时不能告诉我了。",
+      "v5PacingUpgraded": true
     },
     "1035": {
       "file": "1035_qi_yan_zh.mp3",
@@ -393,13 +405,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 6.1,
-      "actualDuration": 4.95,
+      "pace": 0.94,
+      "targetDuration": 4.5,
+      "actualDuration": 4.4,
       "refStem": "shao_zh_grave",
       "direction": "低声轻语",
       "subtitle": "“不过，好歹知道了闫良没出什么事，没事就好…”",
-      "spokenText": "不过，好歹知道了闫良没出什么事，没事就好……"
+      "spokenText": "不过，好歹知道了闫良没出什么事，没事就好……",
+      "v5PacingUpgraded": true
     },
     "1153": {
       "file": "1153_qi_yan_zh.mp3",
@@ -426,13 +439,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 13.2,
-      "actualDuration": 12.28,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 11.0,
+      "actualDuration": 11.2,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“说的没错，学姐，所以还是要继续调查的吧，虽然我很信任警察叔叔们，但学姐也觉得，这么奇怪的事情，警方也不大方便管吧？”",
-      "spokenText": "说的没错，学姐，所以还是要继续调查的吧，虽然我很信任警察叔叔们，但学姐也觉得，这么奇怪的事情，警方也不大方便管吧？"
+      "spokenText": "说的没错，学姐，所以还是要继续调查的吧，虽然我很信任警察叔叔们，但学姐也觉得，这么奇怪的事情，警方也不大方便管吧？",
+      "v5PacingUpgraded": true
     },
     "1298": {
       "file": "1298_qi_yan_zh.mp3",
@@ -458,13 +472,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.5,
-      "actualDuration": 1.68,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.2,
+      "actualDuration": 1.38,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“不必，学姐。”",
-      "spokenText": "不必，学姐。"
+      "spokenText": "不必，学姐。",
+      "v5PacingUpgraded": true
     },
     "1348": {
       "file": "1348_shao_yang_zh.mp3",
@@ -474,14 +489,15 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 27.1,
-      "actualDuration": 25.74,
-      "refStem": "shao_zh",
+      "pace": 0.86,
+      "targetDuration": 21.7,
+      "actualDuration": 21.8,
+      "refStem": "shao_zh_snarky",
       "direction": "平静自然",
       "subtitle": "“这太麻烦您了，既然知道了闫良没事，接下来的调查我想自己来。沈山学长说了，如果我能帮他完成某件事…抱歉，学姐，沈山学长让我保密来着，不过也不是什么太难的事情…呃，就是如果我能把这事搞定，他就告诉我来龙去脉，我想我能解决的，学姐。”",
       "spokenText": "这太麻烦您了，既然知道了闫良没事，接下来的调查我想自己来。沈山学长说了，如果我能帮他完成某件事……抱歉，学姐，沈山学长让我保密来着，不过也不是什么太难的事情……呃，就是如果我能把这事搞定，他就告诉我来龙去脉，我想我能解决的，学姐。",
-      "chunks": 2
+      "chunks": 2,
+      "v5PacingUpgraded": true
     },
     "1511": {
       "file": "1511_qi_yan_zh.mp3",
@@ -507,13 +523,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 3.7,
-      "actualDuration": 3.45,
+      "pace": 0.94,
+      "targetDuration": 2.9,
+      "actualDuration": 2.56,
       "refStem": "shao_zh_grave",
       "direction": "无奈轻叹",
       "subtitle": "“呃，学姐，我已经是成年人了。”",
-      "spokenText": "呃，学姐，我已经是成年人了。"
+      "spokenText": "呃，学姐，我已经是成年人了。",
+      "v5PacingUpgraded": true
     },
     "2006": {
       "file": "2006_shao_yang_zh.mp3",
@@ -523,13 +540,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.3,
-      "actualDuration": 1.38,
-      "refStem": "shao_zh",
+      "pace": 0.87,
+      "targetDuration": 1.0,
+      "actualDuration": 1.2,
+      "refStem": "shao_zh_snarky",
       "direction": "平静自然",
       "subtitle": "“学姐，车！”",
-      "spokenText": "学姐，车！"
+      "spokenText": "学姐，车！",
+      "v5PacingUpgraded": true
     },
     "2015": {
       "file": "2015_shao_yang_zh.mp3",
@@ -539,13 +557,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 1.2,
-      "refStem": "shao_zh",
+      "pace": 0.87,
+      "targetDuration": 0.9,
+      "actualDuration": 0.94,
+      "refStem": "shao_zh_snarky",
       "direction": "平静自然",
       "subtitle": "“哦哦！”",
-      "spokenText": "哦哦！"
+      "spokenText": "哦哦！",
+      "v5PacingUpgraded": true
     },
     "2108": {
       "file": "2108_qi_yan_zh.mp3",
@@ -571,13 +590,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 6.6,
-      "actualDuration": 6.26,
+      "pace": 0.94,
+      "targetDuration": 5.9,
+      "actualDuration": 5.97,
       "refStem": "shao_zh_grave",
       "direction": "严肃沉声",
       "subtitle": "“有的，学姐。您还记得，有陨石降落在沈山学长的仓库附近吧？”",
-      "spokenText": "有的，学姐。您还记得，有陨石降落在沈山学长的仓库附近吧？"
+      "spokenText": "有的，学姐。您还记得，有陨石降落在沈山学长的仓库附近吧？",
+      "v5PacingUpgraded": true
     },
     "2182": {
       "file": "2182_qi_yan_zh.mp3",
@@ -603,13 +623,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 14.5,
-      "actualDuration": 14.64,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 12.2,
+      "actualDuration": 12.32,
+      "refStem": "shao_zh_casual",
       "direction": "惊讶疑惑",
       "subtitle": "“嗯，消息传出去后，有很多人来找陨石，但都无功而返，现在去看陨石降落的地方，只有一个焦黑的坑而已。但我不认为，陨石什么都没留下。”",
-      "spokenText": "嗯，消息传出去后，有很多人来找陨石，但都无功而返，现在去看陨石降落的地方，只有一个焦黑的坑而已。但我不认为，陨石什么都没留下。"
+      "spokenText": "嗯，消息传出去后，有很多人来找陨石，但都无功而返，现在去看陨石降落的地方，只有一个焦黑的坑而已。但我不认为，陨石什么都没留下。",
+      "v5PacingUpgraded": true
     },
     "2276": {
       "file": "assets/voice/5.7/3609_qi_yan_zh.mp3",
@@ -645,14 +666,15 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 21.6,
-      "actualDuration": 20.82,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 18.1,
+      "actualDuration": 18.52,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“这我不能肯定…但学姐，陨石为那片地区留下了一些…改变。我是学地质的，我发现陨石周围的土质发生了变化，不再是江海常见的粘质土壤。不仅如此，学姐也注意到了吧，仓库周围的植物，生长得尤为茂盛。”",
       "spokenText": "这我不能肯定……但学姐，陨石为那片地区留下了一些……改变。我是学地质的，我发现陨石周围的土质发生了变化，不再是江海常见的粘质土壤。不仅如此，学姐也注意到了吧，仓库周围的植物，生长得尤为茂盛。",
-      "chunks": 2
+      "chunks": 2,
+      "v5PacingUpgraded": true
     },
     "2413": {
       "file": "2413_qi_yan_zh.mp3",
@@ -711,13 +733,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 10.9,
-      "actualDuration": 10.03,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 9.2,
+      "actualDuration": 9.4,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“是啊，我和沈山学长说了，但我劝不动他。他非要在那儿完成作品，还说什么要趁厂房拆迁前把作品完成。”",
-      "spokenText": "是啊，我和沈山学长说了，但我劝不动他。他非要在那儿完成作品，还说什么要趁厂房拆迁前把作品完成。"
+      "spokenText": "是啊，我和沈山学长说了，但我劝不动他。他非要在那儿完成作品，还说什么要趁厂房拆迁前把作品完成。",
+      "v5PacingUpgraded": true
     },
     "2639": {
       "file": "2639_shao_yang_zh.mp3",
@@ -727,13 +750,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 5.3,
-      "actualDuration": 4.14,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 4.4,
+      "actualDuration": 4.47,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“如果他能趁着可以离开的时候，及时离开就好了。”",
-      "spokenText": "如果他能趁着可以离开的时候，及时离开就好了。"
+      "spokenText": "如果他能趁着可以离开的时候，及时离开就好了。",
+      "v5PacingUpgraded": true
     },
     "2665": {
       "file": "2665_qi_yan_zh.mp3",
@@ -759,13 +783,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 7.2,
-      "actualDuration": 6.54,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 6.1,
+      "actualDuration": 6.28,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“从剂量上来看，如果能及时搬走，也许不碍事，而且学长做了些防护。”",
-      "spokenText": "从剂量上来看，如果能及时搬走，也许不碍事，而且学长做了些防护。"
+      "spokenText": "从剂量上来看，如果能及时搬走，也许不碍事，而且学长做了些防护。",
+      "v5PacingUpgraded": true
     },
     "2769": {
       "file": "2769_qi_yan_zh.mp3",
@@ -791,13 +816,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 12.3,
-      "actualDuration": 12.29,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 10.3,
+      "actualDuration": 10.19,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“如果可以的话，学姐还是劝一劝他吧。啊，不过学姐还是不要亲自过去了吧，在电话上和他说就好啦，那毕竟是强辐射。”",
-      "spokenText": "如果可以的话，学姐还是劝一劝他吧。啊，不过学姐还是不要亲自过去了吧，在电话上和他说就好啦，那毕竟是强辐射。"
+      "spokenText": "如果可以的话，学姐还是劝一劝他吧。啊，不过学姐还是不要亲自过去了吧，在电话上和他说就好啦，那毕竟是强辐射。",
+      "v5PacingUpgraded": true
     },
     "2860": {
       "file": "2860_qi_yan_zh.mp3",
@@ -823,13 +849,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 2.0,
-      "actualDuration": 1.76,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.6,
+      "actualDuration": 1.8,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“学姐，怎么了吗？”",
-      "spokenText": "学姐，怎么了吗？"
+      "spokenText": "学姐，怎么了吗？",
+      "v5PacingUpgraded": true
     },
     "3018": {
       "file": "3018_qi_yan_zh.mp3",
@@ -855,13 +882,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
-      "pace": 1.12,
-      "targetDuration": 2.6,
-      "actualDuration": 2.12,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.9,
+      "actualDuration": 2.08,
+      "refStem": "shao_zh_casual",
       "direction": "惊恐颤抖",
       "subtitle": "“不如直接打电话吧？”",
-      "spokenText": "不如直接打电话吧？"
+      "spokenText": "不如直接打电话吧？",
+      "v5PacingUpgraded": true
     },
     "3066": {
       "file": "3066_qi_yan_zh.mp3",
@@ -919,13 +947,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 7.6,
-      "actualDuration": 6.96,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 6.4,
+      "actualDuration": 6.6,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“学姐，您曾说过小颜学姐搬到了远离市区的地方吧？那是什么时候的事？”",
-      "spokenText": "学姐，您曾说过小颜学姐搬到了远离市区的地方吧？那是什么时候的事？"
+      "spokenText": "学姐，您曾说过小颜学姐搬到了远离市区的地方吧？那是什么时候的事？",
+      "v5PacingUpgraded": true
     },
     "3226": {
       "file": "3226_qi_yan_zh.mp3",
@@ -967,13 +996,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 5.8,
-      "actualDuration": 5.0,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 4.5,
+      "actualDuration": 4.68,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“半年前？是…江海艺术馆火灾前后的那段时间吗？”",
-      "spokenText": "半年前？是……江海艺术馆火灾前后的那段时间吗？"
+      "spokenText": "半年前？是……江海艺术馆火灾前后的那段时间吗？",
+      "v5PacingUpgraded": true
     },
     "3275": {
       "file": "3275_qi_yan_zh.mp3",
@@ -1015,13 +1045,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 4.7,
-      "actualDuration": 4.37,
-      "refStem": "shao_zh_grave",
+      "pace": 0.86,
+      "targetDuration": 3.4,
+      "actualDuration": 3.6,
+      "refStem": "shao_zh_snarky",
       "direction": "歉意低声",
       "subtitle": "“哈哈，没关系，本来就是我麻烦学姐的。”",
-      "spokenText": "哈哈，没关系，本来就是我麻烦学姐的。"
+      "spokenText": "哈哈，没关系，本来就是我麻烦学姐的。",
+      "v5PacingUpgraded": true
     },
     "3471": {
       "file": "3471_qi_yan_zh.mp3",
@@ -1080,13 +1111,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 2.8,
-      "actualDuration": 2.17,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 2.3,
+      "actualDuration": 2.48,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“好，学姐，我和您一起去。”",
-      "spokenText": "好，学姐，我和您一起去。"
+      "spokenText": "好，学姐，我和您一起去。",
+      "v5PacingUpgraded": true
     },
     "4344": {
       "file": "4344_shao_yang_zh.mp3",
@@ -1096,13 +1128,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.2,
-      "actualDuration": 2.73,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 2.6,
+      "actualDuration": 2.8,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“学姐，不然我们还是回去吧？”",
-      "spokenText": "学姐，不然我们还是回去吧？"
+      "spokenText": "学姐，不然我们还是回去吧？",
+      "v5PacingUpgraded": true
     },
     "4378": {
       "file": "4378_qi_yan_zh.mp3",
@@ -1128,13 +1161,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 4.5,
-      "actualDuration": 4.02,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 3.8,
+      "actualDuration": 4.0,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“学姐，您也是住小区里的吗？有门禁卡吗？”",
-      "spokenText": "学姐，您也是住小区里的吗？有门禁卡吗？"
+      "spokenText": "学姐，您也是住小区里的吗？有门禁卡吗？",
+      "v5PacingUpgraded": true
     },
     "4506": {
       "file": "4506_qi_yan_zh.mp3",
@@ -1160,13 +1194,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 8.4,
-      "actualDuration": 8.56,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 7.1,
+      "actualDuration": 7.28,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“刷下试试看吧，我知道有的小区为了偷懒，门禁没有录入过信息，刷刷没准能开。”",
-      "spokenText": "刷下试试看吧，我知道有的小区为了偷懒，门禁没有录入过信息，刷刷没准能开。"
+      "spokenText": "刷下试试看吧，我知道有的小区为了偷懒，门禁没有录入过信息，刷刷没准能开。",
+      "v5PacingUpgraded": true
     },
     "4557": {
       "file": "4557_qi_yan_zh.mp3",
@@ -1192,13 +1227,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 0.74,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 0.82,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“学姐？”",
-      "spokenText": "学姐？"
+      "spokenText": "学姐？",
+      "v5PacingUpgraded": true
     },
     "4714": {
       "file": "4714_qi_yan_zh.mp3",
@@ -1224,13 +1260,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.8,
-      "actualDuration": 2.99,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 3.1,
+      "actualDuration": 3.27,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“学姐，看来没人在家，我们离开吧。”",
-      "spokenText": "学姐，看来没人在家，我们离开吧。"
+      "spokenText": "学姐，看来没人在家，我们离开吧。",
+      "v5PacingUpgraded": true
     },
     "5174": {
       "file": "5174_qi_yan_zh.mp3",
@@ -1256,13 +1293,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 5.7,
-      "actualDuration": 5.85,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 4.8,
+      "actualDuration": 5.0,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“看来小颜学姐录过学姐的指纹啊，咦，学姐你怎么了？”",
-      "spokenText": "看来小颜学姐录过学姐的指纹啊，咦，学姐你怎么了？"
+      "spokenText": "看来小颜学姐录过学姐的指纹啊，咦，学姐你怎么了？",
+      "v5PacingUpgraded": true
     },
     "5494": {
       "file": "5494_qi_yan_zh.mp3",
@@ -1304,13 +1342,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 6.4,
-      "actualDuration": 5.75,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 5.0,
+      "actualDuration": 5.13,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“呃，学姐，我觉得如果小颜学姐不在的话我们还是不要…”",
-      "spokenText": "呃，学姐，我觉得如果小颜学姐不在的话我们还是不要……"
+      "spokenText": "呃，学姐，我觉得如果小颜学姐不在的话我们还是不要……",
+      "v5PacingUpgraded": true
     },
     "5835": {
       "file": "5835_shao_yang_zh.mp3",
@@ -1320,13 +1359,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 2.9,
-      "actualDuration": 2.47,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 2.4,
+      "actualDuration": 2.6,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“我怕下雨，所以随身带着。”",
-      "spokenText": "我怕下雨，所以随身带着。"
+      "spokenText": "我怕下雨，所以随身带着。",
+      "v5PacingUpgraded": true
     },
     "6089": {
       "file": "6089_shao_yang_zh.mp3",
@@ -1336,13 +1376,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 1.6,
-      "actualDuration": 1.8,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 1.1,
+      "actualDuration": 1.28,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“呃，学姐…”",
-      "spokenText": "呃，学姐……"
+      "spokenText": "呃，学姐……",
+      "v5PacingUpgraded": true
     },
     "6511": {
       "file": "6511_shen_shan_zh.mp3",
@@ -1417,13 +1458,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
-      "pace": 1.12,
-      "targetDuration": 1.0,
-      "actualDuration": 0.72,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
+      "refStem": "shao_zh_casual",
       "direction": "惊恐颤抖",
       "subtitle": "“学姐？”",
-      "spokenText": "学姐？"
+      "spokenText": "学姐？",
+      "v5PacingUpgraded": true
     }
   }
 }

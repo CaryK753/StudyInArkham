@@ -25,11 +25,12 @@
       "steps": 48,
       "pace": 1.15,
       "targetDuration": 1.4,
-      "actualDuration": 0.98,
+      "actualDuration": 1.58,
       "refStem": "cotton_en",
       "direction": "迷糊低哼",
       "subtitle": "“唔…”",
-      "spokenText": "Ugh..."
+      "spokenText": "Ugh...",
+      "realCloneUpgraded": true
     },
     "373": {
       "file": "373_cotton_mather_en.mp3",
@@ -41,11 +42,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.7,
-      "actualDuration": 4.61,
+      "actualDuration": 4.8,
       "refStem": "cotton_en",
       "direction": "恍惚困惑",
       "subtitle": "“你是…皮克曼…我是不是在做梦…这里是哪里？”",
-      "spokenText": "You're... Pickman? Am I dreaming? Where are we?"
+      "spokenText": "You're... Pickman? Am I dreaming? Where are we?",
+      "realCloneUpgraded": true
     },
     "437": {
       "file": "437_charlie_en.mp3",
@@ -73,11 +75,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 4.53,
+      "actualDuration": 4.68,
       "refStem": "cotton_en",
       "direction": "震惊错愕",
       "subtitle": "“塞勒姆监狱？这不可能…开车犯法了吗？”",
-      "spokenText": "Salem Gaol? Impossible—is driving a crime now?!"
+      "spokenText": "Salem Gaol? Impossible—is driving a crime now?!",
+      "realCloneUpgraded": true
     },
     "523": {
       "file": "523_charlie_en.mp3",
@@ -105,11 +108,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.1,
-      "actualDuration": 8.67,
+      "actualDuration": 10.07,
       "refStem": "cotton_en",
       "direction": "健谈回忆",
       "subtitle": "“嚯，果然，对塞勒姆很感兴趣吧？…嗯，邵杨还记得我呀，我对他也有印象，那天他还头疼来着…”",
-      "spokenText": "Oh, so you really are into Salem! And Yang remembers me—I remember him too, poor kid had a headache that day."
+      "spokenText": "Oh, so you really are into Salem! And Yang remembers me—I remember him too, poor kid had a headache that day.",
+      "realCloneUpgraded": true
     },
     "757": {
       "file": "757_cotton_mather_en.mp3",
@@ -121,11 +125,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.0,
-      "actualDuration": 6.81,
+      "actualDuration": 6.86,
       "refStem": "cotton_en",
       "direction": "绘声绘色",
       "subtitle": "“哦哦，草甸山的白石头，你应该听过哪儿的传说吧。关于凯夏.梅森的？”",
-      "spokenText": "Ah, the white stone at Meadow Hill—must've heard the legends about Keziah Mason, right?"
+      "spokenText": "Ah, the white stone at Meadow Hill—must've heard the legends about Keziah Mason, right?",
+      "realCloneUpgraded": true
     },
     "920": {
       "file": "920_charlie_en.mp3",
@@ -185,11 +190,12 @@
       "steps": 56,
       "pace": 0.8,
       "targetDuration": 2.1,
-      "actualDuration": 2.21,
+      "actualDuration": 2.26,
       "refStem": "cotton_en",
       "direction": "惊恐尖叫",
       "subtitle": "“怪物啊！！有怪物！”",
-      "spokenText": "Monster!! It's a monster!"
+      "spokenText": "Monster!! It's a monster!",
+      "realCloneUpgraded": true
     },
     "1526": {
       "file": "1526_charlie_en.mp3",
@@ -297,11 +303,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 3.71,
+      "actualDuration": 3.8,
       "refStem": "cotton_en",
       "direction": "试探确认",
       "subtitle": "“然后，来到了塞勒姆审判案的现场？”",
-      "spokenText": "And landed smack in the Salem Witch Trials?"
+      "spokenText": "And landed smack in the Salem Witch Trials?",
+      "realCloneUpgraded": true
     },
     "2165": {
       "file": "assets/voice/shared/charlie_yeah.mp3",
@@ -323,11 +330,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.9,
-      "actualDuration": 2.01,
+      "actualDuration": 2.08,
       "refStem": "cotton_en",
       "direction": "恍然松气",
       "subtitle": "“原来我在做梦。”",
-      "spokenText": "Oh—I'm dreaming!"
+      "spokenText": "Oh—I'm dreaming!",
+      "realCloneUpgraded": true
     },
     "2212": {
       "file": "2212_charlie_en.mp3",
@@ -355,11 +363,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 8.7,
-      "actualDuration": 8.81,
+      "actualDuration": 8.88,
       "refStem": "cotton_en",
       "direction": "自圆其说笑",
       "subtitle": "“我说呢，怎么会有会飞行的黑蛇袭击车辆，乘客突然变身，又被一群复古的角色扮演者抓来牢房这种事发生啊！哈哈，我一定在做梦！”",
-      "spokenText": "I knew it! Flying black snakes, passengers shifting shapes, historical reenactors tossing us in jail—ha, total dream!"
+      "spokenText": "I knew it! Flying black snakes, passengers shifting shapes, historical reenactors tossing us in jail—ha, total dream!",
+      "realCloneUpgraded": true
     },
     "2307": {
       "file": "2307_cotton_mather_en.mp3",
@@ -371,11 +380,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 6.7,
-      "actualDuration": 6.82,
+      "actualDuration": 6.85,
       "refStem": "cotton_en",
       "direction": "嘟囔揉痛",
       "subtitle": "“但我为什么会做这梦，是因为平时对这些乡间传说太好奇了么…而且，好疼啊…梦这么真实吗？”",
-      "spokenText": "Must be from obsessing over old folklore... ouch, dreams aren't usually this painful, though!"
+      "spokenText": "Must be from obsessing over old folklore... ouch, dreams aren't usually this painful, though!",
+      "realCloneUpgraded": true
     },
     "2382": {
       "file": "2382_cotton_mather_en.mp3",
@@ -387,11 +397,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.3,
-      "actualDuration": 3.78,
+      "actualDuration": 4.48,
       "refStem": "cotton_en",
       "direction": "一本正经",
       "subtitle": "“这么说，你应该是我潜意识里理智的化身吧？”",
-      "spokenText": "So you must be the rational part of my subconscious!"
+      "spokenText": "So you must be the rational part of my subconscious!",
+      "realCloneUpgraded": true
     },
     "2434": {
       "file": "2434_cotton_mather_en.mp3",
@@ -403,11 +414,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.2,
-      "actualDuration": 3.63,
+      "actualDuration": 4.26,
       "refStem": "cotton_en",
       "direction": "挠头",
       "subtitle": "“可为什么是乘客的样子呢？”",
-      "spokenText": "Wait—why'd it take the shape of my fare?"
+      "spokenText": "Wait—why'd it take the shape of my fare?",
+      "realCloneUpgraded": true
     },
     "2450": {
       "file": "assets/voice/shared/charlie_mr_mather.mp3",
@@ -445,11 +457,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.9,
-      "actualDuration": 10.0,
+      "actualDuration": 10.08,
       "refStem": "cotton_en",
       "direction": "滔滔不绝",
       "subtitle": "“当然了，塞勒姆女巫审判案，起因是帕里斯牧师的女儿突然发病…不过，其实都是麦角菌搞的鬼吧，结果却白白死了那么多人，所以说人们的猜疑和偏见真是…”",
-      "spokenText": "Of course! Started when Reverend Parris's daughter fell ill—probably ergot fungus all along, and all those innocent folks died for nothing."
+      "spokenText": "Of course! Started when Reverend Parris's daughter fell ill—probably ergot fungus all along, and all those innocent folks died for nothing.",
+      "realCloneUpgraded": true
     },
     "2564": {
       "file": "2564_charlie_en.mp3",
@@ -477,11 +490,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 0.66,
+      "actualDuration": 1.4,
       "refStem": "cotton_en",
       "direction": "微讶",
       "subtitle": "“哦…？”",
-      "spokenText": "Oh?"
+      "spokenText": "Oh?",
+      "realCloneUpgraded": true
     },
     "2619": {
       "file": "2619_cotton_mather_en.mp3",
@@ -493,11 +507,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.7,
-      "actualDuration": 4.76,
+      "actualDuration": 5.88,
       "refStem": "cotton_en",
       "direction": "配合",
       "subtitle": "“我研究过一些史料，我的潜意识，你提醒这个干什么？”",
-      "spokenText": "Read up on the old floor plans, yeah. Why's my subconscious asking?"
+      "spokenText": "Read up on the old floor plans, yeah. Why's my subconscious asking?",
+      "realCloneUpgraded": true
     },
     "2647": {
       "file": "2647_charlie_en.mp3",
@@ -541,11 +556,12 @@
       "steps": 48,
       "pace": 1.14,
       "targetDuration": 2.7,
-      "actualDuration": 2.56,
+      "actualDuration": 2.36,
       "refStem": "kasha_en",
       "direction": "胆怯低声隔墙",
       "subtitle": "“你们…要越狱吗？”",
-      "spokenText": "Are you... breaking out?"
+      "spokenText": "Are you... breaking out?",
+      "realCloneUpgraded": true
     },
     "2815": {
       "file": "2815_kasha_en.mp3",
@@ -557,11 +573,12 @@
       "steps": 48,
       "pace": 1.16,
       "targetDuration": 8.8,
-      "actualDuration": 4.85,
+      "actualDuration": 8.23,
       "refStem": "kasha_en",
       "direction": "微颤小声",
       "subtitle": "“…别害怕…我…我在你们隔壁的牢房…我叫…”",
-      "spokenText": "...Don't be scared... I'm in the cell right next to yours... my name is..."
+      "spokenText": "...Don't be scared... I'm in the cell right next to yours... my name is...",
+      "realCloneUpgraded": true
     },
     "2839": {
       "file": "assets/voice/shared/charlie_kasha.mp3",
@@ -583,11 +600,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 3.1,
-      "actualDuration": 2.66,
+      "actualDuration": 2.86,
       "refStem": "kasha_en",
       "direction": "轻声",
       "subtitle": "“嗯…差不多吧…”",
-      "spokenText": "Mm... something like that..."
+      "spokenText": "Mm... something like that...",
+      "realCloneUpgraded": true
     },
     "2881": {
       "file": "2881_kasha_en.mp3",
@@ -599,11 +617,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 2.95,
+      "actualDuration": 3.26,
       "refStem": "kasha_en",
       "direction": "怯生生",
       "subtitle": "“你们…打算逃出这里吗？”",
-      "spokenText": "Are you really... trying to escape?"
+      "spokenText": "Are you really... trying to escape?",
+      "realCloneUpgraded": true
     },
     "2896": {
       "file": "2896_cotton_mather_en.mp3",
@@ -615,11 +634,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.9,
-      "actualDuration": 3.35,
+      "actualDuration": 4.02,
       "refStem": "cotton_en",
       "direction": "恍然兴味",
       "subtitle": "“当然了，我想你就是所谓的阿尼玛吧？”",
-      "spokenText": "You bet! And you must be my anima!"
+      "spokenText": "You bet! And you must be my anima!",
+      "realCloneUpgraded": true
     },
     "2930": {
       "file": "2930_cotton_mather_en.mp3",
@@ -631,11 +651,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 2.85,
+      "actualDuration": 3.39,
       "refStem": "cotton_en",
       "direction": "自作聪明",
       "subtitle": "“象征着向往自由和救赎的那一部分。”",
-      "spokenText": "The part longing for freedom and redemption."
+      "spokenText": "The part longing for freedom and redemption.",
+      "realCloneUpgraded": true
     },
     "2950": {
       "file": "2950_charlie_en.mp3",
@@ -663,11 +684,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.8,
-      "actualDuration": 4.97,
+      "actualDuration": 5.54,
       "refStem": "kasha_en",
       "direction": "歉意小声",
       "subtitle": "“嗯…抱歉…我没上过学，所以听不懂你们说的…”",
-      "spokenText": "Sorry... I never had schooling, so I don't understand those words..."
+      "spokenText": "Sorry... I never had schooling, so I don't understand those words...",
+      "realCloneUpgraded": true
     },
     "3025": {
       "file": "3025_charlie_en.mp3",
@@ -695,11 +717,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.7,
-      "actualDuration": 6.15,
+      "actualDuration": 6.7,
       "refStem": "kasha_en",
       "direction": "小心翼翼",
       "subtitle": "“…嗯…如果想逃的话，我们一起吧？我可以…带你们逃走哦？”",
-      "spokenText": "...If you want to run, take me with you? I can... help you get out."
+      "spokenText": "...If you want to run, take me with you? I can... help you get out.",
+      "realCloneUpgraded": true
     },
     "3103": {
       "file": "3103_charlie_en.mp3",
@@ -727,11 +750,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.6,
-      "actualDuration": 1.6,
+      "actualDuration": 1.8,
       "refStem": "cotton_en",
       "direction": "期待",
       "subtitle": "“你有汤匙？”",
-      "spokenText": "Or a spoon?"
+      "spokenText": "Or a spoon?",
+      "realCloneUpgraded": true
     },
     "3148": {
       "file": "3148_kasha_en.mp3",
@@ -743,11 +767,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 2.83,
+      "actualDuration": 2.46,
       "refStem": "kasha_en",
       "direction": "摇头小声",
       "subtitle": "“不…我没有那些…”",
-      "spokenText": "No... nothing like that..."
+      "spokenText": "No... nothing like that...",
+      "realCloneUpgraded": true
     },
     "3201": {
       "file": "3201_kasha_en.mp3",
@@ -759,11 +784,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 3.5,
-      "actualDuration": 3.32,
+      "actualDuration": 3.27,
       "refStem": "kasha_en",
       "direction": "微带得意轻声",
       "subtitle": "“我，是会魔法的魔女哦 ”",
-      "spokenText": "I'm a witch who knows real magic."
+      "spokenText": "I'm a witch who knows real magic.",
+      "realCloneUpgraded": true
     },
     "3221": {
       "file": "3221_kasha_en.mp3",
@@ -775,11 +801,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 10.1,
-      "actualDuration": 9.9,
+      "actualDuration": 10.24,
       "refStem": "kasha_en",
       "direction": "低声怯弱",
       "subtitle": "“其实，我还在学习中，不是真正的魔女…嗯…在被他们抓到之前，我一点都不懂这些，法术，魔女什么的…我什么都不知道…”",
-      "spokenText": "Well, still learning—not a real witch yet. Before they arrested me, I knew nothing about spells or witchcraft..."
+      "spokenText": "Well, still learning—not a real witch yet. Before they arrested me, I knew nothing about spells or witchcraft...",
+      "realCloneUpgraded": true
     },
     "3280": {
       "file": "3280_kasha_en.mp3",
@@ -791,11 +818,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 12.0,
-      "actualDuration": 11.69,
+      "actualDuration": 11.66,
       "refStem": "kasha_en",
       "direction": "哀伤轻声",
       "subtitle": "“提图芭…萨拉…后来还有阿比盖尔…啊，我也被抓进来了，我没有家人，只是个普通的洗衣工，所以，没有人会来救我的吧…”",
-      "spokenText": "Tituba... Sarah... then Abigail... and they dragged me in too. I'm just a laundress with no family. Nobody's coming for me..."
+      "spokenText": "Tituba... Sarah... then Abigail... and they dragged me in too. I'm just a laundress with no family. Nobody's coming for me...",
+      "realCloneUpgraded": true
     },
     "3339": {
       "file": "3339_kasha_en.mp3",
@@ -807,12 +835,13 @@
       "steps": 56,
       "pace": 1.14,
       "targetDuration": 19.4,
-      "actualDuration": 16.27,
+      "actualDuration": 18.48,
       "refStem": "kasha_en",
       "direction": "颤抖恐惧",
       "subtitle": "“可怕…真的很可怕…他们管那个叫拷问…但我不知道，真的不知道。因为我不识字，无论他们给我看什么…无论他们怎么用鞭子…用水泡…但我真的不知道…每次我感觉自己要死掉的时候，又会被扔回来，就这么重复着…”",
       "spokenText": "It's awful... they call it questioning... yet I can't even read! Whatever they whipped me for, dunked me for, I knew nothing... every time I nearly died, they threw me back in to start over...",
-      "chunks": 2
+      "chunks": 2,
+      "realCloneUpgraded": true
     },
     "3440": {
       "file": "3440_kasha_en.mp3",
@@ -824,11 +853,12 @@
       "steps": 56,
       "pace": 1.15,
       "targetDuration": 14.3,
-      "actualDuration": 13.02,
+      "actualDuration": 14.43,
       "refStem": "kasha_en",
       "direction": "哽咽低声",
       "subtitle": "“后来我听说，她们承认了…阿比盖尔…真的是女巫。然后，人一个个变少了…我很害怕，害怕极了…承认的人消失了，不承认的也消失了…毕夏普，她…她被处刑了。渐渐的，人越来越少，这里，好像只剩我一个了…”",
-      "spokenText": "They said Abigail confessed... then everyone vanished one by one. Confess or deny, it didn't matter. Bishop was hanged... now it feels like only I'm left..."
+      "spokenText": "They said Abigail confessed... then everyone vanished one by one. Confess or deny, it didn't matter. Bishop was hanged... now it feels like only I'm left...",
+      "realCloneUpgraded": true
     },
     "3539": {
       "file": "3539_kasha_en.mp3",
@@ -840,11 +870,12 @@
       "steps": 56,
       "pace": 1.16,
       "targetDuration": 14.7,
-      "actualDuration": 10.59,
+      "actualDuration": 14.09,
       "refStem": "kasha_en",
       "direction": "绝望颤抖",
       "subtitle": "“但是还没有结束，我本来以为自己快死了。但是，他们说还没有结束，我需要供出同伙，这座监狱的人还不够。所以…在重复着…每天…疼痛…奄奄一息…然后又被扔回来。我…我向上帝祈祷，让我消失吧，我想结束这一切，我受不了了，已经，完全受不了了…”",
-      "spokenText": "It still won't end... they keep demanding accomplices, over and over, pain every day until I begged God to let me vanish... I can't take it anymore..."
+      "spokenText": "It still won't end... they keep demanding accomplices, over and over, pain every day until I begged God to let me vanish... I can't take it anymore...",
+      "realCloneUpgraded": true
     },
     "3658": {
       "file": "3658_kasha_en.mp3",
@@ -856,11 +887,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.2,
-      "actualDuration": 9.92,
+      "actualDuration": 9.61,
       "refStem": "kasha_en",
       "direction": "转亮信赖",
       "subtitle": "“然后，那位大人出现了，那位德高望重的大人…我以前只能远远地看着他，但他来到了我身边，还教会了魔法…他说，我有成为女巫的天赋…”",
-      "spokenText": "Then that respected lord came to me—someone I'd only seen from afar. He taught me magic... said I had a gift."
+      "spokenText": "Then that respected lord came to me—someone I'd only seen from afar. He taught me magic... said I had a gift.",
+      "realCloneUpgraded": true
     },
     "3724": {
       "file": "3724_kasha_en.mp3",
@@ -872,11 +904,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 13.0,
-      "actualDuration": 12.95,
+      "actualDuration": 12.8,
       "refStem": "kasha_en",
       "direction": "困惑转欣喜",
       "subtitle": "“我照他说的做了，那些话好长，好难…什么角度…时间…空间…我完全不懂…啊，但真的很神奇…那些人听我说出这些之后，不打我了。他们突然兴奋了起来，很着急地把这些都记了下来，这就是咒语的力量吧！一定是的…”",
-      "spokenText": "The words were so strange—angles, time, space—yet once I spoke them, the guards stopped hitting me and wrote everything down! That had to be the power of magic!"
+      "spokenText": "The words were so strange—angles, time, space—yet once I spoke them, the guards stopped hitting me and wrote everything down! That had to be the power of magic!",
+      "realCloneUpgraded": true
     },
     "3826": {
       "file": "3826_kasha_en.mp3",
@@ -888,11 +921,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 9.5,
-      "actualDuration": 8.28,
+      "actualDuration": 8.76,
       "refStem": "kasha_en",
       "direction": "低声续讲",
       "subtitle": "“但是还不够，第二天，他们又开始了…我重复了咒语，但这次没有用了…到了晚上，那位大人又来了，他教会了我新的东西…”",
-      "spokenText": "Next day they started again—the old words stopped working—so that night he returned and taught me more."
+      "spokenText": "Next day they started again—the old words stopped working—so that night he returned and taught me more.",
+      "realCloneUpgraded": true
     },
     "3885": {
       "file": "3885_kasha_en.mp3",
@@ -904,11 +938,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 14.2,
-      "actualDuration": 13.21,
+      "actualDuration": 14.22,
       "refStem": "kasha_en",
       "direction": "满怀期待",
       "subtitle": "“啊…有得时候咒语并不管用，但已经足够了。我很感谢那位大人…多亏了他，我已经不需要挨那么多打了。后来，那位大人说这样下去不是办法，他教我了一个法阵，用鲜血画出曲线…很难…我花了好久才记住。那位大人告诉我守卫换班的时间，晚上我画好法阵后，就会有使魔来帮我们逃出去，我们…一起逃走吧？”",
-      "spokenText": "I'm so grateful to him. Finally he taught me a blood-drawn curve—took forever to memorize. Tonight when the guards change shift, his familiar will free us. Let's escape together!"
+      "spokenText": "I'm so grateful to him. Finally he taught me a blood-drawn curve—took forever to memorize. Tonight when the guards change shift, his familiar will free us. Let's escape together!",
+      "realCloneUpgraded": true
     },
     "4094": {
       "file": "4094_cotton_mather_en.mp3",
@@ -920,11 +955,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.1,
-      "actualDuration": 3.82,
+      "actualDuration": 5.24,
       "refStem": "cotton_en",
       "direction": "自嘲",
       "subtitle": "“没想到我的内心里还有如此喜欢童话的一面。”",
-      "spokenText": "Didn't know I had such a fairy-tale streak buried inside me."
+      "spokenText": "Didn't know I had such a fairy-tale streak buried inside me.",
+      "realCloneUpgraded": true
     },
     "4232": {
       "file": "4232_cotton_mather_en.mp3",
@@ -936,11 +972,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.0,
-      "actualDuration": 3.09,
+      "actualDuration": 3.12,
       "refStem": "cotton_en",
       "direction": "热情爽快",
       "subtitle": "“那就这么说好了，我们一起逃出去吧！”",
-      "spokenText": "Alright then—we're busting out together!"
+      "spokenText": "Alright then—we're busting out together!",
+      "realCloneUpgraded": true
     },
     "4279": {
       "file": "4279_cotton_mather_en.mp3",
@@ -952,11 +989,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.8,
-      "actualDuration": 4.88,
+      "actualDuration": 5.0,
       "refStem": "cotton_en",
       "direction": "朗笑",
       "subtitle": "“我叫约顿，这边这个是查理，就这么说定了，我们是逃犯三人组了，哈哈哈。”",
-      "spokenText": "I'm Joton, he's Charlie—officially the fugitive trio! Ha!"
+      "spokenText": "I'm Joton, he's Charlie—officially the fugitive trio! Ha!",
+      "realCloneUpgraded": true
     },
     "4328": {
       "file": "4328_kasha_en.mp3",
@@ -968,11 +1006,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 1.8,
-      "actualDuration": 1.86,
+      "actualDuration": 1.55,
       "refStem": "kasha_en",
       "direction": "乖巧轻声",
       "subtitle": "“啊…嗯，是的…”",
-      "spokenText": "Oh... yes..."
+      "spokenText": "Oh... yes...",
+      "realCloneUpgraded": true
     },
     "4432": {
       "file": "4432_cotton_mather_en.mp3",
@@ -984,11 +1023,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 2.14,
+      "actualDuration": 2.6,
       "refStem": "cotton_en",
       "direction": "担心",
       "subtitle": "“查理…你…你还好吧？”",
-      "spokenText": "Charlie... are you alright?"
+      "spokenText": "Charlie... are you alright?",
+      "realCloneUpgraded": true
     },
     "4486": {
       "file": "4486_charlie_en.mp3",
@@ -1032,11 +1072,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 4.6,
-      "actualDuration": 4.23,
+      "actualDuration": 4.8,
       "refStem": "cotton_en",
       "direction": "惊慌",
       "subtitle": "“真的不要紧吗？你…你身上都是血…欸？”",
-      "spokenText": "Are you sure? You're covered in blood—wait, what?!"
+      "spokenText": "Are you sure? You're covered in blood—wait, what?!",
+      "realCloneUpgraded": true
     },
     "4692": {
       "file": "4692_charlie_en.mp3",
@@ -1064,11 +1105,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.7,
-      "actualDuration": 4.69,
+      "actualDuration": 4.83,
       "refStem": "kasha_en",
       "direction": "担忧",
       "subtitle": "“那个，查理先生…柯顿先生…都没事吗？”",
-      "spokenText": "Mr. Charlie... Mr. Cotton... are you alright?"
+      "spokenText": "Mr. Charlie... Mr. Cotton... are you alright?",
+      "realCloneUpgraded": true
     },
     "4761": {
       "file": "4761_kasha_en.mp3",
@@ -1080,11 +1122,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.2,
-      "actualDuration": 4.46,
+      "actualDuration": 4.79,
       "refStem": "kasha_en",
       "direction": "紧张专注",
       "subtitle": "“现在是他们休息的时间，我只要画好这些图案…”",
-      "spokenText": "They're resting now... I just have to finish these lines..."
+      "spokenText": "They're resting now... I just have to finish these lines...",
+      "realCloneUpgraded": true
     },
     "4786": {
       "file": "4786_cotton_mather_en.mp3",
@@ -1096,11 +1139,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.2,
-      "actualDuration": 5.1,
+      "actualDuration": 5.4,
       "refStem": "cotton_en",
       "direction": "强撑安慰",
       "subtitle": "“没事…因为…这都是梦…就是…太真实了一些…”",
-      "spokenText": "Fine... it's all a dream... just way too vivid..."
+      "spokenText": "Fine... it's all a dream... just way too vivid...",
+      "realCloneUpgraded": true
     },
     "4908": {
       "file": "4908_kasha_en.mp3",
@@ -1112,11 +1156,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 3.6,
-      "actualDuration": 2.43,
+      "actualDuration": 3.41,
       "refStem": "kasha_en",
       "direction": "期待轻声",
       "subtitle": "“啊，我画好了，接下来只要等待就好…”",
-      "spokenText": "It's done... now we just wait."
+      "spokenText": "It's done... now we just wait.",
+      "realCloneUpgraded": true
     },
     "4941": {
       "file": "4941_cotton_mather_en.mp3",
@@ -1128,11 +1173,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 3.0,
-      "actualDuration": 3.05,
+      "actualDuration": 3.2,
       "refStem": "cotton_en",
       "direction": "焦急",
       "subtitle": "“太好啦！查理…他必须要治疗…查理？”",
-      "spokenText": "Great! Charlie needs a doctor—Charlie?"
+      "spokenText": "Great! Charlie needs a doctor—Charlie?",
+      "realCloneUpgraded": true
     },
     "4974": {
       "file": "4974_charlie_en.mp3",
@@ -1160,11 +1206,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.5,
-      "actualDuration": 2.02,
+      "actualDuration": 2.67,
       "refStem": "cotton_en",
       "direction": "愣住",
       "subtitle": "“你要做什么？查理？”",
-      "spokenText": "What are you doing, Charlie?"
+      "spokenText": "What are you doing, Charlie?",
+      "realCloneUpgraded": true
     },
     "5061": {
       "file": "5061_charlie_en.mp3",
@@ -1192,11 +1239,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 3.19,
+      "actualDuration": 3.4,
       "refStem": "cotton_en",
       "direction": "目瞪口呆",
       "subtitle": "“没想到我潜意识里喜欢兽人…”",
-      "spokenText": "Huh. Guess my subconscious likes beastmen..."
+      "spokenText": "Huh. Guess my subconscious likes beastmen...",
+      "realCloneUpgraded": true
     },
     "5150": {
       "file": "assets/voice/shared/charlie_mr_mather.mp3",
@@ -1234,11 +1282,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 3.0,
-      "actualDuration": 3.11,
+      "actualDuration": 3.2,
       "refStem": "cotton_en",
       "direction": "吐槽",
       "subtitle": "“这是指潜意识的暴力倾向吗？”",
-      "spokenText": "Does this mean I've got repressed rage?"
+      "spokenText": "Does this mean I've got repressed rage?",
+      "realCloneUpgraded": true
     },
     "5331": {
       "file": "5331_kasha_en.mp3",
@@ -1250,11 +1299,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 3.8,
-      "actualDuration": 3.46,
+      "actualDuration": 3.89,
       "refStem": "kasha_en",
       "direction": "惊慌劝阻",
       "subtitle": "“你们在做什么…虽然还没有反应…但请再等一会儿…”",
-      "spokenText": "What're you doing? Please just wait—it'll work!"
+      "spokenText": "What're you doing? Please just wait—it'll work!",
+      "realCloneUpgraded": true
     },
     "5479": {
       "file": "5479_cotton_mather_en.mp3",
@@ -1266,11 +1316,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.7,
-      "actualDuration": 4.39,
+      "actualDuration": 4.85,
       "refStem": "cotton_en",
       "direction": "惊呆",
       "subtitle": "“居然真的打开了…这是否象征我打破了自己内心的束缚？”",
-      "spokenText": "It actually opened! Is that a metaphor for breaking free?"
+      "spokenText": "It actually opened! Is that a metaphor for breaking free?",
+      "realCloneUpgraded": true
     },
     "5520": {
       "file": "5520_charlie_en.mp3",
@@ -1298,11 +1349,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.6,
-      "actualDuration": 5.48,
+      "actualDuration": 5.8,
       "refStem": "cotton_en",
       "direction": "小声",
       "subtitle": "“…嗯，可是卡莎还没出来，看来我潜意识里不相信魔法啊…”",
-      "spokenText": "Wait, Kasha's still inside—guess I don't believe in magic after all."
+      "spokenText": "Wait, Kasha's still inside—guess I don't believe in magic after all.",
+      "realCloneUpgraded": true
     },
     "5744": {
       "file": "assets/voice/shared/charlie_kasha.mp3",
@@ -1324,11 +1376,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 7.8,
-      "actualDuration": 6.67,
+      "actualDuration": 6.69,
       "refStem": "kasha_en",
       "direction": "执着微颤",
       "subtitle": "“嗯？查理先生？请您再等一会…那位大人不会骗我的…这个法阵…会有效的…”",
-      "spokenText": "Mr. Charlie, please wait... he wouldn't lie to me... the circle will work..."
+      "spokenText": "Mr. Charlie, please wait... he wouldn't lie to me... the circle will work...",
+      "realCloneUpgraded": true
     },
     "5814": {
       "file": "5814_charlie_en.mp3",
@@ -1356,11 +1409,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 1.3,
-      "actualDuration": 1.4,
+      "actualDuration": 1.18,
       "refStem": "kasha_en",
       "direction": "慌忙",
       "subtitle": "“欸…啊…好…”",
-      "spokenText": "Oh—okay!"
+      "spokenText": "Oh—okay!",
+      "realCloneUpgraded": true
     },
     "5916": {
       "file": "5916_charlie_en.mp3",
@@ -1388,11 +1442,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 6.2,
-      "actualDuration": 4.59,
+      "actualDuration": 5.52,
       "refStem": "kasha_en",
       "direction": "颤声道歉",
       "subtitle": "“查理先生？我听声音…像是年轻的那位…对不起…”",
-      "spokenText": "Mr. Charlie? You sound like the younger one... I'm sorry..."
+      "spokenText": "Mr. Charlie? You sound like the younger one... I'm sorry...",
+      "realCloneUpgraded": true
     },
     "6117": {
       "file": "6117_kasha_en.mp3",
@@ -1404,11 +1459,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 5.0,
-      "actualDuration": 4.17,
+      "actualDuration": 4.83,
       "refStem": "kasha_en",
       "direction": "自责",
       "subtitle": "“对不起…我的魔力还不够，魔法没有成功…”",
-      "spokenText": "I'm sorry... I wasn't strong enough, the spell failed..."
+      "spokenText": "I'm sorry... I wasn't strong enough, the spell failed...",
+      "realCloneUpgraded": true
     },
     "6140": {
       "file": "6140_charlie_en.mp3",
@@ -1436,11 +1492,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 1.33,
+      "actualDuration": 0.7,
       "refStem": "kasha_en",
       "direction": "呆住",
       "subtitle": "“欸？”",
-      "spokenText": "Huh?"
+      "spokenText": "Huh?",
+      "realCloneUpgraded": true
     },
     "6201": {
       "file": "6201_kasha_en.mp3",
@@ -1452,11 +1509,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 1.2,
-      "actualDuration": 0.8,
+      "actualDuration": 0.99,
       "refStem": "kasha_en",
       "direction": "惊呼",
       "subtitle": "“啊！”",
-      "spokenText": "Oh!"
+      "spokenText": "Oh!",
+      "realCloneUpgraded": true
     },
     "6233": {
       "file": "6233_kasha_en.mp3",
@@ -1468,11 +1526,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 2.2,
-      "actualDuration": 2.39,
+      "actualDuration": 2.08,
       "refStem": "kasha_en",
       "direction": "喜极轻声",
       "subtitle": "“真的…成功了呀。”",
-      "spokenText": "It really... worked!"
+      "spokenText": "It really... worked!",
+      "realCloneUpgraded": true
     },
     "6245": {
       "file": "6245_cotton_mather_en.mp3",
@@ -1484,11 +1543,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 1.63,
+      "actualDuration": 3.0,
       "refStem": "cotton_en",
       "direction": "紧张",
       "subtitle": "“我想我们还是快撤吧。”",
-      "spokenText": "Let's get out of here already."
+      "spokenText": "Let's get out of here already.",
+      "realCloneUpgraded": true
     },
     "6424": {
       "file": "6424_charlie_en.mp3",
@@ -1532,11 +1592,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.1,
-      "actualDuration": 2.23,
+      "actualDuration": 2.28,
       "refStem": "cotton_en",
       "direction": "疑惑",
       "subtitle": "“怎么了，查理？”",
-      "spokenText": "What is it, Charlie?"
+      "spokenText": "What is it, Charlie?",
+      "realCloneUpgraded": true
     },
     "6549": {
       "file": "6549_charlie_en.mp3",
@@ -1564,11 +1625,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 3.1,
-      "actualDuration": 2.83,
+      "actualDuration": 2.37,
       "refStem": "kasha_en",
       "direction": "低声",
       "subtitle": "“我…没有家住。”",
-      "spokenText": "I... don't have a home."
+      "spokenText": "I... don't have a home.",
+      "realCloneUpgraded": true
     },
     "6601": {
       "file": "6601_kasha_en.mp3",
@@ -1580,11 +1642,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.8,
-      "actualDuration": 2.8,
+      "actualDuration": 3.12,
       "refStem": "kasha_en",
       "direction": "恍然惊觉",
       "subtitle": "“是那位大人告诉我的地点，他说来这里…！”",
-      "spokenText": "That lord told me to come right here—!"
+      "spokenText": "That lord told me to come right here—!",
+      "realCloneUpgraded": true
     },
     "6675": {
       "file": "6675_salem_mather_en.mp3",
@@ -1596,11 +1659,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.6,
-      "actualDuration": 4.62,
+      "actualDuration": 4.8,
       "refStem": "salem_mather_en",
       "direction": "阴冷微笑",
       "subtitle": "“果然逃出来了啊？咦？还有同伴？”",
-      "spokenText": "So you escaped after all. Oh? You brought company?"
+      "spokenText": "So you escaped after all. Oh? You brought company?",
+      "realCloneUpgraded": true
     },
     "6751": {
       "file": "assets/voice/shared/kasha_master_mather.mp3",
@@ -1622,11 +1686,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.5,
-      "actualDuration": 1.54,
+      "actualDuration": 1.68,
       "refStem": "cotton_en",
       "direction": "一愣",
       "subtitle": "“欸，叫我吗？”",
-      "spokenText": "Huh—me?"
+      "spokenText": "Huh—me?",
+      "realCloneUpgraded": true
     },
     "6813": {
       "file": "6813_kasha_en.mp3",
@@ -1638,11 +1703,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 4.6,
-      "actualDuration": 4.54,
+      "actualDuration": 4.47,
       "refStem": "kasha_en",
       "direction": "急切天真",
       "subtitle": "“马瑟大人，他们都是好人，您误会了，我按您的说法，魔法成功了，我们逃出来了！”",
-      "spokenText": "Lord Mather, they're good people! Your magic worked—we escaped!"
+      "spokenText": "Lord Mather, they're good people! Your magic worked—we escaped!",
+      "realCloneUpgraded": true
     },
     "6870": {
       "file": "6870_salem_mather_en.mp3",
@@ -1654,11 +1720,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.5,
-      "actualDuration": 2.15,
+      "actualDuration": 2.68,
       "refStem": "salem_mather_en",
       "direction": "阴柔冷笑",
       "subtitle": "“嗯，做的不错，我的女巫。”",
-      "spokenText": "Well done, my little witch."
+      "spokenText": "Well done, my little witch.",
+      "realCloneUpgraded": true
     },
     "6899": {
       "file": "6899_charlie_en.mp3",
@@ -1696,11 +1763,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 2.06,
+      "actualDuration": 2.15,
       "refStem": "salem_mather_en",
       "direction": "冷酷轻蔑",
       "subtitle": "“你已经是上好的祭品了啊。”",
-      "spokenText": "You've become a splendid offering."
+      "spokenText": "You've become a splendid offering.",
+      "realCloneUpgraded": true
     },
     "7043": {
       "file": "7043_kasha_en.mp3",
@@ -1712,11 +1780,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 1.34,
+      "actualDuration": 1.26,
       "refStem": "kasha_en",
       "direction": "僵住轻问",
       "subtitle": "“祭品…？”",
-      "spokenText": "Offering...?"
+      "spokenText": "Offering...?",
+      "realCloneUpgraded": true
     },
     "7069": {
       "file": "7069_kasha_en.mp3",
@@ -1728,11 +1797,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 5.5,
-      "actualDuration": 4.68,
+      "actualDuration": 4.95,
       "refStem": "kasha_en",
       "direction": "颤声不敢信",
       "subtitle": "“马瑟大人，您在说什么？我不是您的学徒吗？和您学魔法？”",
-      "spokenText": "Lord Mather, what do you mean? Aren't I your apprentice?"
+      "spokenText": "Lord Mather, what do you mean? Aren't I your apprentice?",
+      "realCloneUpgraded": true
     },
     "7099": {
       "file": "7099_salem_mather_en.mp3",
@@ -1744,11 +1814,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.5,
-      "actualDuration": 1.64,
+      "actualDuration": 1.68,
       "refStem": "salem_mather_en",
       "direction": "嗤笑",
       "subtitle": "“呵…哈哈！魔法么？”",
-      "spokenText": "Ha! Magic?"
+      "spokenText": "Ha! Magic?",
+      "realCloneUpgraded": true
     },
     "7126": {
       "file": "7126_salem_mather_en.mp3",
@@ -1760,11 +1831,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 1.66,
+      "actualDuration": 2.2,
       "refStem": "salem_mather_en",
       "direction": "讥讽",
       "subtitle": "“你真的信了啊…”",
-      "spokenText": "You actually believed that?"
+      "spokenText": "You actually believed that?",
+      "realCloneUpgraded": true
     },
     "7137": {
       "file": "7137_kasha_en.mp3",
@@ -1776,11 +1848,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 0.74,
+      "actualDuration": 1.35,
       "refStem": "kasha_en",
       "direction": "呆滞",
       "subtitle": "“什么？”",
-      "spokenText": "What?"
+      "spokenText": "What?",
+      "realCloneUpgraded": true
     },
     "7152": {
       "file": "7152_salem_mather_en.mp3",
@@ -1792,11 +1865,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.5,
-      "actualDuration": 2.33,
+      "actualDuration": 2.66,
       "refStem": "salem_mather_en",
       "direction": "阴沉",
       "subtitle": "“啊，魔法是有的。”",
-      "spokenText": "Oh, magic is real enough."
+      "spokenText": "Oh, magic is real enough.",
+      "realCloneUpgraded": true
     },
     "7175": {
       "file": "7175_salem_mather_en.mp3",
@@ -1808,11 +1882,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.5,
-      "actualDuration": 4.64,
+      "actualDuration": 5.68,
       "refStem": "salem_mather_en",
       "direction": "冷傲鄙夷",
       "subtitle": "“不过不是你这样的人可以掌握的…想侍奉吾主，你还配不上。”",
-      "spokenText": "Just not for wretches like you. You're unfit to serve my Lord."
+      "spokenText": "Just not for wretches like you. You're unfit to serve my Lord.",
+      "realCloneUpgraded": true
     },
     "7229": {
       "file": "7229_salem_mather_en.mp3",
@@ -1824,11 +1899,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.8,
-      "actualDuration": 4.59,
+      "actualDuration": 6.0,
       "refStem": "salem_mather_en",
       "direction": "轻蔑",
       "subtitle": "“你的确有些法术的天赋，但也只能做个祭品罢了。”",
-      "spokenText": "You have a scrap of talent—just enough to make a fine sacrifice."
+      "spokenText": "You have a scrap of talent—just enough to make a fine sacrifice.",
+      "realCloneUpgraded": true
     },
     "7260": {
       "file": "7260_salem_mather_en.mp3",
@@ -1840,11 +1916,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 3.99,
+      "actualDuration": 4.68,
       "refStem": "salem_mather_en",
       "direction": "厌恶",
       "subtitle": "“而且不是现在，必须要先清理你肮脏的身体。”",
-      "spokenText": "Not yet, though. We'll scrub that filthy body first."
+      "spokenText": "Not yet, though. We'll scrub that filthy body first.",
+      "realCloneUpgraded": true
     },
     "7284": {
       "file": "7284_salem_mather_en.mp3",
@@ -1856,11 +1933,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 8.3,
-      "actualDuration": 7.63,
+      "actualDuration": 8.48,
       "refStem": "salem_mather_en",
       "direction": "狂傲庄严",
       "subtitle": "“感到荣幸吧，这会是你一辈子最为光荣的时刻。你将成为十三人仪式的祭品，献给吾主…”",
-      "spokenText": "Feel honored. This is your finest hour—an offering in the Rite of Thirteen, laid before my Lord."
+      "spokenText": "Feel honored. This is your finest hour—an offering in the Rite of Thirteen, laid before my Lord.",
+      "realCloneUpgraded": true
     },
     "7349": {
       "file": "7349_salem_mather_en.mp3",
@@ -1872,11 +1950,12 @@
       "steps": 56,
       "pace": 0.9,
       "targetDuration": 12.2,
-      "actualDuration": 11.98,
+      "actualDuration": 12.4,
       "refStem": "salem_mather_en",
       "direction": "狂热低吼",
       "subtitle": "“吾主是自由行走的信使…蠕行之混沌…星之种…为了达成这个目的，十三人仪式会让星之种从天而降…然后我们会找到祂，找到星之种…向祂献上自己的心…自己的人格…灵魂…全部…然后…大门会打开…旧日的荣光将会重现…”",
-      "spokenText": "The Crawling Chaos! The Star-Seed! Our Rite calls Him down from the sky—we offer heart, mind, and soul until the Gate swings open and the Old Glory returns!"
+      "spokenText": "The Crawling Chaos! The Star-Seed! Our Rite calls Him down from the sky—we offer heart, mind, and soul until the Gate swings open and the Old Glory returns!",
+      "realCloneUpgraded": true
     },
     "7453": {
       "file": "7453_salem_mather_en.mp3",
@@ -1888,11 +1967,12 @@
       "steps": 56,
       "pace": 1.0,
       "targetDuration": 8.1,
-      "actualDuration": 7.97,
+      "actualDuration": 8.28,
       "refStem": "salem_mather_en",
       "direction": "疯狂得意",
       "subtitle": "“…一定会是我…星之种一定会选中我…吾主告诉我…我将会被同化…或者说…我将与神祗同化…你肯定想象不到吧…那将是何等美好的事情…我会获得力量…征服这个世界…哈哈哈…”",
-      "spokenText": "It will choose ME! Assimilated into the divine—power to rule this whole world! Ha ha ha!"
+      "spokenText": "It will choose ME! Assimilated into the divine—power to rule this whole world! Ha ha ha!",
+      "realCloneUpgraded": true
     },
     "7553": {
       "file": "7553_kasha_en.mp3",
@@ -1904,11 +1984,12 @@
       "steps": 56,
       "pace": 1.15,
       "targetDuration": 3.2,
-      "actualDuration": 2.51,
+      "actualDuration": 2.56,
       "refStem": "kasha_en",
       "direction": "崩溃颤抖",
       "subtitle": "“都是…都是假的吗？”",
-      "spokenText": "Was it... all a lie?"
+      "spokenText": "Was it... all a lie?",
+      "realCloneUpgraded": true
     },
     "7581": {
       "file": "7581_kasha_en.mp3",
@@ -1920,11 +2001,12 @@
       "steps": 56,
       "pace": 1.1,
       "targetDuration": 11.5,
-      "actualDuration": 10.55,
+      "actualDuration": 10.2,
       "refStem": "kasha_en",
       "direction": "哭腔质问",
       "subtitle": "“马瑟大人不是说…我会成为给大家带来幸福的女巫…然后我可以离开监狱，每天都能吃上面包还有热水可以洗澡…那些死掉的女孩子…也会活过来…马瑟大人不是这么告诉我的吗？”",
-      "spokenText": "You promised I'd leave the cell, eat warm bread, bathe in hot water—even bring those poor girls back! Wasn't that true?!"
+      "spokenText": "You promised I'd leave the cell, eat warm bread, bathe in hot water—even bring those poor girls back! Wasn't that true?!",
+      "realCloneUpgraded": true
     },
     "7681": {
       "file": "7681_salem_mather_en.mp3",
@@ -1936,11 +2018,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.3,
-      "actualDuration": 8.69,
+      "actualDuration": 9.42,
       "refStem": "salem_mather_en",
       "direction": "嘲弄",
       "subtitle": "“呵，居然当真了，魔法是不会为你带来幸福的，如果不是因为别人不配合，我也不会找你，一个女工而已。”",
-      "spokenText": "Heh—you actually bought it? Magic brings no happiness. I only settled for a laundress because no one better cooperated."
+      "spokenText": "Heh—you actually bought it? Magic brings no happiness. I only settled for a laundress because no one better cooperated.",
+      "realCloneUpgraded": true
     },
     "7732": {
       "file": "7732_salem_mather_en.mp3",
@@ -1952,12 +2035,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 20.0,
-      "actualDuration": 18.53,
+      "actualDuration": 20.44,
       "refStem": "salem_mather_en",
       "direction": "得意阴笑",
       "subtitle": "“呵，那些凡夫俗子…借着帕里斯想要调查我…好啊，那就随他们的愿，让这调查的矛头指向他们自己吧…他们忘记了我的权威，在塞勒姆，我说谁是魔女，谁就是魔女！谁都不会想到，真正会巫术的正是负责审判的人！皮克曼家还算聪明，选择明哲保身…至于毕夏普，死了一个人后也该老实了…这真是个好法子啊，我正愁没有理由寻找祭品呢…",
       "spokenText": "Those fools tried probing me through Parris, so I turned the trials on them! In Salem, whoever I name a witch IS a witch! The Pickmans were smart enough to stay quiet, and the Bishops learned after a hanging. Handed me sacrifices on a platter!",
-      "chunks": 2
+      "chunks": 2,
+      "realCloneUpgraded": true
     },
     "7885": {
       "file": "7885_salem_mather_en.mp3",
@@ -1969,11 +2053,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 2.2,
+      "actualDuration": 2.11,
       "refStem": "salem_mather_en",
       "direction": "冷淡",
       "subtitle": "所以不要怪我…”",
-      "spokenText": "So don't blame me."
+      "spokenText": "So don't blame me.",
+      "realCloneUpgraded": true
     },
     "7908": {
       "file": "7908_salem_mather_en.mp3",
@@ -1985,11 +2070,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.9,
-      "actualDuration": 4.76,
+      "actualDuration": 5.01,
       "refStem": "salem_mather_en",
       "direction": "冷酷收尾",
       "subtitle": "“是他们给了我这个机会，让我能够慢慢发展信徒，挑选祭品，放松吧，孩子，就在今晚，吾主将会降临，你就…！”",
-      "spokenText": "Relax, child. Tonight my Lord descends, and you shall—!"
+      "spokenText": "Relax, child. Tonight my Lord descends, and you shall—!",
+      "realCloneUpgraded": true
     },
     "8023": {
       "file": "8023_cotton_mather_en.mp3",
@@ -2001,11 +2087,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 6.2,
-      "actualDuration": 5.98,
+      "actualDuration": 6.4,
       "refStem": "cotton_en",
       "direction": "厌恶吐槽",
       "subtitle": "“真是个让人讨厌的梦，这就是潜意识里所谓的阴影吧…还和我一样姓马瑟…”",
-      "spokenText": "What a nasty dream. Guess that's my shadow self—and he's even a Mather."
+      "spokenText": "What a nasty dream. Guess that's my shadow self—and he's even a Mather.",
+      "realCloneUpgraded": true
     },
     "8126": {
       "file": "8126_charlie_en.mp3",

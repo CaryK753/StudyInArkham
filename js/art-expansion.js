@@ -134,7 +134,7 @@ window.artResourceVolume = (key,src,label) => {
 };
 
 window.expandedArtForm = (id,key,n) => {
-  if(key==='4.19' && id==='grace' && n>=158) return 'unarmed';
+  if(key==='4.19' && id==='grace' && n>=158 && n<4221) return 'unarmed';
   if(key==='4.23' && id==='charlie' && n<6811) return 'salem_torn';
   if(key==='4.16' && id==='charlie') {
     if(n>=8110) return 'ghoul';

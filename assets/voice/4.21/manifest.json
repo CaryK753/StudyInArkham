@@ -15,11 +15,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.1,
-      "actualDuration": 4.22,
+      "actualDuration": 4.28,
       "refStem": "wilmarth_en",
       "direction": "庄严指挥",
       "subtitle": "“所有与克苏鲁事件无关的参与者，请有序撤离。”",
-      "spokenText": "All non-essential personnel, evacuate in an orderly fashion!"
+      "spokenText": "All non-essential personnel, evacuate in an orderly fashion!",
+      "realCloneUpgraded": true
     },
     "454": {
       "file": "454_ellie_en.mp3",
@@ -255,11 +256,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 3.59,
+      "actualDuration": 3.8,
       "refStem": "wilmarth_en",
       "direction": "震惊沉声",
       "subtitle": "“教团同时召唤这么多神话生物？”",
-      "spokenText": "They summoned this many Mythos beasts at once?"
+      "spokenText": "They summoned this many Mythos beasts at once?",
+      "realCloneUpgraded": true
     },
     "1569": {
       "file": "1569_wilmarth_en.mp3",
@@ -271,11 +273,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 2.38,
+      "actualDuration": 2.6,
       "refStem": "wilmarth_en",
       "direction": "严峻",
       "subtitle": "“慌乱不利于撤离。”",
-      "spokenText": "Panic will ruin the evacuation."
+      "spokenText": "Panic will ruin the evacuation.",
+      "realCloneUpgraded": true
     },
     "1631": {
       "file": "1631_wilmarth_en.mp3",
@@ -287,11 +290,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 2.98,
+      "actualDuration": 3.0,
       "refStem": "wilmarth_en",
       "direction": "沉重",
       "subtitle": "“不够，伤亡在所难免。”",
-      "spokenText": "Not enough... casualties are inevitable."
+      "spokenText": "Not enough... casualties are inevitable.",
+      "realCloneUpgraded": true
     },
     "1944": {
       "file": "1944_wilmarth_en.mp3",
@@ -303,11 +307,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.1,
-      "actualDuration": 5.22,
+      "actualDuration": 5.28,
       "refStem": "wilmarth_en",
       "direction": "吃惊恍然",
       "subtitle": "“绿色三角洲？应该没通知他们才是？不对…这是伊斯的科技！”",
-      "spokenText": "Delta Green? We didn't call them—no, that's Yithian tech!"
+      "spokenText": "Delta Green? We didn't call them—no, that's Yithian tech!",
+      "realCloneUpgraded": true
     },
     "2907": {
       "file": "2907_ellie_en.mp3",
@@ -701,11 +706,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.7,
-      "actualDuration": 3.2,
+      "actualDuration": 4.23,
       "refStem": "oberon_en",
       "direction": "冷笑提议",
       "subtitle": "“看来我们对彼此无可奈何，不如这样，我们谈一谈吧。”",
-      "spokenText": "Looks like a stalemate. What do you say we talk?"
+      "spokenText": "Looks like a stalemate. What do you say we talk?",
+      "realCloneUpgraded": true
     }
   }
 }

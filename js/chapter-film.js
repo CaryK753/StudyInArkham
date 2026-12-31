@@ -248,6 +248,7 @@ window.ChapterFilm = (() => {
   window.addEventListener('keydown', e => {
     if (!overlay) return;
     if (e.key === 'Tab') return;
+    if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) return;
     e.stopImmediatePropagation();
     if (e.key === 'Escape') overlay.querySelector('.film-skip').click();
     if (e.target.tagName !== 'BUTTON' && [' ', 'Enter'].includes(e.key)) {

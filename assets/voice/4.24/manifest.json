@@ -201,11 +201,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.6,
-      "actualDuration": 2.66,
+      "actualDuration": 2.8,
       "refStem": "cotton_en",
       "direction": "傻眼",
       "subtitle": "“食尸鬼？人类？是在说我吗？”",
-      "spokenText": "Ghoul? Human? Me?!"
+      "spokenText": "Ghoul? Human? Me?!",
+      "realCloneUpgraded": true
     },
     "3790": {
       "file": "3790_cotton_mather_en.mp3",
@@ -217,11 +218,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 4.8,
-      "actualDuration": 4.72,
+      "actualDuration": 5.0,
       "refStem": "cotton_en",
       "direction": "崩溃吐槽",
       "subtitle": "“这就是所谓的梦中梦么，为什么还能切场景的…！”",
-      "spokenText": "A dream inside a dream? Who keeps switching the set?!"
+      "spokenText": "A dream inside a dream? Who keeps switching the set?!",
+      "realCloneUpgraded": true
     },
     "3924": {
       "file": "3924_cotton_mather_en.mp3",
@@ -233,11 +235,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 2.1,
-      "actualDuration": 2.2,
+      "actualDuration": 2.28,
       "refStem": "cotton_en",
       "direction": "惊问",
       "subtitle": "“这个是…炮弹打的吗？”",
-      "spokenText": "Was that... a cannonball?"
+      "spokenText": "Was that... a cannonball?",
+      "realCloneUpgraded": true
     },
     "3938": {
       "file": "3938_dan_en.mp3",
@@ -313,11 +316,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.9,
-      "actualDuration": 9.1,
+      "actualDuration": 11.08,
       "refStem": "oberon_en",
       "direction": "得意冷笑",
       "subtitle": "“呵，现在赤印已经全部布下，从哪个方向你都无法近身，无人机一直都只放出不痛不痒的电浆，恐怕能量早已耗尽，那样的攻击你是用不出来了吧？亏我还一直防备，你现在的身体已是风中残烛，快投降吧——不过，你还有投降的力气么？”",
-      "spokenText": "The Crimson Seals box you in, your drones are spent, and you're barely clinging to life. Give up—if you've got the breath left."
+      "spokenText": "The Crimson Seals box you in, your drones are spent, and you're barely clinging to life. Give up—if you've got the breath left.",
+      "realCloneUpgraded": true
     },
     "6672": {
       "file": "6672_shao_yang_en.mp3",
@@ -345,11 +349,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.5,
-      "actualDuration": 4.67,
+      "actualDuration": 5.68,
       "refStem": "oberon_en",
       "direction": "嘲弄",
       "subtitle": "“果然，你的本领只剩下虚张声势了么？呵，拿着一把空枪，是想唬住我吗？”",
-      "spokenText": "Nothing left but bluffs! Trying to scare me with an empty gun?"
+      "spokenText": "Nothing left but bluffs! Trying to scare me with an empty gun?",
+      "realCloneUpgraded": true
     },
     "6993": {
       "file": "6993_oberon_en.mp3",
@@ -361,11 +366,12 @@
       "steps": 56,
       "pace": 0.8,
       "targetDuration": 1.2,
-      "actualDuration": 0.5,
+      "actualDuration": 0.93,
       "refStem": "oberon_en",
       "direction": "骇然",
       "subtitle": "“你…！”",
-      "spokenText": "You—!"
+      "spokenText": "You—!",
+      "realCloneUpgraded": true
     },
     "7647": {
       "file": "assets/voice/shared/ellie_yang_ex.mp3",

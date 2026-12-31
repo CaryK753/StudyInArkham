@@ -445,13 +445,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.5,
-      "actualDuration": 3.21,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 2.9,
+      "actualDuration": 3.08,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“没事的，大伯，小堂会好起来的。”",
-      "spokenText": "没事的，大伯，小堂会好起来的。"
+      "spokenText": "没事的，大伯，小堂会好起来的。",
+      "v5PacingUpgraded": true
     },
     "2816": {
       "file": "2816_aunt_zh.mp3",
@@ -493,13 +494,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 1.9,
-      "actualDuration": 1.3,
+      "pace": 0.94,
+      "targetDuration": 1.5,
+      "actualDuration": 1.34,
       "refStem": "shao_zh_grave",
       "direction": "低声轻语",
       "subtitle": "“你醒了，小堂。”",
-      "spokenText": "你醒了，小堂。"
+      "spokenText": "你醒了，小堂。",
+      "v5PacingUpgraded": true
     },
     "3917": {
       "file": "3917_shao_yang_zh.mp3",
@@ -541,13 +543,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 4.1,
-      "actualDuration": 3.85,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 3.2,
+      "actualDuration": 3.4,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“啊，大伯，我…呃，这墓还真是特别。”",
-      "spokenText": "啊，大伯，我……呃，这墓还真是特别。"
+      "spokenText": "啊，大伯，我……呃，这墓还真是特别。",
+      "v5PacingUpgraded": true
     },
     "5120": {
       "file": "5120_shao_yang_zh.mp3",
@@ -557,13 +560,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.8,
-      "actualDuration": 2.0,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.4,
+      "actualDuration": 1.6,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“大伯，怎么了？”",
-      "spokenText": "大伯，怎么了？"
+      "spokenText": "大伯，怎么了？",
+      "v5PacingUpgraded": true
     },
     "5200": {
       "file": "5200_shao_yang_zh.mp3",
@@ -573,13 +577,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 1.2,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“大伯？”",
-      "spokenText": "大伯？"
+      "spokenText": "大伯？",
+      "v5PacingUpgraded": true
     },
     "5240": {
       "file": "5240_shao_yang_zh.mp3",
@@ -589,13 +594,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.1,
-      "actualDuration": 2.27,
-      "refStem": "shao_zh",
+      "pace": 0.87,
+      "targetDuration": 2.2,
+      "actualDuration": 2.4,
+      "refStem": "shao_zh_snarky",
       "direction": "平静自然",
       "subtitle": "“大伯，怎么不走了呀…！”",
-      "spokenText": "大伯，怎么不走了呀……！"
+      "spokenText": "大伯，怎么不走了呀……！",
+      "v5PacingUpgraded": true
     }
   }
 }

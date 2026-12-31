@@ -524,11 +524,12 @@
       "steps": 56,
       "pace": 1.15,
       "targetDuration": 1.3,
-      "actualDuration": 0.86,
+      "actualDuration": 1.48,
       "refStem": "oberon_en",
       "direction": "狂热高声吟唱",
       "subtitle": "“Nephren—Ka！”",
-      "spokenText": "Nephren-Ka!"
+      "spokenText": "Nephren-Ka!",
+      "realCloneUpgraded": true
     },
     "5817": {
       "file": "5817_students_en.mp3",

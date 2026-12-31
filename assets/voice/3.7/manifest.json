@@ -499,11 +499,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.5,
-      "actualDuration": 1.67,
+      "actualDuration": 2.13,
       "refStem": "gien_agen_en",
       "direction": "眼神交流随意",
       "subtitle": "[大概是到该报废的时候了。]",
-      "spokenText": "Time to scrap them, probably."
+      "spokenText": "Time to scrap them, probably.",
+      "realCloneUpgraded": true
     },
     "2610": {
       "file": "2610_shao_yang_en.mp3",
@@ -531,11 +532,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 2.04,
+      "actualDuration": 1.83,
       "refStem": "gien_agen_en",
       "direction": "眼神交流冷漠",
       "subtitle": "[当做盖艾幽嘶的饲料。]",
-      "spokenText": "Feed for the Gyaa-yothn."
+      "spokenText": "Feed for the Gyaa-yothn.",
+      "realCloneUpgraded": true
     },
     "2840": {
       "file": "2840_shao_yang_en.mp3",
@@ -740,11 +742,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.2,
-      "actualDuration": 6.92,
+      "actualDuration": 8.82,
       "refStem": "gien_agen_en",
       "direction": "眼神交流从容",
       "subtitle": "[你恐怕要在昆扬多留一些时日了。列车需要时间修理，那条路线也需要人为排查风险。]",
-      "spokenText": "I'm afraid you'll remain in K'n-yan a few days longer. The train needs repair, and the line must be cleared."
+      "spokenText": "I'm afraid you'll remain in K'n-yan a few days longer. The train needs repair, and the line must be cleared.",
+      "realCloneUpgraded": true
     },
     "3516": {
       "file": "3516_shao_yang_en.mp3",
@@ -772,11 +775,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 8.9,
-      "actualDuration": 8.37,
+      "actualDuration": 9.08,
       "refStem": "gien_agen_en",
       "direction": "眼神交流悠然",
       "subtitle": "[以地面人的时间，差不多是三四天。对于列车意外坠入幽嘶的地缝，延误了你的行程，撒托会进行补偿。在这段时间你可以享受到和昆扬人一样的待遇，可以拥有住处，奴隶，还有…]",
-      "spokenText": "Three or four surface days. Tsath will compensate you for the delay—lodging, slaves, every privilege a citizen enjoys."
+      "spokenText": "Three or four surface days. Tsath will compensate you for the delay—lodging, slaves, every privilege a citizen enjoys.",
+      "realCloneUpgraded": true
     },
     "3611": {
       "file": "3611_shao_yang_en.mp3",
@@ -804,11 +808,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.5,
-      "actualDuration": 3.83,
+      "actualDuration": 4.02,
       "refStem": "gien_agen_en",
       "direction": "眼神交流淡笑",
       "subtitle": "[是么，如果你改了主意，也可以随时提出。]",
-      "spokenText": "Very well. Should you change your mind, simply ask."
+      "spokenText": "Very well. Should you change your mind, simply ask.",
+      "realCloneUpgraded": true
     },
     "3667": {
       "file": "3667_shao_yang_en.mp3",
@@ -836,11 +841,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.3,
-      "actualDuration": 3.08,
+      "actualDuration": 3.48,
       "refStem": "gien_agen_en",
       "direction": "眼神交流平静",
       "subtitle": "[很遗憾，宾格镇的通道正在维修，暂时无法开启。]",
-      "spokenText": "Unfortunately, the Binger passage is under maintenance."
+      "spokenText": "Unfortunately, the Binger passage is under maintenance.",
+      "realCloneUpgraded": true
     },
     "3715": {
       "file": "3715_shao_yang_en.mp3",
@@ -868,11 +874,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 6.3,
-      "actualDuration": 6.12,
+      "actualDuration": 6.46,
       "refStem": "gien_agen_en",
       "direction": "眼神交流从容",
       "subtitle": "[例行的检修，你可以和安确认，当然，还有其他通道开着，不过那些距离炎国更远。]",
-      "spokenText": "Routine inspection—ask Ann. Other gates remain open, though much farther from China."
+      "spokenText": "Routine inspection—ask Ann. Other gates remain open, though much farther from China.",
+      "realCloneUpgraded": true
     },
     "3782": {
       "file": "3782_gien_agen_en.mp3",
@@ -884,12 +891,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 18.7,
-      "actualDuration": 17.34,
+      "actualDuration": 18.15,
       "refStem": "gien_agen_en",
       "direction": "眼神交流微笑",
       "subtitle": "[你是在担心安全问题？我承认，现在的昆扬人过于保守，但昆扬的通行证代表了吉因阿耿的认可，他们不会违背撒托的意志。作为外来人，你的界限会宽松很多，那只狗我们不也没把他怎么样吗？我们和密大有一定程度的联系和合作。只要遵守这里的规矩，你会过上地面人苦苦追求的生活。]",
       "spokenText": "Worried for your safety? Our people are insular, yes, but a pass carries my seal—no one defies Tsath. Outsiders get leeway; we didn't touch that hound, did we? Respect our rules and you'll live as surface folk only dream of.",
-      "chunks": 2
+      "chunks": 2,
+      "realCloneUpgraded": true
     },
     "3914": {
       "file": "3914_shao_yang_en.mp3",
@@ -917,11 +925,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.7,
-      "actualDuration": 9.12,
+      "actualDuration": 9.79,
       "refStem": "gien_agen_en",
       "direction": "眼神交流诱惑",
       "subtitle": "[你会明白的，你也可以从其他通道回到地面，不过，为什么不留下来看看呢，对于一个调查员来说，能深入了解一个异界的文明也是不错的事吧？]",
-      "spokenText": "You'll see. Leave if you wish—or stay and look around. Surely an investigator values a close look at another civilization."
+      "spokenText": "You'll see. Leave if you wish—or stay and look around. Surely an investigator values a close look at another civilization.",
+      "realCloneUpgraded": true
     },
     "4051": {
       "file": "4051_gien_agen_en.mp3",
@@ -933,11 +942,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 1.8,
+      "actualDuration": 2.18,
       "refStem": "gien_agen_en",
       "direction": "眼神交流微笑",
       "subtitle": "[好好享受在撒托的生活吧。]",
-      "spokenText": "Enjoy your stay in Tsath."
+      "spokenText": "Enjoy your stay in Tsath.",
+      "realCloneUpgraded": true
     },
     "4319": {
       "file": "4319_lin_xian_zh.mp3",

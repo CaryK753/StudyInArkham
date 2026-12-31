@@ -15,11 +15,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 2.0,
-      "actualDuration": 1.75,
+      "actualDuration": 2.2,
       "refStem": "gien_agen_en",
       "direction": "起哄兴奋",
       "subtitle": "[喔，是新节目么！]",
-      "spokenText": "Ooh, a new act!"
+      "spokenText": "Ooh, a new act!",
+      "realCloneUpgraded": true
     },
     "457": {
       "file": "457_knyan_crowd_en.mp3",
@@ -31,11 +32,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.0,
-      "actualDuration": 2.84,
+      "actualDuration": 3.2,
       "refStem": "gien_agen_en",
       "direction": "戏谑嘲弄",
       "subtitle": "[哈哈，你们看到了吗？那家伙是雅布家的让欸！]",
-      "spokenText": "Look—it's Jean from House Yub!"
+      "spokenText": "Look—it's Jean from House Yub!",
+      "realCloneUpgraded": true
     },
     "481": {
       "file": "481_knyan_crowd_en.mp3",
@@ -47,11 +49,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.9,
-      "actualDuration": 3.59,
+      "actualDuration": 3.64,
       "refStem": "gien_agen_en",
       "direction": "冷嘲",
       "subtitle": "[他们行事一向奇怪，终于受到警告了吗？]",
-      "spokenText": "Always acting weird. Finally got taught a lesson?"
+      "spokenText": "Always acting weird. Finally got taught a lesson?",
+      "realCloneUpgraded": true
     },
     "502": {
       "file": "502_knyan_crowd_en.mp3",
@@ -63,11 +66,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 1.37,
+      "actualDuration": 1.72,
       "refStem": "gien_agen_en",
       "direction": "惊奇",
       "subtitle": "[怎么还有人跑进赛场的？]",
-      "spokenText": "Who ran into the pit?"
+      "spokenText": "Who ran into the pit?",
+      "realCloneUpgraded": true
     },
     "516": {
       "file": "516_knyan_crowd_en.mp3",
@@ -79,11 +83,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 3.9,
-      "actualDuration": 3.09,
+      "actualDuration": 3.66,
       "refStem": "gien_agen_en",
       "direction": "兴奋",
       "subtitle": "[估计和上次蛇人与地面人的战斗一样，又是个特殊环节。]",
-      "spokenText": "Must be another special round, like the serpent fight!"
+      "spokenText": "Must be another special round, like the serpent fight!",
+      "realCloneUpgraded": true
     },
     "544": {
       "file": "544_knyan_crowd_en.mp3",
@@ -95,11 +100,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.3,
-      "actualDuration": 4.0,
+      "actualDuration": 5.44,
       "refStem": "gien_agen_en",
       "direction": "嘲笑",
       "subtitle": "[哈哈，这次没白来，喔，那好像也是个地面人，还穿着我们昆扬的衣服！]",
-      "spokenText": "Worth the ticket! Hey, that's a surface dweller in our clothes!"
+      "spokenText": "Worth the ticket! Hey, that's a surface dweller in our clothes!",
+      "realCloneUpgraded": true
     },
     "579": {
       "file": "579_knyan_crowd_en.mp3",
@@ -111,11 +117,12 @@
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 3.3,
-      "actualDuration": 3.29,
+      "actualDuration": 3.47,
       "refStem": "gien_agen_en",
       "direction": "嗜血呐喊",
       "subtitle": "[管他什么人，上啊！盖艾幽嘶！把他们撕成碎片！]",
-      "spokenText": "Who cares! Tear 'em apart, Gyaa-yothn!"
+      "spokenText": "Who cares! Tear 'em apart, Gyaa-yothn!",
+      "realCloneUpgraded": true
     },
     "639": {
       "file": "639_shao_yang_en.mp3",
@@ -159,11 +166,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.6,
-      "actualDuration": 2.44,
+      "actualDuration": 2.8,
       "refStem": "gien_agen_en",
       "direction": "躁动",
       "subtitle": "[怎么愣住了，打啊！]",
-      "spokenText": "Why's it stopping?! Fight!"
+      "spokenText": "Why's it stopping?! Fight!",
+      "realCloneUpgraded": true
     },
     "1700": {
       "file": "1700_knyan_crowd_en.mp3",
@@ -175,11 +183,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.3,
-      "actualDuration": 2.05,
+      "actualDuration": 2.48,
       "refStem": "gien_agen_en",
       "direction": "嘘声",
       "subtitle": "[太没劲了，快点打起来啊！]",
-      "spokenText": "Boring! Kill 'em already!"
+      "spokenText": "Boring! Kill 'em already!",
+      "realCloneUpgraded": true
     },
     "1715": {
       "file": "1715_knyan_crowd_en.mp3",
@@ -191,11 +200,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.7,
-      "actualDuration": 2.34,
+      "actualDuration": 2.88,
       "refStem": "gien_agen_en",
       "direction": "嘲弄",
       "subtitle": "[谁的盖艾幽嘶啊？不会是怕了吧？]",
-      "spokenText": "Whose beast is that? Scared?"
+      "spokenText": "Whose beast is that? Scared?",
+      "realCloneUpgraded": true
     },
     "1733": {
       "file": "1733_knyan_crowd_en.mp3",
@@ -207,11 +217,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 2.06,
+      "actualDuration": 2.2,
       "refStem": "gien_agen_en",
       "direction": "戏谑",
       "subtitle": "[地面人也没反应，是不是被吓得不敢动了？]",
-      "spokenText": "Surface rat's frozen stiff!"
+      "spokenText": "Surface rat's frozen stiff!",
+      "realCloneUpgraded": true
     },
     "2024": {
       "file": "2024_shao_yang_en.mp3",
@@ -303,11 +314,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 1.62,
+      "actualDuration": 2.99,
       "refStem": "gien_agen_en",
       "direction": "平静权威",
       "subtitle": "“看来我们需要谈一谈。”",
-      "spokenText": "It seems we need a word."
+      "spokenText": "It seems we need a word.",
+      "realCloneUpgraded": true
     },
     "3547": {
       "file": "3547_shao_yang_en.mp3",
@@ -351,11 +363,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.1,
-      "actualDuration": 8.95,
+      "actualDuration": 8.88,
       "refStem": "gien_agen_en",
       "direction": "不紧不慢",
       "subtitle": "“让身上带有恩凯的气息，对于撒托城的人而言，前往恩凯是绝对的禁令，对于他的遭遇我很遗憾，但这是昆扬的规矩。”",
-      "spokenText": "Jean carried N'kai's taint. Entering N'kai is absolute taboo in Tsath. Regrettable, certainly—but it is K'n-yan's law."
+      "spokenText": "Jean carried N'kai's taint. Entering N'kai is absolute taboo in Tsath. Regrettable, certainly—but it is K'n-yan's law.",
+      "realCloneUpgraded": true
     },
     "3731": {
       "file": "3731_shao_yang_en.mp3",
@@ -383,11 +396,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.7,
-      "actualDuration": 9.78,
+      "actualDuration": 9.88,
       "refStem": "gien_agen_en",
       "direction": "淡漠傲然",
       "subtitle": "“不错，你身上的很淡，也许是被让沾染上的。按传统，外来者不必完全按撒托的规矩行事，无需受到处罚，虽然对我而言，这个传统该修改了。”",
-      "spokenText": "True—fainter, likely rubbed off from Jean. Tradition spares outsiders Tsath's punishments... though personally, that tradition is overdue for revision."
+      "spokenText": "True—fainter, likely rubbed off from Jean. Tradition spares outsiders Tsath's punishments... though personally, that tradition is overdue for revision.",
+      "realCloneUpgraded": true
     },
     "3853": {
       "file": "3853_shao_yang_en.mp3",
@@ -415,11 +429,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.6,
-      "actualDuration": 6.95,
+      "actualDuration": 7.26,
       "refStem": "gien_agen_en",
       "direction": "似笑非笑",
       "subtitle": "“如果只是意外，他不会被降为盖艾幽嘶。但让虽然说不清楚发生了什么，可他承认，他是主动进入恩凯的。”",
-      "spokenText": "Were it merely an accident, he wouldn't have been demoted. Yet Jean admitted he entered N'kai willingly."
+      "spokenText": "Were it merely an accident, he wouldn't have been demoted. Yet Jean admitted he entered N'kai willingly.",
+      "realCloneUpgraded": true
     },
     "3937": {
       "file": "3937_gien_agen_en.mp3",
@@ -431,11 +446,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.9,
-      "actualDuration": 1.5,
+      "actualDuration": 1.83,
       "refStem": "gien_agen_en",
       "direction": "轻笑逼问",
       "subtitle": "“你可以作证吧，安。”",
-      "spokenText": "You can vouch for that, Ann?"
+      "spokenText": "You can vouch for that, Ann?",
+      "realCloneUpgraded": true
     },
     "3965": {
       "file": "3965_ann_en.mp3",
@@ -463,11 +479,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 14.7,
-      "actualDuration": 11.64,
+      "actualDuration": 13.64,
       "refStem": "gien_agen_en",
       "direction": "从容撇清",
       "subtitle": "“我们推测，列车坠入幽嘶的裂缝后，让因为好奇潜入了恩凯，回来之后他又将恩凯的气息沾染到了你的身上，至于为什么没有记忆，可能是那位神祗的影响。邵杨，这件事情完全与你无关。”",
-      "spokenText": "We believe Jean wandered into N'kai out of curiosity after the crash and passed the taint to you. Why neither remembers is likely that god's doing. This has nothing to do with you, Yang."
+      "spokenText": "We believe Jean wandered into N'kai out of curiosity after the crash and passed the taint to you. Why neither remembers is likely that god's doing. This has nothing to do with you, Yang.",
+      "realCloneUpgraded": true
     },
     "4089": {
       "file": "4089_gien_agen_en.mp3",
@@ -479,11 +496,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.6,
-      "actualDuration": 9.04,
+      "actualDuration": 9.8,
       "refStem": "gien_agen_en",
       "direction": "淡嘲施压",
       "subtitle": "“至于干扰斗兽，我也可以理解，地面人不擅长控制情绪，这就是所谓的冲动吧？不过观众们看得都很开心，所以你幸运地得到了撒托的谅解。”",
-      "spokenText": "As for disrupting the pit—surface folk struggle with impulse, I know. Fortunately, the crowd loved it. Tsath forgives you."
+      "spokenText": "As for disrupting the pit—surface folk struggle with impulse, I know. Fortunately, the crowd loved it. Tsath forgives you.",
+      "realCloneUpgraded": true
     },
     "4222": {
       "file": "4222_ann_en.mp3",
@@ -527,11 +545,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.5,
-      "actualDuration": 1.69,
+      "actualDuration": 2.14,
       "refStem": "gien_agen_en",
       "direction": "随意摆手",
       "subtitle": "“哦，不必客气。”",
-      "spokenText": "Oh, think nothing of it."
+      "spokenText": "Oh, think nothing of it.",
+      "realCloneUpgraded": true
     },
     "4313": {
       "file": "4313_shao_yang_en.mp3",
@@ -575,11 +594,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 11.6,
-      "actualDuration": 8.68,
+      "actualDuration": 9.53,
       "refStem": "gien_agen_en",
       "direction": "虚伪叹息",
       "subtitle": "“那孩子一直想有个表现的机会，所以我派他去幽嘶调查。我和他强调过多次，要遵守撒托的律令，没想到还是出了这种事。”",
-      "spokenText": "The boy wanted a chance to prove himself, so I sent him to Yoth. I warned him repeatedly to obey the law. Tragic."
+      "spokenText": "The boy wanted a chance to prove himself, so I sent him to Yoth. I warned him repeatedly to obey the law. Tragic.",
+      "realCloneUpgraded": true
     },
     "4457": {
       "file": "4457_shao_yang_en.mp3",
@@ -607,11 +627,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 2.56,
+      "actualDuration": 3.2,
       "refStem": "gien_agen_en",
       "direction": "冷漠无情",
       "subtitle": "“他会在斗兽场供人消遣，直到报废。”",
-      "spokenText": "He entertains the arena until he wears out."
+      "spokenText": "He entertains the arena until he wears out.",
+      "realCloneUpgraded": true
     },
     "4514": {
       "file": "4514_gien_agen_en.mp3",
@@ -623,11 +644,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.3,
-      "actualDuration": 3.59,
+      "actualDuration": 3.85,
       "refStem": "gien_agen_en",
       "direction": "似笑非笑",
       "subtitle": "“除非，安，你找到愿意接受让的人了么？”",
-      "spokenText": "Unless, Ann, you found someone willing to take him?"
+      "spokenText": "Unless, Ann, you found someone willing to take him?",
+      "realCloneUpgraded": true
     },
     "4536": {
       "file": "4536_ann_en.mp3",
@@ -655,11 +677,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 9.0,
-      "actualDuration": 6.38,
+      "actualDuration": 8.23,
       "refStem": "gien_agen_en",
       "direction": "假意叹息",
       "subtitle": "“如果有人愿意，可以把让收作自己的奴隶，不继续当斗兽，可看起来，大家更喜欢看让去战斗，这也没办法。”",
-      "spokenText": "Someone could claim him as a slave and spare him the pit. Alas, everyone prefers watching him fight."
+      "spokenText": "Someone could claim him as a slave and spare him the pit. Alas, everyone prefers watching him fight.",
+      "realCloneUpgraded": true
     },
     "4616": {
       "file": "4616_shao_yang_en.mp3",
@@ -703,11 +726,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 0.93,
+      "actualDuration": 1.4,
       "refStem": "gien_agen_en",
       "direction": "微笑应允",
       "subtitle": "“可以。”",
-      "spokenText": "Very well."
+      "spokenText": "Very well.",
+      "realCloneUpgraded": true
     },
     "4680": {
       "file": "4680_shao_yang_en.mp3",
@@ -735,11 +759,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.7,
-      "actualDuration": 7.29,
+      "actualDuration": 7.38,
       "refStem": "gien_agen_en",
       "direction": "假意惋惜",
       "subtitle": "“很遗憾，让的盖艾幽嘶也受到了同样的处罚，很可惜的是，它的对手过于强大，它已经报废了。”",
-      "spokenText": "Regrettably, it received the same sentence. Its opponent proved far stronger... it has already been scrapped."
+      "spokenText": "Regrettably, it received the same sentence. Its opponent proved far stronger... it has already been scrapped.",
+      "realCloneUpgraded": true
     },
     "4780": {
       "file": "4780_shao_yang_en.mp3",
@@ -767,11 +792,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.0,
-      "actualDuration": 5.45,
+      "actualDuration": 6.75,
       "refStem": "gien_agen_en",
       "direction": "淡然结束",
       "subtitle": "“是啊，真是可惜，那可是只不一般的盖艾幽嘶。既然你愿意接受让，我会派人把他送到你的住处。”",
-      "spokenText": "Such a waste—it was a remarkable specimen. I'll have Jean delivered to your quarters."
+      "spokenText": "Such a waste—it was a remarkable specimen. I'll have Jean delivered to your quarters.",
+      "realCloneUpgraded": true
     },
     "4893": {
       "file": "4893_ann_en.mp3",
@@ -1417,12 +1443,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 7.9,
-      "actualDuration": 6.34,
+      "targetDuration": 7.2,
+      "actualDuration": 5.68,
       "refStem": "dyer_en",
       "direction": "关切电话",
       "subtitle": "“邵杨，我已经听说了这件事，你该不会打算回来吧？”",
-      "spokenText": "Mr. Shao, I've heard what happened. You aren't thinking of flying straight back, are you?"
+      "spokenText": "Shao, I've heard what happened. You aren't thinking of flying straight back, are you?",
+      "dyerShaoUpdated": true
     },
     "7782": {
       "file": "7782_shao_yang_en.mp3",

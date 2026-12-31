@@ -37,6 +37,22 @@
       "chunks": 3,
       "refReplaced": true
     },
+    "567": {
+      "file": "567_reporter_zh.mp3",
+      "speaker": "reporter",
+      "lang": "zh",
+      "voiceId": "ROYU5z7ZV4pLveqTU0Do",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.9,
+      "targetDuration": 6.8,
+      "actualDuration": 7.0,
+      "refStem": "reporter_zh",
+      "direction": "连线汇报",
+      "subtitle": "“不过，目前这个坑里我们没有发现陨石的碎块，只有一些普通的土块，有可能是…”",
+      "spokenText": "不过目前这个坑里我们没有发现陨石碎块，只有一些普通土块，有可能是……"
+    },
     "618": {
       "file": "618_reporter_zh.mp3",
       "speaker": "reporter",

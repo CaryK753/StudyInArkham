@@ -15,11 +15,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 14.2,
-      "actualDuration": 14.07,
+      "actualDuration": 14.4,
       "refStem": "jensen_en",
       "direction": "试音轻松",
       "subtitle": "“喂，听得见吗？咳咳，我是简森.德雷克，密斯卡托尼克大学克苏鲁学系大三学生，正在实习中。来，小维，你也说几句。…无聊？你呀，这可不是什么无聊的行为，语音记录是很有必要的，没有这些语音记录，我们之后的报告谁来写？李华是肯定不会写的，他讨厌一切书面工作。",
-      "spokenText": "Testing, testing—Jensen Drake, Miskatonic junior, Mythos track, out on internship. Say hi, Vesna! ...Boring? Come on, voice logs save us later—Li Hua sure won't write the report."
+      "spokenText": "Testing, testing—Jensen Drake, Miskatonic junior, Mythos track, out on internship. Say hi, Vesna! ...Boring? Come on, voice logs save us later—Li Hua sure won't write the report.",
+      "realCloneUpgraded": true
     },
     "136": {
       "file": "136_jensen_en.mp3",
@@ -31,11 +32,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 12.8,
-      "actualDuration": 12.14,
+      "actualDuration": 13.0,
       "refStem": "jensen_en",
       "direction": "轻松转正经",
       "subtitle": "哦，说到李华，他是我们小组的一员，因为在昆扬用了时空门创造术，消耗过大，现在正在炎国休养，希望你早日康复，李华。我和小维会好好调查的。好了，让我们进入正题吧。现在密大正在进行一场战争，这么说会不会有些夸张？不会吗，小维？唔，敌人是阿卡姆女巫教团，一个信奉奈亚拉托提普的阴魂不散的组织。",
-      "spokenText": "Hope you recover soon, Li Hua—he's resting in China after opening a Gate in K'n-yan. Anyway, Miskatonic's practically at war with the Arkham Witch Cult, followers of Nyarlathotep."
+      "spokenText": "Hope you recover soon, Li Hua—he's resting in China after opening a Gate in K'n-yan. Anyway, Miskatonic's practically at war with the Arkham Witch Cult, followers of Nyarlathotep.",
+      "realCloneUpgraded": true
     },
     "284": {
       "file": "284_jensen_en.mp3",
@@ -47,11 +49,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 14.3,
-      "actualDuration": 13.85,
+      "actualDuration": 14.48,
       "refStem": "jensen_en",
       "direction": "叙述记录",
       "subtitle": "关于女巫教团，最出名的应该是魔女之屋事件，这里简单复述一遍。1928年，沃尔特.吉尔曼，密大数学系一名天赋异禀的学生，从三月起被一系列幻觉和梦游现象困扰，其间，他有可能参与了多次诡异的仪式，并在无意识的情况下绑架了沃莱索斯科的孩子。他最终在五朔节死于非命，现场有多位人员反应是一只大老鼠咬破了他的心脏。",
-      "spokenText": "Case zero: the 1928 Witch House incident. Walter Gilman, a math prodigy, suffered hallucinations and sleepwalking—possibly abducting the Wolejko child—before a giant rat chewed out his heart on May Eve."
+      "spokenText": "Case zero: the 1928 Witch House incident. Walter Gilman, a math prodigy, suffered hallucinations and sleepwalking—possibly abducting the Wolejko child—before a giant rat chewed out his heart on May Eve.",
+      "realCloneUpgraded": true
     },
     "439": {
       "file": "439_jensen_en.mp3",
@@ -63,11 +66,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 11.9,
-      "actualDuration": 11.96,
+      "actualDuration": 12.08,
       "refStem": "jensen_en",
       "direction": "叙述",
       "subtitle": "之后的1931年三月，一阵旋风毁坏了魔女之屋，在吉尔曼曾居住过的阁楼夹层中，发现了大量骇人的骸骨和器物，包括巨型的老鼠骨架。值得注意的是，阿卡姆历来流传着与女巫凯夏有关的传说和留言，每年的五朔节和万圣都有人声称自己见到了那鬼鬼祟祟的老妪凯夏.梅森和她令人作呕的老鼠仆人布朗.詹金。",
-      "spokenText": "In 1931 a gale wrecked the house, uncovering bones in the walls—including a huge rat skeleton. For centuries Arkham whispered of Keziah Mason and Brown Jenkin."
+      "spokenText": "In 1931 a gale wrecked the house, uncovering bones in the walls—including a huge rat skeleton. For centuries Arkham whispered of Keziah Mason and Brown Jenkin.",
+      "realCloneUpgraded": true
     },
     "581": {
       "file": "581_jensen_en.mp3",
@@ -79,11 +83,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 9.5,
-      "actualDuration": 9.49,
+      "actualDuration": 9.6,
       "refStem": "jensen_en",
       "direction": "沉吟",
       "subtitle": "自28年后，这样的流言少了许多，只是偶尔会有人反应见到了巨大的，长着尖牙和人脸的老鼠，而在31年后，相关的流言彻底销声匿迹。直到现在，教团重新兴起。奥伯伦.詹金，虽然他看起来还是个人类，但这样的姓氏并不是巧合吧。说起来，阿卡姆镇似乎有种魔力，这里姓氏的保留程度出乎意料地高，是不是，小维？",
-      "spokenText": "After '31, the rumors vanished—until Oberon Jenkin revived the cult. Funny how Arkham keeps old surnames alive, huh, Vesna?"
+      "spokenText": "After '31, the rumors vanished—until Oberon Jenkin revived the cult. Funny how Arkham keeps old surnames alive, huh, Vesna?",
+      "realCloneUpgraded": true
     },
     "731": {
       "file": "731_jensen_en.mp3",
@@ -95,11 +100,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 7.8,
-      "actualDuration": 7.8,
+      "actualDuration": 7.93,
       "refStem": "jensen_en",
       "direction": "轻松收束",
       "subtitle": "这也为我们的调查提供了很多方便，顺着姓氏就可以找到当事人的后代，但愿他们的祖先都留了日记。啊，扯远了，继续从哪里说起好呢？对了，奥伯伦.詹金。想要调查魔女屋事件，自然是因为他和眼下的教团剿灭战，校方不让我们参与战斗，那么调查历史，了解对方总是可以的吧？也许是因为年代久远——",
-      "spokenText": "Makes tracing descendants easy, anyway. Since the faculty benched us from fighting, we'll dig into the history instead."
+      "spokenText": "Makes tracing descendants easy, anyway. Since the faculty benched us from fighting, we'll dig into the history instead.",
+      "realCloneUpgraded": true
     },
     "876": {
       "file": "876_jensen_en.mp3",
@@ -111,11 +117,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.7,
-      "actualDuration": 7.89,
+      "actualDuration": 10.82,
       "refStem": "jensen_en",
       "direction": "分析",
       "subtitle": "魔女屋事件快过去一百年了，我想大概还有七年就是一百年了。当时的记录并没有很好地保存下来，我们只能通过《阿卡姆广告人》，弗兰克.埃尔伍德的证词和回忆，以及警局的报道来模糊地还原事件的原貌。沃尔特.吉尔曼被凯夏蛊惑，于无意识中成为了她的帮手，最后被人面鼠咬死。事件表面上看如此，但是我有很多疑问。",
-      "spokenText": "Nearly a century on, all we have are old papers and Frank Elwood's testimony. On paper it's open and shut—yet I have questions."
+      "spokenText": "Nearly a century on, all we have are old papers and Frank Elwood's testimony. On paper it's open and shut—yet I have questions.",
+      "realCloneUpgraded": true
     },
     "1026": {
       "file": "1026_jensen_en.mp3",
@@ -127,11 +134,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.6,
-      "actualDuration": 9.37,
+      "actualDuration": 10.8,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "五朔节，吉尔曼的耳膜被震破，他听到了什么？为什么自事件之后的很长一段时间，凯夏和詹金都消失匿迹？他们是被吉尔曼打败了吗？只凭吉尔曼一人？那时候密大还没有系统研究克系的知识，根据记录，他读了不少禁忌的书籍，从《死灵之书》到《无名祭祀书》，也许他从书中学到了什么？",
-      "spokenText": "What burst Gilman's eardrums on May Eve? How could one student defeat both Keziah and Jenkin? Maybe he pulled something out of the Necronomicon."
+      "spokenText": "What burst Gilman's eardrums on May Eve? How could one student defeat both Keziah and Jenkin? Maybe he pulled something out of the Necronomicon.",
+      "realCloneUpgraded": true
     },
     "1163": {
       "file": "1163_jensen_en.mp3",
@@ -143,11 +151,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 11.0,
-      "actualDuration": 9.89,
+      "actualDuration": 11.2,
       "refStem": "jensen_en",
       "direction": "疑点",
       "subtitle": "警方一开始对居民的建议不屑一顾，拒绝前往山谷的白石头寻找米斯基娜.沃莱索斯科失踪的孩子，为什么却在沃尔帕吉斯之夜对白石头处发起了突袭，虽然没有抓到一个人？吉尔曼捐赠给学校的雕像，据说是从垃圾桶里捡的，材料是不属于人类文明的合金，雕刻的却是——古老者。",
-      "spokenText": "Why did police suddenly raid the white stone after ignoring pleas all spring? And where'd Gilman really get an alien-alloy statue of an Elder Thing?"
+      "spokenText": "Why did police suddenly raid the white stone after ignoring pleas all spring? And where'd Gilman really get an alien-alloy statue of an Elder Thing?",
+      "realCloneUpgraded": true
     },
     "1292": {
       "file": "1292_jensen_en.mp3",
@@ -159,11 +168,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 8.1,
-      "actualDuration": 8.09,
+      "actualDuration": 8.26,
       "refStem": "jensen_en",
       "direction": "吐槽怀疑",
       "subtitle": "垃圾桶，别开玩笑了，他是从何处得到古老者雕像的，又打算用它来做什么？1931年古怪的旋风，为什么单单破坏了魔女之屋？虽说那间屋子格外破旧，但未免太凑巧了，因为被破坏的房子只有那里。是某种法术的作用么？那目的又是什么？",
-      "spokenText": "A dumpster? Yeah right. And that 1931 gale leveled ONLY the Witch House—too convenient to be weather."
+      "spokenText": "A dumpster? Yeah right. And that 1931 gale leveled ONLY the Witch House—too convenient to be weather.",
+      "realCloneUpgraded": true
     },
     "1402": {
       "file": "1402_jensen_en.mp3",
@@ -175,11 +185,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.3,
-      "actualDuration": 5.41,
+      "actualDuration": 5.44,
       "refStem": "jensen_en",
       "direction": "梳理名单",
       "subtitle": "还有房东多布罗夫斯基，事发之后，他立刻带着所有房客搬走了，啊，这是很正常的行为，谁也不想住在那晦气的屋子里是不是？只是…我有一些怀疑…唔，当时住在魔女之屋的人包括房东多不洛夫斯基，沃尔特.吉尔曼和他的同学弗兰克.埃尔伍德，德斯罗切斯，保罗.切尼斯奇，修理工乔.马祖尔维奇。",
-      "spokenText": "Dombrowski cleared out every tenant afterward: Elwood, Desroches, Czeniszewski, Joe Mazurewicz."
+      "spokenText": "Dombrowski cleared out every tenant afterward: Elwood, Desroches, Czeniszewski, Joe Mazurewicz.",
+      "realCloneUpgraded": true
     },
     "1542": {
       "file": "1542_jensen_en.mp3",
@@ -191,11 +202,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.6,
-      "actualDuration": 2.68,
+      "actualDuration": 3.7,
       "refStem": "jensen_en",
       "direction": "收束",
       "subtitle": "他们的后代是否留在了阿卡姆，也许能得到一些线索？”",
-      "spokenText": "Time to track down their descendants for leads."
+      "spokenText": "Time to track down their descendants for leads.",
+      "realCloneUpgraded": true
     },
     "1576": {
       "file": "1576_jensen_en.mp3",
@@ -207,11 +219,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 7.7,
-      "actualDuration": 7.08,
+      "actualDuration": 7.75,
       "refStem": "jensen_en",
       "direction": "欣喜记录",
       "subtitle": "“找到了当年麦考斯基医生为沃尔特.吉尔曼做的诊断记录。他详细地记下来吉尔曼梦中的呓语，谢天谢地，这可是个好习惯。分析后的结果和我们现有的情报吻合，吉尔曼在阿撒托斯之书上用血签下了自己的名字，这意味着他加入了教团——不管是否自愿。",
-      "spokenText": "Found Dr. Malkowski's notes on Gilman's fever dreams. Confirmed—he signed the Book of Azathoth in blood."
+      "spokenText": "Found Dr. Malkowski's notes on Gilman's fever dreams. Confirmed—he signed the Book of Azathoth in blood.",
+      "realCloneUpgraded": true
     },
     "1690": {
       "file": "1690_jensen_en.mp3",
@@ -223,11 +236,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.2,
-      "actualDuration": 5.03,
+      "actualDuration": 5.34,
       "refStem": "jensen_en",
       "direction": "警觉",
       "subtitle": "阿撒托斯之书的签名是教团的一项仪式，但我们并不清楚这仪式有什么作用，此外，教团在每年五朔节和万圣节举行的核心为十三人的集会，我们也尚不清楚他们的目的。可有资料显示，黑暗之人——奈亚的化身之一曾在集会上现身，所以我们不能…等等，十三人？1928年，集会是进行了的，同时警方并没有抓到任何人…",
-      "spokenText": "Wait—thirteen core cultists, and police caught nobody in 1928..."
+      "spokenText": "Wait—thirteen core cultists, and police caught nobody in 1928...",
+      "realCloneUpgraded": true
     },
     "1838": {
       "file": "1838_jensen_en.mp3",
@@ -239,11 +253,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 4.9,
-      "actualDuration": 3.22,
+      "actualDuration": 4.98,
       "refStem": "jensen_en",
       "direction": "低声发冷",
       "subtitle": "那时候，已经有十三个人在阿撒托斯之书上签过名了吧？他们在哪里？为什么消失了那么久？他们，会一直在阿卡姆潜伏吗？”",
-      "spokenText": "Have all thirteen been hiding in Arkham this entire time?"
+      "spokenText": "Have all thirteen been hiding in Arkham this entire time?",
+      "realCloneUpgraded": true
     },
     "1905": {
       "file": "1905_jensen_en.mp3",
@@ -255,11 +270,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 9.3,
-      "actualDuration": 8.77,
+      "actualDuration": 9.48,
       "refStem": "jensen_en",
       "direction": "吐槽记录",
       "subtitle": "“调查陷入了僵局，不，应该说，我并不知道从哪里开始，过去的资料实在是太少了，而且不是所有人都喜欢记日记。比如说马祖尔维奇，他的后代现在是剿灭战指挥层的一员，呵，他根本不了解克系的知识，只以为是要对付宗教团体，没人告诉他事情的严重性吗？而且他似乎另有信仰，随时带着银十字架…也许可以对抗吸血鬼吧？",
-      "spokenText": "Hit a wall. Mazurewicz's descendant is on the command board, knows zero Mythos, and wears a silver cross like he's hunting vampires."
+      "spokenText": "Hit a wall. Mazurewicz's descendant is on the command board, knows zero Mythos, and wears a silver cross like he's hunting vampires.",
+      "realCloneUpgraded": true
     },
     "2052": {
       "file": "2052_jensen_en.mp3",
@@ -271,11 +287,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 10.6,
-      "actualDuration": 10.4,
+      "actualDuration": 10.8,
       "refStem": "jensen_en",
       "direction": "自言自语",
       "subtitle": "小维，咱们克系的世界观下是不是真的有吸血鬼来着？啊，好啦，我不扯了，我是在整理思路。从马祖尔维奇那里没有问出来什么，切，政客都这样。不过也不能怪他，1928年的马祖尔维奇还是个穷困潦倒的修理工，大字都不识几个，更别提记日记了。至于德斯罗切斯，我还没见过他，他正在忙战略部署还是什么。",
-      "spokenText": "Do vampires even exist in the Mythos, Vesna? Alright, staying focused—got nothing from Mazurewicz, politicians never talk. Haven't met Desroches yet."
+      "spokenText": "Do vampires even exist in the Mythos, Vesna? Alright, staying focused—got nothing from Mazurewicz, politicians never talk. Haven't met Desroches yet.",
+      "realCloneUpgraded": true
     },
     "2199": {
       "file": "2199_jensen_en.mp3",
@@ -287,11 +304,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 5.8,
-      "actualDuration": 5.49,
+      "actualDuration": 6.0,
       "refStem": "jensen_en",
       "direction": "抱怨停声",
       "subtitle": "说起来为什么校方会不让我们参与，我有信心自己的法术不会逊于他人，毕竟我是…小维？哦，我知道了，我不发牢骚了。",
-      "spokenText": "Still don't get why they benched us—alright, Vesna, I'll quit grumbling."
+      "spokenText": "Still don't get why they benched us—alright, Vesna, I'll quit grumbling.",
+      "realCloneUpgraded": true
     },
     "2257": {
       "file": "2257_jensen_en.mp3",
@@ -303,11 +321,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 5.9,
-      "actualDuration": 5.87,
+      "actualDuration": 6.08,
       "refStem": "jensen_en",
       "direction": "吐槽开场",
       "subtitle": "我们现在正在密大的展览馆，一个可以把古老者尸体贴上",
-      "spokenText": "Recording from the Miskatonic museum—where they literally slap tags on Elder Thing corpses."
+      "spokenText": "Recording from the Miskatonic museum—where they literally slap tags on Elder Thing corpses.",
+      "realCloneUpgraded": true
     },
     "3267": {
       "file": "3267_jensen_en.mp3",
@@ -319,11 +338,12 @@
       "steps": 48,
       "pace": 1.12,
       "targetDuration": 3.9,
-      "actualDuration": 3.34,
+      "actualDuration": 4.01,
       "refStem": "jensen_en",
       "direction": "低声自语",
       "subtitle": "“雪上加霜，还是柳暗花明？”",
-      "spokenText": "From bad to worse—or a breakthrough?"
+      "spokenText": "From bad to worse—or a breakthrough?",
+      "realCloneUpgraded": true
     },
     "3290": {
       "file": "3290_jensen_en.mp3",
@@ -335,11 +355,12 @@
       "steps": 48,
       "pace": 0.95,
       "targetDuration": 11.9,
-      "actualDuration": 11.91,
+      "actualDuration": 12.04,
       "refStem": "jensen_en",
       "direction": "震惊吐槽",
       "subtitle": "“人面鼠骨架的鉴定结果出来了，骨架是人为拼凑成的，主骨架是水豚，前肢是猿猴，后肢属人类幼童。没想到真的是水豚啊…我们都知道猎犬不是狗，夏塔克鸟不是鸟，巨噬蠕虫不是虫，蛇人不是…抱歉，小维，没有说你不是人的意思，啊，也没有说你是人的意思…欸？别生气呀。",
-      "spokenText": "The rat-thing skeleton's a fake! Capybara torso, monkey arms, toddler legs. Whoa—sorry, Vesna, didn't mean Serpent People aren't people! Hey, don't get mad!"
+      "spokenText": "The rat-thing skeleton's a fake! Capybara torso, monkey arms, toddler legs. Whoa—sorry, Vesna, didn't mean Serpent People aren't people! Hey, don't get mad!",
+      "realCloneUpgraded": true
     },
     "3421": {
       "file": "3421_jensen_en.mp3",
@@ -351,11 +372,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.0,
-      "actualDuration": 7.0,
+      "actualDuration": 7.15,
       "refStem": "jensen_en",
       "direction": "推理",
       "subtitle": "算了，等会再哄吧，刚才说到哪了，人面鼠，自然也不会是鼠，更不要说是水豚。校方得出的结论是拼装错误，但这个错误持续了一百多年都没有被人发现吗？还是说，尸骨在什么时候被替换了？尸骨的确有百年以上的历史，但如果是提前准备之后再替换也不是没可能吧？",
-      "spokenText": "They call it a century-old misassembly—no way nobody noticed. Somebody swapped those bones."
+      "spokenText": "They call it a century-old misassembly—no way nobody noticed. Somebody swapped those bones.",
+      "realCloneUpgraded": true
     },
     "3547": {
       "file": "3547_jensen_en.mp3",
@@ -367,11 +389,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 7.0,
-      "actualDuration": 6.28,
+      "actualDuration": 7.07,
       "refStem": "jensen_en",
       "direction": "沉吟",
       "subtitle": "毕竟为什么百年前会有人特异拼出人面鼠的骨架，还把它放进了魔女屋的夹层里呢？等会儿，魔女屋是被莫名的旋风破坏的，之后夹层里的东西才暴露出来，而且一百年间，人们都认为这是人面鼠的骨头，那么它真正的尸骨…现在在哪里？不，它有尸骨吗？我需要更多线索…”",
-      "spokenText": "Where are the real bones—if Jenkin even died at all? I need more leads."
+      "spokenText": "Where are the real bones—if Jenkin even died at all? I need more leads.",
+      "realCloneUpgraded": true
     },
     "3684": {
       "file": "3684_jensen_en.mp3",
@@ -383,11 +406,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 7.0,
-      "actualDuration": 5.91,
+      "actualDuration": 6.11,
       "refStem": "jensen_en",
       "direction": "低沉祷词",
       "subtitle": "“耶！莎布.尼古拉斯，那孕育万千子孙的黑山羊！”",
-      "spokenText": "Iä! Shub-Niggurath! The Black Goat of the Woods with a Thousand Young!"
+      "spokenText": "Iä! Shub-Niggurath! The Black Goat of the Woods with a Thousand Young!",
+      "realCloneUpgraded": true
     },
     "3717": {
       "file": "3717_jensen_en.mp3",
@@ -399,11 +423,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.9,
-      "actualDuration": 2.39,
+      "actualDuration": 3.08,
       "refStem": "jensen_en",
       "direction": "平静命令",
       "subtitle": "“马祖尔维奇先生，你能再重复一遍祷词吗？”",
-      "spokenText": "Mr. Mazurewicz, repeat the prayer."
+      "spokenText": "Mr. Mazurewicz, repeat the prayer.",
+      "realCloneUpgraded": true
     },
     "3741": {
       "file": "3741_mazurewicz_en.mp3",
@@ -441,11 +466,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 6.1,
-      "actualDuration": 6.12,
+      "actualDuration": 6.26,
       "refStem": "jensen_en",
       "direction": "轻描淡写",
       "subtitle": "“没事的，小维，这样会快点…唔，他还真没有什么法术的抗性，这只是基础的控制术…”",
-      "spokenText": "Relax, Vesna, this'll be faster. Zero magic resistance—just a basic compulsion."
+      "spokenText": "Relax, Vesna, this'll be faster. Zero magic resistance—just a basic compulsion.",
+      "realCloneUpgraded": true
     },
     "3845": {
       "file": "3845_xiaowei_en.mp3",
@@ -473,11 +499,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.3,
-      "actualDuration": 3.03,
+      "actualDuration": 3.36,
       "refStem": "jensen_en",
       "direction": "随意安抚",
       "subtitle": "“我又没打算伤害他，好啦，我也知道平时要用话术套情报，紧急情况，紧急处理嘛。”",
-      "spokenText": "Not hurting him! Desperate times, Vesna."
+      "spokenText": "Not hurting him! Desperate times, Vesna.",
+      "realCloneUpgraded": true
     },
     "3902": {
       "file": "3902_xiaowei_en.mp3",
@@ -505,11 +532,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.4,
-      "actualDuration": 3.39,
+      "actualDuration": 4.45,
       "refStem": "jensen_en",
       "direction": "含糊",
       "subtitle": "“哦，我在图书馆看了一些书，有《伊波恩之书》还有…”",
-      "spokenText": "Just library books—the Book of Eibon, and..."
+      "spokenText": "Just library books—the Book of Eibon, and...",
+      "realCloneUpgraded": true
     },
     "3957": {
       "file": "3957_xiaowei_en.mp3",
@@ -537,11 +565,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 4.4,
-      "actualDuration": 3.97,
+      "actualDuration": 4.6,
       "refStem": "jensen_en",
       "direction": "摆手转正",
       "subtitle": "“这只是小细节，不必介怀。马祖尔维奇先生，你能听见我说话吧？”",
-      "spokenText": "Minor detail. Mr. Mazurewicz, can you hear me?"
+      "spokenText": "Minor detail. Mr. Mazurewicz, can you hear me?",
+      "realCloneUpgraded": true
     },
     "4014": {
       "file": "4014_mazurewicz_en.mp3",
@@ -569,11 +598,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.4,
-      "actualDuration": 3.52,
+      "actualDuration": 3.6,
       "refStem": "jensen_en",
       "direction": "平稳引导",
       "subtitle": "“放松，先生，从现在开始，你必须按我说的做，如实回答我的问题，明白了么？”",
-      "spokenText": "Relax. Answer every question truthfully. Understood?"
+      "spokenText": "Relax. Answer every question truthfully. Understood?",
+      "realCloneUpgraded": true
     },
     "4061": {
       "file": "4061_mazurewicz_en.mp3",
@@ -601,11 +631,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 6.4,
-      "actualDuration": 6.49,
+      "actualDuration": 6.6,
       "refStem": "jensen_en",
       "direction": "坏笑试探",
       "subtitle": "“好，那么请先说对不起，身为市政厅的一员，我应该满怀热情地对待密大的学生和阿卡姆的居民，而不是…”",
-      "spokenText": "Start by apologizing—say as a councilman, you should welcome Miskatonic students warmly..."
+      "spokenText": "Start by apologizing—say as a councilman, you should welcome Miskatonic students warmly...",
+      "realCloneUpgraded": true
     },
     "4121": {
       "file": "assets/voice/shared/xiaowei_jensen.mp3",
@@ -643,12 +674,13 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.9,
-      "actualDuration": 2.08,
+      "actualDuration": 3.04,
       "refStem": "jensen_en",
       "direction": "干咳笑",
       "subtitle": "“咳咳，别生气呀，小维，我就是开个玩笑…看来法术是有效的。”",
       "spokenText": "Just testing if it works, Vesna!",
-      "ahemStripped": true
+      "ahemStripped": true,
+      "realCloneUpgraded": true
     },
     "4177": {
       "file": "4177_jensen_en.mp3",
@@ -660,11 +692,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.8,
-      "actualDuration": 2.32,
+      "actualDuration": 2.83,
       "refStem": "jensen_en",
       "direction": "正色询问",
       "subtitle": "“先生，你的十字架从何而来。”",
-      "spokenText": "Where did your cross come from?"
+      "spokenText": "Where did your cross come from?",
+      "realCloneUpgraded": true
     },
     "4195": {
       "file": "4195_mazurewicz_en.mp3",
@@ -692,11 +725,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.6,
-      "actualDuration": 0.96,
+      "actualDuration": 1.8,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“相应的祷词呢？”",
-      "spokenText": "And the prayer?"
+      "spokenText": "And the prayer?",
+      "realCloneUpgraded": true
     },
     "4221": {
       "file": "4221_mazurewicz_en.mp3",
@@ -724,11 +758,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 1.02,
+      "actualDuration": 1.4,
       "refStem": "jensen_en",
       "direction": "命令",
       "subtitle": "“说一遍祷词。”",
-      "spokenText": "Recite it."
+      "spokenText": "Recite it.",
+      "realCloneUpgraded": true
     },
     "4247": {
       "file": "4247_mazurewicz_en.mp3",
@@ -756,11 +791,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.2,
-      "actualDuration": 2.49,
+      "actualDuration": 3.27,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“你知道莎布.尼古拉斯的含义么？”",
-      "spokenText": "Do you know what Shub-Niggurath means?"
+      "spokenText": "Do you know what Shub-Niggurath means?",
+      "realCloneUpgraded": true
     },
     "4294": {
       "file": "assets/voice/shared/maz_dont_know.mp3",
@@ -782,11 +818,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 1.74,
+      "actualDuration": 2.2,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“你知道奈亚拉托提普么？”",
-      "spokenText": "Do you know Nyarlathotep?"
+      "spokenText": "Do you know Nyarlathotep?",
+      "realCloneUpgraded": true
     },
     "4319": {
       "file": "assets/voice/shared/maz_dont_know.mp3",
@@ -808,11 +845,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 1.53,
+      "actualDuration": 2.34,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“祷词有什么用？”",
-      "spokenText": "What does the prayer do?"
+      "spokenText": "What does the prayer do?",
+      "realCloneUpgraded": true
     },
     "4340": {
       "file": "4340_mazurewicz_en.mp3",
@@ -840,11 +878,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.0,
-      "actualDuration": 1.58,
+      "actualDuration": 2.2,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“你知道更早的来源吗？”",
-      "spokenText": "Where's it originally from?"
+      "spokenText": "Where's it originally from?",
+      "realCloneUpgraded": true
     },
     "4413": {
       "file": "4413_mazurewicz_en.mp3",
@@ -872,11 +911,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 1.2,
-      "actualDuration": 1.09,
+      "actualDuration": 1.37,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“具体点。”",
-      "spokenText": "Be specific."
+      "spokenText": "Be specific.",
+      "realCloneUpgraded": true
     },
     "4488": {
       "file": "4488_mazurewicz_en.mp3",
@@ -904,11 +944,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 2.4,
-      "actualDuration": 1.4,
+      "actualDuration": 2.2,
       "refStem": "jensen_en",
       "direction": "追问",
       "subtitle": "“你用过吗？”",
-      "spokenText": "Did you ever use it?"
+      "spokenText": "Did you ever use it?",
+      "realCloneUpgraded": true
     },
     "4573": {
       "file": "4573_mazurewicz_en.mp3",
@@ -936,11 +977,12 @@
       "steps": 48,
       "pace": 1.0,
       "targetDuration": 3.7,
-      "actualDuration": 3.04,
+      "actualDuration": 3.88,
       "refStem": "jensen_en",
       "direction": "哭笑不得",
       "subtitle": "“马祖尔维奇先生，你真是个笨蛋。”",
-      "spokenText": "Mr. Mazurewicz, you are an absolute idiot."
+      "spokenText": "Mr. Mazurewicz, you are an absolute idiot.",
+      "realCloneUpgraded": true
     },
     "4610": {
       "file": "4610_mazurewicz_en.mp3",
@@ -978,11 +1020,12 @@
       "steps": 56,
       "pace": 0.94,
       "targetDuration": 10.5,
-      "actualDuration": 10.49,
+      "actualDuration": 10.59,
       "refStem": "jensen_en",
       "direction": "惊骇恍然",
       "subtitle": "“我想我已经接近事实的真相了，只差最后一点，如果我没想错，魔女屋事件是一场阴谋！恐怕那时候所有人分成了两派…一派是女巫教团，一派是…糟了，他们是打算复仇吗？如果这样，那么…不，时间有限，先说结论——”",
-      "spokenText": "I'm almost there—the Witch House was a conspiracy between two factions! Wait—are they plotting revenge?! No time, straight to the conclusion—"
+      "spokenText": "I'm almost there—the Witch House was a conspiracy between two factions! Wait—are they plotting revenge?! No time, straight to the conclusion—",
+      "realCloneUpgraded": true
     }
   }
 }

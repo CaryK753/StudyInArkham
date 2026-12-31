@@ -93,11 +93,12 @@
       "steps": 48,
       "pace": 1.15,
       "targetDuration": 2.8,
-      "actualDuration": 0.49,
+      "actualDuration": 3.0,
       "refStem": "oberon_en",
       "direction": "濒死狂笑",
       "subtitle": "“呵…呵呵…”",
-      "spokenText": "Heh... heh heh..."
+      "spokenText": "Heh... heh heh...",
+      "realCloneUpgraded": true
     },
     "1536": {
       "file": "1536_oberon_en.mp3",
@@ -109,11 +110,12 @@
       "steps": 56,
       "pace": 1.1,
       "targetDuration": 9.4,
-      "actualDuration": 8.34,
+      "actualDuration": 9.54,
       "refStem": "oberon_en",
       "direction": "咳血狂笑",
       "subtitle": "“你输了…你输了！邵杨，因为你那无聊的英雄情结，你终是败给了我！哈哈哈！我的目的，我的夙愿…已经…咳咳，已经要实现了…”",
-      "spokenText": "You lost, Yang Shao! Your stupid hero complex killed you! My wish is finally—cough—coming true!"
+      "spokenText": "You lost, Yang Shao! Your stupid hero complex killed you! My wish is finally—cough—coming true!",
+      "realCloneUpgraded": true
     },
     "1598": {
       "file": "1598_oberon_en.mp3",
@@ -125,11 +127,12 @@
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 11.1,
-      "actualDuration": 9.55,
+      "actualDuration": 11.1,
       "refStem": "oberon_en",
       "direction": "嘶哑狂热",
       "subtitle": "“不需要那个多面体了…我们脚下的法阵，本就是祭祀的一部分，加上你我作为祭品…就要完成了…吾主…黑暗…就要降临！谁都阻止不了！谁都阻止…咳咳…”",
-      "spokenText": "Forget the Trapezohedron! This circle beneath us finishes the rite with us both as offerings! Nothing can stop—cough—the dark!"
+      "spokenText": "Forget the Trapezohedron! This circle beneath us finishes the rite with us both as offerings! Nothing can stop—cough—the dark!",
+      "realCloneUpgraded": true
     },
     "1759": {
       "file": "1759_miskatonic_boy_en.mp3",

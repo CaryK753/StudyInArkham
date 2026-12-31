@@ -460,6 +460,9 @@ dialog#archive .tome-form-btn.active {
   position: absolute;
   right: 8px;
   bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 3px 8px;
   border-radius: 3px;
   background: rgba(20, 14, 10, 0.78);
@@ -467,6 +470,10 @@ dialog#archive .tome-form-btn.active {
   color: #f4e2bc;
   font: 600 11px/1.2 var(--font-serif);
   letter-spacing: 0.06em;
+}
+.tome-media-icon {
+  display: block;
+  flex: none;
 }
 .tome-thumb {
   position: relative;

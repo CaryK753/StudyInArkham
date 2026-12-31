@@ -14,12 +14,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.9,
-      "actualDuration": 2.61,
+      "targetDuration": 3.2,
+      "actualDuration": 2.91,
       "refStem": "dyer_en",
       "direction": "温和招呼",
       "subtitle": "“邵杨，我送你回去。”",
-      "spokenText": "Mr. Shao, let me drive you back."
+      "spokenText": "Shao, let me drive you back.",
+      "dyerShaoUpdated": true
     },
     "60": {
       "file": "60_shao_yang_en.mp3",
@@ -62,13 +63,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 25.5,
-      "actualDuration": 25.45,
+      "targetDuration": 24.8,
+      "actualDuration": 25.2,
       "refStem": "dyer_en",
       "direction": "沉稳讲解",
       "subtitle": "“邵杨，伊斯文明的高度是目前的人类难以企及的，即便是现在它们留在澳大利亚的纳克特遗迹，也是奥恩图书馆都无法媲美的宝库。同时，你也应该学习过，伊斯人是理性的代表，它们唯一的目标就是记录历史和搜寻知识，所以它们经常与其他种族交换精神，以其他种族的身体在他们的时代进行探索，搜集一个时代，一个种族的资料。",
-      "spokenText": "Mr. Shao, the Yithian civilization stands far beyond humanity's reach. Even the ruins of Pnakotus they left in Australia dwarf the Orne Library. As you've studied, the Yithians are creatures of pure reason. Their sole purpose is recording history and gathering knowledge, exchanging minds across eras to study every age and species firsthand.",
-      "chunks": 2
+      "spokenText": "Shao, the Yithian civilization stands far beyond humanity's reach. Even the ruins of Pnakotus they left in Australia dwarf the Orne Library. As you've studied, the Yithians are creatures of pure reason. Their sole purpose is recording history and gathering knowledge, exchanging minds across eras to study every age and species firsthand.",
+      "chunks": 2,
+      "dyerShaoUpdated": true
     },
     "316": {
       "file": "316_dyer_en.mp3",
@@ -112,12 +114,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 7.5,
-      "actualDuration": 6.27,
+      "targetDuration": 6.7,
+      "actualDuration": 5.57,
       "refStem": "dyer_en",
       "direction": "坦诚温和",
       "subtitle": "“是的，邵杨，这是我的私心，我希望你能去纳克特学习。”",
-      "spokenText": "Yes, Mr. Shao. Call it selfish, but I'd like you to study in Pnakotus."
+      "spokenText": "Yes, Shao. Call it selfish, but I'd like you to study in Pnakotus.",
+      "dyerShaoUpdated": true
     },
     "579": {
       "file": "579_dyer_en.mp3",
@@ -398,12 +401,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.6,
-      "actualDuration": 5.32,
+      "targetDuration": 5.9,
+      "actualDuration": 5.51,
       "refStem": "dyer_en",
       "direction": "温和叮嘱",
       "subtitle": "“总之，邵杨，这是个难得的好机会，希望你能谨慎地考虑。”",
-      "spokenText": "Either way, Mr. Shao, it's a rare opportunity. Think it over carefully."
+      "spokenText": "Either way, Shao, it's a rare opportunity. Think it over carefully.",
+      "dyerShaoUpdated": true
     },
     "1701": {
       "file": "1701_charlie_en.mp3",

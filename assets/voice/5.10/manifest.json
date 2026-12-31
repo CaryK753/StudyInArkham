@@ -29,13 +29,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 2.2,
-      "actualDuration": 1.77,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.2,
+      "actualDuration": 1.37,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“呃…是的…”",
-      "spokenText": "呃……是的……"
+      "spokenText": "呃……是的……",
+      "v5PacingUpgraded": true
     },
     "66": {
       "file": "66_li_hua_zh.mp3",
@@ -61,13 +62,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 3.0,
-      "actualDuration": 2.7,
+      "pace": 0.94,
+      "targetDuration": 1.7,
+      "actualDuration": 1.86,
       "refStem": "shao_zh_grave",
       "direction": "歉意低声",
       "subtitle": "“对不起…李组…”",
-      "spokenText": "对不起……李组……"
+      "spokenText": "对不起……李组……",
+      "v5PacingUpgraded": true
     },
     "135": {
       "file": "135_li_hua_zh.mp3",
@@ -94,13 +96,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 3.5,
-      "actualDuration": 2.95,
+      "pace": 0.94,
+      "targetDuration": 2.5,
+      "actualDuration": 2.47,
       "refStem": "shao_zh_grave",
       "direction": "无奈轻叹",
       "subtitle": "“对不起，让你们担心了…”",
-      "spokenText": "对不起，让你们担心了……"
+      "spokenText": "对不起，让你们担心了……",
+      "v5PacingUpgraded": true
     },
     "276": {
       "file": "276_li_hua_zh.mp3",
@@ -158,13 +161,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 6.2,
-      "actualDuration": 5.58,
+      "pace": 0.94,
+      "targetDuration": 3.6,
+      "actualDuration": 3.8,
       "refStem": "shao_zh_grave",
       "direction": "无奈轻叹",
       "subtitle": "“…啊，这个…我…我下次一定不会…”",
-      "spokenText": "……啊，这个……我……我下次一定不会……"
+      "spokenText": "……啊，这个……我……我下次一定不会……",
+      "v5PacingUpgraded": true
     },
     "548": {
       "file": "548_li_hua_zh.mp3",
@@ -191,13 +195,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 4.0,
-      "actualDuration": 4.2,
-      "refStem": "shao_zh",
+      "pace": 0.94,
+      "targetDuration": 3.2,
+      "actualDuration": 3.28,
+      "refStem": "shao_zh_grave",
       "direction": "平静自然",
       "subtitle": "“那个是…抱歉，我会好好学习的。”",
-      "spokenText": "那个是……抱歉，我会好好学习的。"
+      "spokenText": "那个是……抱歉，我会好好学习的。",
+      "v5PacingUpgraded": true
     },
     "652": {
       "file": "652_li_hua_zh.mp3",
@@ -239,13 +244,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 0.83,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 0.84,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“那个…”",
-      "spokenText": "那个……"
+      "spokenText": "那个……",
+      "v5PacingUpgraded": true
     },
     "702": {
       "file": "702_li_hua_zh.mp3",
@@ -271,13 +277,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 1.39,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“还有…”",
-      "spokenText": "还有……"
+      "spokenText": "还有……",
+      "v5PacingUpgraded": true
     },
     "761": {
       "file": "761_li_hua_zh.mp3",
@@ -303,13 +310,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 0.67,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 0.93,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“对了…”",
-      "spokenText": "对了……"
+      "spokenText": "对了……",
+      "v5PacingUpgraded": true
     },
     "824": {
       "file": "824_li_hua_zh.mp3",
@@ -352,13 +360,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 4.0,
-      "actualDuration": 4.19,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 3.2,
+      "actualDuration": 3.4,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“没了…谢谢李组，这两天您辛苦了。”",
-      "spokenText": "没了……谢谢李组，这两天您辛苦了。"
+      "spokenText": "没了……谢谢李组，这两天您辛苦了。",
+      "v5PacingUpgraded": true
     },
     "961": {
       "file": "961_li_hua_zh.mp3",
@@ -416,13 +425,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 4.0,
-      "actualDuration": 3.51,
-      "refStem": "shao_zh_grave",
+      "pace": 0.86,
+      "targetDuration": 2.3,
+      "actualDuration": 2.46,
+      "refStem": "shao_zh_snarky",
       "direction": "无奈轻叹",
       "subtitle": "“哈哈，我也不知道…呃…”",
-      "spokenText": "哈哈，我也不知道……呃……"
+      "spokenText": "哈哈，我也不知道……呃……",
+      "v5PacingUpgraded": true
     },
     "1821": {
       "file": "1821_li_hua_zh.mp3",
@@ -448,13 +458,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 5.0,
-      "actualDuration": 5.18,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 4.2,
+      "actualDuration": 4.36,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“没见过，看起来好厉害啊，楼主是在哪拍的呀？”",
-      "spokenText": "没见过，看起来好厉害啊，楼主是在哪拍的呀？"
+      "spokenText": "没见过，看起来好厉害啊，楼主是在哪拍的呀？",
+      "v5PacingUpgraded": true
     },
     "3370": {
       "file": "3370_shao_yang_zh.mp3",
@@ -464,13 +475,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 2.5,
-      "actualDuration": 2.68,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 2.0,
+      "actualDuration": 1.89,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“老爸，你去过西区吗？”",
-      "spokenText": "老爸，你去过西区吗？"
+      "spokenText": "老爸，你去过西区吗？",
+      "v5PacingUpgraded": true
     },
     "3384": {
       "file": "3384_shao_father_zh.mp3",
@@ -496,13 +508,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 5.7,
-      "actualDuration": 5.21,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 4.2,
+      "actualDuration": 4.36,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“这样…有朋友找我…嗯，打桌球，我出去一趟。”",
-      "spokenText": "这样……有朋友找我……嗯，打桌球，我出去一趟。"
+      "spokenText": "这样……有朋友找我……嗯，打桌球，我出去一趟。",
+      "v5PacingUpgraded": true
     },
     "3445": {
       "file": "3445_shao_father_zh.mp3",
@@ -528,13 +541,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.1,
-      "actualDuration": 1.2,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“闫…”",
-      "spokenText": "闫……"
+      "spokenText": "闫……",
+      "v5PacingUpgraded": true
     },
     "3685": {
       "file": "3685_shao_yang_zh.mp3",
@@ -544,13 +558,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 3.4,
-      "actualDuration": 3.58,
-      "refStem": "shao_zh",
+      "pace": 0.86,
+      "targetDuration": 2.7,
+      "actualDuration": 2.7,
+      "refStem": "shao_zh_snarky",
       "direction": "平静自然",
       "subtitle": "“哎呀，说了您也不知道，我走啦～”",
-      "spokenText": "哎呀，说了您也不知道，我走啦～"
+      "spokenText": "哎呀，说了您也不知道，我走啦～",
+      "v5PacingUpgraded": true
     },
     "3939": {
       "file": "3939_shao_yang_zh.mp3",
@@ -560,13 +575,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 4.1,
-      "actualDuration": 3.42,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 3.4,
+      "actualDuration": 3.6,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“师傅，这附近有没有比较开阔的空地？”",
-      "spokenText": "师傅，这附近有没有比较开阔的空地？"
+      "spokenText": "师傅，这附近有没有比较开阔的空地？",
+      "v5PacingUpgraded": true
     },
     "4512": {
       "file": "4512_shao_yang_zh.mp3",
@@ -576,13 +592,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 4.8,
-      "actualDuration": 4.27,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 3.5,
+      "actualDuration": 3.68,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“李组，这么巧啊…您也出来…呃，散步？”",
-      "spokenText": "李组，这么巧啊……您也出来……呃，散步？"
+      "spokenText": "李组，这么巧啊……您也出来……呃，散步？",
+      "v5PacingUpgraded": true
     },
     "4539": {
       "file": "4539_li_hua_zh.mp3",
@@ -650,13 +667,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 0.95,
-      "targetDuration": 8.4,
-      "actualDuration": 8.3,
-      "refStem": "shao_zh_light",
+      "pace": 0.86,
+      "targetDuration": 6.6,
+      "actualDuration": 6.8,
+      "refStem": "shao_zh_casual",
       "direction": "轻松笑意",
       "subtitle": "“啊，我以为我私自调查会让您生气…那个，我刚刚是有想通知您的，但是吧…”",
-      "spokenText": "啊，我以为我私自调查会让您生气……那个，我刚刚是有想通知您的，但是吧……"
+      "spokenText": "啊，我以为我私自调查会让您生气……那个，我刚刚是有想通知您的，但是吧……",
+      "v5PacingUpgraded": true
     },
     "4656": {
       "file": "4656_li_hua_zh.mp3",
@@ -714,13 +732,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.3,
-      "actualDuration": 1.39,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 1.1,
+      "actualDuration": 1.28,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“谢谢李组。”",
-      "spokenText": "谢谢李组。"
+      "spokenText": "谢谢李组。",
+      "v5PacingUpgraded": true
     },
     "4848": {
       "file": "4848_li_hua_zh.mp3",
@@ -762,13 +781,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 1.9,
-      "actualDuration": 2.02,
-      "refStem": "shao_zh_grave",
+      "pace": 0.87,
+      "targetDuration": 1.4,
+      "actualDuration": 1.58,
+      "refStem": "shao_zh_snarky",
       "direction": "无奈轻叹",
       "subtitle": "“没问题，李组！”",
-      "spokenText": "没问题，李组！"
+      "spokenText": "没问题，李组！",
+      "v5PacingUpgraded": true
     },
     "4946": {
       "file": "4946_li_hua_zh.mp3",
@@ -794,13 +814,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 0.64,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 0.9,
+      "actualDuration": 1.02,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“带了。”",
-      "spokenText": "带了。"
+      "spokenText": "带了。",
+      "v5PacingUpgraded": true
     },
     "4990": {
       "file": "4990_shao_yang_zh.mp3",
@@ -810,13 +831,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.12,
-      "targetDuration": 4.0,
-      "actualDuration": 3.62,
+      "pace": 0.94,
+      "targetDuration": 3.2,
+      "actualDuration": 3.34,
       "refStem": "shao_zh_grave",
       "direction": "歉意低声",
       "subtitle": "“物神，请为我指引星之彩的所在。”",
-      "spokenText": "物神，请为我指引星之彩的所在。"
+      "spokenText": "物神，请为我指引星之彩的所在。",
+      "v5PacingUpgraded": true
     },
     "5047": {
       "file": "5047_shao_yang_zh.mp3",
@@ -956,13 +978,14 @@
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
-      "pace": 1.0,
-      "targetDuration": 4.1,
-      "actualDuration": 3.18,
-      "refStem": "shao_zh",
+      "pace": 0.88,
+      "targetDuration": 3.4,
+      "actualDuration": 3.57,
+      "refStem": "shao_zh_casual",
       "direction": "平静自然",
       "subtitle": "“陨石是被人拿走了，还是自然萎缩了？”",
-      "spokenText": "陨石是被人拿走了，还是自然萎缩了？"
+      "spokenText": "陨石是被人拿走了，还是自然萎缩了？",
+      "v5PacingUpgraded": true
     },
     "5675": {
       "file": "5675_li_hua_zh.mp3",
@@ -1044,6 +1067,22 @@
       "subtitle": "“看来有很多人不相信，既然如此，我们来玩个游戏吧。\n\n灾难发生过后的黄金救援时间是72小时，我想应该够用了吧？各位火眼金睛的英雄们，从现在起，你们将有72小时的时间来找到我。\n\n否则，光彩将顺流而下。”",
       "spokenText": "看来有很多人不相信，既然如此，我们来玩个游戏吧。灾难发生过后的黄金救援时间是72小时，我想应该够用了吧？各位火眼金睛的英雄们，从现在起，你们将有72小时的时间来找到我。否则，光彩将顺流而下。",
       "chunks": 2
+    },
+    "6345": {
+      "file": "6345_shen_shan_zh.mp3",
+      "speaker": "shen_shan",
+      "lang": "zh",
+      "voiceId": "bCzyrf4Q5wSnHrOa6I3u",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.92,
+      "targetDuration": 13.0,
+      "actualDuration": 13.2,
+      "refStem": "shen_shan_tease",
+      "direction": "狂热挑衅",
+      "subtitle": "“灾难发生过后的黄金救援时间是72小时，我想应该够用了吧？各位火眼金睛的英雄们，从现在起，你们将有72小时的时间来找到我。否则，光彩将顺流而下。”",
+      "spokenText": "灾难发生后的黄金救援时间是七十二小时，应该够用了吧？各位火眼金睛的英雄们，从现在起你们有七十二小时找到我——否则，光彩将顺流而下。"
     }
   }
 }
