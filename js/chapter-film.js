@@ -108,7 +108,7 @@ window.ChapterFilm = (() => {
       openingDone = resolve;
       video = document.createElement('video');
       video.playsInline = true;
-      video.src = 'assets/video/vol04-hymn.mp4';
+      video.src = 'assets/video/vol04-hymn.mp4?v=5';
       start(engine);
     });
   }

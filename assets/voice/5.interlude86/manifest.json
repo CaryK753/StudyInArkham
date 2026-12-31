@@ -11,12 +11,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 11.9,
-      "actualDuration": 9.95,
+      "targetDuration": 10.6,
+      "actualDuration": 10.51,
       "refStem": "reporter_zh",
       "direction": "新闻播报",
       "subtitle": "“…开始了吗…哦哦，主持人你好，观众朋友们好，我现在在的地方呢，就是那帖子所说的，陨石降落的地方。”",
-      "spokenText": "……开始了吗……哦哦，主持人你好，观众朋友们好，我现在在的地方呢，就是那帖子所说的，陨石降落的地方。"
+      "spokenText": "……开始了吗……哦哦，主持人你好，观众朋友们好，我现在在的地方呢，就是那帖子所说的，陨石降落的地方。",
+      "refReplaced": true
     },
     "429": {
       "file": "429_reporter_zh.mp3",
@@ -27,13 +28,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 42.1,
-      "actualDuration": 38.58,
+      "targetDuration": 20.0,
+      "actualDuration": 38.69,
       "refStem": "reporter_zh",
       "direction": "新闻播报",
       "subtitle": "“对，就是这里，那大家可以看到在我身后呢，有一个直径约为两米的大坑，坑的周围有呈放射线的痕迹。坑的中间是焦黑色的，像是被烧过。走近一点我们还可以看到很多小的碎石…对，就是这些，类似碳灰一样的…那从这个地面的形变程度来看呢，的确是受到了很大的冲击，很有可能就是网友所说的陨石了。\n\n不过，目前这个坑里我们没有发现陨石的碎块，只有一些普通的土块，有可能是…”",
       "spokenText": "对，就是这里，那大家可以看到在我身后呢，有一个直径约为两米的大坑，坑的周围有呈放射线的痕迹。坑的中间是焦黑色的，像是被烧过。走近一点我们还可以看到很多小的碎石……对，就是这些，类似碳灰一样的……那从这个地面的形变程度来看呢，的确是受到了很大的冲击，很有可能就是网友所说的陨石了。不过，目前这个坑里我们没有发现陨石的碎块，只有一些普通的土块，有可能是……",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true
     },
     "618": {
       "file": "618_reporter_zh.mp3",
@@ -44,12 +46,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.6,
-      "actualDuration": 2.61,
+      "targetDuration": 2.6,
+      "actualDuration": 2.8,
       "refStem": "reporter_zh",
       "direction": "新闻播报",
       "subtitle": "“呃，我还没说完…这里…”",
-      "spokenText": "呃，我还没说完……这里……"
+      "spokenText": "呃，我还没说完……这里……",
+      "refReplaced": true
     },
     "1213": {
       "file": "1213_zhong_chen_zh.mp3",

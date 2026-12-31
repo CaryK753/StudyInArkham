@@ -465,7 +465,7 @@ const OPENING_THEMES = {
     key: 'vol4',
     kicker: 'VOL. IV',
     title: '他来自白垩纪',
-    english: 'He Came from the Cretaceous',
+    english: 'The Man from the Cretaceous',
     glow: ['#51411c', '#241b10', '#090603'],
     spark: 'rgba(246, 192, 103,',
     bgm: 'cosmic_dread',

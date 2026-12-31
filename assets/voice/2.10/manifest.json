@@ -1860,12 +1860,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.4,
-      "actualDuration": 5.29,
+      "targetDuration": 4.7,
+      "actualDuration": 4.88,
       "refStem": "shao_en_warm",
       "direction": "打圆场笑",
       "subtitle": "“咳咳，总之，最后结果还算好吧？咱三要学的还有很多啊。”",
-      "spokenText": "Ahem—worked out, right? We all have a lot to learn."
+      "spokenText": "Worked out, right? We all have a lot to learn.",
+      "ahemStripped": true
     },
     "8348": {
       "file": "8348_shao_yang_en.mp3",

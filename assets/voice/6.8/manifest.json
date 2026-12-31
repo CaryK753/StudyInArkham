@@ -190,12 +190,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.8,
-      "actualDuration": 2.99,
+      "targetDuration": 2.6,
+      "actualDuration": 2.37,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，你呢，你想考哪儿？”",
-      "spokenText": "哨子，你呢，你想考哪儿？"
+      "spokenText": "哨子，你呢，你想考哪儿？",
+      "refReplaced": true
     },
     "2789": {
       "file": "2789_shao_yang_zh.mp3",
@@ -238,12 +239,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.95,
-      "targetDuration": 3.0,
-      "actualDuration": 3.2,
+      "targetDuration": 2.8,
+      "actualDuration": 2.73,
       "refStem": "yan_liang_zh",
       "direction": "轻松笑意",
       "subtitle": "“哨子，这么说就没劲儿了啊。”",
-      "spokenText": "哨子，这么说就没劲儿了啊。"
+      "spokenText": "哨子，这么说就没劲儿了啊。",
+      "refReplaced": true
     },
     "3134": {
       "file": "3134_yan_liang_zh.mp3",
@@ -254,12 +256,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.95,
-      "targetDuration": 2.4,
-      "actualDuration": 2.57,
+      "targetDuration": 2.3,
+      "actualDuration": 1.88,
       "refStem": "yan_liang_zh",
       "direction": "轻松笑意",
       "subtitle": "“这时候你咋这么听话。”",
-      "spokenText": "这时候你咋这么听话。"
+      "spokenText": "这时候你咋这么听话。",
+      "refReplaced": true
     },
     "3148": {
       "file": "3148_shao_yang_zh.mp3",
@@ -302,12 +305,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.4,
-      "actualDuration": 2.56,
+      "targetDuration": 2.3,
+      "actualDuration": 2.34,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“是哦，你高考后生日。”",
-      "spokenText": "是哦，你高考后生日。"
+      "spokenText": "是哦，你高考后生日。",
+      "refReplaced": true
     },
     "3285": {
       "file": "3285_yan_liang_zh.mp3",
@@ -318,12 +322,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 9.1,
-      "actualDuration": 9.23,
+      "targetDuration": 8.3,
+      "actualDuration": 8.12,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“唉，还有不到一年，咱就都是成年人了，是大学生了啊，嘿，大学生…变化肯定贼大。”",
-      "spokenText": "唉，还有不到一年，咱就都是成年人了，是大学生了啊，嘿，大学生……变化肯定贼大。"
+      "spokenText": "唉，还有不到一年，咱就都是成年人了，是大学生了啊，嘿，大学生……变化肯定贼大。",
+      "refReplaced": true
     },
     "3327": {
       "file": "3327_gu_xuanhan_zh.mp3",
@@ -334,12 +339,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.2,
-      "actualDuration": 5.96,
+      "targetDuration": 6.0,
+      "actualDuration": 5.53,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“除非这一年内你被抓去改造，不然我不认为会有什么变化。”",
-      "spokenText": "除非这一年内你被抓去改造，不然我不认为会有什么变化。"
+      "spokenText": "除非这一年内你被抓去改造，不然我不认为会有什么变化。",
+      "refReplaced": true
     },
     "3367": {
       "file": "3367_yan_liang_zh.mp3",
@@ -350,12 +356,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 7.2,
-      "actualDuration": 6.46,
+      "targetDuration": 6.5,
+      "actualDuration": 6.04,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“就是那啥…你们没那种感觉吗？上了大学之后就完全不一样了。”",
-      "spokenText": "就是那啥……你们没那种感觉吗？上了大学之后就完全不一样了。"
+      "spokenText": "就是那啥……你们没那种感觉吗？上了大学之后就完全不一样了。",
+      "refReplaced": true
     },
     "3410": {
       "file": "3410_yan_liang_zh.mp3",
@@ -366,12 +373,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 15.4,
-      "actualDuration": 14.62,
+      "targetDuration": 14.4,
+      "actualDuration": 13.47,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“老班不是经常念叨，说什么上了大学之后就没人管，上了大学，马上就要跑步进入新的人生阶段了，你们有没有类似的感觉，时间过得也忒快了…”",
-      "spokenText": "老班不是经常念叨，说什么上了大学之后就没人管，上了大学，马上就要跑步进入新的人生阶段了，你们有没有类似的感觉，时间过得也忒快了……"
+      "spokenText": "老班不是经常念叨，说什么上了大学之后就没人管，上了大学，马上就要跑步进入新的人生阶段了，你们有没有类似的感觉，时间过得也忒快了……",
+      "refReplaced": true
     },
     "3478": {
       "file": "3478_gu_xuanhan_zh.mp3",
@@ -382,12 +390,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.4,
-      "actualDuration": 4.09,
+      "targetDuration": 4.2,
+      "actualDuration": 3.99,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“你在说什么？你高考语文真的没问题吗？”",
-      "spokenText": "你在说什么？你高考语文真的没问题吗？"
+      "spokenText": "你在说什么？你高考语文真的没问题吗？",
+      "refReplaced": true
     },
     "3509": {
       "file": "3509_shao_yang_zh.mp3",
@@ -447,12 +456,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.9,
-      "actualDuration": 3.07,
+      "targetDuration": 2.7,
+      "actualDuration": 2.37,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，你别说得那么糟糕。”",
-      "spokenText": "哨子，你别说得那么糟糕。"
+      "spokenText": "哨子，你别说得那么糟糕。",
+      "refReplaced": true
     },
     "3802": {
       "file": "3802_shao_yang_zh.mp3",
@@ -479,12 +489,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.0,
-      "actualDuration": 2.2,
+      "targetDuration": 1.8,
+      "actualDuration": 1.5,
       "refStem": "gu_xuanhan_zh",
       "direction": "严肃沉声",
       "subtitle": "“哨子，你认真的？”",
-      "spokenText": "哨子，你认真的？"
+      "spokenText": "哨子，你认真的？",
+      "refReplaced": true
     },
     "3886": {
       "file": "3886_shao_yang_zh.mp3",
@@ -560,12 +571,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.4,
-      "actualDuration": 3.6,
+      "targetDuration": 3.2,
+      "actualDuration": 2.38,
       "refStem": "gu_xuanhan_zh",
       "direction": "严肃沉声",
       "subtitle": "“哨子，你是不是有事瞒着我们？”",
-      "spokenText": "哨子，你是不是有事瞒着我们？"
+      "spokenText": "哨子，你是不是有事瞒着我们？",
+      "refReplaced": true
     },
     "4386": {
       "file": "4386_yan_liang_zh.mp3",
@@ -576,12 +588,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.7,
-      "actualDuration": 2.88,
+      "targetDuration": 2.5,
+      "actualDuration": 2.68,
       "refStem": "yan_liang_tired",
       "direction": "严肃沉声",
       "subtitle": "“哦豁，你小子有情况了？”",
-      "spokenText": "哦豁，你小子有情况了？"
+      "spokenText": "哦豁，你小子有情况了？",
+      "refReplaced": true
     },
     "4430": {
       "file": "4430_yan_liang_zh.mp3",
@@ -592,12 +605,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.5,
-      "actualDuration": 2.5,
+      "targetDuration": 2.4,
+      "actualDuration": 2.6,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“坦白从宽，抗拒从严啊～”",
-      "spokenText": "坦白从宽，抗拒从严啊～"
+      "spokenText": "坦白从宽，抗拒从严啊～",
+      "refReplaced": true
     },
     "4445": {
       "file": "4445_shao_yang_zh.mp3",
@@ -624,12 +638,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.8,
-      "actualDuration": 6.97,
+      "targetDuration": 6.4,
+      "actualDuration": 5.94,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨，如果你遇到了什么问题，我和闫良会帮你的，我们是朋友。”",
-      "spokenText": "邵杨，如果你遇到了什么问题，我和闫良会帮你的，我们是朋友。"
+      "spokenText": "邵杨，如果你遇到了什么问题，我和闫良会帮你的，我们是朋友。",
+      "refReplaced": true
     },
     "4581": {
       "file": "4581_yan_liang_zh.mp3",
@@ -640,12 +655,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.1,
-      "actualDuration": 3.26,
+      "targetDuration": 3.0,
+      "actualDuration": 2.5,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“就是就是，不要不好意思嘛。”",
-      "spokenText": "就是就是，不要不好意思嘛。"
+      "spokenText": "就是就是，不要不好意思嘛。",
+      "refReplaced": true
     },
     "4630": {
       "file": "4630_shao_yang_zh.mp3",
@@ -688,12 +704,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.9,
-      "actualDuration": 3.06,
+      "targetDuration": 2.8,
+      "actualDuration": 2.4,
       "refStem": "yan_liang_zh",
       "direction": "惊讶疑惑",
       "subtitle": "“哨子，原来你对她有意思？”",
-      "spokenText": "哨子，原来你对她有意思？"
+      "spokenText": "哨子，原来你对她有意思？",
+      "refReplaced": true
     },
     "4804": {
       "file": "4804_gu_xuanhan_zh.mp3",
@@ -704,12 +721,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.8,
-      "actualDuration": 2.95,
+      "targetDuration": 2.6,
+      "actualDuration": 2.8,
       "refStem": "gu_xuanhan_zh",
       "direction": "惊讶疑惑",
       "subtitle": "“你们平时不怎么说话吧。”",
-      "spokenText": "你们平时不怎么说话吧。"
+      "spokenText": "你们平时不怎么说话吧。",
+      "refReplaced": true
     },
     "4830": {
       "file": "4830_shao_yang_zh.mp3",
@@ -752,12 +770,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.6,
-      "actualDuration": 4.1,
+      "targetDuration": 4.4,
+      "actualDuration": 4.03,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“这有什么奇怪的？也许她是去外面报班了？”",
-      "spokenText": "这有什么奇怪的？也许她是去外面报班了？"
+      "spokenText": "这有什么奇怪的？也许她是去外面报班了？",
+      "refReplaced": true
     },
     "4959": {
       "file": "4959_yan_liang_zh.mp3",
@@ -768,12 +787,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 12.5,
-      "actualDuration": 11.34,
+      "targetDuration": 12.0,
+      "actualDuration": 12.1,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“不可能。第一，我们高中的师资本就是江海最强的，去外面上暑期补习是舍本逐末的行为，其二，她的课本还都在书桌上。”",
-      "spokenText": "不可能。第一，我们高中的师资本就是江海最强的，去外面上暑期补习是舍本逐末的行为，其二，她的课本还都在书桌上。"
+      "spokenText": "不可能。第一，我们高中的师资本就是江海最强的，去外面上暑期补习是舍本逐末的行为，其二，她的课本还都在书桌上。",
+      "refReplaced": true
     },
     "5017": {
       "file": "5017_yan_liang_zh.mp3",
@@ -784,12 +804,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.8,
-      "actualDuration": 2.86,
+      "targetDuration": 2.6,
+      "actualDuration": 2.11,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“课本在书桌上又怎么了？”",
-      "spokenText": "课本在书桌上又怎么了？"
+      "spokenText": "课本在书桌上又怎么了？",
+      "refReplaced": true
     },
     "5042": {
       "file": "5042_gu_xuanhan_zh.mp3",
@@ -800,12 +821,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.6,
-      "actualDuration": 4.24,
+      "targetDuration": 4.3,
+      "actualDuration": 3.66,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“如果在外面学的话，一般会把课本带回去。”",
-      "spokenText": "如果在外面学的话，一般会把课本带回去。"
+      "spokenText": "如果在外面学的话，一般会把课本带回去。",
+      "refReplaced": true
     },
     "5078": {
       "file": "5078_gu_xuanhan_zh.mp3",
@@ -816,12 +838,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 1.01,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“没错。”",
-      "spokenText": "没错。"
+      "spokenText": "没错。",
+      "refReplaced": true
     },
     "5090": {
       "file": "5090_shao_yang_zh.mp3",
@@ -848,12 +871,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.1,
-      "actualDuration": 4.78,
+      "targetDuration": 4.4,
+      "actualDuration": 4.21,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“…嗐，哨子，你都问清楚了，那还奇怪什么？”",
-      "spokenText": "……嗐，哨子，你都问清楚了，那还奇怪什么？"
+      "spokenText": "……嗐，哨子，你都问清楚了，那还奇怪什么？",
+      "refReplaced": true
     },
     "5162": {
       "file": "5162_yan_liang_zh.mp3",
@@ -864,12 +888,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.8,
-      "actualDuration": 1.98,
+      "targetDuration": 1.7,
+      "actualDuration": 1.44,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“A哪来的家里人？”",
-      "spokenText": "A哪来的家里人？"
+      "spokenText": "A哪来的家里人？",
+      "refReplaced": true
     },
     "5198": {
       "file": "5198_shao_yang_zh.mp3",
@@ -896,12 +921,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.6,
-      "actualDuration": 3.75,
+      "targetDuration": 3.4,
+      "actualDuration": 3.54,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“快高考了，家长赶过来也很正常。”",
-      "spokenText": "快高考了，家长赶过来也很正常。"
+      "spokenText": "快高考了，家长赶过来也很正常。",
+      "refReplaced": true
     },
     "5285": {
       "file": "5285_gu_xuanhan_zh.mp3",
@@ -912,12 +938,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 14.7,
-      "actualDuration": 13.87,
+      "targetDuration": 13.7,
+      "actualDuration": 13.88,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“啊啊，我当然相信老班不会不认识学生家长…应该吧，不过，大前天放学后，也就是我们见到A的最后一天，她出校门之后，可是往左边走的。”",
-      "spokenText": "啊啊，我当然相信老班不会不认识学生家长……应该吧，不过，大前天放学后，也就是我们见到A的最后一天，她出校门之后，可是往左边走的。"
+      "spokenText": "啊啊，我当然相信老班不会不认识学生家长……应该吧，不过，大前天放学后，也就是我们见到A的最后一天，她出校门之后，可是往左边走的。",
+      "refReplaced": true
     },
     "5378": {
       "file": "5378_yan_liang_zh.mp3",
@@ -928,12 +955,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.3,
-      "actualDuration": 2.45,
+      "targetDuration": 2.1,
+      "actualDuration": 2.24,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“往左走？又怎么了？”",
-      "spokenText": "往左走？又怎么了？"
+      "spokenText": "往左走？又怎么了？",
+      "refReplaced": true
     },
     "5413": {
       "file": "5413_shao_yang_zh.mp3",
@@ -961,12 +989,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.0,
-      "actualDuration": 4.18,
+      "targetDuration": 3.8,
+      "actualDuration": 4.0,
       "refStem": "yan_liang_tired",
       "direction": "严肃沉声",
       "subtitle": "“哨子，老实交代，你是不是真有情况？”",
-      "spokenText": "哨子，老实交代，你是不是真有情况？"
+      "spokenText": "哨子，老实交代，你是不是真有情况？",
+      "refReplaced": true
     },
     "5574": {
       "file": "5574_gu_xuanhan_zh.mp3",
@@ -977,12 +1006,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.1,
-      "actualDuration": 3.18,
+      "targetDuration": 3.0,
+      "actualDuration": 3.12,
       "refStem": "gu_xuanhan_zh",
       "direction": "严肃沉声",
       "subtitle": "“哨子，你这是跟踪狂的行为。”",
-      "spokenText": "哨子，你这是跟踪狂的行为。"
+      "spokenText": "哨子，你这是跟踪狂的行为。",
+      "refReplaced": true
     },
     "5591": {
       "file": "5591_shao_yang_zh.mp3",
@@ -1009,12 +1039,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.7,
-      "actualDuration": 5.87,
+      "targetDuration": 5.4,
+      "actualDuration": 5.37,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“如果你有什么担心，直接打电话不就好了，或者QQ也行。”",
-      "spokenText": "如果你有什么担心，直接打电话不就好了，或者QQ也行。"
+      "spokenText": "如果你有什么担心，直接打电话不就好了，或者QQ也行。",
+      "refReplaced": true
     },
     "5675": {
       "file": "5675_shao_yang_zh.mp3",
@@ -1042,12 +1073,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
-      "targetDuration": 4.3,
-      "actualDuration": 3.08,
+      "targetDuration": 4.1,
+      "actualDuration": 4.28,
       "refStem": "yan_liang_tired",
       "direction": "沉痛低哑",
       "subtitle": "“是啊，你这样会吓到人家女孩子的。”",
-      "spokenText": "是啊，你这样会吓到人家女孩子的。"
+      "spokenText": "是啊，你这样会吓到人家女孩子的。",
+      "refReplaced": true
     },
     "5785": {
       "file": "5785_gu_xuanhan_zh.mp3",
@@ -1058,12 +1090,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
-      "targetDuration": 4.2,
-      "actualDuration": 4.11,
+      "targetDuration": 4.0,
+      "actualDuration": 4.2,
       "refStem": "gu_xuanhan_zh",
       "direction": "沉痛低哑",
       "subtitle": "“那样你就是货真价实的跟踪狂了。”",
-      "spokenText": "那样你就是货真价实的跟踪狂了。"
+      "spokenText": "那样你就是货真价实的跟踪狂了。",
+      "refReplaced": true
     },
     "5804": {
       "file": "5804_shao_yang_zh.mp3",
@@ -1106,12 +1139,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 11.2,
-      "actualDuration": 10.35,
+      "targetDuration": 10.7,
+      "actualDuration": 10.07,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，我觉得你想太多了，A那天很有可能是去见她赶过来陪她的父母，之后突发疾病住院，这是很正常的事。”",
-      "spokenText": "哨子，我觉得你想太多了，A那天很有可能是去见她赶过来陪她的父母，之后突发疾病住院，这是很正常的事。"
+      "spokenText": "哨子，我觉得你想太多了，A那天很有可能是去见她赶过来陪她的父母，之后突发疾病住院，这是很正常的事。",
+      "refReplaced": true
     },
     "5984": {
       "file": "5984_shao_yang_zh.mp3",
@@ -1138,12 +1172,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 1.18,
+      "targetDuration": 0.9,
+      "actualDuration": 0.8,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“这啥？”",
-      "spokenText": "这啥？"
+      "spokenText": "这啥？",
+      "refReplaced": true
     },
     "6120": {
       "file": "6120_gu_xuanhan_zh.mp3",
@@ -1154,12 +1189,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.0,
-      "actualDuration": 2.2,
+      "targetDuration": 1.8,
+      "actualDuration": 2.0,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，这是什么？”",
-      "spokenText": "哨子，这是什么？"
+      "spokenText": "哨子，这是什么？",
+      "refReplaced": true
     },
     "6132": {
       "file": "6132_shao_yang_zh.mp3",
@@ -1203,12 +1239,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.0,
-      "actualDuration": 3.18,
+      "targetDuration": 2.9,
+      "actualDuration": 2.94,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“你就因为这个开始关注A了？”",
-      "spokenText": "你就因为这个开始关注A了？"
+      "spokenText": "你就因为这个开始关注A了？",
+      "refReplaced": true
     },
     "6316": {
       "file": "6316_shao_yang_zh.mp3",
@@ -1253,13 +1290,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 26.3,
-      "actualDuration": 26.33,
+      "targetDuration": 20.0,
+      "actualDuration": 25.84,
       "refStem": "gu_xuanhan_zh",
       "direction": "无奈轻叹",
       "subtitle": "“哨子，有想象力不是件坏事，但太旺盛也并非好事。你因为先是记住了一个外国人奇怪的项链，接着又在A的笔记本上看到了相同的图案，于是开始对A有了关注，而现在她请假不来了…邵杨，我不知道你脑补了什么，在我看来，这图案可能只是什么小众的符号而已，A也只是正常的请假住院，这完全是件正常的事情。”",
       "spokenText": "哨子，有想象力不是件坏事，但太旺盛也并非好事。你因为先是记住了一个外国人奇怪的项链，接着又在A的笔记本上看到了相同的图案，于是开始对A有了关注，而现在她请假不来了……邵杨，我不知道你脑补了什么，在我看来，这图案可能只是什么小众的符号而已，A也只是正常的请假住院，这完全是件正常的事情。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "6664": {
       "file": "6664_shao_yang_zh.mp3",
@@ -1302,12 +1340,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.95,
-      "targetDuration": 2.6,
-      "actualDuration": 2.78,
+      "targetDuration": 2.0,
+      "actualDuration": 1.99,
       "refStem": "yan_liang_zh",
       "direction": "轻松笑意",
       "subtitle": "“哨子，你在说什么…”",
-      "spokenText": "哨子，你在说什么……"
+      "spokenText": "哨子，你在说什么……",
+      "refReplaced": true
     },
     "7156": {
       "file": "7156_shao_yang_zh.mp3",
@@ -1335,12 +1374,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.8,
-      "actualDuration": 3.99,
+      "targetDuration": 3.2,
+      "actualDuration": 2.36,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“…没听懂，哨子你在说什么啊？”",
-      "spokenText": "……没听懂，哨子你在说什么啊？"
+      "spokenText": "……没听懂，哨子你在说什么啊？",
+      "refReplaced": true
     },
     "7518": {
       "file": "7518_gu_xuanhan_zh.mp3",
@@ -1351,12 +1391,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.0,
-      "actualDuration": 4.1,
+      "targetDuration": 3.8,
+      "actualDuration": 3.99,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“你还是坚持认为A不来补习另有蹊跷。”",
-      "spokenText": "你还是坚持认为A不来补习另有蹊跷。"
+      "spokenText": "你还是坚持认为A不来补习另有蹊跷。",
+      "refReplaced": true
     },
     "7544": {
       "file": "7544_gu_xuanhan_zh.mp3",
@@ -1367,12 +1408,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.2,
-      "actualDuration": 5.13,
+      "targetDuration": 5.5,
+      "actualDuration": 5.43,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“但即使是有蹊跷，那也不是我们应该考虑的，更何况…”",
-      "spokenText": "但即使是有蹊跷，那也不是我们应该考虑的，更何况……"
+      "spokenText": "但即使是有蹊跷，那也不是我们应该考虑的，更何况……",
+      "refReplaced": true
     },
     "7582": {
       "file": "7582_gu_xuanhan_zh.mp3",
@@ -1383,12 +1425,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 8.2,
-      "actualDuration": 8.25,
+      "targetDuration": 7.8,
+      "actualDuration": 6.47,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨，你前面才说喜欢安稳的生活，怎么现在又想心血来潮，玩什么侦探游戏？”",
-      "spokenText": "邵杨，你前面才说喜欢安稳的生活，怎么现在又想心血来潮，玩什么侦探游戏？"
+      "spokenText": "邵杨，你前面才说喜欢安稳的生活，怎么现在又想心血来潮，玩什么侦探游戏？",
+      "refReplaced": true
     },
     "7670": {
       "file": "7670_shao_yang_zh.mp3",
@@ -1432,12 +1475,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 6.9,
-      "actualDuration": 5.71,
+      "targetDuration": 6.5,
+      "actualDuration": 6.18,
       "refStem": "gu_xuanhan_zh",
       "direction": "无奈轻叹",
       "subtitle": "“邵杨，我们都不是初中生了，已经过了可以乱来的年纪了。”",
-      "spokenText": "邵杨，我们都不是初中生了，已经过了可以乱来的年纪了。"
+      "spokenText": "邵杨，我们都不是初中生了，已经过了可以乱来的年纪了。",
+      "refReplaced": true
     },
     "7946": {
       "file": "7946_yan_liang_zh.mp3",
@@ -1448,12 +1492,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 0.92,
+      "targetDuration": 0.9,
+      "actualDuration": 1.07,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“不过。”",
-      "spokenText": "不过。"
+      "spokenText": "不过。",
+      "refReplaced": true
     },
     "7966": {
       "file": "7966_yan_liang_zh.mp3",
@@ -1464,12 +1509,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.5,
-      "actualDuration": 3.48,
+      "targetDuration": 3.3,
+      "actualDuration": 3.31,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“也没人规定高中生不能乱来啊。”",
-      "spokenText": "也没人规定高中生不能乱来啊。"
+      "spokenText": "也没人规定高中生不能乱来啊。",
+      "refReplaced": true
     },
     "7984": {
       "file": "assets/voice/5.12/2511_shao_yang_zh.mp3",
@@ -1490,12 +1536,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 8.5,
-      "actualDuration": 8.63,
+      "targetDuration": 8.1,
+      "actualDuration": 7.79,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“我支持你，哨子！整天上课也怪没劲的，就当消遣了嘛，小寒，小寒你也别闷骚了。”",
-      "spokenText": "我支持你，哨子！整天上课也怪没劲的，就当消遣了嘛，小寒，小寒你也别闷骚了。"
+      "spokenText": "我支持你，哨子！整天上课也怪没劲的，就当消遣了嘛，小寒，小寒你也别闷骚了。",
+      "refReplaced": true
     },
     "8106": {
       "file": "8106_gu_xuanhan_zh.mp3",
@@ -1506,12 +1553,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.95,
-      "targetDuration": 2.6,
-      "actualDuration": 2.63,
+      "targetDuration": 2.4,
+      "actualDuration": 2.5,
       "refStem": "gu_xuanhan_zh",
       "direction": "轻松笑意",
       "subtitle": "“你有什么计划吗，哨子？”",
-      "spokenText": "你有什么计划吗，哨子？"
+      "spokenText": "你有什么计划吗，哨子？",
+      "refReplaced": true
     },
     "8121": {
       "file": "8121_yan_liang_zh.mp3",
@@ -1522,12 +1570,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.8,
-      "actualDuration": 5.0,
+      "targetDuration": 4.6,
+      "actualDuration": 4.8,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哈哈，我就知道你这闷骚的家伙心里也痒痒！”",
-      "spokenText": "哈哈，我就知道你这闷骚的家伙心里也痒痒！"
+      "spokenText": "哈哈，我就知道你这闷骚的家伙心里也痒痒！",
+      "refReplaced": true
     },
     "8145": {
       "file": "8145_gu_xuanhan_zh.mp3",
@@ -1538,12 +1587,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.95,
-      "targetDuration": 7.4,
-      "actualDuration": 6.96,
+      "targetDuration": 7.1,
+      "actualDuration": 6.99,
       "refStem": "gu_xuanhan_zh",
       "direction": "轻松笑意",
       "subtitle": "“我才没有，只是对你们俩个不放心。你和哨子在一块不知道闯出什么祸来。”",
-      "spokenText": "我才没有，只是对你们俩个不放心。你和哨子在一块不知道闯出什么祸来。"
+      "spokenText": "我才没有，只是对你们俩个不放心。你和哨子在一块不知道闯出什么祸来。",
+      "refReplaced": true
     },
     "8182": {
       "file": "8182_yan_liang_zh.mp3",
@@ -1554,12 +1604,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.5,
-      "actualDuration": 2.55,
+      "targetDuration": 2.4,
+      "actualDuration": 2.38,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“嘁，明明自己也很好奇～”",
-      "spokenText": "嘁，明明自己也很好奇～"
+      "spokenText": "嘁，明明自己也很好奇～",
+      "refReplaced": true
     },
     "8197": {
       "file": "8197_gu_xuanhan_zh.mp3",
@@ -1570,12 +1621,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.8,
-      "actualDuration": 3.66,
+      "targetDuration": 4.1,
+      "actualDuration": 4.27,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“都说了我才没有…哨子，接下来怎么做？”",
-      "spokenText": "都说了我才没有……哨子，接下来怎么做？"
+      "spokenText": "都说了我才没有……哨子，接下来怎么做？",
+      "refReplaced": true
     },
     "8310": {
       "file": "8310_shao_yang_zh.mp3",
@@ -1635,12 +1687,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 5.0,
-      "actualDuration": 4.35,
+      "targetDuration": 4.7,
+      "actualDuration": 4.57,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“哨子，你不要太内疚了，这不是你的责任。”",
-      "spokenText": "哨子，你不要太内疚了，这不是你的责任。"
+      "spokenText": "哨子，你不要太内疚了，这不是你的责任。",
+      "refReplaced": true
     },
     "8973": {
       "file": "8973_gu_xuanhan_zh.mp3",
@@ -1651,12 +1704,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.2,
-      "actualDuration": 4.29,
+      "targetDuration": 4.0,
+      "actualDuration": 3.39,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“抱歉，哨子，如果我们能更早重视起来。”",
-      "spokenText": "抱歉，哨子，如果我们能更早重视起来。"
+      "spokenText": "抱歉，哨子，如果我们能更早重视起来。",
+      "refReplaced": true
     },
     "8995": {
       "file": "8995_yan_liang_zh.mp3",
@@ -1667,12 +1721,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 6.4,
-      "actualDuration": 5.77,
+      "targetDuration": 6.0,
+      "actualDuration": 5.54,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“谁能想到真的是失踪案，加上A，好像已经有十几人了！”",
-      "spokenText": "谁能想到真的是失踪案，加上A，好像已经有十几人了！"
+      "spokenText": "谁能想到真的是失踪案，加上A，好像已经有十几人了！",
+      "refReplaced": true
     },
     "9024": {
       "file": "9024_gu_xuanhan_zh.mp3",
@@ -1683,12 +1738,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 12.5,
-      "actualDuration": 11.93,
+      "targetDuration": 12.0,
+      "actualDuration": 11.05,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，不要想太多了，即使我们早一点也不会有什么改变的，现在这事已经交给警察处理了，放心吧。他们一定能找到A的。”",
-      "spokenText": "哨子，不要想太多了，即使我们早一点也不会有什么改变的，现在这事已经交给警察处理了，放心吧。他们一定能找到A的。"
+      "spokenText": "哨子，不要想太多了，即使我们早一点也不会有什么改变的，现在这事已经交给警察处理了，放心吧。他们一定能找到A的。",
+      "refReplaced": true
     },
     "9327": {
       "file": "9327_dark_voice_zh.mp3",
@@ -1699,12 +1755,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
-      "targetDuration": 6.6,
-      "actualDuration": 6.73,
+      "targetDuration": 6.3,
+      "actualDuration": 5.98,
       "refStem": "kp_zh",
       "direction": "惊恐颤抖",
       "subtitle": "“你就是邵杨吧，能调查到这一步，说明你有独特的天分。”",
-      "spokenText": "你就是邵杨吧，能调查到这一步，说明你有独特的天分。"
+      "spokenText": "你就是邵杨吧，能调查到这一步，说明你有独特的天分。",
+      "refReplaced": true
     },
     "9356": {
       "file": "9356_dark_voice_zh.mp3",
@@ -1715,12 +1772,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 4.5,
-      "actualDuration": 4.65,
+      "targetDuration": 4.2,
+      "actualDuration": 3.79,
       "refStem": "kp_zh",
       "direction": "低沉幽冷",
       "subtitle": "“邵杨，加入我们，成为我们的一员吧。”",
-      "spokenText": "邵杨，加入我们，成为我们的一员吧。"
+      "spokenText": "邵杨，加入我们，成为我们的一员吧。",
+      "refReplaced": true
     },
     "9377": {
       "file": "9377_dark_voice_zh.mp3",
@@ -1731,12 +1789,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 10.1,
-      "actualDuration": 10.07,
+      "targetDuration": 9.7,
+      "actualDuration": 9.39,
       "refStem": "kp_zh",
       "direction": "低沉幽冷",
       "subtitle": "“你是属于这边的，邵杨，只有在这边，你的光芒才能得以展现，你的潜能才能得以发挥。”",
-      "spokenText": "你是属于这边的，邵杨，只有在这边，你的光芒才能得以展现，你的潜能才能得以发挥。"
+      "spokenText": "你是属于这边的，邵杨，只有在这边，你的光芒才能得以展现，你的潜能才能得以发挥。",
+      "refReplaced": true
     },
     "9420": {
       "file": "9420_dark_voice_zh.mp3",
@@ -1747,12 +1806,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 11.1,
-      "actualDuration": 10.94,
+      "targetDuration": 10.6,
+      "actualDuration": 10.0,
       "refStem": "kp_zh",
       "direction": "低沉幽冷",
       "subtitle": "“因为怕有危险，所以没有告诉朋友自己一个人就来了么？真讲义气，但这可不是个理智的决定。”",
-      "spokenText": "因为怕有危险，所以没有告诉朋友自己一个人就来了么？真讲义气，但这可不是个理智的决定。"
+      "spokenText": "因为怕有危险，所以没有告诉朋友自己一个人就来了么？真讲义气，但这可不是个理智的决定。",
+      "refReplaced": true
     },
     "9466": {
       "file": "9466_dark_voice_zh.mp3",
@@ -1763,13 +1823,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 16.6,
-      "actualDuration": 16.72,
+      "targetDuration": 15.5,
+      "actualDuration": 15.2,
       "refStem": "kp_zh",
       "direction": "低沉幽冷",
       "subtitle": "“好好考虑下吧，不要以为警察能够帮到你。邵杨，你是个聪明的孩子，应该知道为了你自己和你在乎的人的安全，什么样的选择才是正确的。”",
       "spokenText": "好好考虑下吧，不要以为警察能够帮到你。邵杨，你是个聪明的孩子，应该知道为了你自己和你在乎的人的安全，什么样的选择才是正确的。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "9532": {
       "file": "9532_dark_voice_zh.mp3",
@@ -1780,12 +1841,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 5.4,
-      "actualDuration": 5.37,
+      "targetDuration": 5.1,
+      "actualDuration": 4.95,
       "refStem": "kp_zh",
       "direction": "低沉幽冷",
       "subtitle": "“加入，还是，不加入？邵杨，你的回答是什么？”",
-      "spokenText": "加入，还是，不加入？邵杨，你的回答是什么？"
+      "spokenText": "加入，还是，不加入？邵杨，你的回答是什么？",
+      "refReplaced": true
     },
     "9810": {
       "file": "9810_dyer_en.mp3",
@@ -1921,16 +1983,18 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
+      "engine": "sfx-human",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
       "targetDuration": 2.4,
-      "actualDuration": 1.53,
+      "actualDuration": 2.32,
       "refStem": "shao_zh",
       "direction": "惊恐颤抖",
       "subtitle": "“…咳咳，咳咳！”",
-      "spokenText": "……咳咳，咳咳！"
+      "spokenText": "[real cough]",
+      "sourceNote": "assets/voice/2.4/3061_shao_yang_en.mp3 (+1.5dB)",
+      "sfxReplaced": true
     },
     "10743": {
       "file": "10743_shao_yang_zh.mp3",

@@ -766,6 +766,15 @@ export const fourthVolume = {
       ],
     },
     {
+      id: '4.interlude74', title: '幕间 · 奥德赛变相', date: '白垩纪 — 现代',
+      summary: '草甸山的火光、纳克特的电网与澳洲荒漠的一缕风。',
+      stops: [
+        { key: 'meadowHill', label: '草甸山', lighting: 'salem_night', cast: [] },
+        { key: 'yithChamber', label: '纳克特', lighting: 'subterranean_blue', cast: [] },
+        { key: 'australia1935', label: '澳洲荒漠废墟', lighting: 'outback_moon', cast: [] },
+      ],
+    },
+    {
       id: '4.28', title: '约定与归来', date: '████–2026.06',
       summary: '“我会回来的，这是约定。”一句轻声的承诺，越过千万年尘埃，终于落回熟悉的夏夜。',
       stops: [

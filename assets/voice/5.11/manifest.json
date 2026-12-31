@@ -528,12 +528,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 1.4,
+      "targetDuration": 1.0,
+      "actualDuration": 1.2,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子…？”",
-      "spokenText": "哨子……？"
+      "spokenText": "哨子……？",
+      "refReplaced": true
     },
     "2591": {
       "file": "2591_yan_liang_zh.mp3",
@@ -544,12 +545,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.2,
-      "actualDuration": 2.4,
+      "targetDuration": 2.0,
+      "actualDuration": 1.65,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，真的是你啊！”",
-      "spokenText": "哨子，真的是你啊！"
+      "spokenText": "哨子，真的是你啊！",
+      "refReplaced": true
     },
     "2706": {
       "file": "2706_yan_liang_zh.mp3",
@@ -560,12 +562,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.2,
-      "actualDuration": 2.4,
+      "targetDuration": 2.0,
+      "actualDuration": 1.58,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“好久不见了，哨子。”",
-      "spokenText": "好久不见了，哨子。"
+      "spokenText": "好久不见了，哨子。",
+      "refReplaced": true
     },
     "2770": {
       "file": "2770_shao_yang_zh.mp3",
@@ -602,12 +605,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 1.39,
+      "targetDuration": 0.9,
+      "actualDuration": 0.9,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子…”",
-      "spokenText": "哨子……"
+      "spokenText": "哨子……",
+      "refReplaced": true
     },
     "3342": {
       "file": "3342_shao_yang_zh.mp3",
@@ -634,12 +638,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.7,
-      "actualDuration": 2.86,
+      "targetDuration": 2.2,
+      "actualDuration": 2.08,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“…还行，你呢，哨子。”",
-      "spokenText": "……还行，你呢，哨子。"
+      "spokenText": "……还行，你呢，哨子。",
+      "refReplaced": true
     },
     "3398": {
       "file": "3398_shao_yang_zh.mp3",
@@ -666,12 +671,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.2,
-      "actualDuration": 1.65,
+      "targetDuration": 2.0,
+      "actualDuration": 2.01,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“这样，还真是辛苦。”",
-      "spokenText": "这样，还真是辛苦。"
+      "spokenText": "这样，还真是辛苦。",
+      "refReplaced": true
     },
     "3424": {
       "file": "3424_shao_yang_zh.mp3",
@@ -698,12 +704,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.5,
-      "actualDuration": 2.66,
+      "targetDuration": 2.3,
+      "actualDuration": 1.63,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“那两个女生，还好吗？”",
-      "spokenText": "那两个女生，还好吗？"
+      "spokenText": "那两个女生，还好吗？",
+      "refReplaced": true
     },
     "3487": {
       "file": "3487_shao_yang_zh.mp3",
@@ -730,12 +737,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 4.1,
-      "actualDuration": 3.01,
+      "targetDuration": 3.5,
+      "actualDuration": 3.65,
       "refStem": "yan_liang_tired",
       "direction": "无奈轻叹",
       "subtitle": "“我的老爸老妈…他们怎么样？”",
-      "spokenText": "我的老爸老妈……他们怎么样？"
+      "spokenText": "我的老爸老妈……他们怎么样？",
+      "refReplaced": true
     },
     "3766": {
       "file": "3766_shao_yang_zh.mp3",
@@ -762,12 +770,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 4.5,
-      "actualDuration": 3.78,
+      "targetDuration": 4.2,
+      "actualDuration": 4.25,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“我知道你帮了不少忙，谢谢你，哨子。”",
-      "spokenText": "我知道你帮了不少忙，谢谢你，哨子。"
+      "spokenText": "我知道你帮了不少忙，谢谢你，哨子。",
+      "refReplaced": true
     },
     "3843": {
       "file": "3843_shao_yang_zh.mp3",
@@ -794,12 +803,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 12.0,
-      "actualDuration": 12.17,
+      "targetDuration": 11.5,
+      "actualDuration": 10.76,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“我还以为哨子你会更严厉一点，比如上来就问你是不是蜡像，你是好的还是坏的，你现在的立场如何之类的问题呢。”",
-      "spokenText": "我还以为哨子你会更严厉一点，比如上来就问你是不是蜡像，你是好的还是坏的，你现在的立场如何之类的问题呢。"
+      "spokenText": "我还以为哨子你会更严厉一点，比如上来就问你是不是蜡像，你是好的还是坏的，你现在的立场如何之类的问题呢。",
+      "refReplaced": true
     },
     "3928": {
       "file": "3928_shao_yang_zh.mp3",
@@ -826,12 +836,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.1,
-      "actualDuration": 2.64,
+      "targetDuration": 2.7,
+      "actualDuration": 2.3,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“…不是…这不你没问嘛…”",
-      "spokenText": "……不是……这不你没问嘛……"
+      "spokenText": "……不是……这不你没问嘛……",
+      "refReplaced": true
     },
     "4014": {
       "file": "4014_shao_yang_zh.mp3",
@@ -858,13 +869,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 25.5,
-      "actualDuration": 23.01,
+      "targetDuration": 20.0,
+      "actualDuration": 23.31,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“艺术馆的火灾之后，我修整了很长一段时间，至少在我的感觉里挺长的。你要问我是蜡像还是闫良，我也说不清。可我有闫良的记忆，这身体也是货真价实的人类。所以，哨子，我不知道你怎么看，我寻思我就是闫良本良了，应该没什么大问题吧？”",
       "spokenText": "艺术馆的火灾之后，我修整了很长一段时间，至少在我的感觉里挺长的。你要问我是蜡像还是闫良，我也说不清。可我有闫良的记忆，这身体也是货真价实的人类。所以，哨子，我不知道你怎么看，我寻思我就是闫良本良了，应该没什么大问题吧？",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4146": {
       "file": "4146_yan_liang_zh.mp3",
@@ -875,13 +887,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 22.5,
-      "actualDuration": 21.35,
+      "targetDuration": 20.0,
+      "actualDuration": 18.65,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“系统…嗯，的确，我现在仍然有着系统，但我并不是受到了它的支配。哨子，它是来帮助我们的。通过一个个副本的锻炼，我们得以更快更好地掌握克系相关的知识，来应对…某个未来。”",
       "spokenText": "系统……嗯，的确，我现在仍然有着系统，但我并不是受到了它的支配。哨子，它是来帮助我们的。通过一个个副本的锻炼，我们得以更快更好地掌握克系相关的知识，来应对……某个未来。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4232": {
       "file": "4232_yan_liang_zh.mp3",
@@ -892,13 +905,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 17.8,
-      "actualDuration": 15.92,
+      "targetDuration": 16.7,
+      "actualDuration": 16.54,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“这块儿还真不好意思，江海最近发生的事，是因为有些天选者没有很好地通过副本，所以留下了些不好的影响。我们已经在改进了，今后类似的事情不会再发生，我保证。”",
       "spokenText": "这块儿还真不好意思，江海最近发生的事，是因为有些天选者没有很好地通过副本，所以留下了些不好的影响。我们已经在改进了，今后类似的事情不会再发生，我保证。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4311": {
       "file": "4311_yan_liang_zh.mp3",
@@ -909,13 +923,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 25.1,
-      "actualDuration": 23.87,
+      "targetDuration": 20.0,
+      "actualDuration": 23.05,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“我们的组织结构吗？为了大家能够交流和合作，有位资历最深的天选者建立了一个明面上的组织，他的名字是钟辰。你有听过他吗，就是那个SPECIES集团的董事长，他可真是年轻有为…他在江海投了不少地方，说是以后作为天选者活动的场地。”",
       "spokenText": "我们的组织结构吗？为了大家能够交流和合作，有位资历最深的天选者建立了一个明面上的组织，他的名字是钟辰。你有听过他吗，就是那个SPECIES集团的董事长，他可真是年轻有为……他在江海投了不少地方，说是以后作为天选者活动的场地。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4426": {
       "file": "4426_yan_liang_zh.mp3",
@@ -926,13 +941,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 25.9,
-      "actualDuration": 25.32,
+      "targetDuration": 20.0,
+      "actualDuration": 22.88,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“那些事件…我不知道它们是怎么发生的，但我不认为它们是由系统引起的，我也还没到能明白系统运作原理的级别…但是如果是系统引起的，它又为什么要传授给我们知识呢，我相信系统不是坏人，哨子，也希望你能相信我，相信我们…”",
       "spokenText": "那些事件……我不知道它们是怎么发生的，但我不认为它们是由系统引起的，我也还没到能明白系统运作原理的级别……但是如果是系统引起的，它又为什么要传授给我们知识呢，我相信系统不是坏人，哨子，也希望你能相信我，相信我们……",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4534": {
       "file": "4534_yan_liang_zh.mp3",
@@ -943,12 +959,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.7,
-      "actualDuration": 4.88,
+      "targetDuration": 4.5,
+      "actualDuration": 4.32,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，你别光顾着打球啊，你真的有在听吗？”",
-      "spokenText": "哨子，你别光顾着打球啊，你真的有在听吗？"
+      "spokenText": "哨子，你别光顾着打球啊，你真的有在听吗？",
+      "refReplaced": true
     },
     "4558": {
       "file": "4558_shao_yang_zh.mp3",
@@ -975,12 +992,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.7,
-      "actualDuration": 5.27,
+      "targetDuration": 5.4,
+      "actualDuration": 5.06,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哇，哨子突然用这么冷淡的语气说话，一定是生气了。”",
-      "spokenText": "哇，哨子突然用这么冷淡的语气说话，一定是生气了。"
+      "spokenText": "哇，哨子突然用这么冷淡的语气说话，一定是生气了。",
+      "refReplaced": true
     },
     "4644": {
       "file": "4644_shao_yang_zh.mp3",
@@ -1007,12 +1025,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 1.5,
-      "actualDuration": 1.35,
+      "targetDuration": 1.4,
+      "actualDuration": 1.6,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“不是灌输。”",
-      "spokenText": "不是灌输。"
+      "spokenText": "不是灌输。",
+      "refReplaced": true
     },
     "4672": {
       "file": "4672_shao_yang_zh.mp3",
@@ -1039,12 +1058,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 1.3,
-      "actualDuration": 1.48,
+      "targetDuration": 1.0,
+      "actualDuration": 1.2,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“哨子…”",
-      "spokenText": "哨子……"
+      "spokenText": "哨子……",
+      "refReplaced": true
     },
     "4697": {
       "file": "4697_shao_yang_zh.mp3",
@@ -1071,12 +1091,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 12.1,
-      "actualDuration": 11.05,
+      "targetDuration": 11.6,
+      "actualDuration": 10.75,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，我知道你不会轻易相信，但这都是我的真心话，我也不是被洗脑了什么的，我只是想为这个世界尽一份力而已。”",
-      "spokenText": "哨子，我知道你不会轻易相信，但这都是我的真心话，我也不是被洗脑了什么的，我只是想为这个世界尽一份力而已。"
+      "spokenText": "哨子，我知道你不会轻易相信，但这都是我的真心话，我也不是被洗脑了什么的，我只是想为这个世界尽一份力而已。",
+      "refReplaced": true
     },
     "4861": {
       "file": "4861_shao_yang_zh.mp3",
@@ -1103,12 +1124,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 7.0,
-      "actualDuration": 6.83,
+      "targetDuration": 6.7,
+      "actualDuration": 6.37,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“众神终有苏醒之日，人类会迎来终结之时，这你是知道的吧，哨子？”",
-      "spokenText": "众神终有苏醒之日，人类会迎来终结之时，这你是知道的吧，哨子？"
+      "spokenText": "众神终有苏醒之日，人类会迎来终结之时，这你是知道的吧，哨子？",
+      "refReplaced": true
     },
     "4911": {
       "file": "4911_shao_yang_zh.mp3",
@@ -1135,12 +1157,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 10.8,
-      "actualDuration": 9.14,
+      "targetDuration": 10.4,
+      "actualDuration": 9.94,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“因为伊斯的历史是这么记录的么？但也得为子孙后代想一下，而且如果我们不做点，撑不到那时候咋整。”",
-      "spokenText": "因为伊斯的历史是这么记录的么？但也得为子孙后代想一下，而且如果我们不做点，撑不到那时候咋整。"
+      "spokenText": "因为伊斯的历史是这么记录的么？但也得为子孙后代想一下，而且如果我们不做点，撑不到那时候咋整。",
+      "refReplaced": true
     },
     "4978": {
       "file": "4978_shao_yang_zh.mp3",
@@ -1167,12 +1190,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 6.5,
-      "actualDuration": 6.63,
+      "targetDuration": 6.2,
+      "actualDuration": 6.4,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“正是如此，哨子，我知道你不信，但也没什么好笑的吧？”",
-      "spokenText": "正是如此，哨子，我知道你不信，但也没什么好笑的吧？"
+      "spokenText": "正是如此，哨子，我知道你不信，但也没什么好笑的吧？",
+      "refReplaced": true
     },
     "5070": {
       "file": "5070_shao_yang_zh.mp3",
@@ -1199,12 +1223,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 3.6,
-      "actualDuration": 3.78,
+      "targetDuration": 3.3,
+      "actualDuration": 3.24,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“呃，可也没什么好生气的吧？”",
-      "spokenText": "呃，可也没什么好生气的吧？"
+      "spokenText": "呃，可也没什么好生气的吧？",
+      "refReplaced": true
     },
     "5112": {
       "file": "5112_yan_liang_zh.mp3",
@@ -1215,12 +1240,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 6.1,
-      "actualDuration": 5.65,
+      "targetDuration": 4.9,
+      "actualDuration": 5.08,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“哨子…发生啥事了，你怎么…比我还奇怪？”",
-      "spokenText": "哨子……发生啥事了，你怎么……比我还奇怪？"
+      "spokenText": "哨子……发生啥事了，你怎么……比我还奇怪？",
+      "refReplaced": true
     },
     "5179": {
       "file": "5179_shao_yang_zh.mp3",
@@ -1247,12 +1273,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 1.39,
+      "targetDuration": 0.9,
+      "actualDuration": 0.59,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“…诶？”",
-      "spokenText": "……诶？"
+      "spokenText": "……诶？",
+      "refReplaced": true
     },
     "5197": {
       "file": "5197_shao_yang_zh.mp3",
@@ -1280,12 +1307,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 1.3,
-      "actualDuration": 1.02,
+      "targetDuration": 1.0,
+      "actualDuration": 0.98,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“但是…”",
-      "spokenText": "但是……"
+      "spokenText": "但是……",
+      "refReplaced": true
     },
     "5438": {
       "file": "5438_yan_liang_zh.mp3",
@@ -1296,12 +1324,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 4.8,
-      "actualDuration": 5.0,
+      "targetDuration": 4.5,
+      "actualDuration": 3.95,
       "refStem": "yan_liang_tired",
       "direction": "歉意低声",
       "subtitle": "“哨子，密大对你做的事情，不也一样吗？”",
-      "spokenText": "哨子，密大对你做的事情，不也一样吗？"
+      "spokenText": "哨子，密大对你做的事情，不也一样吗？",
+      "refReplaced": true
     },
     "5460": {
       "file": "5460_shao_yang_zh.mp3",
@@ -1328,12 +1357,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 10.4,
-      "actualDuration": 10.52,
+      "targetDuration": 10.0,
+      "actualDuration": 10.0,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“自愿？现在的我也是自愿的，哨子。不管起始如何，我们终归是自愿地行走于克系的世界中，不是吗？”",
-      "spokenText": "自愿？现在的我也是自愿的，哨子。不管起始如何，我们终归是自愿地行走于克系的世界中，不是吗？"
+      "spokenText": "自愿？现在的我也是自愿的，哨子。不管起始如何，我们终归是自愿地行走于克系的世界中，不是吗？",
+      "refReplaced": true
     },
     "5599": {
       "file": "5599_shao_yang_zh.mp3",
@@ -1376,12 +1406,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 1.13,
+      "targetDuration": 0.9,
+      "actualDuration": 0.82,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“好啊。”",
-      "spokenText": "好啊。"
+      "spokenText": "好啊。",
+      "refReplaced": true
     },
     "5861": {
       "file": "5861_shao_yang_zh.mp3",
@@ -1408,12 +1439,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.8,
-      "actualDuration": 3.75,
+      "targetDuration": 3.5,
+      "actualDuration": 3.45,
       "refStem": "yan_liang_tired",
       "direction": "严肃沉声",
       "subtitle": "“哨子，还有件事，我应该告诉你的。”",
-      "spokenText": "哨子，还有件事，我应该告诉你的。"
+      "spokenText": "哨子，还有件事，我应该告诉你的。",
+      "refReplaced": true
     },
     "5907": {
       "file": "5907_shao_yang_zh.mp3",
@@ -1440,12 +1472,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.0,
-      "actualDuration": 2.13,
+      "targetDuration": 1.9,
+      "actualDuration": 2.08,
       "refStem": "yan_liang_tired",
       "direction": "严肃沉声",
       "subtitle": "“是有关星之彩的。”",
-      "spokenText": "是有关星之彩的。"
+      "spokenText": "是有关星之彩的。",
+      "refReplaced": true
     },
     "5947": {
       "file": "5947_yan_liang_zh.mp3",
@@ -1456,12 +1489,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.6,
-      "actualDuration": 3.8,
+      "targetDuration": 3.4,
+      "actualDuration": 3.41,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，你咋眼神一下变得好瘆人。”",
-      "spokenText": "哨子，你咋眼神一下变得好瘆人。"
+      "spokenText": "哨子，你咋眼神一下变得好瘆人。",
+      "refReplaced": true
     },
     "5971": {
       "file": "5971_yan_liang_zh.mp3",
@@ -1472,12 +1506,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 7.0,
-      "actualDuration": 7.18,
+      "targetDuration": 6.3,
+      "actualDuration": 5.87,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“那…那啥，今天你来江海大学，就是冲这事儿吧？想调查沈山？”",
-      "spokenText": "那……那啥，今天你来江海大学，就是冲这事儿吧？想调查沈山？"
+      "spokenText": "那……那啥，今天你来江海大学，就是冲这事儿吧？想调查沈山？",
+      "refReplaced": true
     },
     "6003": {
       "file": "6003_shao_yang_zh.mp3",
@@ -1504,12 +1539,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.7,
-      "actualDuration": 1.88,
+      "targetDuration": 1.6,
+      "actualDuration": 1.19,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“不是的，哨子。”",
-      "spokenText": "不是的，哨子。"
+      "spokenText": "不是的，哨子。",
+      "refReplaced": true
     },
     "6065": {
       "file": "6065_yan_liang_zh.mp3",
@@ -1520,12 +1556,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.9,
-      "actualDuration": 3.88,
+      "targetDuration": 3.7,
+      "actualDuration": 3.76,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“沈山不是天选者，他女友齐颜才是。”",
-      "spokenText": "沈山不是天选者，他女友齐颜才是。"
+      "spokenText": "沈山不是天选者，他女友齐颜才是。",
+      "refReplaced": true
     },
     "6202": {
       "file": "6202_li_hua_zh.mp3",

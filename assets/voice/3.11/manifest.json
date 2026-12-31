@@ -43,16 +43,18 @@
       "speaker": "shao_yang",
       "lang": "zh",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
+      "engine": "sfx-human",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.9,
       "targetDuration": 1.6,
-      "actualDuration": 1.8,
+      "actualDuration": 2.32,
       "refStem": "shao_zh_angry",
       "direction": "急促喘息低喝",
       "subtitle": "“咳咳…呃！”",
-      "spokenText": "咳咳……呃！"
+      "spokenText": "[real cough / choke]",
+      "sourceNote": "assets/voice/2.4/3061_shao_yang_en.mp3 (+1.5dB)",
+      "sfxReplaced": true
     },
     "1028": {
       "file": "1028_shao_yang_en.mp3",

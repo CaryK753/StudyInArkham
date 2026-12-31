@@ -838,12 +838,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.7,
-      "actualDuration": 2.88,
+      "targetDuration": 1.0,
+      "actualDuration": 1.2,
       "refStem": "qi_yan_zh",
       "direction": "严肃沉声",
       "subtitle": "“咳咳…沈山…？”",
-      "spokenText": "咳咳……沈山……？"
+      "spokenText": "沈山……？",
+      "ahemStripped": true
     },
     "5567": {
       "file": "5567_shen_shan_zh.mp3",

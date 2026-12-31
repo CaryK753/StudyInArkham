@@ -76,12 +76,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 8.0,
-      "actualDuration": 7.3,
+      "targetDuration": 7.7,
+      "actualDuration": 6.77,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“他刚才看着我的时候，也一直笑着说‘因为您是邵杨的朋友，我绝不会伤害您’。”",
-      "spokenText": "他刚才看着我的时候，也一直笑着说‘因为您是邵杨的朋友，我绝不会伤害您’。"
+      "spokenText": "他刚才看着我的时候，也一直笑着说‘因为您是邵杨的朋友，我绝不会伤害您’。",
+      "refReplaced": true
     },
     "942": {
       "file": "942_gu_xuanhan_zh.mp3",
@@ -92,12 +93,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 14.8,
-      "actualDuration": 14.02,
+      "targetDuration": 13.8,
+      "actualDuration": 13.86,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“可他越是那么客气，我心里越发毛。那种感觉…就像一个人看着自己珍藏的展品旁边摆着的一只普通瓷杯，客气是因为暂时没必要摔碎它。”",
-      "spokenText": "可他越是那么客气，我心里越发毛。那种感觉……就像一个人看着自己珍藏的展品旁边摆着的一只普通瓷杯，客气是因为暂时没必要摔碎它。"
+      "spokenText": "可他越是那么客气，我心里越发毛。那种感觉……就像一个人看着自己珍藏的展品旁边摆着的一只普通瓷杯，客气是因为暂时没必要摔碎它。",
+      "refReplaced": true
     },
     "1007": {
       "file": "1007_li_hua_zh.mp3",
@@ -141,12 +143,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 11.3,
-      "actualDuration": 11.34,
+      "targetDuration": 10.8,
+      "actualDuration": 9.98,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“李组，你相信一个人可以凭空从全班四十八个同学，还有所有任课老师和家长的记忆里，被抹得干干净净么？”",
-      "spokenText": "李组，你相信一个人可以凭空从全班四十八个同学，还有所有任课老师和家长的记忆里，被抹得干干净净么？"
+      "spokenText": "李组，你相信一个人可以凭空从全班四十八个同学，还有所有任课老师和家长的记忆里，被抹得干干净净么？",
+      "refReplaced": true
     },
     "1306": {
       "file": "1306_li_hua_zh.mp3",
@@ -174,13 +177,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 24.6,
-      "actualDuration": 24.65,
+      "targetDuration": 20.0,
+      "actualDuration": 21.78,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“两年前，我们高二升高三的那个暑假。我，邵杨，还有闫良，在江海中学同班。李组你现在去查我们高三的毕业合照，班主任手里的花名册，甚至江海市教育局的官方学籍电子档案，每一份上面都会白纸黑字写着，我们班一共四十七个人。”",
       "spokenText": "两年前，我们高二升高三的那个暑假。我，邵杨，还有闫良，在江海中学同班。李组你现在去查我们高三的毕业合照，班主任手里的花名册，甚至江海市教育局的官方学籍电子档案，每一份上面都会白纸黑字写着，我们班一共四十七个人。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "1535": {
       "file": "1535_gu_xuanhan_zh.mp3",
@@ -191,13 +195,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 25.0,
-      "actualDuration": 22.24,
+      "targetDuration": 20.0,
+      "actualDuration": 23.31,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“直到刚才钟辰找上我宿舍楼下，他走近我的时候，身上那股又冷又怪的气息莫名冲垮了我脑子里某层无形的隔膜之前，我也一直坚定地以为，我们班从来就只有四十七个人。可就在今天傍晚，我全想起来了。我们班原本，一共有四十八个人。”",
       "spokenText": "直到刚才钟辰找上我宿舍楼下，他走近我的时候，身上那股又冷又怪的气息莫名冲垮了我脑子里某层无形的隔膜之前，我也一直坚定地以为，我们班从来就只有四十七个人。可就在今天傍晚，我全想起来了。我们班原本，一共有四十八个人。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "1686": {
       "file": "1686_li_hua_zh.mp3",
@@ -224,12 +229,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.2,
-      "actualDuration": 2.9,
+      "targetDuration": 2.3,
+      "actualDuration": 2.48,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“她叫…唔，嘶…不行。”",
-      "spokenText": "她叫……唔，嘶……不行。"
+      "spokenText": "她叫……唔，嘶……不行。",
+      "refReplaced": true
     },
     "1827": {
       "file": "1827_gu_xuanhan_zh.mp3",
@@ -240,13 +246,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 20.5,
-      "actualDuration": 19.22,
+      "targetDuration": 19.2,
+      "actualDuration": 19.63,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“只要我试着在脑子里拼出或者念出她的全名，太阳穴就像塞进了上百只疯狂振翅的夏蝉一样钻心地疼。在我的记忆里，她的名字依然像被人拿浓黑墨汁涂死了，只剩下一团怎么也擦不掉的噪点。”",
       "spokenText": "只要我试着在脑子里拼出或者念出她的全名，太阳穴就像塞进了上百只疯狂振翅的夏蝉一样钻心地疼。在我的记忆里，她的名字依然像被人拿浓黑墨汁涂死了，只剩下一团怎么也擦不掉的噪点。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "1916": {
       "file": "1916_li_hua_zh.mp3",
@@ -289,12 +296,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 8.5,
-      "actualDuration": 8.52,
+      "targetDuration": 8.1,
+      "actualDuration": 7.53,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“那时候我们仨私下聊起这件事，还有在旧笔记本上记线索的时候，都只敢管她叫‘A’。”",
-      "spokenText": "那时候我们仨私下聊起这件事，还有在旧笔记本上记线索的时候，都只敢管她叫‘A’。"
+      "spokenText": "那时候我们仨私下聊起这件事，还有在旧笔记本上记线索的时候，都只敢管她叫‘A’。",
+      "refReplaced": true
     },
     "2090": {
       "file": "2090_gu_xuanhan_zh.mp3",
@@ -305,13 +313,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 30.2,
-      "actualDuration": 30.6,
+      "targetDuration": 20.0,
+      "actualDuration": 27.71,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“A 是我们班一个平时很不爱说话，坐在靠窗倒数第二排的女生，成绩中等，扎着普通马尾辫，丢进人堆里最不起眼的那种。高二下学期快期末的时候，她突然连续请假不来上课。老班在讲台上随口提了一句，说是家里出了点事加上生病住院，同学们忙着准备期末考，本来谁也没往心里去。”",
       "spokenText": "A是我们班一个平时很不爱说话，坐在靠窗倒数第二排的女生，成绩中等，扎着普通马尾辫，丢进人堆里最不起眼的那种。高二下学期快期末的时候，她突然连续请假不来上课。老班在讲台上随口提了一句，说是家里出了点事加上生病住院，同学们忙着准备期末考，本来谁也没往心里去。",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true
     },
     "2222": {
       "file": "2222_li_hua_zh.mp3",
@@ -338,12 +347,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.7,
-      "actualDuration": 1.83,
+      "targetDuration": 1.6,
+      "actualDuration": 1.8,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“嗯，就是邵杨。”",
-      "spokenText": "嗯，就是邵杨。"
+      "spokenText": "嗯，就是邵杨。",
+      "refReplaced": true
     },
     "2267": {
       "file": "2267_gu_xuanhan_zh.mp3",
@@ -354,13 +364,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 27.7,
-      "actualDuration": 27.13,
+      "targetDuration": 20.0,
+      "actualDuration": 25.33,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“那阵子先是他在自家小区附近，碰上一个四十五岁左右，操着一口怪腔调中文问路的外国人。正常人指完路就忘了，哨子偏偏眼神毒，一眼注意到那个外国人衬衫领口底下藏着一条质地古怪的金属项链，吊坠是个歪歪扭扭的五角星，正中间画着一只正在燃烧的眼睛。”",
       "spokenText": "那阵子先是他在自家小区附近，碰上一个四十五岁左右，操着一口怪腔调中文问路的外国人。正常人指完路就忘了，哨子偏偏眼神毒，一眼注意到那个外国人衬衫领口底下藏着一条质地古怪的金属项链，吊坠是个歪歪扭扭的五角星，正中间画着一只正在燃烧的眼睛。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2388": {
       "file": "2388_gu_xuanhan_zh.mp3",
@@ -371,13 +382,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 24.7,
-      "actualDuration": 24.16,
+      "targetDuration": 20.0,
+      "actualDuration": 23.74,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“隔了没两天，在教室里帮课代表发物理测验卷的时候，邵杨走过 A 的座位，胳膊肘不小心把桌角一本蓝色硬皮笔记本碰掉在了地上。他弯腰去捡，笔记本正好摊开在其中一页——里面用黑水笔画着一个一模一样的，歪歪扭扭的燃烧之眼五角星。”",
       "spokenText": "隔了没两天，在教室里帮课代表发物理测验卷的时候，邵杨走过A的座位，胳膊肘不小心把桌角一本蓝色硬皮笔记本碰掉在了地上。他弯腰去捡，笔记本正好摊开在其中一页——里面用黑水笔画着一个一模一样的，歪歪扭扭的燃烧之眼五角星。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2501": {
       "file": "2501_gu_xuanhan_zh.mp3",
@@ -388,13 +400,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 18.7,
-      "actualDuration": 18.89,
+      "targetDuration": 17.5,
+      "actualDuration": 17.44,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨当时没多想，还顺口笑着问了一句，‘这图案挺帅啊，你在哪儿抄的’。结果话刚出口，平时温温吞吞的 A 吓得脸色煞白，一把把本子夺回去塞进抽屉，第二天起就再也没进过校门。”",
       "spokenText": "邵杨当时没多想，还顺口笑着问了一句，‘这图案挺帅啊，你在哪儿抄的’。结果话刚出口，平时温温吞吞的A吓得脸色煞白，一把把本子夺回去塞进抽屉，第二天起就再也没进过校门。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2601": {
       "file": "2601_li_hua_zh.mp3",
@@ -421,13 +434,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 19.6,
-      "actualDuration": 19.54,
+      "targetDuration": 18.4,
+      "actualDuration": 18.73,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“对。我起初还劝他别胡思乱想，说不定人家小姑娘就是喜欢画点古怪漫画里的神秘图案，家里有事才请假。可哨子骨子里那股认死理的倔劲儿你是知道的，老闫又在旁边跟着起哄支持他。”",
       "spokenText": "对。我起初还劝他别胡思乱想，说不定人家小姑娘就是喜欢画点古怪漫画里的神秘图案，家里有事才请假。可哨子骨子里那股认死理的倔劲儿你是知道的，老闫又在旁边跟着起哄支持他。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2721": {
       "file": "2721_gu_xuanhan_zh.mp3",
@@ -438,13 +452,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.12,
-      "targetDuration": 19.8,
-      "actualDuration": 19.39,
+      "targetDuration": 18.5,
+      "actualDuration": 17.32,
       "refStem": "gu_xuanhan_zh",
       "direction": "沉痛低哑",
       "subtitle": "“邵杨干脆主动跑去办公室，跟班主任揽了帮 A 送期末复习资料和课本的差事，放学后拉着我和闫良，顺着班主任给的地址找去了江海中学附近 A 父母住的那套老小区房子。”",
       "spokenText": "邵杨干脆主动跑去办公室，跟班主任揽了帮A送期末复习资料和课本的差事，放学后拉着我和闫良，顺着班主任给的地址找去了江海中学附近A父母住的那套老小区房子。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2804": {
       "file": "2804_gu_xuanhan_zh.mp3",
@@ -455,13 +470,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 26.0,
-      "actualDuration": 26.26,
+      "targetDuration": 20.0,
+      "actualDuration": 24.58,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“结果敲开门一打听，A 的父母眼睛都哭肿了，压根不是什么生病住院，A 是放学路上凭空失踪的。我们顺着小区居委会和网上零星的寻人启事一查才发现，江海市那阵子已经悄无声息失踪了十几个人，有上班族，有大学生，也有中学生，加上 A，正好十三个。”",
       "spokenText": "结果敲开门一打听，A的父母眼睛都哭肿了，压根不是什么生病住院，A是放学路上凭空失踪的。我们顺着小区居委会和网上零星的寻人启事一查才发现，江海市那阵子已经悄无声息失踪了十几个人，有上班族，有大学生，也有中学生，加上A，正好十三个。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "2948": {
       "file": "2948_li_hua_zh.mp3",
@@ -488,12 +504,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 15.9,
-      "actualDuration": 14.52,
+      "targetDuration": 15.2,
+      "actualDuration": 13.69,
       "refStem": "gu_xuanhan_zh",
       "direction": "无奈轻叹",
       "subtitle": "“本来查到那一步，A 的父母已经报了警，我和老闫都劝哨子，咱们只是三个手无寸铁的高二学生，剩下的交给警察查就行了，别再往里掺和。”",
-      "spokenText": "本来查到那一步，A的父母已经报了警，我和老闫都劝哨子，咱们只是三个手无寸铁的高二学生，剩下的交给警察查就行了，别再往里掺和。"
+      "spokenText": "本来查到那一步，A的父母已经报了警，我和老闫都劝哨子，咱们只是三个手无寸铁的高二学生，剩下的交给警察查就行了，别再往里掺和。",
+      "refReplaced": true
     },
     "3086": {
       "file": "3086_gu_xuanhan_zh.mp3",
@@ -504,13 +521,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 31.7,
-      "actualDuration": 30.13,
+      "targetDuration": 20.0,
+      "actualDuration": 26.3,
       "refStem": "gu_xuanhan_zh",
       "direction": "无奈轻叹",
       "subtitle": "“可没过几天，警察那头的案子突然莫名其妙没了动静，连网上贴的寻人启事都被人一夜之间删得干干净净。邵杨越想越觉得不对劲，暗中又沿着那条街打听那个戴着火焰眼睛项链的外国人行踪，结果顺着几个小卖部老板的零星口供，一路把线索追进了江海西郊的深山里。”",
       "spokenText": "可没过几天，警察那头的案子突然莫名其妙没了动静，连网上贴的寻人启事都被人一夜之间删得干干净净。邵杨越想越觉得不对劲，暗中又沿着那条街打听那个戴着火焰眼睛项链的外国人行踪，结果顺着几个小卖部老板的零星口供，一路把线索追进了江海西郊的深山里。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "3209": {
       "file": "3209_li_hua_zh.mp3",
@@ -537,12 +555,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.9,
-      "actualDuration": 4.92,
+      "targetDuration": 4.7,
+      "actualDuration": 4.01,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“嗯，而且那个地方，邵杨其实比我们更早知道。”",
-      "spokenText": "嗯，而且那个地方，邵杨其实比我们更早知道。"
+      "spokenText": "嗯，而且那个地方，邵杨其实比我们更早知道。",
+      "refReplaced": true
     },
     "3286": {
       "file": "3286_gu_xuanhan_zh.mp3",
@@ -553,13 +572,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 26.2,
-      "actualDuration": 25.63,
+      "targetDuration": 20.0,
+      "actualDuration": 24.92,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“更早一年，也就是我们高一升高二那个暑假，补习班放了两天假，我们仨闲着没事，骑着山地车跑到西郊避暑。老闫一路上还在嚷嚷山里蚊子太多要被咬死，结果顺着一条荒废的采石小道翻过两道山梁，钻进一片碗状盆地之后，连老闫的抱怨都停住了。”",
       "spokenText": "更早一年，也就是我们高一升高二那个暑假，补习班放了两天假，我们仨闲着没事，骑着山地车跑到西郊避暑。老闫一路上还在嚷嚷山里蚊子太多要被咬死，结果顺着一条荒废的采石小道翻过两道山梁，钻进一片碗状盆地之后，连老闫的抱怨都停住了。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "3401": {
       "file": "3401_gu_xuanhan_zh.mp3",
@@ -570,13 +590,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 29.0,
-      "actualDuration": 29.02,
+      "targetDuration": 20.0,
+      "actualDuration": 27.12,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“那地方十分反常。四周长满几人合抱的遮天巨树，密密麻麻的树冠像一把巨伞盖住整个山谷，只在正上方留出一个规整的圆形小口。盛夏的阳光从那个圆口直直淌下来，照在盆底一汪平静得没有一丝波纹的水潭上，亮得像一面金镜子，整面缓坡上开满了叫不出名字的纯白小花。”",
       "spokenText": "那地方十分反常。四周长满几人合抱的遮天巨树，密密麻麻的树冠像一把巨伞盖住整个山谷，只在正上方留出一个规整的圆形小口。盛夏的阳光从那个圆口直直淌下来，照在盆底一汪平静得没有一丝波纹的水潭上，亮得像一面金镜子，整面缓坡上开满了叫不出名字的纯白小花。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "3527": {
       "file": "3527_gu_xuanhan_zh.mp3",
@@ -587,12 +608,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 10.0,
-      "actualDuration": 10.09,
+      "targetDuration": 9.5,
+      "actualDuration": 9.68,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“最怪的是，刚才山道上明明热得蝉鸣震天，蚊虫乱飞，一踏进那片盆地，连一只蚊子都看不见了。”",
-      "spokenText": "最怪的是，刚才山道上明明热得蝉鸣震天，蚊虫乱飞，一踏进那片盆地，连一只蚊子都看不见了。"
+      "spokenText": "最怪的是，刚才山道上明明热得蝉鸣震天，蚊虫乱飞，一踏进那片盆地，连一只蚊子都看不见了。",
+      "refReplaced": true
     },
     "3604": {
       "file": "3604_gu_xuanhan_zh.mp3",
@@ -603,13 +625,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 26.5,
-      "actualDuration": 26.7,
+      "targetDuration": 20.0,
+      "actualDuration": 25.3,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“山林里并非完全没有鸟叫虫鸣，可诡异的是，声音一发出来就如同雨水掉进深海，眨眼就被死寂的树林吞得干干净净。高一升高二那回，邵杨站在开满白花的坡边上，盯着底下那汪水潭看了很久，突然很郑重地跟我们说了一句让我至今想起来都发冷的话。”",
       "spokenText": "山林里并非完全没有鸟叫虫鸣，可诡异的是，声音一发出来就如同雨水掉进深海，眨眼就被死寂的树林吞得干干净净。高一升高二那回，邵杨站在开满白花的坡边上，盯着底下那汪水潭看了很久，突然很郑重地跟我们说了一句让我至今想起来都发冷的话。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "3720": {
       "file": "3720_li_hua_zh.mp3",
@@ -636,12 +659,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.8,
-      "actualDuration": 5.39,
+      "targetDuration": 5.5,
+      "actualDuration": 5.68,
       "refStem": "gu_xuanhan_zh",
       "direction": "严肃沉声",
       "subtitle": "“他说，‘我能感受到，在这地下，正有什么东西在流淌着。’”",
-      "spokenText": "他说，‘我能感受到，在这地下，正有什么东西在流淌着。’"
+      "spokenText": "他说，‘我能感受到，在这地下，正有什么东西在流淌着。’",
+      "refReplaced": true
     },
     "3817": {
       "file": "3817_gu_xuanhan_zh.mp3",
@@ -652,12 +676,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 7.7,
-      "actualDuration": 7.66,
+      "targetDuration": 7.3,
+      "actualDuration": 7.48,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“后来到了高二暑假，也就是两年前七月十九号那个闷热得快下雨的夜晚，”",
-      "spokenText": "后来到了高二暑假，也就是两年前七月十九号那个闷热得快下雨的夜晚，"
+      "spokenText": "后来到了高二暑假，也就是两年前七月十九号那个闷热得快下雨的夜晚，",
+      "refReplaced": true
     },
     "3872": {
       "file": "3872_gu_xuanhan_zh.mp3",
@@ -668,13 +693,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 28.2,
-      "actualDuration": 26.64,
+      "targetDuration": 20.0,
+      "actualDuration": 26.28,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“我们仨瞒着家里，背着两把手电筒和几根防身用的旧木棍，顺着那个外国人进山留下的烟头和脚印，摸回了西郊的白花盆地。我们在水潭北侧的乱石坡后面，找到了一条被浓密藤蔓遮得严严实实的天然岩缝，顺着底下吹出来的怪风，一路弯腰钻进了深不见底的地下溶洞。”",
       "spokenText": "我们仨瞒着家里，背着两把手电筒和几根防身用的旧木棍，顺着那个外国人进山留下的烟头和脚印，摸回了西郊的白花盆地。我们在水潭北侧的乱石坡后面，找到了一条被浓密藤蔓遮得严严实实的天然岩缝，顺着底下吹出来的怪风，一路弯腰钻进了深不见底的地下溶洞。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "3995": {
       "file": "3995_gu_xuanhan_zh.mp3",
@@ -685,13 +711,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 25.8,
-      "actualDuration": 26.03,
+      "targetDuration": 20.0,
+      "actualDuration": 24.52,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“溶洞里面根本不是地理书上写的那种普通喀斯特地下河。漆黑湿滑的岩壁缝隙里，流淌着一种既像流动水银，又像泛着冷光的黑原油一样的发光液脉。整个巨大的地下空腔里弥漫着刺鼻的臭氧味和金属烧焦味，待在里面连呼吸都觉得肺管子发凉。”",
       "spokenText": "溶洞里面根本不是地理书上写的那种普通喀斯特地下河。漆黑湿滑的岩壁缝隙里，流淌着一种既像流动水银，又像泛着冷光的黑原油一样的发光液脉。整个巨大的地下空腔里弥漫着刺鼻的臭氧味和金属烧焦味，待在里面连呼吸都觉得肺管子发凉。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4107": {
       "file": "4107_gu_xuanhan_zh.mp3",
@@ -702,13 +729,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 24.2,
-      "actualDuration": 24.08,
+      "targetDuration": 20.0,
+      "actualDuration": 23.32,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“地下空地正中，站着十几个穿宽大黑袍，兜帽压得很低的外国人，正用一种十分拗口怪异，听得人头皮发麻的外语齐声吟唱。领头那个四十多岁的高个子白人男人，胸口挂着的正是邵杨当初在家门口见过的那枚燃烧之眼五芒星项链。”",
       "spokenText": "地下空地正中，站着十几个穿宽大黑袍，兜帽压得很低的外国人，正用一种十分拗口怪异，听得人头皮发麻的外语齐声吟唱。领头那个四十多岁的高个子白人男人，胸口挂着的正是邵杨当初在家门口见过的那枚燃烧之眼五芒星项链。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4223": {
       "file": "4223_gu_xuanhan_zh.mp3",
@@ -719,13 +747,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 22.6,
-      "actualDuration": 21.47,
+      "targetDuration": 20.0,
+      "actualDuration": 21.06,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“他们脚边，十二根漆黑粗糙的石柱围成一圈，每根柱子上都用粗麻绳绑着个闭着眼睛，身上画满暗红扭曲符文的失踪者。借着手电筒关掉前扫过去的那一晃光，我看清了其中一根柱子上绑着的，正是已经昏迷不醒的 A。”",
       "spokenText": "他们脚边，十二根漆黑粗糙的石柱围成一圈，每根柱子上都用粗麻绳绑着个闭着眼睛，身上画满暗红扭曲符文的失踪者。借着手电筒关掉前扫过去的那一晃光，我看清了其中一根柱子上绑着的，正是已经昏迷不醒的A。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4343": {
       "file": "4343_li_hua_zh.mp3",
@@ -752,12 +781,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 12.3,
-      "actualDuration": 12.47,
+      "targetDuration": 11.8,
+      "actualDuration": 12.0,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“祭坛正中央浮着一只暗色金属造的透明容器，里面漂着一团拳头大小，像活体心脏一样缓慢搏动的银黑色半透明胶质。”",
-      "spokenText": "祭坛正中央浮着一只暗色金属造的透明容器，里面漂着一团拳头大小，像活体心脏一样缓慢搏动的银黑色半透明胶质。"
+      "spokenText": "祭坛正中央浮着一只暗色金属造的透明容器，里面漂着一团拳头大小，像活体心脏一样缓慢搏动的银黑色半透明胶质。",
+      "refReplaced": true
     },
     "4445": {
       "file": "4445_gu_xuanhan_zh.mp3",
@@ -768,13 +798,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 18.0,
-      "actualDuration": 17.28,
+      "targetDuration": 16.9,
+      "actualDuration": 17.65,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“那些黑袍人似乎一直在等一个能承受并融合那团物质的‘第十三人’。而最让我忘不掉的，甚至不是那群黑袍疯子，而是站在祭坛最边缘，深不见底的岩壁阴影里的另一个人。”",
       "spokenText": "那些黑袍人似乎一直在等一个能承受并融合那团物质的‘第十三人’。而最让我忘不掉的，甚至不是那群黑袍疯子，而是站在祭坛最边缘，深不见底的岩壁阴影里的另一个人。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4526": {
       "file": "4526_gu_xuanhan_zh.mp3",
@@ -785,13 +816,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 23.7,
-      "actualDuration": 22.4,
+      "targetDuration": 20.0,
+      "actualDuration": 22.34,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“那里没站黑袍人，只站着一个穿宽松黑长袖，皮肤苍白得像从没晒过太阳的瘦高年轻男人。他既没有跟着一起吟唱，也没有出手阻止，只是双手插在裤兜里，面无表情地盯着祭坛，像是在冷眼旁观一场和他毫不相干的生物实验。”",
       "spokenText": "那里没站黑袍人，只站着一个穿宽松黑长袖，皮肤苍白得像从没晒过太阳的瘦高年轻男人。他既没有跟着一起吟唱，也没有出手阻止，只是双手插在裤兜里，面无表情地盯着祭坛，像是在冷眼旁观一场和他毫不相干的生物实验。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "4630": {
       "file": "4630_li_hua_zh.mp3",
@@ -818,12 +850,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.2,
-      "actualDuration": 2.4,
+      "targetDuration": 2.0,
+      "actualDuration": 2.2,
       "refStem": "gu_xuanhan_zh",
       "direction": "冷峻克制",
       "subtitle": "“千真万确，就是他。”",
-      "spokenText": "千真万确，就是他。"
+      "spokenText": "千真万确，就是他。",
+      "refReplaced": true
     },
     "4663": {
       "file": "4663_gu_xuanhan_zh.mp3",
@@ -834,13 +867,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 32.0,
-      "actualDuration": 30.29,
+      "targetDuration": 20.0,
+      "actualDuration": 30.2,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“今天傍晚在北荒大学宿舍楼下，看见钟辰走近的那一秒，我脑子里封了两年的黑雾一下就裂开了。两年前站在江海白花盆地地下阴影里的人，跟今天在楼下和您斗嘴的钟辰，长相，声线，神态，甚至抬手时袖口露出的左手腕内侧那条细小旧疤，全都一模一样。整整两年过去，他连一点变老的痕迹都没有。”",
       "spokenText": "今天傍晚在北荒大学宿舍楼下，看见钟辰走近的那一秒，我脑子里封了两年的黑雾一下就裂开了。两年前站在江海白花盆地地下阴影里的人，跟今天在楼下和您斗嘴的钟辰，长相，声线，神态，甚至抬手时袖口露出的左手腕内侧那条细小旧疤，全都一模一样。整整两年过去，他连一点变老的痕迹都没有。",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true
     },
     "4838": {
       "file": "4838_li_hua_zh.mp3",
@@ -883,12 +917,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 9.1,
-      "actualDuration": 9.12,
+      "targetDuration": 8.7,
+      "actualDuration": 8.85,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“我们当时吓傻了，双腿发软，原本想趁他们没发觉，悄悄顺着来时的岩缝退回地面报警。”",
-      "spokenText": "我们当时吓傻了，双腿发软，原本想趁他们没发觉，悄悄顺着来时的岩缝退回地面报警。"
+      "spokenText": "我们当时吓傻了，双腿发软，原本想趁他们没发觉，悄悄顺着来时的岩缝退回地面报警。",
+      "refReplaced": true
     },
     "4964": {
       "file": "4964_gu_xuanhan_zh.mp3",
@@ -899,13 +934,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 22.1,
-      "actualDuration": 21.75,
+      "targetDuration": 20.0,
+      "actualDuration": 20.34,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“可不知怎么的，一直站在几十米外阴影里的钟辰仿佛背后长了眼睛，突然转过头，隔着晃动的火光和液脉微光，准确望向了我们藏身的那块岩石。然后，他冲着邵杨露出了一个很古怪，像终于等到了什么人的笑。”",
       "spokenText": "可不知怎么的，一直站在几十米外阴影里的钟辰仿佛背后长了眼睛，突然转过头，隔着晃动的火光和液脉微光，准确望向了我们藏身的那块岩石。然后，他冲着邵杨露出了一个很古怪，像终于等到了什么人的笑。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5061": {
       "file": "5061_gu_xuanhan_zh.mp3",
@@ -916,13 +952,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 26.1,
-      "actualDuration": 26.41,
+      "targetDuration": 20.0,
+      "actualDuration": 25.11,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“紧接着，溶洞里的黑袍人立刻发现了动静，祭坛边乱作一团。就在他们举着古怪金属法器冲过来的刹那，祭坛中央容器里那团银黑色胶质突然剧烈震颤起来，仿佛感应到了最契合的归宿，硬生生冲破容器缝隙，像一道银黑闪电一样直奔邵杨涌了过来。”",
       "spokenText": "紧接着，溶洞里的黑袍人立刻发现了动静，祭坛边乱作一团。就在他们举着古怪金属法器冲过来的刹那，祭坛中央容器里那团银黑色胶质突然剧烈震颤起来，仿佛感应到了最契合的归宿，硬生生冲破容器缝隙，像一道银黑闪电一样直奔邵杨涌了过来。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5210": {
       "file": "5210_gu_xuanhan_zh.mp3",
@@ -933,13 +970,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 30.5,
-      "actualDuration": 29.03,
+      "targetDuration": 20.0,
+      "actualDuration": 27.69,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨反应比我们快得多。眼看黑袍人和那团诡异东西扑过来，他连半秒都没犹豫，反手拼尽全力把我和闫良狠狠推回了狭窄的出口岩缝，自己却逆着人潮冲向了祭坛中央。我最后透过岩缝缝隙看见的画面，是他好像想趁乱把绑在石柱上的 A 拉下来，顺手死命撞翻了法阵中央那个金属器皿。”",
       "spokenText": "邵杨反应比我们快得多。眼看黑袍人和那团诡异东西扑过来，他连半秒都没犹豫，反手拼尽全力把我和闫良狠狠推回了狭窄的出口岩缝，自己却逆着人潮冲向了祭坛中央。我最后透过岩缝缝隙看见的画面，是他好像想趁乱把绑在石柱上的A拉下来，顺手死命撞翻了法阵中央那个金属器皿。",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true
     },
     "5343": {
       "file": "5343_gu_xuanhan_zh.mp3",
@@ -950,13 +988,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 26.6,
-      "actualDuration": 26.74,
+      "targetDuration": 20.0,
+      "actualDuration": 25.0,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“我和闫良在岩缝外头疯了一样想往回冲，可就在那一秒，头顶几十米厚的山体岩石剧烈震动，裂开一道通天缝隙。漆黑的夏夜天空里，一道惨白刺眼的诡异流星笔直撕开夜幕，狠狠砸进了溶洞深处。紧接着就是震耳欲聋的山体塌方和吞没一切的白光…”",
       "spokenText": "我和闫良在岩缝外头疯了一样想往回冲，可就在那一秒，头顶几十米厚的山体岩石剧烈震动，裂开一道通天缝隙。漆黑的夏夜天空里，一道惨白刺眼的诡异流星笔直撕开夜幕，狠狠砸进了溶洞深处。紧接着就是震耳欲聋的山体塌方和吞没一切的白光……",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5488": {
       "file": "5488_gu_xuanhan_zh.mp3",
@@ -967,13 +1006,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 33.5,
-      "actualDuration": 33.2,
+      "targetDuration": 20.0,
+      "actualDuration": 31.45,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“等我和闫良再睁开眼，我们已经躺在江海市中心医院的普通病房里。医生和警方拿着检查单温和地告诉我们，我们只是暑假结伴去西郊爬山迷路滚下了缓坡，轻微脑震荡。至于邵杨，所有人都说他滚进了另一条偏僻山沟，失联了一个星期，后来走运被一支恰好路过江海寻找古代地质遗迹的外国大学考察队救了出来。”",
       "spokenText": "等我和闫良再睁开眼，我们已经躺在江海市中心医院的普通病房里。医生和警方拿着检查单温和地告诉我们，我们只是暑假结伴去西郊爬山迷路滚下了缓坡，轻微脑震荡。至于邵杨，所有人都说他滚进了另一条偏僻山沟，失联了一个星期，后来走运被一支恰好路过江海寻找古代地质遗迹的外国大学考察队救了出来。",
-      "chunks": 3
+      "chunks": 3,
+      "refReplaced": true
     },
     "5631": {
       "file": "5631_gu_xuanhan_zh.mp3",
@@ -984,13 +1024,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 19.4,
-      "actualDuration": 19.49,
+      "targetDuration": 18.2,
+      "actualDuration": 18.78,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“从那天起，我们完全忘了班里曾经有过的第四十八号同学 A，忘了十三号失踪案，忘了白花盆地底下的发光溶洞，连邵杨自己醒来后好像也不太记得细节，只觉得高二暑假少了一段空白。”",
       "spokenText": "从那天起，我们完全忘了班里曾经有过的第四十八号同学A，忘了十三号失踪案，忘了白花盆地底下的发光溶洞，连邵杨自己醒来后好像也不太记得细节，只觉得高二暑假少了一段空白。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5747": {
       "file": "5747_gu_xuanhan_zh.mp3",
@@ -1001,13 +1042,14 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 17.6,
-      "actualDuration": 17.05,
+      "targetDuration": 16.5,
+      "actualDuration": 15.49,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“直到今天，闫良已经不在了，我才终于想起来。两年前那个闷热的夏天，邵杨为了把我和闫良推回安全的阳光底下，一个人留在塌方的山洞里，到底替我们扛下了什么。”",
       "spokenText": "直到今天，闫良已经不在了，我才终于想起来。两年前那个闷热的夏天，邵杨为了把我和闫良推回安全的阳光底下，一个人留在塌方的山洞里，到底替我们扛下了什么。",
-      "chunks": 2
+      "chunks": 2,
+      "refReplaced": true
     },
     "5901": {
       "file": "5901_li_hua_zh.mp3",
@@ -1150,12 +1192,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.6,
-      "actualDuration": 5.17,
+      "targetDuration": 5.3,
+      "actualDuration": 5.23,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“阿卡姆的联合封存戳？那是密斯卡托尼克大学的么？”",
-      "spokenText": "阿卡姆的联合封存戳？那是密斯卡托尼克大学的么？"
+      "spokenText": "阿卡姆的联合封存戳？那是密斯卡托尼克大学的么？",
+      "refReplaced": true
     },
     "6752": {
       "file": "6752_li_hua_zh.mp3",
@@ -1233,12 +1276,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.9,
-      "actualDuration": 2.04,
+      "targetDuration": 1.8,
+      "actualDuration": 2.0,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“好，我听李组的。”",
-      "spokenText": "好，我听李组的。"
+      "spokenText": "好，我听李组的。",
+      "refReplaced": true
     },
     "7194": {
       "file": "7194_gu_xuanhan_zh.mp3",
@@ -1249,12 +1293,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 10.9,
-      "actualDuration": 10.3,
+      "targetDuration": 10.0,
+      "actualDuration": 10.09,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“那邵杨呢？他一个人在美国阿卡姆，连两年前自己怎么进的密大都蒙在鼓里，钟辰和阿卡姆那帮人…”",
-      "spokenText": "那邵杨呢？他一个人在美国阿卡姆，连两年前自己怎么进的密大都蒙在鼓里，钟辰和阿卡姆那帮人……"
+      "spokenText": "那邵杨呢？他一个人在美国阿卡姆，连两年前自己怎么进的密大都蒙在鼓里，钟辰和阿卡姆那帮人……",
+      "refReplaced": true
     },
     "7242": {
       "file": "7242_li_hua_zh.mp3",

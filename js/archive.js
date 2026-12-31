@@ -262,9 +262,9 @@ function collectBookData() {
     {
       id: 'vol04-hymn', name: '他来自白垩纪', sub: '第四卷 · 4.4 开场动画',
       tag: '过场动画 · OPENING FILM', volTag: '第四卷',
-      poster: 'assets/video/vol04-hymn-poster.webp', src: 'assets/video/vol04-hymn.mp4',
+      poster: 'assets/video/vol04-hymn-poster.webp?v=5', src: 'assets/video/vol04-hymn.mp4?v=5',
       bio: '一束光离开密大，穿越一亿年的海陆变迁，落入纳克特城。邵杨睁开了三只眼睛。\n\n对应章节：4.4 初醒白垩纪\n配乐：Hymnus Ad Bacchum（Tyrtarion）',
-      search: '第四卷 他来自白垩纪 4.4 op 伊斯 纳克特 酒神颂 tyrtarion hymnus ad bacchum he came from the cretaceous',
+      search: '第四卷 他来自白垩纪 4.4 op 伊斯 纳克特 酒神颂 tyrtarion hymnus ad bacchum the man from the cretaceous',
     },
   ];
 
@@ -306,7 +306,7 @@ function collectBookData() {
     {
       id: 'hymnus-ad-bacchum', name: 'Hymnus Ad Bacchum', sub: '第四卷 · 4.4 背景音乐',
       tag: '背景音乐 · Tyrtarion', volTag: '第四卷',
-      poster: 'assets/video/vol04-hymn-poster.webp', src: 'assets/bgm/hymnus-ad-bacchum.mp3',
+      poster: 'assets/video/vol04-hymn-poster.webp?v=5', src: 'assets/bgm/hymnus-ad-bacchum.mp3',
       bio: '《酒神颂》 · Tyrtarion\n第四卷《他来自白垩纪》开场动画选用本曲后段，此处收录完整录音。',
       search: '第四卷 他来自白垩纪 4.4 酒神颂 tyrtarion horatius hymnus ad bacchum',
     },

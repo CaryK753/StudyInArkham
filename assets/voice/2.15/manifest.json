@@ -814,12 +814,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.5,
-      "actualDuration": 3.63,
+      "targetDuration": 2.9,
+      "actualDuration": 2.95,
       "refStem": "shao_en_calm",
       "direction": "认真决定",
       "subtitle": "“咳咳，我是说，我想去。”",
-      "spokenText": "Ahem—I mean, I want to go."
+      "spokenText": "I mean, I want to go.",
+      "ahemStripped": true
     },
     "4124": {
       "file": "assets/voice/shared/grace_why.mp3",

@@ -49,6 +49,7 @@ class ParticleLayer {
   loop() {
     if (
       document.hidden ||
+      window.ChapterFilm?.active ||
       window.vnEngine?.atlas?.isOpen ||
       document.querySelector('.modal-backdrop:not(.hidden)')
     ) {

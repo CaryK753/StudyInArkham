@@ -123,12 +123,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 8.4,
-      "actualDuration": 7.94,
+      "targetDuration": 7.7,
+      "actualDuration": 7.88,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“是的撒，坐那么远毛都听不见，我也觉得补课没啥意思，要不是花了这么钱…”",
-      "spokenText": "是的撒，坐那么远毛都听不见，我也觉得补课没啥意思，要不是花了这么钱……"
+      "spokenText": "是的撒，坐那么远毛都听不见，我也觉得补课没啥意思，要不是花了这么钱……",
+      "refReplaced": true
     },
     "1415": {
       "file": "1415_shao_yang_zh.mp3",
@@ -155,12 +156,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.1,
-      "actualDuration": 1.28,
+      "targetDuration": 0.9,
+      "actualDuration": 0.65,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“等…”",
-      "spokenText": "等……"
+      "spokenText": "等……",
+      "refReplaced": true
     },
     "1619": {
       "file": "1619_shao_yang_zh.mp3",
@@ -331,12 +333,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.3,
-      "actualDuration": 3.29,
+      "targetDuration": 4.0,
+      "actualDuration": 3.18,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨，和我们一起打球，你很不开心吗？”",
-      "spokenText": "邵杨，和我们一起打球，你很不开心吗？"
+      "spokenText": "邵杨，和我们一起打球，你很不开心吗？",
+      "refReplaced": true
     },
     "2624": {
       "file": "2624_gu_xuanhan_zh.mp3",
@@ -347,12 +350,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.9,
-      "actualDuration": 3.65,
+      "targetDuration": 3.7,
+      "actualDuration": 3.38,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“到最后，我还是只知道他的名字啊。”",
-      "spokenText": "到最后，我还是只知道他的名字啊。"
+      "spokenText": "到最后，我还是只知道他的名字啊。",
+      "refReplaced": true
     },
     "2674": {
       "file": "2674_gu_xuanhan_zh.mp3",
@@ -363,12 +367,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.7,
-      "actualDuration": 3.73,
+      "targetDuration": 3.4,
+      "actualDuration": 3.6,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨他，到底是个什么样的人呢？”",
-      "spokenText": "邵杨他，到底是个什么样的人呢？"
+      "spokenText": "邵杨他，到底是个什么样的人呢？",
+      "refReplaced": true
     },
     "2797": {
       "file": "2797_gu_xuanhan_zh.mp3",
@@ -379,12 +384,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.0,
-      "actualDuration": 1.19,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“邵杨？”",
-      "spokenText": "邵杨？"
+      "spokenText": "邵杨？",
+      "refReplaced": true
     },
     "2859": {
       "file": "2859_shao_yang_zh.mp3",
@@ -427,12 +433,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.8,
-      "actualDuration": 1.91,
+      "targetDuration": 1.6,
+      "actualDuration": 1.8,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“有空，去哪里？”",
-      "spokenText": "有空，去哪里？"
+      "spokenText": "有空，去哪里？",
+      "refReplaced": true
     },
     "3719": {
       "file": "3719_shao_yang_zh.mp3",
@@ -459,12 +466,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.1,
-      "actualDuration": 1.28,
+      "targetDuration": 1.0,
+      "actualDuration": 0.98,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“山那边？”",
-      "spokenText": "山那边？"
+      "spokenText": "山那边？",
+      "refReplaced": true
     },
     "3930": {
       "file": "3930_shao_yang_zh.mp3",
@@ -491,12 +499,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 6.6,
-      "actualDuration": 6.16,
+      "targetDuration": 5.9,
+      "actualDuration": 5.85,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“啊？你们带了就相当于我带了嘛，呼…好困等会我要睡觉。”",
-      "spokenText": "啊？你们带了就相当于我带了嘛，呼……好困等会我要睡觉。"
+      "spokenText": "啊？你们带了就相当于我带了嘛，呼……好困等会我要睡觉。",
+      "refReplaced": true
     },
     "3986": {
       "file": "3986_gu_xuanhan_zh.mp3",
@@ -507,12 +516,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.6,
-      "actualDuration": 3.51,
+      "targetDuration": 3.0,
+      "actualDuration": 3.2,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，我们这是要去…爬山？”",
-      "spokenText": "哨子，我们这是要去……爬山？"
+      "spokenText": "哨子，我们这是要去……爬山？",
+      "refReplaced": true
     },
     "4003": {
       "file": "4003_shao_yang_zh.mp3",
@@ -571,12 +581,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.2,
-      "actualDuration": 2.39,
+      "targetDuration": 2.0,
+      "actualDuration": 2.09,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，还有多远啊。”",
-      "spokenText": "哨子，还有多远啊。"
+      "spokenText": "哨子，还有多远啊。",
+      "refReplaced": true
     },
     "4738": {
       "file": "4738_shao_yang_zh.mp3",
@@ -603,12 +614,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.4,
-      "actualDuration": 3.44,
+      "targetDuration": 2.8,
+      "actualDuration": 2.83,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“没有我还可以，但是小寒…”",
-      "spokenText": "没有我还可以，但是小寒……"
+      "spokenText": "没有我还可以，但是小寒……",
+      "refReplaced": true
     },
     "4769": {
       "file": "4769_gu_xuanhan_zh.mp3",
@@ -619,12 +631,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.3,
-      "actualDuration": 1.2,
+      "targetDuration": 1.2,
+      "actualDuration": 0.86,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“我也可以。”",
-      "spokenText": "我也可以。"
+      "spokenText": "我也可以。",
+      "refReplaced": true
     },
     "4779": {
       "file": "4779_shao_yang_zh.mp3",
@@ -667,12 +680,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.3,
-      "actualDuration": 4.67,
+      "targetDuration": 5.1,
+      "actualDuration": 4.64,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“你怎么也不喘气的，难道只有我一个不适合爬山？”",
-      "spokenText": "你怎么也不喘气的，难道只有我一个不适合爬山？"
+      "spokenText": "你怎么也不喘气的，难道只有我一个不适合爬山？",
+      "refReplaced": true
     },
     "4874": {
       "file": "4874_shao_yang_zh.mp3",
@@ -699,12 +713,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.7,
-      "actualDuration": 2.88,
+      "targetDuration": 2.5,
+      "actualDuration": 1.78,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，你经常来这里吗？”",
-      "spokenText": "哨子，你经常来这里吗？"
+      "spokenText": "哨子，你经常来这里吗？",
+      "refReplaced": true
     },
     "4912": {
       "file": "4912_shao_yang_zh.mp3",
@@ -747,12 +762,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 5.0,
-      "actualDuration": 4.66,
+      "targetDuration": 4.4,
+      "actualDuration": 4.37,
       "refStem": "gu_xuanhan_zh",
       "direction": "低声轻语",
       "subtitle": "“终于到了…呃，哨子那里是块石头啊。”",
-      "spokenText": "终于到了……呃，哨子那里是块石头啊。"
+      "spokenText": "终于到了……呃，哨子那里是块石头啊。",
+      "refReplaced": true
     },
     "5203": {
       "file": "5203_shao_yang_zh.mp3",
@@ -779,12 +795,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.12,
-      "targetDuration": 1.0,
-      "actualDuration": 1.2,
+      "targetDuration": 0.9,
+      "actualDuration": 1.08,
       "refStem": "gu_xuanhan_zh",
       "direction": "低声轻语",
       "subtitle": "“啥？”",
-      "spokenText": "啥？"
+      "spokenText": "啥？",
+      "refReplaced": true
     },
     "5221": {
       "file": "5221_shao_yang_zh.mp3",
@@ -811,12 +828,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.0,
-      "actualDuration": 2.15,
+      "targetDuration": 1.9,
+      "actualDuration": 2.08,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“欸？真要翻过去？”",
-      "spokenText": "欸？真要翻过去？"
+      "spokenText": "欸？真要翻过去？",
+      "refReplaced": true
     },
     "5325": {
       "file": "5325_shao_yang_zh.mp3",
@@ -843,12 +861,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.9,
-      "actualDuration": 3.06,
+      "targetDuration": 2.7,
+      "actualDuration": 2.56,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“真要爬？喂，小寒等下我！”",
-      "spokenText": "真要爬？喂，小寒等下我！"
+      "spokenText": "真要爬？喂，小寒等下我！",
+      "refReplaced": true
     },
     "5705": {
       "file": "5705_yan_liang_zh.mp3",
@@ -859,12 +878,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 3.6,
-      "actualDuration": 3.72,
+      "targetDuration": 2.6,
+      "actualDuration": 2.8,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“啊…终于到了么…卧槽！”",
-      "spokenText": "啊……终于到了么……卧槽！"
+      "spokenText": "啊……终于到了么……卧槽！",
+      "refReplaced": true
     },
     "5737": {
       "file": "5737_shao_yang_zh.mp3",
@@ -907,12 +927,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 1.2,
-      "actualDuration": 1.36,
+      "targetDuration": 1.1,
+      "actualDuration": 1.28,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“嗯，来了。”",
-      "spokenText": "嗯，来了。"
+      "spokenText": "嗯，来了。",
+      "refReplaced": true
     },
     "6074": {
       "file": "6074_shao_yang_zh.mp3",
@@ -955,12 +976,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 5.1,
-      "actualDuration": 4.64,
+      "targetDuration": 4.8,
+      "actualDuration": 4.11,
       "refStem": "yan_liang_zh",
       "direction": "平静自然",
       "subtitle": "“我想除了你，也没人会特意跑到这种地方来吧？”",
-      "spokenText": "我想除了你，也没人会特意跑到这种地方来吧？"
+      "spokenText": "我想除了你，也没人会特意跑到这种地方来吧？",
+      "refReplaced": true
     },
     "6226": {
       "file": "6226_gu_xuanhan_zh.mp3",
@@ -971,12 +993,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 4.3,
-      "actualDuration": 4.48,
+      "targetDuration": 4.0,
+      "actualDuration": 4.2,
       "refStem": "gu_xuanhan_zh",
       "direction": "平静自然",
       "subtitle": "“哨子，你说过你经常来这里，是做什么？”",
-      "spokenText": "哨子，你说过你经常来这里，是做什么？"
+      "spokenText": "哨子，你说过你经常来这里，是做什么？",
+      "refReplaced": true
     },
     "6248": {
       "file": "6248_shao_yang_zh.mp3",
@@ -1051,12 +1074,13 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 2.3,
-      "actualDuration": 2.12,
+      "targetDuration": 1.7,
+      "actualDuration": 1.88,
       "refStem": "gu_xuanhan_zh",
       "direction": "严肃沉声",
       "subtitle": "“感受到…什么？”",
-      "spokenText": "感受到……什么？"
+      "spokenText": "感受到……什么？",
+      "refReplaced": true
     },
     "6668": {
       "file": "6668_shao_yang_zh.mp3",
