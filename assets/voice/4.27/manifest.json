@@ -1,0 +1,39 @@
+{
+  "title": "4.27（精配 · 2/2）",
+  "model": "omnivoice-gguf-Q8_0",
+  "clips": {
+    "3489": {
+      "file": "3489_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.12,
+      "targetDuration": 3.0,
+      "actualDuration": 3.04,
+      "refStem": "zhong_chen_zh",
+      "direction": "无奈轻叹",
+      "subtitle": "“请宽恕我的无礼，吾主。”",
+      "spokenText": "请宽恕我的无礼，吾主。"
+    },
+    "4662": {
+      "file": "4662_zhong_chen_zh.mp3",
+      "speaker": "zhong_chen",
+      "lang": "zh",
+      "voiceId": "oaGwHLz3csUaSnc2NBD4",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.12,
+      "targetDuration": 2.2,
+      "actualDuration": 1.92,
+      "refStem": "zhong_chen_zh",
+      "direction": "低沉幽冷",
+      "subtitle": "“该回去了，吾主。”",
+      "spokenText": "该回去了，吾主。"
+    }
+  },
+  "note": "已覆盖 4.27 全部 2/2 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。"
+}
