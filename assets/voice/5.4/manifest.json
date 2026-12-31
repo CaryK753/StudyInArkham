@@ -76,18 +76,14 @@
       }
     },
     "1024": {
-      "file": "1024_shao_yang_zh.mp3",
+      "file": "assets/voice/shared/shao_en_evil_begone.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.86,
-      "stability": 0.52,
+      "speed": 0.92,
       "subtitle": "恶物不可侵。",
-      "spokenText": "恶物不可侵。",
-      "audioEffects": {
-        "environment_id": "valley",
-        "send_level": 0.14
-      }
+      "spokenText": "Evil, begone!",
+      "reusedFrom": "shared/shao_en_evil_begone"
     },
     "1142": {
       "file": "1142_shao_yang_zh.mp3",

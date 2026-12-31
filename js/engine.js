@@ -1561,15 +1561,81 @@ class VNEngine {
     this.fitDialogueBox(text);
     this.$text.textContent = '';
     this.$text.scrollTop = 0;
+    this.spellSegments = this.computeSpellSegments(text);
+    this.$text.dataset.spell = this.spellSegments.some((s) => s.spell) ? 'true' : '';
     let i = 0;
     const speed = 20;
     this.typeTimer = setInterval(() => {
       i++;
-      this.$text.textContent = text.slice(0, i);
+      this.renderDialogueWithSpells(text.slice(0, i), this.spellSegments);
       if (i >= text.length) {
         this.finishTypewriter();
       }
     }, speed);
+  }
+
+  /**
+   * 识别真正「发动咒语/言灵」的台词片段（排除日常讨论与长段科普）：
+   *   - 拉丁/拉莱耶语咒文（Ph'nglui / C'thulhu fhtagn / 独立 Fhtagn 等）→ data-script="latin"
+   *   - 中文咒语/言灵（恶物不可侵、维瑞之印、截断咏唱“维…！”、“鬼歹老海！发糖！”等）
+   */
+  computeSpellSegments(text) {
+    const raw = String(text || '');
+    const trimmed = raw.trim();
+    if (!trimmed) return [{ text: raw, spell: false, script: '' }];
+    // 拉丁/拉莱耶语完整咏唱
+    if (/Ph[’']nglui|mglw[’']nafh|wgah[’']nagl|C'thulhu\s+fhtagn/i.test(trimmed)
+      || /^[“"「…\s]*Fhtagn[！!…\s”"」]*$/i.test(trimmed)) {
+      return [{ text: raw, spell: true, script: 'latin' }];
+    }
+    // “鬼歹老海！发糖！发糖！”（3.4 祈祷吟唱）
+    if (trimmed.length <= 28 && /鬼歹老海.*发糖/.test(trimmed)) {
+      return [{ text: raw, spell: true, script: 'zh' }];
+    }
+    // 短咒语（含半句混合，如“维瑞之…！又来？”）
+    if (trimmed.length <= 24) {
+      const m = /(?:^[“"「]?)?(恶物不可侵[—…\.！!。]*|维瑞之印[—…\.！!。]*|维瑞之[—…\.！!]+|维[—…\.！!]+)/.exec(raw);
+      if (m) {
+        // 如果匹配的是整句咏唱（允许末尾闭引号），整句花体；否则仅高亮咒语片段
+        const start = m.index;
+        const end = m.index + m[0].length;
+        const after = raw.slice(end);
+        const onlyTailPunct = /^[”"」\s]*$/.test(after);
+        if (onlyTailPunct) {
+          return [{ text: raw, spell: true, script: 'zh' }];
+        }
+        const segs = [];
+        if (start > 0) segs.push({ text: raw.slice(0, start), spell: false, script: '' });
+        segs.push({ text: raw.slice(start, end), spell: true, script: 'zh' });
+        if (after) segs.push({ text: after, spell: false, script: '' });
+        return segs;
+      }
+    }
+    return [{ text: raw, spell: false, script: '' }];
+  }
+
+  renderDialogueWithSpells(shown, segments) {
+    if (!segments || !segments.some((s) => s.spell)) {
+      this.$text.textContent = shown;
+      return;
+    }
+    this.$text.textContent = '';
+    let remain = shown.length;
+    for (const seg of segments) {
+      if (remain <= 0) break;
+      const take = seg.text.slice(0, remain);
+      remain -= take.length;
+      if (!take) continue;
+      if (seg.spell) {
+        const span = document.createElement('span');
+        span.className = 'spell-incant';
+        if (seg.script) span.dataset.script = seg.script;
+        span.textContent = take;
+        this.$text.appendChild(span);
+      } else {
+        this.$text.appendChild(document.createTextNode(take));
+      }
+    }
   }
 
   flushPendingEffect() {
@@ -1619,7 +1685,9 @@ class VNEngine {
       this.$cinemaBody.textContent = this.cinemaStyle === 'invocation'
         ? this.fullText.trim().split(/\n+/).at(-1) : this.fullText;
     } else {
-      this.$text.textContent = this.fullText;
+      const segs = this.spellSegments || this.computeSpellSegments(this.fullText);
+      this.$text.dataset.spell = segs.some((s) => s.spell) ? 'true' : '';
+      this.renderDialogueWithSpells(this.fullText, segs);
     }
     this.typing = false;
     this.flushPendingEffect();

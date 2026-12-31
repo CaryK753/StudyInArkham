@@ -86,14 +86,14 @@
       "spokenText": "比手机抗用，手电筒用的是核能……啊，开玩笑的，里面有个微型的运动式发电机，没电了你就甩甩手，这虽然是公家配发的，但外形还不错吧。"
     },
     "3005": {
-      "file": "assets/voice/5.4/1024_shao_yang_zh.mp3",
+      "file": "assets/voice/shared/shao_en_evil_begone.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "speed": 0.92,
       "subtitle": "“恶物不可侵！”",
-      "spokenText": "恶物不可侵。",
-      "reusedFrom": "assets/voice/5.4/1024_shao_yang_zh.mp3"
+      "spokenText": "Evil, begone!",
+      "reusedFrom": "shared/shao_en_evil_begone"
     },
     "3109": {
       "file": "assets/voice/shared/shao_zh_laoyan.mp3",

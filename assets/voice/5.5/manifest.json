@@ -6,14 +6,14 @@
   "note": "已覆盖 5.5 全部 10/14 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
   "clips": {
     "102": {
-      "file": "assets/voice/5.4/1024_shao_yang_zh.mp3",
+      "file": "assets/voice/shared/shao_en_evil_begone.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "speed": 0.92,
       "subtitle": "“恶物不可侵。”",
-      "spokenText": "恶物不可侵。",
-      "reusedFrom": "assets/voice/5.4/1024_shao_yang_zh.mp3"
+      "spokenText": "Evil, begone!",
+      "reusedFrom": "shared/shao_en_evil_begone"
     },
     "296": {
       "file": "296_uncle_zh.mp3",

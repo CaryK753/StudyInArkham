@@ -875,7 +875,8 @@ class VoiceManager {
           resolve();
         };
         this.finishPlayback = done;
-        const isRemote = Boolean(window.SceneAcoustics?.remoteActive);
+        const isEldritch = Boolean(window.SceneAcoustics?.eldritchActive);
+        const isRemote = !isEldritch && Boolean(window.SceneAcoustics?.remoteActive);
         audioMgr.getBuffer(url, fallbackUrl).then((buf) => {
           if (settled || this.finishPlayback !== done) return;
           if (!buf || !audioMgr.ctx || audioMgr.ctx.state !== 'running') {
@@ -891,7 +892,7 @@ class VoiceManager {
             const normGain = this.getBufferNormalizeGain(buf);
             gain.gain.value = userVol * normGain;
             source.connect(gain);
-            if (!window.SceneAcoustics?.connectNode?.(gain, isRemote)) {
+            if (!window.SceneAcoustics?.connectNode?.(gain, isRemote, isEldritch)) {
               gain.connect(audioMgr.ctx.destination);
             }
             this.currentBufferSource = source;

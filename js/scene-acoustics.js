@@ -7,6 +7,7 @@
     cave: { wet: .18, decay: 1.9 }, abyss: { wet: .28, decay: 2.8 },
     dry: { wet: 0, decay: .12 },
     comms: { wet: .24, decay: .65, remote: true },
+    eldritch: { wet: .92, decay: 3.8, eldritch: true },
   };
   const groups = [
     ['vehicle','ny_transit',/车内|夜车|列车包厢|班车|机舱|客舱|(^|[_ -])(car|lateCar|train|plane|bus)([_ -]|$)/i],
@@ -126,8 +127,10 @@
       this.manager=manager;
       const bg=BACKGROUNDS[node.bg];
       const isRemote=!node.inPerson && Boolean(node.remote || node.phoneCall || node.speaker==='nelson_pickman' || node.speaker==='yith_broadcast');
-      this.remoteActive=isRemote && Boolean(node.dialogue);
-      const name=this.remoteActive ? 'comms'
+      this.eldritchActive=Boolean(node.dialogue && node.speaker==='hunger');
+      this.remoteActive=!this.eldritchActive && isRemote && Boolean(node.dialogue);
+      const name=this.eldritchActive ? 'eldritch'
+        : this.remoteActive ? 'comms'
         : (node.reverb ?? (node.stageOnly || !bg ? 'dry' : bg.audio?.reverb) ?? 'outdoor');
       this.setProfile(presets[name] ? name : 'dry');
       if (node.bgm === undefined) manager.playBGM(bg?.audio?.bgm ?? null);
@@ -191,15 +194,61 @@
       this.commsDrive.connect(this.commsGain);
       this.commsGain.connect(ctx.destination);
       this.commsGain.connect(this.convolver);
+      // 饥饿的意识：极重度扭曲、低通模糊、诡异相位颤动与多重深渊回声混响
+      this.eldritchHp=ctx.createBiquadFilter();
+      this.eldritchHp.type='highpass'; this.eldritchHp.frequency.value=130; this.eldritchHp.Q.value=.8;
+      this.eldritchLp=ctx.createBiquadFilter();
+      this.eldritchLp.type='lowpass'; this.eldritchLp.frequency.value=1320; this.eldritchLp.Q.value=2.1;
+      this.eldritchDrive=ctx.createWaveShaper();
+      this.eldritchDrive.curve=this._makeDistortionCurve(115);
+      this.eldritchDrive.oversample='4x';
+      this.eldritchPostLp=ctx.createBiquadFilter();
+      this.eldritchPostLp.type='lowpass'; this.eldritchPostLp.frequency.value=1650; this.eldritchPostLp.Q.value=1.4;
+      this.eldritchDry=ctx.createGain();
+      this.eldritchDry.gain.value=.28;
+      this.eldritchWetSend=ctx.createGain();
+      this.eldritchWetSend.gain.value=1.15;
+      // 轻微失谐颤动延迟（非人异质感）
+      this.eldritchWobble=ctx.createDelay(.1);
+      this.eldritchWobble.delayTime.value=.024;
+      this.eldritchLfo=ctx.createOscillator();
+      this.eldritchLfo.type='sine'; this.eldritchLfo.frequency.value=2.4;
+      this.eldritchLfoDepth=ctx.createGain();
+      this.eldritchLfoDepth.gain.value=.0055;
+      this.eldritchLfo.connect(this.eldritchLfoDepth);
+      this.eldritchLfoDepth.connect(this.eldritchWobble.delayTime);
+      this.eldritchLfo.start();
+      // 双重反馈回声（拖尾与重叠模糊感）
+      this.eldritchEcho1=ctx.createDelay(.5); this.eldritchEcho1.delayTime.value=.095;
+      this.eldritchFb1=ctx.createGain(); this.eldritchFb1.gain.value=.48;
+      this.eldritchEcho2=ctx.createDelay(.5); this.eldritchEcho2.delayTime.value=.185;
+      this.eldritchFb2=ctx.createGain(); this.eldritchFb2.gain.value=.42;
+      this.eldritchHp.connect(this.eldritchLp);
+      this.eldritchLp.connect(this.eldritchDrive);
+      this.eldritchDrive.connect(this.eldritchPostLp);
+      this.eldritchPostLp.connect(this.eldritchWobble);
+      this.eldritchPostLp.connect(this.eldritchEcho1);
+      this.eldritchEcho1.connect(this.eldritchFb1); this.eldritchFb1.connect(this.eldritchEcho1);
+      this.eldritchEcho1.connect(this.eldritchEcho2);
+      this.eldritchEcho2.connect(this.eldritchFb2); this.eldritchFb2.connect(this.eldritchEcho2);
+      this.eldritchWobble.connect(this.eldritchDry);
+      this.eldritchDry.connect(ctx.destination);
+      this.eldritchWobble.connect(this.eldritchWetSend);
+      this.eldritchEcho1.connect(this.eldritchWetSend);
+      this.eldritchEcho2.connect(this.eldritchWetSend);
+      this.eldritchWetSend.connect(this.convolver);
       this.setProfile(this.profile);
     }
-    connectNode(node, isRemote=null) {
+    connectNode(node, isRemote=null, isEldritch=null) {
       const ctx=this.manager?.ctx;
       if (!node || !ctx || ctx.state !== 'running') return false;
       try {
         this._ensureGraph(ctx);
+        const eldritch = isEldritch === null ? this.eldritchActive : Boolean(isEldritch);
         const remote = isRemote === null ? this.remoteActive : Boolean(isRemote);
-        if (remote) {
+        if (eldritch) {
+          node.connect(this.eldritchHp);
+        } else if (remote) {
           node.connect(this.commsHp);
         } else {
           node.connect(ctx.destination);
@@ -221,7 +270,9 @@
       try {
         this._ensureGraph(ctx);
         const source=ctx.createMediaElementSource(audio);
-        if (this.remoteActive) {
+        if (this.eldritchActive) {
+          source.connect(this.eldritchHp);
+        } else if (this.remoteActive) {
           source.connect(this.commsHp);
         } else {
           source.connect(ctx.destination);

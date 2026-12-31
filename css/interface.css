@@ -311,6 +311,38 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font: 600 clamp(16px, 1.32vw, 20px)/1.56 var(--font-serif);
   letter-spacing: .03em;
 }
+/* 咒语 / 言灵发动台词：朱砂暗金花体字 + 轻微秘术辉光 */
+#dialogue-text .spell-incant {
+  font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Cormorant Garamond", "Apple Chancery", cursive, serif;
+  font-weight: 500;
+  font-size: 1.24em;
+  letter-spacing: .09em;
+  line-height: 1.42;
+  color: #7b1728;
+  text-shadow:
+    0 0 11px rgba(168, 42, 62, 0.36),
+    0 0 3px rgba(212, 162, 76, 0.56);
+  animation: spell-incant-pulse 2.6s ease-in-out infinite;
+}
+#dialogue-text .spell-incant[data-script="latin"] {
+  font-family: "Pinyon Script", "Cormorant Garamond", "Apple Chancery", "Snell Roundhand", "Zapfino", cursive, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.34em;
+  letter-spacing: .04em;
+  color: #3f1d59;
+  text-shadow:
+    0 0 12px rgba(108, 166, 153, 0.52),
+    0 0 4px rgba(196, 169, 120, 0.65);
+}
+#dialogue-text[data-spell="true"] {
+  border-left: 2px solid rgba(123, 23, 40, 0.42);
+  padding-left: 10px;
+}
+@keyframes spell-incant-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
 
 #dialogue-footer {
   display: flex;

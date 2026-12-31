@@ -23,10 +23,14 @@
    - **炎国/华人角色**：默认 **`zh`**（明确在欧美场合说英文时按上下文切换）。
    - **双语/跨界角色**（`ann`、`jean`、`gien_agen`、伊斯人类躯壳等）：结合当下场景与对话对象逐句判定。
 
-3. **远程通讯失真处理**
-   - 所有电话、专线、对讲机、留声机/远程广播等远端人类语音，在演绎时须呈现**失真/通讯感**。
-   - 引擎已通过 [js/scene-acoustics.js](js/scene-acoustics.js) 的 `comms` 声场（`wet: 0.24, decay: 0.65, remote: true`）在运行时自动给 `node.remote` / `node.phoneCall` / `nelson_pickman` / `yith_broadcast` 叠加混响与失真滤波。
-   - **音频录制建议**：优先录制**干声（clean/dry）**或极轻室内混响，让失真和空间混响由 `SceneAcoustics` 统一处理，最大化音频跨场景复用率。
+   - **远程通讯失真处理**
+     - 所有电话、专线、对讲机、留声机/远程广播等远端人类语音，在演绎时须呈现**失真/通讯感**。
+     - 引擎已通过 [js/scene-acoustics.js](js/scene-acoustics.js) 的 `comms` 声场（`wet: 0.24, decay: 0.65, remote: true`）在运行时自动给 `node.remote` / `node.phoneCall` / `nelson_pickman` / `yith_broadcast` 叠加混响与失真滤波。
+     - **音频录制建议**：优先录制**干声（clean/dry）**或极轻室内混响，让失真和空间混响由 `SceneAcoustics` 统一处理，最大化音频跨场景复用率。
+   - **「饥饿的意识」（`hunger`）极端失真混响处理**
+     - `speaker === 'hunger'` 的所有台词（含 `1.7`、`2.12`、`3.5`、`3.6`）统一由 [js/scene-acoustics.js](js/scene-acoustics.js) 的 `eldritch` 声场（`wet: 0.92, decay: 3.8, eldritch: true`）实时叠加极重度波形畸变（drive `115`）、低通模糊（`1320 Hz`）、轻微失谐颤动与双重反馈回声，呈现诡异、模糊、难以辨识的非人听感（原始 MP3 保持干声便于随时调参）。
+   - **咒语 / 言灵语种规范（强制英文或拉丁文）**
+     - 所有施法咒语、言灵与祷词统一采用**英文或拉丁文**配音（如 `Evil, begone!`、`Vorish sign!`、`R'lyeh... fhtagn!`），不得使用中文（明确剧情需要者除外）。
 
 4. **中译英（`spokenText`）与邵杨称呼规则**
    - `subtitle` 保留原文中文；`spokenText` 允许合理意译，但必须**地道、自然、口语化、符合角色身份与当下情绪**。
@@ -276,7 +280,7 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
   - **长独白自动分段拼接**：单句自然时长 `>16.0s` 时按句末标点自动拆分、锁定同一 `ref`/`steps` 逐段生成并用 `0.24s` 气口拼接为完整 MP3
   - `output`: 统一转码为 **`44.1 kHz / 128 kbps MP3` 干声**（`ffmpeg -ar 44100 -b:a 128k`），混响/失真仍由 `SceneAcoustics` 运行时叠加，响度落差由 `VoiceManager` 运行时均衡
 - **多情绪参考干声库（`ref-wav` + `ref-text`，与既有 `voiceId` 严格一一对应）**：
-  - `shao_yang`（`en` × 4）：`shao_en`（`2.5@210`）、`shao_en_calm`（`2.5@1224`）、`shao_en_tense`（`1.10@3044`）、`shao_en_warm`（`1.12@4025`）
+  - `shao_yang`（`en` × 4）：`shao_en`（`2.5@210`）、`shao_en_calm`（`2.5@1224`）、`shao_en_tense`（`2.4@3242` 急切克制，替代原过亢奋的 `1.10@3044`）、`shao_en_warm`（`2.16@10403` 温和自然，替代原过亢奋的 `1.12@4025`）
   - `shao_yang`（`zh` × 4）：`shao_zh`（`5.12@6899` 沉稳平实）、`shao_zh_grave`（`3.14@4948` 沉郁）、`shao_zh_angry`（`1.1@3885` 怒喝）、`shao_zh_light`（`5.1@3039` 轻快）
   - `grace`（`en` × 3）：`grace_en`（`2.4@176`）、`grace_en_stern`（`2.5@315`）、`grace_en_soft`（`2.5@2972`）
   - `charlie`（`en` × 3）：`charlie_en`（`2.5@3390`）、`charlie_en_exc`（`1.7@3570`）、`charlie_en_weak`（`2.11@4369`）

@@ -160,18 +160,14 @@
       }
     },
     "5701": {
-      "file": "5701_shao_yang_zh.mp3",
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "speed": 0.92,
-      "stability": 0.38,
       "subtitle": "维瑞之印！",
-      "spokenText": "[intense] 维瑞之印！",
-      "audioEffects": {
-        "environment_id": "tunnel",
-        "send_level": 0.2
-      }
+      "spokenText": "Vorish sign!",
+      "reusedFrom": "shared/shao_en_voorish"
     },
     "6081": {
       "file": "6081_shao_tang_zh.mp3",

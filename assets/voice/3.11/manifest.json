@@ -22,20 +22,20 @@
       "spokenText": "哨子，别折腾了，放弃吧。"
     },
     "816": {
-      "file": "816_shao_yang_zh.mp3",
+      "file": "816_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.9,
-      "targetDuration": 1.1,
-      "actualDuration": 1.13,
-      "refStem": "shao_zh_angry",
-      "direction": "急促喘息低喝",
+      "steps": 56,
+      "pace": 0.82,
+      "targetDuration": 1.2,
+      "actualDuration": 1.02,
+      "refStem": "shao_en_tense",
+      "direction": "急促打断吟唱",
       "subtitle": "“维…！”",
-      "spokenText": "维……！"
+      "spokenText": "V-Voor—!"
     },
     "856": {
       "file": "856_shao_yang_zh.mp3",
@@ -54,20 +54,20 @@
       "spokenText": "咳咳……呃！"
     },
     "1028": {
-      "file": "1028_shao_yang_zh.mp3",
+      "file": "1028_shao_yang_en.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "engine": "omnivoice-gguf",
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.9,
-      "targetDuration": 2.2,
-      "actualDuration": 2.38,
-      "refStem": "shao_zh_angry",
-      "direction": "急促喘息低喝",
+      "steps": 56,
+      "pace": 0.84,
+      "targetDuration": 2.1,
+      "actualDuration": 2.25,
+      "refStem": "shao_en_tense",
+      "direction": "急促打断惊愕",
       "subtitle": "“维瑞之…！又来？”",
-      "spokenText": "维瑞之……！又来？"
+      "spokenText": "Vorish s—! Again?!"
     },
     "1596": {
       "file": "1596_yan_liang_zh.mp3",
@@ -771,30 +771,24 @@
       "spokenText": "你说什么，哨子？"
     },
     "4117": {
-      "file": "assets/voice/5.4/1024_shao_yang_zh.mp3",
+      "file": "assets/voice/shared/shao_en_evil_begone.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
       "speed": 0.92,
       "subtitle": "“恶物不可侵！”",
-      "spokenText": "恶物不可侵。",
-      "reusedFrom": "assets/voice/5.4/1024_shao_yang_zh.mp3"
+      "spokenText": "Evil, begone!",
+      "reusedFrom": "shared/shao_en_evil_begone"
     },
     "4212": {
-      "file": "4212_shao_yang_zh.mp3",
+      "file": "assets/voice/shared/shao_en_voorish.mp3",
       "speaker": "shao_yang",
-      "lang": "zh",
+      "lang": "en",
       "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.9,
-      "targetDuration": 1.2,
-      "actualDuration": 1.36,
-      "refStem": "shao_zh_angry",
-      "direction": "急促喘息低喝",
+      "speed": 0.92,
       "subtitle": "“维瑞之印！”",
-      "spokenText": "维瑞之印！"
+      "spokenText": "Vorish sign!",
+      "reusedFrom": "shared/shao_en_voorish"
     },
     "5556": {
       "file": "5556_yan_liang_zh.mp3",
