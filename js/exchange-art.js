@@ -37,7 +37,7 @@
         if(n>=5881 && n<6193) shot('jensen');
         if(n>=6329 && n<6613) scene('exchange_sunset');
         if(n===6420){
-          p.remote=true;p.prop='notice';p.speakerLabel='戴尔教授 · 简讯';
+          p.remote=true;p.prop='notice';p.speakerLabel='威廉·阿蒙森·戴尔 · 简讯';
         }
         if(n>=6613 && n<6740) scene('archive','密大档案馆');
         if(n>=6740) scene('stewart_office','史都华办公室');

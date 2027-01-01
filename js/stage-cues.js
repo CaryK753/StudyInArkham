@@ -171,7 +171,7 @@ function stagePerformance(p) {
   if (id === '2.11' && n === 874) p.feature = null;
   if (id === '1.10' && n === 4167) {
     p.remote = true;
-    p.speakerLabel = '德克斯特 · 回忆';
+    p.speakerLabel = '安布罗斯·德克斯特 · 回忆';
   }
   if (id === '1.11' && n >= 1288 && n < 1854) {
     p.bg = 'roundHall';

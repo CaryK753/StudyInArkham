@@ -53,20 +53,20 @@ function correctVoice(page) {
   if (id === '2.8' && page.thought && within(2016,5029)) page.speaker = 'charlie';
   if (id === '2.9' && page.thought && within(6476,7965)) page.speaker = 'grace';
   if (id === '2.14' && page.thought && at >= 8717) page.speaker = 'jensen';
-  if (id === '2.13' && [9874,9882].includes(at)) page.speakerLabel = '查理、格蕾';
+  if (id === '2.13' && [9874,9882].includes(at)) page.speakerLabel = '查理·皮克曼、格蕾·匹斯里';
   if (id === '2.5' && within(4681,5951) && page.speaker === 'hills') page.speakerLabel = '酒保';
   if (id === '2.13' && at === 371) page.speaker = 'observer';
   if (id === '2.13' && at === 2025) page.speakerLabel = '门外的女声';
   if (id === '2.13' && within(3068,3238)) {
-    if (page.speaker === 'joe') page.speakerLabel = '乔 · 旅客装扮';
+    if (page.speaker === 'joe') page.speakerLabel = '乔·史都华 · 旅客装扮';
   }
-  if (id === '2.12' && page.speaker === 'larry') page.speakerLabel = '拉里 · 留言';
+  if (id === '2.12' && page.speaker === 'larry') page.speakerLabel = '拉里·弗里恩 · 留言';
   if (id === '2.9' && ((at < 1047 || at === 7938) && page.speaker === 'dan')) {
     if (at < 438) page.speaker = 'remote';
-    else page.speakerLabel = '丹 · 电话';
+    else page.speakerLabel = '丹·道格拉斯 · 电话';
   }
   if (id === '2.9' && [1160, 1262, 1314, 1420, 1459, 3588, 3810].includes(at) && page.speaker === 'dan') {
-    page.speakerLabel = '丹 · 简讯';
+    page.speakerLabel = '丹·道格拉斯 · 简讯';
   }
   // 第四卷身份反转：
   // 1) 除首尾邵杨本人外，躯体在 4.19 @3602 格蕾揭露前署名为「“伊斯1219”」，@3658 起立刻改为「伊斯1925」（不带引号）。

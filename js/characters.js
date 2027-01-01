@@ -70,7 +70,7 @@ window.CHARACTERS = {
   },
   dyer: {
     id: 'dyer',
-    name: '威廉·戴尔',
+    name: '威廉·阿蒙森·戴尔',
     title: '密大地质学教授',
     color: '#9db88a',
     sprite: 'assets/sprites/dyer-profile.webp',
@@ -569,7 +569,7 @@ window.CHARACTERS = {
   },
   annie: {
     id: 'annie',
-    name: '安妮',
+    name: '安妮·毕夏普',
     title: '密大同学 · 约书亚搭档',
     color: '#947257',
     sprite: 'assets/sprites/annie-profile.webp',
@@ -611,7 +611,7 @@ window.CHARACTERS = {
   },
   larry: {
     id: 'larry',
-    name: '拉里',
+    name: '拉里·弗里恩',
     title: '阿卡姆市民 · 目击者',
     color: '#7a8a94',
     sprite: 'assets/sprites/larry.webp',

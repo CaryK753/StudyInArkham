@@ -102,7 +102,7 @@ function volumeThreeDirection(page) {
     page.remote = true;
     page.phoneCall = 'phoneCall';
     page.prop = 'phoneCall';
-    page.speakerLabel = speaker === 'dyer' ? '戴尔教授 · 来电' : speaker === 'charlie' ? '查理 · 来电' : '格蕾 · 来电';
+    page.speakerLabel = speaker === 'dyer' ? '威廉·阿蒙森·戴尔 · 来电' : speaker === 'charlie' ? '查理·皮克曼 · 来电' : '格蕾·匹斯里 · 来电';
   }
   // 3.1 纳尔逊·皮克曼并非真身在场，而是通过桌面留声装置对话：不展示人物立绘，对话框显示留声机头像。
   if (id === '3.1' && n >= 6280 && n < 7820 && speaker === 'nelson_pickman') {

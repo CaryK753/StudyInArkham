@@ -3,7 +3,7 @@
  *
  * 洛夫克拉夫特原著人物严格遵循原著拼写：
  * - Ambrose Dexter (The Haunter of the Dark)
- * - William Dyer (At the Mountains of Madness)
+ * - William Amundsen Dyer (At the Mountains of Madness)
  * - Henry Armitage (The Dunwich Horror)
  * - Randolph Carter / Cat of Ulthar / Shantak (The Dream-Quest of Unknown Kadath)
  * - Walter Gilman / Keziah Mason / Cotton Mather (The Dreams in the Witch House)
@@ -24,7 +24,7 @@
 
     // 密斯卡托尼克大学 / 阿卡姆 / 欧美人物
     dexter: 'Ambrose Dexter',
-    dyer: 'William Dyer',
+    dyer: 'William Amundsen Dyer',
     stewart: 'Polpo Stewart',
     hills: 'Bobby Ted Hills',
     douglas: 'Inspector Douglas',
@@ -39,9 +39,13 @@
     joe: 'Joe Stewart',
     carter: 'Serena Carter',
     allen: 'Allen Akeley',
-    will: 'Ms. Will',
+    will: 'Ms. Wilcox',
     piloson: 'Prof. Piloson',
+    younger: 'Prof. Piloson (Younger)',
     gilman: 'Walter Gilman',
+    wilmarth: 'Albert N. Wilmarth',
+    freeborn: 'Prof. Freeborn',
+    nelson_pickman: 'Nelson Pickman',
     duraji: 'Mrs. Duraji',
     mona: 'Mona',
     lucia: 'Lucia',
@@ -50,12 +54,14 @@
     reed: 'Alexander Reed',
     morris: 'Morris',
     wainscott: 'Wainscott',
+    mazurewicz: 'Joe Mazurewicz',
     chaosium_agent: 'Chaosium Agent',
     chaos_investigator: 'Chaosium Investigator',
     gu_xuanhan: 'Xuanhan Gu',
     ellie: 'Ellie Desrochers',
     alice: 'Alice Marsh',
     rapunzel: 'Rapunzel Derby',
+    brown_jenkin: 'Brown Jenkin',
 
     // 炎国 / 江海 / 苍山人物
     shen_shan: 'Shan Shen',
@@ -64,9 +70,11 @@
     li_hua: 'Hua Li',
     lin_xian: 'Xian Lin',
     mother: "Yang Shao's Mother",
+    shao_father: "Yang Shao's Father",
     qi_yan: 'Yan Qi',
     zhong_chen: 'Chen Zhong',
     uncle: 'Uncle',
+    aunt: 'Aunt',
     dorm_guard: 'Dorm Guard',
     kp: 'Keeper',
 
@@ -76,8 +84,12 @@
     yith_1925: 'Yithian 1925',
     yith_admin: 'Pnakotus Administrator',
     yith_soldier: 'Yithian Soldier',
+    yith_broadcast: 'Pnakotus Broadcast',
     gu_daxia: 'Swordsman Gu (Yithian)',
     cotton_mather: 'Cotton Mather Jr.',
+    salem_mather: 'Cotton Mather (1692)',
+    salem_guard: 'Salem Guard',
+    taxi_driver: 'Cotton Mather Jr.',
     kasha: 'Kasha',
     oberon: 'Oberon Jenkin',
     keziah: 'Keziah Mason',
@@ -85,6 +97,57 @@
     ulthar_cat: 'Cat of Ulthar',
     shantak: 'Shantak',
     randolph_carter: 'Randolph Carter',
+
+    // 第六卷配角、普通人物与异类署名
+    chaos_deputy: 'Chaosium Deputy',
+    pickman_butler: 'Pickman Butler',
+    pickman_dispatch: 'Pickman Zero Line',
+    junior_voice: 'Junior Researcher',
+    future_shao: 'Future Yang Shao',
+    benniu: 'Running Bull',
+    miskatonic_boy: 'Boy in the Back Row',
+    ancient_girl: 'Girl of Cangshan',
+    black_man: 'Dark-Skinned Man',
+    system: 'The System',
+    tv_anchor: 'News Anchor',
+    village_chief: 'Village Chief',
+    villager: 'Villager',
+    teacher: 'Admissions Officer',
+    classmate: 'Classmate',
+    student: 'Student',
+    students: 'Students',
+    parent: 'Parent',
+    doctor: 'Doctor',
+    girl: 'Girl',
+    clerk: 'Clerk',
+    reporter: 'Reporter',
+    staff: 'Staff',
+    flight_attendant: 'Flight Attendant',
+    stalker: 'Stalker',
+    remote: 'Voice on the Phone',
+    voice: 'Whispers',
+    hunger: 'The Hunger',
+    star_seed: 'The Star Seed',
+    gien_agen: 'Gien-Agen',
+    knyan_crowd: "K'n-yan Folk",
+    serpent_man: 'Serpent Person',
+    elder_thing: 'Elder Thing',
+    flying_polyp: 'Flying Polyp',
+    shoggoth: 'Shoggoth',
+    cthulhu: 'Cthulhu',
+    yog_sothoth: 'Yog-Sothoth',
+    outsider: 'Mysterious Man',
+    dark_voice: 'Voice in the Dark',
+    leader_li: "Li Hua (Li's Group)",
+    xiaowei: 'Vicena (Wei)',
+    consultation: 'Dyer & Carter',
+    unassigned: 'Unassigned',
+    yith_shao: 'Yithian 1219',
+    stranger: 'Stranger',
+    duet: 'Charlie & Grace',
+    hound: 'Hound of Tindalos',
+    observer: 'Yog-Sothoth',
+    thief: 'Cursed Shadow',
   };
 
   window.CHARACTER_EN_ALIASES = {
@@ -171,20 +234,81 @@
     '钟辰': 'Chen Zhong',
     '邵堂': 'Tang Shao',
     'KP': 'Keeper',
+    // 全名与情境署名补充
+    '威廉·阿蒙森·戴尔': 'William Amundsen Dyer',
+    '威廉·阿蒙森·戴尔教授': 'William Amundsen Dyer',
+    '戴尔': 'William Amundsen Dyer',
+    '威尔女士': 'Ms. Wilcox',
+    '威尔科克斯女士': 'Ms. Wilcox',
+    '哈维·沃尔特斯': 'Harvey Walters',
+    '沃尔特先生': 'Harvey Walters',
+    '威尔玛斯教授': 'Albert N. Wilmarth',
+    '阿尔伯特·N·威尔玛斯': 'Albert N. Wilmarth',
+    '阿尔伯特·N·威尔玛斯教授': 'Albert N. Wilmarth',
+    '弗利伯恩教授': 'Prof. Freeborn',
+    '纳尔逊·皮克曼': 'Nelson Pickman',
+    '布朗·詹金': 'Brown Jenkin',
+    '小皮洛森教授': 'Prof. Piloson (Younger)',
+    '马瑟先生': 'Mr. Mather',
+    '柯顿·马瑟（1692）': 'Cotton Mather (1692)',
+    '马祖尔维奇': 'Joe Mazurewicz',
+    '奈亚拉托提普': 'Nyarlathotep',
+    '任务书 · 杜拉吉夫人': 'Mrs. Duraji',
+    '查理·皮克曼、格蕾·匹斯里': 'Charlie Pickman & Grace Peaslee',
+    '陌生男子': 'Stranger',
+    '神秘男子': 'Mysterious Man',
+    '年轻男人': 'Young Man',
+    '金发男子': 'Blond Man',
+    '金发路人': 'Blond Bystander',
+    '壮汉保镖': 'Burly Bodyguard',
+    '混沌元素的女子': 'Woman from Chaosium',
+    '门外的女声': 'Woman Outside',
+    '酒保': 'Bartender',
+    '律所前台': 'Law Firm Receptionist',
+    '旅馆前台': 'Hotel Receptionist',
+    '宿管大爷': 'Dorm Caretaker',
+    '少年': 'Young Simon',
+    '呼唤声': 'The Calling',
+    '流浪猫': 'Stray Cat',
+    '顾大侠': 'Swordsman Gu',
+    '伊斯来使': 'Yithian Envoy',
+    '伊斯1219': 'Yithian 1219',
+    '“伊斯1219”': 'Yithian 1219',
+    '伊斯1925': 'Yithian 1925',
+    '伊斯1096': 'Yithian 1096',
+    '犹格·索托斯': 'Yog-Sothoth',
+    '克苏鲁': 'Cthulhu',
+    '饥饿的意识': 'The Hunger',
+    '“饥饿的意识”': 'The Hunger',
+    '星之种': 'The Star Seed',
+    '“星之种”': 'The Star Seed',
   };
 
   window.getSpeakerEnglishName = (speakerId, displayLabel) => {
     const strip = (s) => String(s || '').trim().replace(/^[“"「『]+|[”"」』]+$/g, '');
-    const baseChar = speakerId ? window.CHARACTERS?.[speakerId] : null;
+    const stripContext = (s) => s.replace(/\s+[·•]\s+.*$/, '').trim();
+    const chars = window.CHARACTERS || {};
+    const portraits = window.DIALOGUE_PORTRAITS || {};
+    const baseMeta = speakerId ? (chars[speakerId] || portraits[speakerId]) : null;
+    const baseName = baseMeta ? strip(baseMeta.name) : '';
     const rawLabel = strip(displayLabel);
-    if (baseChar && (!rawLabel || rawLabel === strip(baseChar.name))) {
-      return window.CHARACTER_EN_NAMES[speakerId] || '';
-    }
-    // 若通过 speakerLabel 覆盖为他人名或别名（如身体互换、化名），按覆盖名查找，绝不张冠李戴
-    if (rawLabel) {
-      if (window.CHARACTER_EN_ALIASES[rawLabel]) return window.CHARACTER_EN_ALIASES[rawLabel];
-      for (const [id, char] of Object.entries(window.CHARACTERS || {})) {
-        if (strip(char.name) === rawLabel) return window.CHARACTER_EN_NAMES[id] || '';
+    const candidates = [rawLabel];
+    const contextless = stripContext(rawLabel);
+    if (contextless && contextless !== rawLabel) candidates.push(contextless);
+
+    for (const candidate of candidates) {
+      if (!candidate) continue;
+      if (baseMeta && candidate === baseName) {
+        return window.CHARACTER_EN_NAMES[speakerId] || '';
+      }
+      if (window.CHARACTER_EN_ALIASES[candidate]) {
+        return window.CHARACTER_EN_ALIASES[candidate];
+      }
+      for (const [id, char] of Object.entries(chars)) {
+        if (strip(char.name) === candidate) return window.CHARACTER_EN_NAMES[id] || '';
+      }
+      for (const [id, char] of Object.entries(portraits)) {
+        if (strip(char.name) === candidate) return window.CHARACTER_EN_NAMES[id] || '';
       }
     }
     return '';

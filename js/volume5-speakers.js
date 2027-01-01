@@ -28,7 +28,7 @@ window.volumeFivePostProcess = (pages) => {
       p.remote = true; p.actors = []; p.speakerLabel = "李华 · 讯息";
     }
     if (p.speaker === "dyer" && p.chapterId === "5.5" && p.offset >= 1315 && p.offset <= 1350) {
-      p.remote = true; p.actors = []; p.speakerLabel = "戴尔 · 邮件";
+      p.remote = true; p.actors = []; p.speakerLabel = "威廉·阿蒙森·戴尔 · 邮件";
     }
     if (p.speaker === "shen_shan" && ((p.chapterId === "5.9" && p.offset >= 6500) || (p.chapterId === "5.10" && p.offset >= 6150))) {
       p.remote = true; p.actors = []; p.speakerLabel = p.chapterId === "5.9" ? "沈山 · 聊天记录" : "沈山 · 论坛回复";

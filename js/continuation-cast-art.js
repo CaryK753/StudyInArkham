@@ -12,7 +12,7 @@
   };
   add('gu_xuanhan','顾玄寒','gu-xuanhan-profile',.96,.91,
     '安全屋见证者。延续已有头像的黑发、细框眼镜与大衣，具体五官为改编设计。');
-  add('ellie','艾莉','ellie-profile',.94,.92,
+  add('ellie','艾莉·德斯罗切斯','ellie-profile',.94,.92,
     '邵杨的同学，延续既有头像的金棕发辫、雀斑和朴素学生装束；在父亲家中发现暗盒。');
   const shao=CHARACTERS.shao_yang.forms;
   shao.polar=form('shao-polar','极地科考羽绒服',.145,.21,{scale:1,build:1});

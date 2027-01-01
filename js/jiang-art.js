@@ -32,7 +32,7 @@
       page.speakerLabel = label;
     }
     if (id === '3.9') {
-      if (speaker === 'gu_xuanhan') voice('顾宣寒 · 回忆');
+      if (speaker === 'gu_xuanhan') voice('顾玄寒 · 回忆');
       if (n < 1336) return;
       page.flashback = n < 7387 ? {label:'回忆 · 两日前'} : null;
       if (n < 1772) scene('jianghai_station','江海火车站');
