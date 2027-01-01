@@ -395,8 +395,7 @@
     '4.24': 'The Exhibition & an Empty Gun',
     '4.25': 'Endgame of 1925',
     '4.26': 'Rampage of the Polyps',
-    '4.27': 'Winds Across Australia',
-    '4.interlude74': 'Interlude · Odysseus Transfigured',
+    '4.27': 'The Odyssey Transformed',
     '4.28': 'The Promise & the Return',
     '4.bonus': 'Bonus · Tape from 1925',
 

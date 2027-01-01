@@ -1,5 +1,10 @@
 // 单页插图在原文动作位置出现，后页由原有场景队列接续。
 Object.assign(storyIllustrations,{
+  fireGate:{src:'assets/cg/cg-4-fire-gate.webp',label:'草甸山 · 活火焰与时空门'},
+  playfulTide:{src:'assets/cg/cg-4-playful-tide.webp',label:'风的游戏 · 海岸'},
+  brokenPromise:{src:'assets/cg/cg-4-broken-promise.webp',label:'林中 · 未能履行的约定'},
+  sealRebound:{src:'assets/cg/cg-4-seal-rebound.webp',label:'草甸山 · 赤印反噬'},
+  gunBurst:{src:'assets/cg/cg-4-gun-burst.webp',label:'草甸山 · 空枪自爆'},
   pnakotusSunset:{src:'assets/cg/cg-4-pnakotus-sunset.webp',label:'纳克特 · 白垩纪落日'},
   prophecyPainting:{src:'assets/cg/cg-4-prophecy-painting.webp',label:'预言画 · 溪谷祭祀'},
   danToxicDust:{src:'assets/cg/cg-4-dan-toxic-dust.webp',label:'展览馆 · 蓝绿结晶'},
@@ -15,6 +20,10 @@ function volumeFourArt(page) {
   }
   const key=page.chapterId+':'+page.offset;
   const inserts={
+    '4.27:2017':['cutaway','playfulTide'],
+    '4.25:3214':['cutaway','brokenPromise'],
+    '4.24:7122':['cutaway','sealRebound'],
+    '4.24:6951':['cutaway','gunBurst'],
     '4.2:4451':['cutaway','prophecyPainting'],
     '4.4:2264':['cutaway','pnakotusSunset'],
     '4.8:321':['cutaway','polypAmbush'],
@@ -25,7 +34,8 @@ function volumeFourArt(page) {
     '4.23:496':['cutaway','salemEscape'],
     '4.28:5619':['cutaway','cangshanPromise'],
   };
-  const insert=inserts[key];
+  const insert=page.chapterId==='4.21' && page.text?.includes('蓝白色的光团')
+    ? ['cutaway','fireGate'] : inserts[key];
   if(insert){
     page.prop=page.cutaway=page.cinema=null;
     page[insert[0]]=insert[1];

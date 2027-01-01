@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>少一格的圆 · 第四卷 ED 试映</title>
+<style>
+body{background:#0b1417;color:#efdbb9;margin:6vw;font:16px Georgia,serif}
+h1{font-size:clamp(28px,4vw,55px);font-weight:400;letter-spacing:.18em;margin:.45em 0}
+header,small{color:#c6a579;letter-spacing:.13em}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2.4vw;margin:4vw auto}
+video{display:block;width:100%;margin-top:14px;background:black}
+button{color:#f3ddb1;background:transparent;border:1px solid #93774f;font:inherit;padding:.6em 1.4em;cursor:pointer}
+</style>
+<header>VOLUME IV　/　ENDING STUDY</header>
+<h1>少一格的圆</h1>
+<div>The Windmills Of Your Mind　·　Mel Tormé</div>
+<main>
+<section><small>01　空椅　 /　00:12.226</small><video src="begin.mp4" controls playsinline></video></section>
+<section><small>02　缺页　 /　03:02.070</small><video src="return.mp4" controls playsinline></video></section>
+</main>
+<button>同步对照</button>　<small>对照时仅播放第一段音乐</small>
+<script>
+const [a,b]=document.querySelectorAll('video')
+let paired=false
+function reset(){paired=false;b.muted=false}
+document.querySelector('button').onclick=()=>{
+ paired=true;a.currentTime=b.currentTime=0;b.muted=true
+ Promise.all([a.play(),b.play()]).catch(reset)
+}
+for(const v of [a,b]){
+ v.onended=()=>{if(v===a)reset()}
+ v.onpointerdown=()=>{(v===a?b:a).pause();reset()}
+}
+</script></html>

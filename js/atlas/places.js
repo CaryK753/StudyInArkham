@@ -758,20 +758,11 @@ export const fourthVolume = {
       stops: [{ key: 'yithChamber', label: '纳克特医疗点', cast: [[scholar, -1.4, 1.8, 'yith'], ['伊斯1925', 0.2, 1.8, 'yith'], ['纳克特管理者', 1.8, 1.7, 'yith']] }],
     },
     {
-      id: '4.27', title: '风吹澳洲', date: '1935',
+      id: '4.27', title: '奥德赛变相', date: '1935',
       summary: '砂砾与夜风掠过荒漠废墟。一册跨越亿年的中文手记，在异乡的星光下被轻轻翻开。',
       stops: [
         { key: 'australia1935', label: '澳洲荒漠废墟', lighting: 'outback_moon', cast: [['神秘男子', 0.8, 2.2]] },
         { key: 'yithChamber', label: '精神交换仪室', lighting: 'subterranean_blue', cast: [['伊斯1925', 0.0, 1.8, 'yith']] },
-      ],
-    },
-    {
-      id: '4.interlude74', title: '幕间 · 奥德赛变相', date: '白垩纪 — 现代',
-      summary: '草甸山的火光、纳克特的电网与澳洲荒漠的一缕风。',
-      stops: [
-        { key: 'meadowHill', label: '草甸山', lighting: 'salem_night', cast: [] },
-        { key: 'yithChamber', label: '纳克特', lighting: 'subterranean_blue', cast: [] },
-        { key: 'australia1935', label: '澳洲荒漠废墟', lighting: 'outback_moon', cast: [] },
       ],
     },
     {

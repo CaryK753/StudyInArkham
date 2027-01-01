@@ -1,4 +1,4 @@
-// 第四卷《他来自白垩纪》原著 31 篇及独立幕间多场景演出队列（bg / bgm / location / cutaway / prop / transition / sfx / effect）
+// 第四卷《他来自白垩纪》原著 31 篇多场景演出队列（bg / bgm / location / cutaway / prop / transition / sfx / effect）
 // 第四卷全 31 篇已完成逐句说话人精校，并修正 4.18–4.28 场景与标题以忠于原著。
 window.STORY_CHAPTERS_VOL4 = [
   {
@@ -302,7 +302,7 @@ window.STORY_CHAPTERS_VOL4 = [
     key: 'cretaceous', serial: 73,
   },
   {
-    id: '4.27', name: '风吹澳洲', title: '4.27 · 风吹澳洲',
+    id: '4.27', name: '奥德赛变相', title: '4.27 · 奥德赛变相',
     stage: { bg: 'yith_chamber', bgm: 'cosmic_dread', location: '纳克特医疗点' },
     cues: [
       ['—澳大利亚，1935—', { bg: 'australia_1935', bgm: 'lost_frontier', effect: 'echo', effectSpan: { id: 'v4_27_australia', effect: 'echo' }, location: '澳洲荒漠废墟', transition: true }],
@@ -310,18 +310,6 @@ window.STORY_CHAPTERS_VOL4 = [
       ['—纳克特，白垩纪—', { prop: null, bg: 'yith_chamber', bgm: 'echoes_of_time', effectSpan: null, effect: null, sfx: 'chimes', location: '纳克特医疗点', transition: true }],
     ],
     key: 'cretaceous', serial: 74,
-  },
-  {
-    id: '4.interlude74', name: '幕间 · 奥德赛变相', title: '幕间 · 奥德赛变相',
-    stage: { bg: 'walpurgis_night', bgm: 'echoes_of_time', location: '草甸山', cutaway: 'wilmarthFire' },
-    cues: [
-      ['两架无人机', { cutaway: 'yithJenkinDuel', location: '草甸山 · 林中' }],
-      ['蓝白色的电光', { bg: 'yith_medical_ruined', cutaway: null, location: '纳克特 · 医疗点' }],
-      ['于是，严整', { bg: 'pnakotus_siege', cutaway: 'nakotusDeparture', location: '纳克特 · 大转移' }],
-      ['它停下了哨音', { bg: 'australia_1935', cutaway: 'australianRuins', location: '澳大利亚 · 1935' }],
-      ['浅底的水箱', { bg: 'yith_medical', cutaway: 'yithBirth', location: '纳克特 · 白垩纪' }],
-    ],
-    key: 'cretaceous', serial: 74.5,
   },
   {
     id: '4.28', name: '约定与归来', title: '4.28 · 约定与归来',

@@ -266,6 +266,7 @@ function collectBookData() {
       bio: '一束光离开密大，穿越一亿年的海陆变迁，落入纳克特城。邵杨睁开了三只眼睛。\n\n对应章节：4.4 初醒白垩纪\n配乐：Hymnus Ad Bacchum（Tyrtarion）',
       search: '第四卷 他来自白垩纪 4.4 op 伊斯 纳克特 酒神颂 tyrtarion hymnus ad bacchum the man from the cretaceous',
     },
+    window.windmillsGallery.video,
   ];
 
   const music = [
@@ -310,6 +311,7 @@ function collectBookData() {
       bio: '《酒神颂》 · Tyrtarion\n第四卷《他来自白垩纪》开场动画选用本曲后段，此处收录完整录音。',
       search: '第四卷 他来自白垩纪 4.4 酒神颂 tyrtarion horatius hymnus ad bacchum',
     },
+    window.windmillsGallery.music,
   ];
 
   return { chars, props, cgs, bgs, videos, music };

@@ -121,8 +121,16 @@ window.ChapterFilm = (() => {
     const v2op = vol2OpBoundary(page, end);
     const road = roadPage(page) && end?.chapterId === '3.2' && end.text?.trimStart().startsWith('俄克拉荷马州，宾格镇');
     const dies = page?.chapterId === '2.12' && Boolean(end?.chapterEnd);
-    if (!hymn && !intro && !v2op && !road && !dies) return false;
-    if (continuousClip) video = continuousClip;
+    const ending = page?.chapterId === '4.bonus' && Boolean(end?.volumeEnd);
+    if (!ending && !hymn && !intro && !v2op && !road && !dies) return false;
+    if (ending) {
+      reset();
+      engine.audio.playBGM(null);
+      engine.audio.stopAmbientFallback();
+      video = document.createElement('video');
+      video.playsInline = true;
+      video.src = 'assets/video/vol04-windmills.mp4?v=6';
+    } else if (continuousClip) video = continuousClip;
     else if (!hymn) prepare(page);
     if (!video) return false;
     const clip = video;
@@ -133,7 +141,7 @@ window.ChapterFilm = (() => {
     layer.className = 'chapter-film';
     if (intro) layer.classList.add('welcome-film');
     if (v2op) layer.classList.add('vol2op-film');
-    layer.setAttribute('aria-label', hymn ? '他来自白垩纪 · 第四卷开场动画' : road ? '寒假生活 · 第三卷开场动画' : intro ? '欢迎来到密大 · 第一卷' : v2op ? '调查员初体验 · 第二卷开场动画' : '天圣几何 · 片尾动画');
+    layer.setAttribute('aria-label', ending ? '少一格的圆 · 第四卷片尾动画' : hymn ? '他来自白垩纪 · 第四卷开场动画' : road ? '寒假生活 · 第三卷开场动画' : intro ? '欢迎来到密大 · 第一卷' : v2op ? '调查员初体验 · 第二卷开场动画' : '天圣几何 · 片尾动画');
     layer.innerHTML = `<button class="film-play" hidden>播放动画</button>
       <button class="film-skip">跳过</button>`;
     layer.prepend(clip);
@@ -234,7 +242,7 @@ window.ChapterFilm = (() => {
       });
     }
     layer.querySelector('.film-skip').onclick = finish;
-    if (hymn || intro || v2op || road) {
+    if (ending || hymn || intro || v2op || road) {
       credit?.remove();
       begin();
       return true;
