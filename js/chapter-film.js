@@ -129,7 +129,7 @@ window.ChapterFilm = (() => {
       engine.audio.stopAmbientFallback();
       video = document.createElement('video');
       video.playsInline = true;
-      video.src = 'assets/video/vol04-windmills.mp4?v=6';
+      video.src = 'assets/video/vol04-windmills.mp4?v=8';
     } else if (continuousClip) video = continuousClip;
     else if (!hymn) prepare(page);
     if (!video) return false;

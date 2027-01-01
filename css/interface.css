@@ -217,6 +217,33 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding: 0;
 }
 
+/* 精简后的文字控制按钮：自动 / 回顾 / 退出（文字在左、图标在右） */
+.hud-btn-text {
+  width: auto;
+  height: 34px;
+  gap: 7px;
+  padding: 0 11px 0 14px;
+  background: rgba(14, 20, 23, 0.42);
+  border-color: rgba(215, 190, 143, 0.26);
+}
+
+.hud-btn-text .hud-icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.86;
+}
+
+.hud-label {
+  font: 600 13px/1 var(--font-serif);
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+.hud-btn-text:hover .hud-icon,
+.hud-btn-text.active .hud-icon {
+  opacity: 1;
+}
+
 .hud-btn:hover {
   background: rgba(34, 48, 50, 0.64);
   border-color: rgba(215, 190, 143, 0.54);
@@ -324,17 +351,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     0 0 3px rgba(212, 162, 76, 0.56);
   animation: spell-incant-pulse 2.6s ease-in-out infinite;
 }
-#dialogue-text .spell-incant[data-script="latin"] {
-  font-family: "Pinyon Script", "Cormorant Garamond", "Apple Chancery", "Snell Roundhand", "Zapfino", cursive, serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 1.34em;
-  letter-spacing: .04em;
-  color: #3f1d59;
-  text-shadow:
-    0 0 12px rgba(108, 166, 153, 0.52),
-    0 0 4px rgba(196, 169, 120, 0.65);
-}
 @keyframes spell-incant-pulse {
   0%, 100% { filter: brightness(1); }
   50% { filter: brightness(1.18); }
@@ -391,6 +407,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   #hud-right::-webkit-scrollbar { display: none; }
   .hud-btn { width: 31px; height: 31px; border-radius: 7px; }
   .hud-btn-icon { padding: 0; }
+  .hud-btn-text { width: auto; height: 31px; gap: 5px; padding: 0 9px 0 11px; }
+  .hud-label { font-size: 12px; letter-spacing: 0.12em; }
   .hud-icon { width: 15px; height: 15px; }
   #dialogue-shell { inset-inline: 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
   #dialogue-box { height: 132px; min-height: 132px; max-height: min(46dvh, 340px); padding: 8px 14px 8px; }

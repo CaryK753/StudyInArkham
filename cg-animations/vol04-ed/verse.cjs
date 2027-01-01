@@ -1,7 +1,8 @@
 const fs=require('node:fs'),{GlobalFonts}=require('@napi-rs/canvas')
 GlobalFonts.registerFromPath('/System/Library/Fonts/Supplemental/Georgia Italic.ttf','Verse')
 GlobalFonts.registerFromPath(process.env.HOME+'/Library/Fonts/AlibabaPuHuiTi-2-55-Regular.otf','Mandarin')
-const home=process.env.HOME+'/Downloads/'
+const home=[process.env.HOME+'/Downloads/',process.env.HOME+'/Music/网易云音乐/'].find(dir=>fs.existsSync(dir)&&fs.readdirSync(dir).some(n=>n.endsWith('The Windmills Of Your Mind.lrc')))
+if(!home)throw Error('Missing Windmills LRC')
 const files=fs.readdirSync(home).filter(n=>n.endsWith('The Windmills Of Your Mind.lrc'))
 if(files.length!==1)throw Error('Missing or ambiguous Windmills LRC')
 const zh=fs.readFileSync('lyrics.zh.txt','utf8').trim().split(/\r?\n/)

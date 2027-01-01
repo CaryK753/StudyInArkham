@@ -77,7 +77,7 @@ const variants={
   // 连续翻页穿过机场换景与礼盒进入/退出，不只跳页截图。
   const airport=targets.find(a=>a.key==='airport_apron');await render(airport);
   for(let i=0;i<6;i++){
-   await p.evaluate(()=>vnEngine.finishTypewriter());await p.locator('#btn-next').click();
+   await p.evaluate(()=>{vnEngine.finishTypewriter();document.activeElement?.blur?.()});await p.keyboard.press('ArrowRight');
    await p.waitForFunction(()=>!vnEngine.transition.busy);await p.evaluate(()=>vnEngine.finishTypewriter());
   }
   await p.setViewportSize({width:390,height:844});

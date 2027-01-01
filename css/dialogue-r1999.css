@@ -189,14 +189,6 @@ html[data-dialogue-style="modern"] #dialogue-shell #dialogue-text .spell-incant 
     0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-html[data-dialogue-style="modern"] #dialogue-shell #dialogue-text .spell-incant[data-script="latin"] {
-  color: #cbb6f0;
-  text-shadow:
-    0 0 12px rgba(150, 120, 230, 0.48),
-    0 0 3px rgba(226, 212, 255, 0.42),
-    0 2px 6px rgba(0, 0, 0, 0.8);
-}
-
 html[data-dialogue-style="modern"] [data-effect="chant"] #dialogue-shell #dialogue-text {
   color: #f0d5a4;
 }

@@ -70,7 +70,7 @@ export async function machinery({T,group,mesh,gold,ink,scene,ramp,inner}){
  const map=document.createElement('canvas');map.width=4096;map.height=512
  const ctx=map.getContext('2d')
  ctx.fillStyle='#edd2a1';ctx.fillRect(0,0,4096,512)
- await Promise.all(['pterosaur-flight','fire-gate','cangshan-promise-v2','1935-underground','recorded-farewell'].map(async(k,i)=>{
+ await Promise.all(['field-study','born-1925','cangshan-promise-v2','broken-promise','recorded-farewell'].map(async(k,i)=>{
   let img=new Image();img.src='../../assets/cg/cg-4-'+k+'.webp';await img.decode()
   ctx.drawImage(img,819*i+4,26,811,460)
  }))
@@ -98,7 +98,7 @@ export async function machinery({T,group,mesh,gold,ink,scene,ramp,inner}){
   train.scale.setScalar(.001+.999*b)
   coil.geometry.setDrawRange(0,Math.floor(320*a*(1-b))*42)
   bead.visible=b<1;bead.position.copy(spiral.getPoint(a*(1-b)))
-  carrier.rotation.y=dir*t*1.35;pinion.rotation.y=-3*dir*t*1.35
+  carrier.rotation.y=dir*t*.83;pinion.rotation.y=-3*dir*t*.83
   drum.rotation.y=dir*(-.5+t*.34)
   crown.visible=true;crown.rotation.z=(t-10)*.24*dir
   crown.position.y=1.45-3.5*(1-ramp(t,6.9,start+.16))
@@ -111,10 +111,10 @@ export async function machinery({T,group,mesh,gold,ink,scene,ramp,inner}){
   spools.forEach(v=>v.rotation.y=4*t)
   if(t<start){
    let lift=ramp(t,.82,4.1)*(1-ramp(t,6.35,start))
-   cam.position.y+=lift*5.47;cam.position.z-=lift*5.72
+   cam.position.y+=lift*4.86;cam.position.z-=lift*5.12
    cam.lookAt(-.92*(1-a),1.41-.26*a-1.08*lift,1-.56*a-.41*lift)
   }else if(f===0){
-   cam.position.z+=1.46*ramp(t,start,start+1)*(1-ramp(t,flip-1.6,flip-.6))
+   cam.position.z+=.52*ramp(t,start,start+1.6)*(1-ramp(t,flip-2,flip-.6))
   }else if(f>0){
    const push=ramp(t,flip+.69,flip+3.65)
    cam.position.lerp(new T.Vector3(-.3+.71*push,2.3-.85*push,7.26-1.42*push),f)

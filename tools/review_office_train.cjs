@@ -69,7 +69,7 @@ const cases=[
   }
   await render(cases.find(c=>c[0]==='letse'));
   for(const id of ['3.3:5801','3.3:5835']){
-   await p.locator('#btn-next').click();await p.waitForFunction(id=>vnEngine.currentNode?.id===id&&!vnEngine.transition.busy,id);
+   await p.evaluate(()=>document.activeElement?.blur?.());await p.keyboard.press('ArrowRight');await p.waitForFunction(id=>vnEngine.currentNode?.id===id&&!vnEngine.transition.busy,id);
    await p.evaluate(()=>vnEngine.finishTypewriter());console.log('next button',id);
   }
   await p.setViewportSize({width:390,height:844});

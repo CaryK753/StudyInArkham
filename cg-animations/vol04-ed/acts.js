@@ -38,7 +38,7 @@ export async function direct({T,prints,scene,camera,renderer,ramp,paper,inner,ou
  fair.paint=(t,u)=>{
   let rise=ramp(t,34,36.8)
   carousel.scale.setScalar(.73*rise+.001)
-  carousel.rotation.y=(t-35)*.86
+  carousel.rotation.y=(t-35)*.49
   carousel.position.set(0,.18+.995*rise,.72)
   horses.forEach((v,i)=>{v.position.y=-.12+.31*sin((t-35)*3.43+i*PI/2)})
   moon.position.x=2.54-.25*(t-35)
@@ -48,7 +48,7 @@ export async function direct({T,prints,scene,camera,renderer,ramp,paper,inner,ou
   stone.rotation.y=f*PI;tent.rotation.y=(f-1)*PI
   tent.parent.position.y=.18+6.48*h
   city.rotation.x=-1.52*(1-h)
-  view(-1.6+3.1*u,4.2-2.6*sin(u*PI),4.12+2.23*sin(u*PI)+2.31*rise,0,1.42+.26*h,.36*h)
+  view(-.38+.66*u,2.52-.36*u,6.12+1.54*h,0,1.53+.21*h,.36*h)
  }
  const passage=stage(60.58,79.03)
  for(let i=0;i<6;i++)passage.add(7,0,3.85-i*1.35,3.6)
@@ -57,9 +57,9 @@ export async function direct({T,prints,scene,camera,renderer,ramp,paper,inner,ou
  const mills=[-1,1].map(j=>rig.mill(passage.g,2.15*j,1.05,.94))
  passage.paint=(t,u)=>{
   mills.forEach((m,i)=>{m.rotation.z=.87*t+i;m.parent.rotation.y=i?-.28:.28})
-  passage.props.slice(0,6).forEach((v,i)=>{v.rotation.y=.18*sin(i+t*.7);v.rotation.x=-1.48*(1-ramp(t,64.2+1.23*i,65.9+1.23*i))})
-  view(.23*sin(9*u),1.2+.67*sin(u*PI)+1.15*(1-ramp(t,61,66)),9.24-10.9*ramp(t,62,79),0,1.55,-4)
-  camera.rotateZ(.16*sin(PI*2*u))
+  passage.props.slice(0,6).forEach((v,i)=>{v.rotation.y=.025*sin(i+t*.7);v.rotation.x=-1.48*(1-ramp(t,64.2+1.23*i,65.9+1.23*i))})
+  view(0,1.84-.26*u,9.24-7.9*ramp(t,60.58,79),0,1.55,-4)
+
  }
  const fall=stage(97.23,114.92)
  for(let i=-3;i<=3;i++)fall.add(6,i*1.16,-1.9+.3*cos(i*4),2.68+.54*cos(i*8))
@@ -70,15 +70,15 @@ export async function direct({T,prints,scene,camera,renderer,ramp,paper,inner,ou
    let f=ramp(t,103.62+.52*i,105.45+.53*i)
    v.rotation.x=-f*1.56;v.parent.position.y=.18-f*1.32
   })
-  view(-2.41+4.5*u,1.1+4.2*a-3.98*d,4.26+1.9*a-1.42*d,0,1.34-.72*a+.81*d,-1)
-  camera.rotateZ(.21*sin(2*PI*u))
+  view(0,2.16+.42*a,5.51+.65*a,0,1.42,-1)
+
  }
  const oath=stage(129.01,146.76)
  for(let i of [-1,1])for(let j of [0,1])oath.add(8,i*(2.44-.85*j),1.21-j*3.13,3.74+.45*j,-i*.34)
  oath.add(10,0,.02,2.57)
  oath.paint=(t,u)=>{
   let p=ramp(t,129,135.78),q=ramp(t,139.24,146.76)
-  view(-1.51+2.8*u,2.28-.67*p-1.17*q,6.1-2.14*p+.24*q,0,1.35+.23*p-1.22*q)
+  view(-.24+.4*u,1.94-.24*p,6.1-1.28*p-.62*q,0,1.48)
  }
  const lost=stage(160.8,182.07)
  for(let i=0;i<10;i++){
@@ -96,13 +96,13 @@ export async function direct({T,prints,scene,camera,renderer,ramp,paper,inner,ou
   page.parent.scale.setScalar(.001+release)
   reverse.parent.scale.setScalar(.001+release)
   let a=ramp(t,160.8,165.45),b=ramp(t,172.51,175.82),c=ramp(t,174,181.6)
-  lost.g.rotation.y=-.83*(1-a)
+  lost.g.rotation.y=-.12*(1-a)
   for(let v of [page,reverse]){
    v.rotation.y=PI*b+(v===reverse?-PI:0)
    v.visible=v===page?b<.5:b>=.5
    v.parent.position.y=.18+1.33*b+3.8*c
   }
-  view(0,4.77-3*a+1.7*b,7.77-1.6*a-.74*b,0,1.08+.75*a+1.23*b-1.56*c)
+  view(0,2.56-.55*a+.5*b,7.16-.93*a-.34*b,0,1.53+.22*a+.96*b-.65*c)
  }
  const finale=stage(197.69,211.65)
  for(let i=0;i<12;i++){

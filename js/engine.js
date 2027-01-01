@@ -502,6 +502,8 @@ class VNEngine {
     });
 
     window.addEventListener('keydown', (e) => {
+      // 存档 / 读档为原生 dialog，Esc 交给它自己关闭；其余弹窗（含暂停菜单内的设置、角色档案）先关弹窗
+      if (document.getElementById('archive')?.open) return;
       if (document.querySelector('.modal-backdrop:not(.hidden)')) {
         if (e.key === 'Escape') this.closeAllModals();
         return;
@@ -510,7 +512,14 @@ class VNEngine {
       if (this.atlas?.isOpen) return;
       if (!this.$outro.hidden) return;
       if (this.paused) {
-        if (e.key === 'Escape' || e.key === ' ') { e.preventDefault(); this.setPaused(false); }
+        // 暂停菜单打开时：Esc 继续演绎；空格仅在焦点不落在菜单按钮上时继续
+        if (e.key === 'Escape') { e.preventDefault(); this.setPaused(false); }
+        else if (e.key === ' ' && !e.target.closest?.('button, a, input, select, textarea')) { e.preventDefault(); this.setPaused(false); }
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        this.setPaused(true);
         return;
       }
       if (e.target.closest?.('input, select, textarea')) return;
@@ -553,25 +562,7 @@ class VNEngine {
     document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
     syncFullscreenBtn();
 
-    // 右上角控制按钮：上一句 / 暂停 / 下一句 / 自动 / 回顾 / 设置 / 退出
-    document.getElementById('btn-prev')?.addEventListener('click', () => {
-      this.audio.unlock();
-      this.stepBack();
-    });
-    document.getElementById('btn-next')?.addEventListener('click', () => {
-      this.audio.unlock();
-      this.advance();
-    });
-    document.getElementById('btn-pause').addEventListener('click', () => {
-      this.setPaused(!this.paused);
-    });
-    document.getElementById('btn-resume-pause').addEventListener('click', () => {
-      this.setPaused(false);
-    });
-    this.$pauseVeil.addEventListener('click', (e) => {
-      if (e.target === this.$pauseVeil) this.setPaused(false);
-    });
-
+    // 右上角控制按钮：自动 / 回顾 / 退出（「退出」打开暂停弹窗，此状态即暂停）
     document.getElementById('btn-auto').addEventListener('click', (e) => {
       this.audio.unlock();
       this.autoPlay = !this.autoPlay;
@@ -582,9 +573,25 @@ class VNEngine {
     });
 
     document.getElementById('btn-backlog').addEventListener('click', () => this.openBacklog());
-    document.getElementById('btn-settings').addEventListener('click', () => {
+    document.getElementById('btn-exit').addEventListener('click', () => {
+      this.audio.unlock();
+      this.setPaused(true);
+    });
+
+    // 暂停 / 退出弹窗：继续 · 存档 · 设置 · 退出（退出演绎返回卷地图）
+    document.getElementById('btn-resume-pause').addEventListener('click', () => {
+      this.setPaused(false);
+    });
+    document.getElementById('btn-pause-save')?.addEventListener('click', () => openArchive(this, true));
+    document.getElementById('btn-pause-settings')?.addEventListener('click', () => {
       this.syncSettingsUI?.();
       this.openModal('modal-settings');
+    });
+    document.getElementById('btn-pause-exit')?.addEventListener('click', () => {
+      this.returnToMap();
+    });
+    this.$pauseVeil.addEventListener('click', (e) => {
+      if (e.target === this.$pauseVeil) this.setPaused(false);
     });
 
     // 设置弹窗内的全部设置与工具项
@@ -699,16 +706,10 @@ class VNEngine {
 
     document.getElementById('btn-inspector').addEventListener('click', () => this.openModal('modal-inspector'));
     document.getElementById('btn-voice').addEventListener('click', () => this.openVoiceModal());
-    document.getElementById('btn-save').addEventListener('click', () => openArchive(this, true));
     document.getElementById('btn-hide-ui').addEventListener('click', (e) => {
       const hidden = this.$dialogueShell.classList.toggle('hidden');
       e.currentTarget.textContent = hidden ? '显示对话框' : '隐去对话框';
       this.closeAllModals();
-    });
-
-    document.getElementById('btn-home').addEventListener('click', () => {
-      // 演绎页的退出按钮统一回到对应大章节的 3D 沙盘地图
-      this.returnToMap();
     });
 
     document.getElementById('btn-restart-ending').addEventListener('click', () => {
@@ -738,7 +739,6 @@ class VNEngine {
   }
 
   disableAuto() {
-    if (window.ForcedPlayback?.active) return;
     this.autoPlay = false;
     clearTimeout(this.autoTimer);
     const autoBtn = document.getElementById('btn-auto');
@@ -749,7 +749,6 @@ class VNEngine {
   }
 
   resetStageState(preserveOutro = false) {
-    window.ForcedPlayback?.stop();
     window.ChapterFilm?.reset();
     this.chapterLoader?.cancel();
     if (this.assetQueue) this.assetQueue.ticket++;
@@ -845,7 +844,6 @@ class VNEngine {
   }
 
   stepBack() {
-    if (window.ForcedPlayback?.active) return;
     if (this.paused || this.transition.busy || !this.$outro.hidden) return;
     if (this.$dialogueShell.classList.contains('hidden')) {
       this.$dialogueShell.classList.remove('hidden');
@@ -865,19 +863,32 @@ class VNEngine {
 
   setPaused(flag) {
     this.paused = Boolean(flag);
-    const btn = document.getElementById('btn-pause');
-    btn.classList.toggle('active', this.paused);
-    btn.setAttribute('aria-pressed', String(this.paused));
     this.$pauseVeil.hidden = !this.paused;
     if (this.paused) {
+      this.renderPauseMeta();
       clearTimeout(this.autoTimer);
       this.voice.stop();
       this.audio.stopSFX();
       this.audio.pauseBGM();
+      // 焦点移至「继续」，便于键盘直接确认或 Esc 返回
+      this.$pauseVeil.querySelector('#btn-resume-pause')?.focus({ preventScroll: true });
     } else {
       this.audio.resumeBGM();
       if (this.autoPlay && !this.typing) this.scheduleAuto();
     }
+  }
+
+  // 暂停 / 退出弹窗顶部的地点与章节提示
+  renderPauseMeta() {
+    const meta = document.getElementById('pause-meta');
+    if (!meta) return;
+    const node = this.currentNode;
+    const vol = node?.volumeId
+      ? window.NOVEL_VOLUMES?.find((v) => v.id === node.volumeId)
+      : window.getVolumeByChapterId?.(node?.chapterId);
+    const volumeTitle = vol?.displayTitle || vol?.title || '';
+    const chapterTitle = node ? `${node.chapterId} ${node.chapterName || ''}`.trim() : '';
+    meta.textContent = [volumeTitle, chapterTitle].filter(Boolean).join(' · ');
   }
 
   showLocationOnce(loc) {
@@ -1283,7 +1294,7 @@ class VNEngine {
       this.showLocationOnce(loc);
     }
     const background = node.bg === this.state.bg ? null : this.setBackground(node.bg);
-    if (!window.ForcedPlayback?.enter(this, node) && node.bgm !== 'carolDistant' && node.bgm !== 'crowsPrelude') {
+    if (node.bgm !== 'carolDistant' && node.bgm !== 'crowsPrelude') {
       if (node.bgm !== undefined) this.audio.playBGM(node.bgm);
       window.ChapterFilm?.prepare(node);
     }
@@ -1621,20 +1632,16 @@ class VNEngine {
   }
 
   /**
-   * 识别真正「发动咒语/言灵」的台词片段（排除日常讨论与长段科普）：
-   *   - 拉丁/拉莱耶语咒文（Ph'nglui / C'thulhu fhtagn / 独立 Fhtagn 等）→ data-script="latin"
+   * 识别真正由角色「发动咒语/言灵」的台词片段（排除日常讨论与长段科普）：
    *   - 中文咒语/言灵（恶物不可侵、维瑞之印、截断咏唱“维…！”、“鬼歹老海！发糖！”等）
+   * 神祗的名字与话语（如 1.2 的 Ph'nglui… / C'thulhu fhtagn、3.3 的 Fhtagn 祷词）按普通剧情文字显示，
+   * 不再当作咒语做花体处理。
    */
   computeSpellSegments(text) {
     const raw = String(text || '');
     const trimmed = raw.trim();
     if (!trimmed) return [{ text: raw, spell: false, script: '' }];
-    // 拉丁/拉莱耶语完整咏唱
-    if (/Ph[’']nglui|mglw[’']nafh|wgah[’']nagl|C'thulhu\s+fhtagn/i.test(trimmed)
-      || /^[“"「…\s]*Fhtagn[！!…\s”"」]*$/i.test(trimmed)) {
-      return [{ text: raw, spell: true, script: 'latin' }];
-    }
-    // “鬼歹老海！发糖！发糖！”（3.4 祈祷吟唱）
+    // “鬼歹老海！发糖！发糖！”（3.4 邵杨仿照昆扬祷词尝试吟唱）
     if (trimmed.length <= 28 && /鬼歹老海.*发糖/.test(trimmed)) {
       return [{ text: raw, spell: true, script: 'zh' }];
     }
@@ -1742,7 +1749,6 @@ class VNEngine {
   }
 
   scheduleAuto() {
-    if (window.ForcedPlayback?.active) return;
     clearTimeout(this.autoTimer);
     const delay = Math.max(650, Math.min(2400, 380 + this.fullText.trim().length * 24));
     const node = this.currentNode;
@@ -1755,7 +1761,6 @@ class VNEngine {
   }
 
   advance() {
-    if (window.ForcedPlayback?.active) return;
     if (window.ChapterFilm?.active) return;
     if (archive.open || this.paused || this.transition.busy || !this.$outro.hidden || this.currentNode?.ending) return;
     if (this.$dialogueShell.classList.contains('hidden')) {
@@ -1804,17 +1809,11 @@ class VNEngine {
         completedThrough: this.currentNode.ending ? this.script[this.state.idx - 1]?.chapterId : undefined,
         backlog: this.state.backlog,
       }));
-      const btn = document.getElementById('btn-save');
+      const btn = document.getElementById('btn-pause-save');
       if (btn) {
         btn.classList.add('saved');
-        btn.title = '已保存';
-        btn.setAttribute('aria-label', '已保存');
         clearTimeout(this.saveTimer);
-        this.saveTimer = setTimeout(() => {
-          btn.classList.remove('saved');
-          btn.title = '存取进度';
-          btn.setAttribute('aria-label', '存取进度');
-        }, 1200);
+        this.saveTimer = setTimeout(() => btn.classList.remove('saved'), 1200);
       }
       this.updateSaveIndicator();
       return true;
@@ -1880,6 +1879,8 @@ class VNEngine {
       this.state = { idx, bg: null, backlog: current && Array.isArray(saved.backlog) ? saved.backlog : [] };
       this.$dialogueShell.classList.remove('hidden');
       await this.renderNode(idx, restoringPage);
+      // 从暂停弹窗的「存档」读档后同样要回到正常演绎状态
+      this.setPaused(false);
       return true;
     } catch {
       this.chapterLoader.notice();

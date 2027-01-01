@@ -7,8 +7,8 @@ import numpy as np
 import sys
 os.chdir(Path(__file__).parent)
 target=sys.argv[1] if len(sys.argv)>1 else '../../assets/video/vol04-windmills.mp4'
-song,=(Path.home()/'Downloads').glob('*Windmills Of Your Mind.mp3')
-lrc,=(Path.home()/'Downloads').glob('*Windmills Of Your Mind.lrc')
+song=Path('../../assets/bgm/windmills-of-your-mind.mp3')
+lrc=next(p for d in ['Downloads','Music/网易云音乐'] for p in (Path.home()/d).glob('*Windmills Of Your Mind.lrc'))
 cue=[round((int(m)*60+float(s)+.69)*24) for m,s in re.findall(r'^\[(\d+):([.\d]+)\]',lrc.read_text(),re.M)]
 assert len(cue)==52
 def extract(args):

@@ -37,10 +37,10 @@ function ribbon(t,a,b,slope=1){
  let j=Math.floor(200*u);if(pts[j])flare(...pts[j],22)
 }
 function destiny(t){
- for(const [a,b,d] of [[42.5,49.12,1],[84,89,1],[130.9,138.6,-1],[145.6,151,1],[212.4,222,1]]){
+ for(const [a,b,d] of [[130.9,138.6,-1],[145.6,151,1],[212.4,222,1]]){
  alpha(.51*span(t,a,b,1.2),()=>ribbon(t,a,b,d))}
 }
-let cycles,ward
+let cycles,ward,recall
 function room(t){
  const pull=ramp(t,111.56,117.92),z=2.06-1.04*pull
  const w=1280*z,h=w*ward.height/ward.width
@@ -79,7 +79,8 @@ function grasp(fade){
 async function compose(f){
  let t=f/24
  c.clearRect(0,0,1280,720)
- const first=span(t,48.74,56.779,.74)
+ recall(t)
+ const first=span(t,48.74,56.779,.88)
  const second=span(t,103.14,111.56,1.31)
  const reveal=ramp(t,108.49,111.14)
  const sky=first||ramp(t,101.8,104.5)*(1-ramp(t,111.14,111.56))
@@ -102,6 +103,7 @@ async function compose(f){
  verse(c,t)
 }
 ;(async()=>{
+ recall=await require("./recollections.cjs")({c,ramp,alpha})
  ward=await loadImage('../../assets/cg/exchange-jensen.webp')
  cycles=await require('./cycles.cjs')({c,ramp,span,alpha,flare,gold,stars})
  const tests=process.argv.slice(2).map(v=>Math.round(Number(v)*24))

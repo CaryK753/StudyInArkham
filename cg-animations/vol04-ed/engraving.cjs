@@ -77,19 +77,8 @@ function jewel(t,u){
  alpha(.89*k,()=>fill('#340d18'))
 }
 function dual(t,u){
- let a=ramp(t,82.42,86.2),b=ramp(t,90.34,97.23)
- art('fire',1.05+.28*u,.27,.39)
- c.save();let x=1360-1660*a
- c.beginPath();c.moveTo(x,0);c.lineTo(x-180,720);c.lineTo(1500,720);c.lineTo(1500,0);c.clip()
- art('duel',1.03+.23*u,.65,.31);c.restore()
- path([[x,0],[x-180,720]],gold,4)
- alpha(ramp(t,86.2,87.18),()=>art('polyp',1.1+.65*b,.61,.41))
- alpha(ramp(t,86.2,89),()=>breeze(t,b))
- if(t>90.34){
- let r=845*(1-b)+8
- c.beginPath();c.rect(0,0,1280,720);c.arc(640,360,r,0,T,true);c.fillStyle=ink;c.fill('evenodd')
- dial(640,360,r+30,t*.66,90)
- alpha(ramp(t,94,96),()=>fill('#05090b'))}
+ art('duel',1.02+.12*ramp(t,79,87),.34,.45)
+ alpha(ramp(t,85.31,87.11),()=>art('broken',1.03+.13*ramp(t,86,96),.29,.49))
 }
 function rebirth(t,u){
  let a=ramp(t,119.7,121.34),b=ramp(t,123,128)
@@ -135,7 +124,7 @@ function sky(t,u){
 }
 const shots=[[0,12.226,opening],[42.1,60.58,jewel],[79.03,97.23,dual],[114.92,129.01,rebirth],[146.76,160.8,memory],[211.65,235.6361,sky]]
 ;(async()=>{
- for(let [k,n] of Object.entries({farewell:'cg-4-recorded-farewell',flight:'cg-4-pterosaur-flight',ruby:'ruby-contact', polyp:'cg-4-polyp-ambush',duel:'cg-4-yith-jenkin-duel',fire:'cg-4-fire-gate',save:'cg-4-1935-underground',birth:'cg-4-born-1925',promise:'cg-4-cangshan-promise-v2',wake:'cg-4-cocoon-return',sky:'june-sky'}))images[k]=await loadImage('../../assets/cg/'+n+'.webp')
+ for(let [k,n] of Object.entries({farewell:'cg-4-recorded-farewell',flight:'cg-4-pterosaur-flight',ruby:'ruby-contact', polyp:'cg-4-polyp-ambush',duel:'cg-4-yith-jenkin-duel',broken:'cg-4-broken-promise',save:'cg-4-1935-underground',birth:'cg-4-born-1925',promise:'cg-4-cangshan-promise-v2',wake:'cg-4-cocoon-return',sky:'june-sky'}))images[k]=await loadImage('../../assets/cg/'+n+'.webp')
  for(let [a,z,fn] of shots){
  if(process.argv.length>2&&!process.argv.slice(2).includes(String(Math.floor(a))))continue
  let proc=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','24','-i','-','-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p','/tmp/ed'+Math.floor(a)+'.mp4'],{stdio:['pipe','inherit','inherit']})

@@ -4,15 +4,15 @@
 
 ## 本地重建
 
-从项目根目录执行 `python3 serve.py 8394`。下列命令在本目录运行，依赖 Node、Playwright、Chrome、@napi-rs/canvas、FFmpeg、Python 和 NumPy。把下载目录中的同名 MP3 和 LRC 各保留为唯一匹配项。字幕使用 Georgia Italic 和阿里巴巴普惠体。纸剧场或机关有变化时须重建首尾试片。
+从项目根目录执行 `python3 serve.py 8394`。下列命令在本目录运行，依赖 Node、Playwright、Chrome、@napi-rs/canvas、FFmpeg、Python 和 NumPy。使用画廊原曲，歌词依次查找下载目录和音乐目录中的网易云音乐文件夹。字幕使用 Georgia Italic 和阿里巴巴普惠体。纸剧场或机关有变化时须重建首尾试片。
 
 ```sh
-node render.cjs ~/Downloads/*Windmills*.mp3
+node render.cjs ../../assets/bgm/windmills-of-your-mind.mp3
 node playhouse.cjs 28 60 97 129 160 197
 node engraving.cjs
 node figures.cjs
 python3 finish.py
-python3 check-lyrics.py windmills-v4.mp4
+python3 check-lyrics.py windmills-v8.mp4
 ```
 
 时间轴按绝对时间乘 24 后取最近帧。playhouse.cjs 离线渲染折页、拱门、坍塌、苍山、抽页和纸盘收折。engraving.cjs 处理告别、通讯器、两处战场、风与新生、记忆圆窗和六月天空。finish.py 从两段试片抽取无声画面并校验各段长度，保留各段在拼接时间轴上的位置。check-lyrics.py 分别核对成片每句中英文字形区域的对比度，并抽取二十五个音频窗口检查同步。原版的 verify.py 仅适用于无字幕版。
@@ -21,7 +21,7 @@ preview.html 仅用于对照开头和末段的两次转盘。storyboard.md 是�
 
 ## 双语版
 
-木马、木偶、风车和卷轴共享三维纸景。苹果单独渲染，以便进行病房近景的遮挡。先启动本地服务，再运行 figures.cjs 生成透明帧。finish.py 从原始片段合成 windmills-v4.mp4，检查后将其放入 assets/video/vol04-windmills.mp4。旧版存放在 previous 目录。运行时无需加载字幕文件或三维场景。
+木马、木偶、风车和卷轴共享三维纸景。苹果单独渲染，以便进行病房近景的遮挡。先启动本地服务，再运行 figures.cjs 生成透明帧。finish.py 从原始片段合成 windmills-v8.mp4，检查后将其放入 assets/video/vol04-windmills.mp4。旧版存放在 previous 目录。运行时无需加载字幕文件或三维场景。
 
 | 原曲时间 | 画面 |
 | --- | --- |
@@ -31,7 +31,7 @@ preview.html 仅用于对照开头和末段的两次转盘。storyboard.md 是�
 | 02:48.846 | 金线收回，木偶失去支撑，随后露出纸页的背面。 |
 | 03:31.653 | 六月，金线从掌边经过，最后让出天空。 |
 
-verse.cjs 直接读取下载目录的原文与句首时间，lyrics.zh.txt 按行对应译文。最后一句无结束时间，按画面收束在 03:41.35 淡出。
+verse.cjs 直接读取本地 LRC 的原文与句首时间，lyrics.zh.txt 按行对应译文。最后一句无结束时间，按画面收束在 03:41.35 淡出。
 
 ## 第四版 · 圆与卷轴
 
@@ -49,3 +49,18 @@ apparatus.js 在纸剧场内搭建机关，cycles.cjs 负责画带拉远进入�
 ## 第五版 · 乐句
 
 对照用户提供的录音，用低频和中高频频谱起音核对歌词间的拍点。画墙在 03:16.21 开始显影，03:18.44 开始后拉，03:21.56 速度最高，03:24.77 停住。03:23.83 至 03:25.98 以整层交叠回到银茧。保留原曲、字幕时间及全片帧数。
+
+
+## 人物版 · 片尾回忆
+
+recollections.cjs 在纸剧场和歌词之间合成角色镜头，时间单位为秒。保留简森与苹果的匹配转场。先前的分镜与乐句记录用于版本对照，当前以此表为准。
+
+| 时间 | 画面 |
+| --- | --- |
+| 00:26–01:02 | 交换后醒来、野外考察、红宝石联络与翼龙。 |
+| 01:07–01:43 | 从纳克特的战火转向另一侧的身体。1925 与星之种迎战詹金，邵杨重伤，蛇形龙面对德克斯特。 |
+| 02:01–02:41 | 1925 的诞生、苍山、海岸和约定。 |
+| 02:50–03:04 | 地下救援接破茧。 |
+| 03:16–03:27 | 告别居中，03:18.44 沿固定轴后拉，03:23.83 至 03:24.77 停留在四卷共 49 幅画面，随后回到银茧。 |
+
+使用 node render.cjs、playhouse.cjs 时请分别等待进程结束后再合成。预览与备份不参与游戏播放。

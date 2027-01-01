@@ -26,7 +26,7 @@ const bad=[];tab.on('pageerror',e=>{errors.push(e.stack||e.message);console.erro
 await tab.goto('http://127.0.0.1:8176/StudyInArkham/#/play/vol4/4.3',{waitUntil:'domcontentloaded'});
 await tab.waitForFunction(()=>window.vnEngine?.currentNode?.chapterId==='4.3'&&!vnEngine.transition.busy);
 await tab.evaluate(()=>{vnEngine.voice.config.mode='off';vnEngine.voice.stop()});
-await tab.locator('#btn-settings').click();await tab.locator('#btn-atlas').click();await tab.waitForFunction(()=>vnEngine.atlas?.isOpen);
+await tab.locator('#btn-exit').click();await tab.locator('#btn-pause-settings').click();await tab.locator('#btn-atlas').click();await tab.waitForFunction(()=>vnEngine.atlas?.isOpen);
 assert.equal(await tab.evaluate(()=>vnEngine.atlas.volumeId),'vol4');assert.deepEqual(bad,[]);await pages.close();
 assert.deepEqual(errors,[]);console.log('PASS Pages子路径Hash深链、动态沙盘模块及资源路径，0页面异常');
 } finally {await browser.close()}

@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess as sp
 import os
 os.chdir(Path(__file__).parent)
-song, = (Path.home()/'Downloads').glob('*Windmills Of Your Mind.mp3')
+song=Path('../../assets/bgm/windmills-of-your-mind.mp3')
 def ff(*args):
     sp.run(['ffmpeg','-loglevel','error','-y',*args],check=True)
 times=[0,12.226,28.04,42.1,60.58,79.03,97.23,114.92,129.01,146.76,160.8,182.07,197.69,211.65,235.6361]
@@ -24,7 +24,7 @@ encoder=sp.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-s','1280x7
     '-i',song,'-filter_complex','[0:v][1:v]overlay=shortest=1:format=yuv420[out]',
     '-map','[out]','-map','2:a',
     '-c:v','libx264','-preset','veryfast','-crf','19','-maxrate','3000k','-bufsize','5400k',
-    '-c:a','aac','-b:a','192k','-movflags','+faststart','windmills-v5.mp4'],stdin=sp.PIPE,pass_fds=(pipe,))
+    '-c:a','aac','-b:a','192k','-movflags','+faststart','windmills-v8.mp4'],stdin=sp.PIPE,pass_fds=(pipe,))
 overlay.stdout.close()
 try:
     for clip in inputs:
@@ -34,7 +34,7 @@ finally:
     encoder.stdin.close()
     if encoder.wait(): raise RuntimeError('encode')
 if overlay.wait(): raise RuntimeError('overlay')
-target='windmills-v5.mp4'
+target='windmills-v8.mp4'
 frames=int(sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',target]))
 if frames!=round(times[-1]*24):
     raise ValueError(frames)

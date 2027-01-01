@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Ma+Shan+Zheng&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=20261227i" />
-  <link rel="stylesheet" href="css/interface.css?v=20261231spell1" />
-  <link rel="stylesheet" href="css/panels.css?v=20261229set1" />
+  <link rel="stylesheet" href="css/interface.css?v=20270101spell1" />
+  <link rel="stylesheet" href="css/panels.css?v=20270101hud1" />
   <link rel="stylesheet" href="css/settings-modal.css?v=20261229set2" />
   <link rel="stylesheet" href="css/book.css?v=cover-ratio1" />
   <link rel="stylesheet" href="css/loading.css?v=20261230loading1" />
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="css/atlas.css?v=20261228uniform2" />
   <link rel="stylesheet" href="css/vehicle-interior.css?v=20270101o" />
   <link rel="stylesheet" href="css/opening.css?v=vol2op2" />
-  <link rel="stylesheet" href="css/dialogue-r1999.css?v=20270101r4" />
+  <link rel="stylesheet" href="css/dialogue-r1999.css?v=20270101spell1" />
 </head>
 <body>
   <div id="vn-root">
@@ -85,10 +85,34 @@
     </div>
     <div id="flashback-burst" hidden aria-hidden="true"></div>
     <div id="scene-transition" hidden aria-hidden="true"><span></span></div>
-    <div id="pause-veil" hidden aria-label="已暂停">
+    <!-- 退出 / 暂停弹窗：打开即视为暂停演绎，提供 继续 · 存档 · 设置 · 退出 -->
+    <div id="pause-veil" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title" aria-describedby="pause-meta">
       <div class="pause-card">
-        <div class="pause-title">已暂停</div>
-        <button type="button" class="btn-primary" id="btn-resume-pause">继续演绎</button>
+        <div class="pause-head">
+          <span class="pause-kicker">PAUSED</span>
+          <span class="pause-meta" id="pause-meta"></span>
+        </div>
+        <div class="pause-title" id="pause-title">已暂停</div>
+        <div class="pause-rule" aria-hidden="true"><i></i><b>◇</b><i></i></div>
+        <div class="pause-actions">
+          <button type="button" class="pause-btn is-primary" id="btn-resume-pause">
+            <span class="pause-btn-zh">继续</span>
+            <span class="pause-btn-en">CONTINUE</span>
+          </button>
+          <button type="button" class="pause-btn" id="btn-pause-save">
+            <span class="pause-btn-zh">存档</span>
+            <span class="pause-btn-en">SAVE</span>
+          </button>
+          <button type="button" class="pause-btn" id="btn-pause-settings">
+            <span class="pause-btn-zh">设置</span>
+            <span class="pause-btn-en">SETTINGS</span>
+          </button>
+          <button type="button" class="pause-btn is-danger" id="btn-pause-exit">
+            <span class="pause-btn-zh">退出</span>
+            <span class="pause-btn-en">EXIT</span>
+          </button>
+        </div>
+        <div class="pause-foot">点击空白处或按 <kbd>Esc</kbd> 继续演绎</div>
       </div>
     </div>
     <div id="chapter-outro" hidden aria-live="polite">
@@ -100,60 +124,34 @@
       </div>
     </div>
 
-    <!-- 顶部 HUD：左上角仅地点变化时短暂提示；右上角沉浸式半透明纯图标控制栏 -->
+    <!-- 顶部 HUD：左上角仅地点变化时短暂提示；右上角精简为 自动 / 回顾 / 退出 三枚控制按钮 -->
     <header id="hud-top">
       <div id="hud-left" class="location-banner" aria-live="polite">
         <div class="location-pill" id="location-pill"></div>
       </div>
 
       <nav id="hud-right" aria-label="演出控制">
-        <button class="hud-btn hud-btn-icon" id="btn-prev" title="上一句 (←)" aria-label="上一句">
-          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <button class="hud-btn hud-btn-icon" id="btn-pause" aria-pressed="false" aria-label="暂停" title="暂停">
-          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-          </svg>
-        </button>
-        <button class="hud-btn hud-btn-icon" id="btn-next" title="下一句 (→)" aria-label="下一句">
-          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-        <button class="hud-btn hud-btn-icon" id="btn-auto" aria-pressed="false" aria-label="自动播放" title="自动播放">
+        <button class="hud-btn hud-btn-text" id="btn-auto" aria-pressed="false" aria-label="自动播放" title="自动播放">
+          <span class="hud-label">自动</span>
           <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="5 4 15 12 5 20 5 4"></polygon>
             <line x1="19" y1="5" x2="19" y2="19"></line>
           </svg>
         </button>
-        <button class="hud-btn hud-btn-icon" id="btn-backlog" aria-label="剧情回顾" title="剧情回顾">
+        <button class="hud-btn hud-btn-text" id="btn-backlog" aria-label="剧情回顾" title="剧情回顾">
+          <span class="hud-label">回顾</span>
           <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
             <path d="M3 3v5h5"></path>
             <polyline points="12 7 12 12 15.5 14"></polyline>
           </svg>
         </button>
-        <button class="hud-btn hud-btn-icon" id="btn-save" aria-label="存取进度" title="存取进度">
+        <button class="hud-btn hud-btn-text" id="btn-exit" aria-label="退出演绎" title="退出演绎">
+          <span class="hud-label">退出</span>
           <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-            <polyline points="17 21 17 13 7 13 7 21"></polyline>
-            <polyline points="7 3 7 8 15 8"></polyline>
-          </svg>
-        </button>
-        <button class="hud-btn hud-btn-icon" id="btn-settings" aria-label="设置" title="设置">
-          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
-        <button class="hud-btn hud-btn-icon" id="btn-home" aria-label="返回卷地图" title="返回卷地图">
-          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
+            <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path>
+            <polyline points="15 8 19 12 15 16"></polyline>
+            <line x1="19" y1="12" x2="9" y2="12"></line>
           </svg>
         </button>
       </nav>
@@ -493,7 +491,7 @@
             </div>
             <div class="shortcut-item">
               <span class="shortcut-keys"><kbd>Esc</kbd></span>
-              <span class="shortcut-desc">关闭弹窗 / 解除暂停</span>
+              <span class="shortcut-desc">呼出暂停菜单 / 关闭弹窗</span>
             </div>
           </div>
         </div>
@@ -924,7 +922,7 @@
   <script src="js/jiang-art.js?v=20270101names1" defer></script>
   <script src="js/exchange-art.js?v=20270101names1" defer></script>
   <script src="js/cretaceous-art.js?v=2" defer></script>
-  <script src="js/windmills-gallery.js?v=1" defer></script>
+  <script src="js/windmills-gallery.js?v=2" defer></script>
   <script src="js/archive.js?v=windmills1" defer></script>
   <script src="js/deployment.js?v=20261228analytics1" defer></script>
   <script src="js/router.js?v=20270103title1" defer></script>
@@ -934,10 +932,9 @@
   <script src="js/chapter-loader.js?v=20261230loading1" defer></script>
   <script src="js/loading-assets.js?v=20261230loading1" defer></script>
   <script src="js/loading-voice.js?v=voiceprogress1" defer></script>
-  <script src="js/chapter-film.js?v=v4ed07" defer></script>
+  <script src="js/chapter-film.js?v=v4ed08" defer></script>
   <script src="js/settings-ui.js?v=20261229set1" defer></script>
-  <script src="js/forced-playback.js?v=2" defer></script>
-  <script src="js/engine.js?v=20270101dlg3" defer></script>
+  <script src="js/engine.js?v=20270101spell1" defer></script>
   <script src="js/onboarding.js?v=20261228ready1" defer></script>
 </body>
 </html>
