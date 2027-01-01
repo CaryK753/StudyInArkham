@@ -481,6 +481,8 @@ class VNEngine {
       this.advance();
     });
 
+    window.addEventListener('vn:dialogue-style', () => this.refreshDialogueStyle());
+
     // 点击舞台空白处：隐去对话框时恢复显示，正常演绎时直接推进剧情
     this.$root.addEventListener('click', (e) => {
       if (!this.$title.classList.contains('hidden')) return;
@@ -773,7 +775,8 @@ class VNEngine {
       this.$cinemaBody.innerHTML = '';
       this.$cinemaBody.classList.remove('typing');
     }
-    this.$dialogueShell?.classList.remove('cinema-mode', 'tx-mode');
+    this.$dialogueShell?.classList.remove('cinema-mode', 'tx-mode', 'is-typing');
+    if (this.$dialogueShell) this.$dialogueShell.dataset.speaker = 'false';
     this.cinemaActive = false;
     this.clearTransmissionUI();
     this.$hudLeft?.classList.remove('visible');
@@ -1319,11 +1322,22 @@ class VNEngine {
     const speaker = window.CHARACTERS[node.speaker] || window.DIALOGUE_PORTRAITS[node.speaker];
     const label = node.speakerLabel || speaker?.name;
     this.$speakerTag.classList.toggle('narrator', !speaker);
+    this.$dialogueShell.dataset.speaker = speaker ? 'true' : 'false';
     this.$dialogueShell.dataset.line = node.thought ? 'thought' : node.dialogue ? 'speech' : 'narration';
     const offscreen = hiddenStage || isRemoteSpeaker || !visibleActors.some(actor => actor.id === stageSpeakerId);
     const avatarId = node.avatarSpeaker || node.speaker;
     const avatarForm = node.avatarForm || node.speakerForm;
-    const portrait = this.avatar.show(node.dialogue && speaker && offscreen && !this.transmissionActive ? avatarId : null, node.emotion, label, avatarForm);
+    const wantAvatar = Boolean(node.dialogue && speaker && offscreen && !this.transmissionActive);
+    this.$dialogueShell.dataset.avatar = wantAvatar ? 'true' : 'false';
+    const portrait = this.avatar.show(wantAvatar ? avatarId : null, node.emotion, label, avatarForm);
+    Promise.resolve(portrait).then(() => {
+      if (this.state.idx !== idx) return;
+      const shown = Boolean(wantAvatar && !this.avatar.canvas.hidden);
+      const next = shown ? 'true' : 'false';
+      if (this.$dialogueShell.dataset.avatar === next) return;
+      this.$dialogueShell.dataset.avatar = next;
+      if (this.fullText) this.fitDialogueBox(this.fullText);
+    });
     if (speaker) {
       const enName = window.getSpeakerEnglishName?.(node.speaker, label) || '';
       this.$speakerName.textContent = '';
@@ -1472,16 +1486,12 @@ class VNEngine {
     if (!this.$dialogueBox || !this.$text) return;
     const isMobile = window.innerWidth <= 760;
     const maxH = Math.min(Math.round(window.innerHeight * 0.46), isMobile ? 340 : 380);
-    const baseH = isMobile ? 48 : 52;
-    // 完整文本一次性预估高度，兼顾头像；短句不留大块空白，逐字显示期间不改变高度。
-    const boxCs = getComputedStyle(this.$dialogueBox);
-    const padY = (parseFloat(boxCs.paddingTop) || 0) + (parseFloat(boxCs.paddingBottom) || 0);
-    const borderY = (parseFloat(boxCs.borderTopWidth) || 0) + (parseFloat(boxCs.borderBottomWidth) || 0);
+    const modern = document.documentElement.dataset.dialogueStyle !== 'classic';
     const textW = Math.max(120, this.$text.clientWidth || (this.$dialogueBox.clientWidth - 64));
     if (!this._measureEl) {
       const m = document.createElement('div');
       m.setAttribute('aria-hidden', 'true');
-      m.style.cssText = 'position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;white-space:pre-line;overflow-wrap:anywhere;box-sizing:border-box;';
+      m.style.cssText = 'position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;';
       document.body.appendChild(m);
       this._measureEl = m;
     }
@@ -1491,14 +1501,41 @@ class VNEngine {
     m.style.font = textCs.font;
     m.style.letterSpacing = textCs.letterSpacing;
     m.style.lineHeight = textCs.lineHeight;
+    m.style.whiteSpace = textCs.whiteSpace || (modern ? 'pre-wrap' : 'pre-line');
     m.textContent = text;
     const contentH = m.getBoundingClientRect().height;
+    const textPadY = (parseFloat(textCs.paddingTop) || 0) + (parseFloat(textCs.paddingBottom) || 0);
+    if (modern) {
+      // 新版暗幕版式：透明容器随内容自适应高度，用文本最小高度预留整段文字空间，
+      // 避免逐字显示时对白块向上跳动；超长文本限制最大高度并在内部滚动。
+      this.$dialogueBox.style.minHeight = '';
+      this.$dialogueBox.style.height = '';
+      this.$text.style.minHeight = `${Math.min(contentH + textPadY, maxH)}px`;
+      this.$text.style.maxHeight = `${maxH}px`;
+      return;
+    }
+    // 经典纸面版式：按完整文本一次性预估容器高度（兼顾头像），逐字显示期间不改变高度。
+    const baseH = isMobile ? 48 : 52;
+    const boxCs = getComputedStyle(this.$dialogueBox);
+    const padY = (parseFloat(boxCs.paddingTop) || 0) + (parseFloat(boxCs.paddingBottom) || 0);
+    const borderY = (parseFloat(boxCs.borderTopWidth) || 0) + (parseFloat(boxCs.borderBottomWidth) || 0);
     const avatar = document.getElementById('dialogue-avatar');
     const avatarH = avatar && !avatar.hidden ? avatar.getBoundingClientRect().height : 0;
     const targetH = Math.min(maxH, Math.max(baseH, Math.ceil(Math.max(contentH, avatarH) + padY + borderY + 6)));
     this.$dialogueBox.style.minHeight = `${targetH}px`;
     this.$dialogueBox.style.height = `${targetH}px`;
+    this.$text.style.minHeight = '';
     this.$text.style.maxHeight = `${Math.max(60, targetH - padY - borderY)}px`;
+  }
+
+  refreshDialogueStyle() {
+    if (!this.$dialogueBox || !this.$text) return;
+    this.$dialogueBox.style.minHeight = '';
+    this.$dialogueBox.style.height = '';
+    this.$text.style.minHeight = '';
+    this.$text.style.maxHeight = '';
+    const text = this.fullText || (this.currentNode ? window.dialogueText?.(this.currentNode) : '');
+    if (text) this.fitDialogueBox(text);
   }
 
   startTypewriter(text) {
@@ -1506,6 +1543,7 @@ class VNEngine {
     clearTimeout(this.cinemaRevealTimer);
     this.fullText = text;
     this.typing = true;
+    this.$dialogueShell?.classList.add('is-typing');
     if (this.transmissionActive && this.$txBody) {
       const isYithLog = this.$transmissionLayer?.dataset.mode === 'yith';
       this.fullText = text;
@@ -1681,6 +1719,7 @@ class VNEngine {
   finishTypewriter() {
     clearInterval(this.typeTimer);
     clearTimeout(this.cinemaRevealTimer);
+    this.$dialogueShell?.classList.remove('is-typing');
     if (this.transmissionActive && this.$txBody) {
       const isYithLog = this.$transmissionLayer?.dataset.mode === 'yith';
       if (isYithLog && /(?:^|\n)\s*[TR][：:]/.test(this.fullText)) {
@@ -1929,6 +1968,13 @@ class VNEngine {
         window.BookMotion?.setEnabled?.(bookMotionToggle.checked);
       };
     }
+    const dialogueStyleSelect = document.getElementById('setting-dialogue-style');
+    if (dialogueStyleSelect) {
+      dialogueStyleSelect.value = window.DialogueStyle?.get?.() || 'modern';
+      dialogueStyleSelect.onchange = () => {
+        window.DialogueStyle?.set?.(dialogueStyleSelect.value);
+      };
+    }
     const cfg = this.voice.config;
     document.getElementById('voice-mode').value = cfg.mode;
     document.getElementById('voice-lang-policy').value = cfg.languagePolicy || 'native';
@@ -2085,6 +2131,10 @@ class VNEngine {
     const bookMotionToggle = document.getElementById('setting-book-motion');
     if (bookMotionToggle) {
       window.BookMotion?.setEnabled?.(bookMotionToggle.checked);
+    }
+    const dialogueStyleSelect = document.getElementById('setting-dialogue-style');
+    if (dialogueStyleSelect) {
+      window.DialogueStyle?.set?.(dialogueStyleSelect.value);
     }
     const voiceMap = {};
     document.querySelectorAll('[data-voice-char]').forEach((input) => {

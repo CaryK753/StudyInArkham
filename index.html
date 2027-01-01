@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-dialogue-style="modern">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="/" />
+  <script src="js/dialogue-style.js?v=20270101a"></script>
   <script src="js/early-navigation.js?v=20261230loading1" defer></script>
   <title>我在阿卡姆读大学 · 视觉小说</title>
   <meta name="description" content="踏入被迷雾、古籍与星海低语笼罩的阿卡姆。基于原著改编的非商用视觉小说演绎，含第一至第六卷共 110 篇演出、3D 章节沙盘、480+ 美术资产、动态配音与古典声景。" />
@@ -49,6 +50,7 @@
   <link rel="stylesheet" href="css/atlas.css?v=20261228uniform2" />
   <link rel="stylesheet" href="css/vehicle-interior.css?v=20270101o" />
   <link rel="stylesheet" href="css/opening.css?v=vol2op2" />
+  <link rel="stylesheet" href="css/dialogue-r1999.css?v=20270101r4" />
 </head>
 <body>
   <div id="vn-root">
@@ -215,17 +217,18 @@
       </article>
     </section>
 
-    <!-- 底部对话框 -->
-    <section id="dialogue-shell">
-      <div id="speaker-tag" class="narrator">
-        <span class="speaker-dot" id="speaker-dot"></span>
-        <span id="speaker-name"></span>
-      </div>
+    <!-- 底部对话框（对白与旁白统一采用 R1999 式底部暗幕版式；有说话人时显示头像/立绘槽与姓名行） -->
+    <section id="dialogue-shell" data-speaker="false" data-avatar="false">
       <div id="dialogue-box">
+        <div id="speaker-tag" class="narrator">
+          <span class="speaker-dot" id="speaker-dot"></span>
+          <span id="speaker-name"></span>
+        </div>
         <div id="dialogue-line">
           <canvas id="dialogue-avatar" width="160" height="160" role="img" hidden></canvas>
           <div id="dialogue-text"></div>
         </div>
+        <span id="dialogue-continue" aria-hidden="true"></span>
       </div>
     </section>
     <div id="volume-toast" hidden aria-live="polite"></div>
@@ -581,6 +584,14 @@
                 <input type="checkbox" id="setting-book-motion" checked />
                 <span class="vn-switch" aria-hidden="true"></span>
               </label>
+              <div class="vn-field" style="margin-top:14px;">
+                <label class="vn-field-label" for="setting-dialogue-style">对话框样式</label>
+                <select id="setting-dialogue-style">
+                  <option value="modern">新版 · 底部暗幕（默认）</option>
+                  <option value="classic">经典 · 纸面卡片</option>
+                </select>
+                <div class="vn-switch-desc" style="margin-top:4px;">新版为全宽底部渐暗幕布与头像/立绘双栏；经典为米色纸面对话框。</div>
+              </div>
             </div>
 
             <div class="vn-panel">
@@ -925,7 +936,7 @@
   <script src="js/chapter-film.js?v=20270101fs1" defer></script>
   <script src="js/settings-ui.js?v=20261229set1" defer></script>
   <script src="js/forced-playback.js?v=2" defer></script>
-  <script src="js/engine.js?v=20270101fs1" defer></script>
+  <script src="js/engine.js?v=20270101dlg3" defer></script>
   <script src="js/onboarding.js?v=20261228ready1" defer></script>
 </body>
 </html>

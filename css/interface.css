@@ -335,10 +335,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     0 0 12px rgba(108, 166, 153, 0.52),
     0 0 4px rgba(196, 169, 120, 0.65);
 }
-#dialogue-text[data-spell="true"] {
-  border-left: 2px solid rgba(123, 23, 40, 0.42);
-  padding-left: 10px;
-}
 @keyframes spell-incant-pulse {
   0%, 100% { filter: brightness(1); }
   50% { filter: brightness(1.18); }
