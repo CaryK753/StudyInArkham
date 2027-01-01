@@ -1,9 +1,9 @@
 {
   "chapterId": "3.8",
-  "title": "3.8（精配 · 104/106）",
+  "title": "3.8（精配 · 106/106）",
   "provider": "elevenlabs",
   "model": "omnivoice-gguf-Q8_0",
-  "note": "已覆盖 3.8 全部 104/106 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
+  "note": "已覆盖 3.8 全部 106/106 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
   "clips": {
     "446": {
       "file": "446_knyan_crowd_en.mp3",
@@ -1058,13 +1058,44 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 1.0,
-      "targetDuration": 38.1,
-      "actualDuration": 35.7,
+      "targetDuration": 14.3,
+      "actualDuration": 14.42,
       "refStem": "ann_en",
       "direction": "平复自白",
-      "subtitle": "“我也不知道发生了什么事，那天你们回来后，让就像是变了个人似的……”",
-      "spokenText": "I don't know what happened. After you two got back, Jean seemed like a new person—wanted Miskatonic, wanted to grow strong. I was so happy. Then they called him in, said he carried N'kai's taint, claimed he confessed... and before I could stop it, they broke him into an Y'm-bhi for the pit. I tried to find someone to claim him—no one would. I didn't even have the courage to watch until I saw you.",
-      "chunks": 3
+      "subtitle": "“我也不知道发生了什么事，那天你们回来后，让就像是变了个人似的，他主动和我说他想变强，想去密大读书。我真的很开心，因为让以前有些不懂事…\n\n可后来他被带去谈话，我本来以为只是普通的问询，结果吉因阿耿告诉我，让身上有恩凯的气息。",
+      "spokenText": "I don't know what happened. After you two got back, Jean seemed like a new person—wanted Miskatonic, wanted to grow strong. I was so happy, because Jean used to be a little immature... Then he was taken in for a talk—I thought it was just routine—but the Gien-Agen told me Jean carried the taint of N'kai."
+    },
+    "6033": {
+      "file": "6033_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 16.3,
+      "actualDuration": 16.37,
+      "refStem": "ann_en",
+      "direction": "平复自白",
+      "subtitle": "这在撒托是绝对的禁令，可还没等我做什么，我又收到了消息，让承认了他有意进入恩凯，他已经…被降成了伊莫比合，就要被送往斗兽场。\n\n这一切发生得太快了，可也没办法。我唯一能做的就是寻找接受他的人，那阵子我一直在忙这事，但始终没有人同意。",
+      "spokenText": "That is absolutely forbidden in Tsath. But before I could do anything, word came that Jean had admitted he tried to enter N'kai. He was... demoted to Y'm-bhi, and about to be sent to the arena. It all happened too fast. There was nothing to do. All I could do was look for someone to take him in. I spent days on it, but no one agreed."
+    },
+    "6151": {
+      "file": "6151_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 1.0,
+      "targetDuration": 7.5,
+      "actualDuration": 7.64,
+      "refStem": "ann_en",
+      "direction": "平复自白",
+      "subtitle": "让被送去斗兽场的那一天，我也接到了邀请，但我一开始没有勇气去，等我鼓起勇气去的时候，正好看见了你…”",
+      "spokenText": "The day Jean was sent to the arena, I received an invitation too. At first I lacked the courage to go. When I finally found it and went, I saw you..."
     },
     "6205": {
       "file": "6205_shao_yang_en.mp3",

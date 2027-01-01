@@ -1,0 +1,43 @@
+{
+  "chapterId": "3.interlude40",
+  "title": "3.interlude40（精配 · 3/3）",
+  "provider": "elevenlabs",
+  "model": "omnivoice-gguf-Q8_0",
+  "note": "已覆盖 3.interlude40 全部 3/3 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
+  "clips": {
+    "3712": {
+      "file": "3712_system_zh.mp3",
+      "speaker": "system",
+      "lang": "zh",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.95,
+      "targetDuration": 1.7,
+      "actualDuration": 1.85,
+      "refStem": "reporter_zh",
+      "direction": "系统·冰冷播报",
+      "subtitle": "[您的权限不足！]",
+      "spokenText": "您的权限不足！"
+    },
+    "3860": {
+      "file": "assets/voice/3.interlude40/3712_system_zh.mp3",
+      "speaker": "system",
+      "lang": "zh",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "subtitle": "[您的权限不足！]",
+      "spokenText": "您的权限不足！",
+      "reusedFrom": "3.interlude40/3712_system_zh.mp3"
+    },
+    "4251": {
+      "file": "assets/voice/3.interlude40/3712_system_zh.mp3",
+      "speaker": "system",
+      "lang": "zh",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "subtitle": "[您的权限不足！]",
+      "spokenText": "您的权限不足！",
+      "reusedFrom": "3.interlude40/3712_system_zh.mp3"
+    }
+  }
+}

@@ -1,9 +1,9 @@
 {
   "chapterId": "3.5",
-  "title": "3.5（精配 · 83/84）",
+  "title": "3.5（精配 · 84/84）",
   "provider": "elevenlabs",
   "model": "omnivoice-gguf-Q8_0",
-  "note": "已覆盖 3.5 全部 83/84 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
+  "note": "已覆盖 3.5 全部 84/84 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
   "clips": {
     "0": {
       "file": "0_jean_en.mp3",
@@ -687,13 +687,28 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 56,
       "pace": 0.96,
-      "targetDuration": 26.6,
-      "actualDuration": 24.07,
+      "targetDuration": 20.4,
+      "actualDuration": 18.58,
       "refStem": "jean_en",
       "direction": "自责哽咽",
-      "subtitle": "“还有…对不起…我一开始误会你了，还攻击了你…对不起…我只是…只是想做些有用的事情…我知道他们在背后怎么议论我，说我这样的异类让吉因阿耿蒙羞。安姐姐虽然喜欢地面的生活，但她至少是纯正的昆扬人，可我却有地面人劣等的血…对不起…我太没用了…如果没有别人的帮助，如果没有吉因阿耿，没有安姐姐，没有盖艾幽嘶，我根本什么都做不到…地面人，喂，你干嘛！”",
-      "spokenText": "And... I'm sorry. I misjudged you and attacked you. I just wanted to be useful for once... I hear them whisper that a freak like me shames the Gien-Agen. Ann may love the surface, but she's pure K'n-yan—I'm the one with inferior blood. I'm useless. Without them, without my Gyaa-yothn, I'm nothing—ow! Hey!",
-      "chunks": 2
+      "subtitle": "“还有…对不起…我一开始误会你了，还攻击了你…对不起…我只是…只是想做些有用的事情…我知道他们在背后怎么议论我，说我这样的异类让吉因阿耿蒙羞。安姐姐虽然喜欢地面的生活，但她至少是纯正的昆扬人，可我却有地面人劣等的血…对不起…我太没用了…",
+      "spokenText": "And... I'm sorry. I misjudged you and attacked you. I just wanted to be useful for once... I hear them whisper that a freak like me shames the Gien-Agen. Ann may love the surface, but she's pure K'n-yan—I'm the one with inferior blood. I'm useless."
+    },
+    "3662": {
+      "file": "3662_jean_en.mp3",
+      "speaker": "jean",
+      "lang": "en",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 56,
+      "pace": 0.96,
+      "targetDuration": 6.2,
+      "actualDuration": 6.31,
+      "refStem": "jean_en",
+      "direction": "自责哽咽",
+      "subtitle": "如果没有别人的帮助，如果没有吉因阿耿，没有安姐姐，没有盖艾幽嘶，我根本什么都做不到…地面人，喂，你干嘛！”",
+      "spokenText": "Without them—without the Gien-Agen, without Ann, without my Gyaa-yothn—I'm nothing—ow! Hey!"
     },
     "3737": {
       "file": "3737_hunger_en.mp3",

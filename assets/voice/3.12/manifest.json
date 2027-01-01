@@ -1,5 +1,5 @@
 {
-  "title": "3.12（精配 · 37/39）",
+  "title": "3.12（精配 · 39/39）",
   "model": "omnivoice-gguf-Q8_0",
   "clips": {
     "248": {
@@ -322,6 +322,38 @@
       "subtitle": "“听完之后我会有考虑的，说吧。”",
       "spokenText": "听完之后我会有考虑的，说吧。"
     },
+    "2098": {
+      "file": "2098_system_zh.mp3",
+      "speaker": "system",
+      "lang": "zh",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.95,
+      "targetDuration": 10.0,
+      "actualDuration": 10.19,
+      "refStem": "reporter_zh",
+      "direction": "系统·冰冷播报",
+      "subtitle": "“恭喜您获得一次转职机会，您可消耗所有剩余理智转职为[兰.提戈斯的信徒]，该过程不可逆，是否继续？”",
+      "spokenText": "恭喜您获得一次转职机会，您可消耗所有剩余理智转职为兰·提戈斯的信徒。该过程不可逆，是否继续？"
+    },
+    "2847": {
+      "file": "2847_system_zh.mp3",
+      "speaker": "system",
+      "lang": "zh",
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.95,
+      "targetDuration": 1.7,
+      "actualDuration": 1.71,
+      "refStem": "reporter_zh",
+      "direction": "系统·冰冷播报",
+      "subtitle": "[任务提醒…]",
+      "spokenText": "任务提醒……"
+    },
     "4836": {
       "file": "4836_shao_yang_zh.mp3",
       "speaker": "shao_yang",
@@ -630,5 +662,5 @@
       "refReplaced": true
     }
   },
-  "note": "已覆盖 3.12 全部 37/39 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。"
+  "note": "已覆盖 3.12 全部 39/39 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。"
 }

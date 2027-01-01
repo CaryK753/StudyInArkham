@@ -5,7 +5,7 @@
  */
 const BASE = new URL(self.registration.scope).pathname;
 const CACHE_PREFIX = 'studyinarkham:' + BASE + ':';
-const CACHE_VERSION = CACHE_PREFIX + 'v2';
+const CACHE_VERSION = CACHE_PREFIX + 'v3';
 const APP_SHELL = [
   './',
   './index.html',

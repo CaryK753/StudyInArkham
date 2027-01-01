@@ -1,9 +1,9 @@
 {
   "chapterId": "3.13",
-  "title": "3.13（精配 · 135/137）",
+  "title": "3.13（精配 · 137/137）",
   "provider": "elevenlabs",
   "model": "omnivoice-gguf-Q8_0",
-  "note": "已覆盖 3.13 全部 135/137 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
+  "note": "已覆盖 3.13 全部 137/137 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。",
   "clips": {
     "0": {
       "file": "0_shao_yang_zh.mp3",
@@ -219,15 +219,28 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 39.3,
-      "actualDuration": 39.7,
+      "targetDuration": 25.6,
+      "actualDuration": 25.8,
       "refStem": "yan_liang_mad",
       "direction": "虔诚固执",
-      "subtitle": "“有俩原因，一方面，祭祀要到零点之后。哨子，这间艺术馆非常特殊，在零点的钟声敲响之前，这里是没有超自然事物存在的普通场馆。我驾驭空鬼的能力在白天可以使用，但如果任务开始，不到零点就无法召出。而在零点之后，这里便是群魔狂欢的游戏场。另一方面，哨子，我想等你醒来之后好好和你聊一聊，向你介绍吾主，也许你会理解我，你会明白，能成为吾主的祭品是多么荣耀的事情。”",
-      "spokenText": "有俩原因，一方面，祭祀要到零点之后。哨子，这间艺术馆非常特殊，在零点的钟声敲响之前，这里是没有超自然事物存在的普通场馆。我驾驭空鬼的能力在白天可以使用，但如果任务开始，不到零点就无法召出。而在零点之后，这里便是群魔狂欢的游戏场。另一方面，哨子，我想等你醒来之后好好和你聊一聊，向你介绍吾主，也许你会理解我，你会明白，能成为吾主的祭品是多么荣耀的事情。",
-      "chunks": 3,
-      "refReplaced": true,
-      "pacingTightened": true
+      "subtitle": "“有俩原因，一方面，祭祀要到零点之后。哨子，这间艺术馆非常特殊，在零点的钟声敲响之前，这里是没有超自然事物存在的普通场馆。我驾驭空鬼的能力在白天可以使用，但如果任务开始，不到零点就无法召出。而在零点之后，这里便是群魔狂欢的游戏场。",
+      "spokenText": "有俩原因，一方面，祭祀要到零点之后。哨子，这间艺术馆非常特殊，在零点的钟声敲响之前，这里是没有超自然事物存在的普通场馆。我驾驭空鬼的能力在白天可以使用，但如果任务开始，不到零点就无法召出。而在零点之后，这里便是群魔狂欢的游戏场。"
+    },
+    "709": {
+      "file": "709_yan_liang_zh.mp3",
+      "speaker": "yan_liang",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 13.7,
+      "actualDuration": 13.88,
+      "refStem": "yan_liang_mad",
+      "direction": "虔诚固执",
+      "subtitle": "另一方面，哨子，我想等你醒来之后好好和你聊一聊，向你介绍吾主，也许你会理解我，你会明白，能成为吾主的祭品是多么荣耀的事情。”",
+      "spokenText": "另一方面，哨子，我想等你醒来之后好好和你聊一聊，向你介绍吾主，也许你会理解我，你会明白，能成为吾主的祭品是多么荣耀的事情。"
     },
     "773": {
       "file": "773_shao_yang_zh.mp3",
@@ -742,15 +755,28 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 0.9,
-      "targetDuration": 35.0,
-      "actualDuration": 38.24,
+      "targetDuration": 29.8,
+      "actualDuration": 29.9,
       "refStem": "yan_liang_tired",
       "direction": "痛苦崩溃大喊",
-      "subtitle": "“不要挽救我了！邵杨！我本来已经下定决心，但你让我动摇了！你知道吗，哨子，看见你的时候，我就该直接把你献给吾主的，但你是我最好的朋友！我知道你不会认可这样的荣耀，所以我动摇了！为什么会这样！我明明都已经决意把身心都献给吾主，但是为什么看见你的时候…我想到了过去的日子…我突然觉得自己做了错事…我…我希望你能活下去…所以哨子，你还是…除掉我吧…”",
-      "spokenText": "不要挽救我了！邵杨！我本来已经下定决心，但你让我动摇了！你知道吗，哨子，看见你的时候，我就该直接把你献给吾主的，但你是我最好的朋友！我知道你不会认可这样的荣耀，所以我动摇了！为什么会这样！我明明都已经决意把身心都献给吾主，但是为什么看见你的时候……我想到了过去的日子……我突然觉得自己做了错事……我……我希望你能活下去……所以哨子，你还是……除掉我吧……",
-      "chunks": 3,
-      "refReplaced": true,
-      "pacingTightened": true
+      "subtitle": "“不要挽救我了！邵杨！我本来已经下定决心，但你让我动摇了！你知道吗，哨子，看见你的时候，我就该直接把你献给吾主的，但你是我最好的朋友！我知道你不会认可这样的荣耀，所以我动摇了！为什么会这样！我明明都已经决意把身心都献给吾主，但是为什么看见你的时候…我想到了过去的日子…我突然觉得自己做了错事…我…",
+      "spokenText": "不要挽救我了！邵杨！我本来已经下定决心，但你让我动摇了！你知道吗，哨子，看见你的时候，我就该直接把你献给吾主，但你是我最好的朋友！我知道你不会认可这样的荣耀，所以我动摇了！为什么会这样！我明明都已经决意把身心都献给吾主，但是为什么看见你的时候……我想到了过去的日子……我突然觉得自己做了错事……我……"
+    },
+    "2875": {
+      "file": "2875_yan_liang_zh.mp3",
+      "speaker": "yan_liang",
+      "lang": "zh",
+      "voiceId": "XAV9ErNepIMDFPmlJ3pQ",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 0.9,
+      "targetDuration": 5.2,
+      "actualDuration": 4.93,
+      "refStem": "yan_liang_tired",
+      "direction": "痛苦崩溃大喊",
+      "subtitle": "我希望你能活下去…所以哨子，你还是…除掉我吧…”",
+      "spokenText": "我希望你能活下去……所以哨子，你还是……除掉我吧……"
     },
     "2915": {
       "file": "2915_yan_liang_zh.mp3",

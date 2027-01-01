@@ -1,5 +1,5 @@
 {
-  "title": "3.3（精配 · 25/28）",
+  "title": "3.3（精配 · 28/28）",
   "model": "omnivoice-gguf-Q8_0",
   "clips": {
     "0": {
@@ -254,13 +254,60 @@
       "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
       "steps": 48,
       "pace": 1.0,
-      "targetDuration": 47.8,
-      "actualDuration": 48.46,
+      "targetDuration": 18.5,
+      "actualDuration": 18.68,
       "refStem": "ann_en",
       "direction": "眼神交流沉静",
-      "subtitle": "[是的，昆扬人不像地面人那样繁衍，你也知道，如果说伊斯人征服了时间，那么昆扬人可以说是征服了死亡…]",
-      "spokenText": "Yes. We don't reproduce like surface folk. If Yithians conquered time, K'n-yan conquered death—ageless, reshaping our flesh at will. Once we were bold and brilliant. Our minds, though, couldn't escape rot. Endless life hollowed people out; they drowned in sensation or simply phased into the abyss. So ten years ago by our count, the Council ordered a new generation—Jean and me. My task was to explore the surface; that got me Miskatonic. Jean... he grew up hating outsiders, convinced they're demons sent to destroy us. Sorry, Yang. I apologize for his manners.",
-      "chunks": 4
+      "subtitle": "[是的，昆扬人不像地面人那样繁衍，你也知道，如果说伊斯人征服了时间，那么昆扬人可以说是征服了死亡，我们不仅不老不死，还可以自由调整自己的身体，让自己年轻或是衰老。\n\n昆扬人曾自信而充满朝气，我们的虚化技术能够保护自己，打败敌人，而我们的魔法与科技也兴盛一时。",
+      "spokenText": "Yes. We don't reproduce like surface folk. If Yithians conquered time, K'n-yan conquered death—ageless, reshaping our flesh at will. Once we were bold and brilliant: our phasing arts could shield us and strike down our foes, and our magic and technology flourished."
+    },
+    "3775": {
+      "file": "3775_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 9.0,
+      "actualDuration": 9.13,
+      "refStem": "ann_en",
+      "direction": "眼神交流沉静",
+      "subtitle": "然而，心灵却和身体不同，昆扬人无法阻止心灵的腐朽。在时间的侵蚀下，你也看到了，昆扬人变成了什么样子。漫长的生命让人们失去了生活的意义，有人彻底解放自己的本能，沉沦于感官的刺激中，有人沦丧了求生的意识，主动虚化消散在深渊之中。",
+      "spokenText": "Our minds, though, couldn't escape rot. Endless life hollowed people out; they drowned in sensation or simply phased into the abyss."
+    },
+    "3889": {
+      "file": "3889_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 11.6,
+      "actualDuration": 11.8,
+      "refStem": "ann_en",
+      "direction": "眼神交流沉静",
+      "subtitle": "于是昆扬的人口日益稀少，这么下去，不需要天灾或是外敌，我们的文明就会毁在自己的手上吧。\n\n为此，大约在昆扬历法的十年前，最高议会决定新制造一批昆扬人，为昆扬注入活力，我和让就是在那时被制造的。\n\n吉因阿耿分配给我的任务是去地面探索，了解如今的世界，我因此得到了去密大学习的机会。",
+      "spokenText": "So ten years ago by our count, the Council ordered a new generation—Jean and me. My task was to explore the surface; that got me Miskatonic."
+    },
+    "4028": {
+      "file": "4028_ann_en.mp3",
+      "speaker": "ann",
+      "lang": "en",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "engine": "omnivoice-gguf",
+      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
+      "steps": 48,
+      "pace": 1.0,
+      "targetDuration": 8.6,
+      "actualDuration": 8.51,
+      "refStem": "ann_en",
+      "direction": "眼神交流沉静",
+      "subtitle": "我本来想他也可以去读书的，但吉因阿耿对他另有安排。\n\n让…这孩子对外来人非常敏感，他固执地以为外来人都是魔鬼的手下，是来毁灭昆扬的，所以我们之间相处的并不愉快，我曾想办法让他了解外面的世界，但收效甚微。\n\n抱歉，邵杨，他刚才的行为非常失礼，我代他向你道歉。]",
+      "spokenText": "Jean... he grew up hating outsiders, convinced they're demons sent to destroy us. Sorry, Yang. I apologize for his manners."
     },
     "4159": {
       "file": "4159_shao_yang_en.mp3",
@@ -408,5 +455,5 @@
       "spokenText": "Filthy, wicked surface dweller! I don't know how you sneaked in here, but I'll protect K'n-yan! Your schemes won't work—you demon!"
     }
   },
-  "note": "已覆盖 3.3 全部 25/28 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。"
+  "note": "已覆盖 3.3 全部 28/28 处开口对白（本机 VoiceStudio / OmniVoice-GGUF Q8_0 Metal, 多情绪参考音色库, 精调语速与时长）。"
 }
