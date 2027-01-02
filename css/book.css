@@ -117,6 +117,76 @@
 .book-card.coming-soon:hover img {
   opacity:1;
 }
+/* 第七卷半遮掩蒙布效果：古旧亚麻防尘布斜覆书封，右下露出冰原一角，标示开发中 */
+.book-card--draped .book-cover-wrap {
+  position:relative;
+  display:block;
+  width:fit-content;
+  margin:auto;
+  line-height:0;
+}
+.book-card--draped img {
+  filter:saturate(0.76) brightness(0.84);
+  transition:box-shadow .25s ease, filter .28s ease;
+}
+.book-card--draped:hover img {
+  filter:saturate(0.92) brightness(0.94);
+}
+.book-drape {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  filter:drop-shadow(0 8px 10px rgba(0, 0, 0, 0.58));
+  transition:transform .35s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+}
+.book-card--draped:hover .book-drape {
+  transform:translate(-1px, -2px) rotate(-0.4deg);
+}
+.book-drape-cloth {
+  position:absolute;
+  inset:0;
+  border-radius:4px 4px 2px 2px;
+  /* 半遮掩斜垂布角：覆盖上部与左侧约三分之二，右下角自然掀开露出封面 */
+  clip-path:polygon(0% 0%, 100% 0%, 100% 42%, 86% 49%, 70% 54%, 56% 65%, 36% 71%, 18% 80%, 0% 84%);
+  background:
+    /* 柔和自然垂坠布褶明暗 */
+    linear-gradient(112deg,
+      rgba(255, 250, 238, 0.24) 0%,
+      rgba(120, 104, 82, 0.14) 14%,
+      rgba(250, 242, 224, 0.30) 27%,
+      rgba(88, 74, 56, 0.26) 43%,
+      rgba(244, 234, 212, 0.22) 58%,
+      rgba(74, 62, 48, 0.30) 74%,
+      rgba(235, 223, 200, 0.18) 88%,
+      rgba(48, 40, 32, 0.34) 100%),
+    /* 底部垂角微暗收光 */
+    linear-gradient(168deg, rgba(232, 221, 198, 0.93) 0%, rgba(208, 194, 166, 0.90) 56%, rgba(164, 148, 122, 0.88) 100%),
+    /* 细密粗纺亚麻织纹 */
+    repeating-linear-gradient(0deg, rgba(64, 52, 38, 0.055) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(64, 52, 38, 0.045) 0 1px, transparent 1px 3px);
+  box-shadow:inset 0 1px 0 rgba(255, 249, 236, 0.55), inset 4px 0 10px rgba(40, 30, 20, 0.22);
+}
+.book-drape-badge {
+  position:absolute;
+  top:26%;
+  left:44%;
+  transform:translate(-50%, -50%) rotate(-7deg);
+  padding:5px 14px;
+  border:1.5px solid rgba(132, 54, 38, 0.78);
+  outline:1px solid rgba(132, 54, 38, 0.32);
+  outline-offset:2px;
+  border-radius:2px;
+  background:rgba(236, 226, 205, 0.72);
+  color:#7c2d1f;
+  font:700 clamp(11px, 0.95vw, 14px) "Songti SC", Georgia, serif;
+  letter-spacing:.26em;
+  text-indent:.26em;
+  white-space:nowrap;
+  box-shadow:0 2px 6px rgba(24, 18, 12, 0.16);
+}
+.book-card--draped strong {
+  opacity:0.84;
+}
 .book-card strong {display:block;padding:13px 0 16px;letter-spacing:.08em}
 #shelf-toast {
   position:fixed;
@@ -208,6 +278,19 @@
     aspect-ratio:2 / 3;
     object-fit:cover;
   }
+  .shelf[data-layout="grid3"] .book-card--draped .book-cover-wrap,
+  .shelf:not([data-layout]) .book-card--draped .book-cover-wrap,
+  .shelf[data-layout="grid2"] .book-card--draped .book-cover-wrap {
+    display:block;
+    width:100%;
+  }
+  .shelf[data-layout="grid3"] .book-drape-badge,
+  .shelf:not([data-layout]) .book-drape-badge {
+    padding:2px 6px;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-indent:.14em;
+  }
   .shelf[data-layout="grid3"] .book-card strong,
   .shelf:not([data-layout]) .book-card strong {
     padding:7px 2px 2px;
@@ -271,6 +354,17 @@
     margin:0;
     flex:none;
     box-shadow:2px 1px #e8d8ae, 4px 2px #241c14;
+  }
+  .shelf[data-layout="list"] .book-card--draped .book-cover-wrap {
+    margin:0;
+    flex:none;
+  }
+  .shelf[data-layout="list"] .book-drape {
+    inset:0;
+    filter:drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  }
+  .shelf[data-layout="list"] .book-drape-badge {
+    display:none;
   }
   .shelf[data-layout="list"] .book-card strong {
     padding:0;

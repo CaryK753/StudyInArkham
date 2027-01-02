@@ -266,7 +266,7 @@ function collectBookData() {
       bio: '一束光离开密大，穿越一亿年的海陆变迁，落入纳克特城。邵杨睁开了三只眼睛。\n\n对应章节：4.4 初醒白垩纪\n配乐：Hymnus Ad Bacchum（Tyrtarion）',
       search: '第四卷 他来自白垩纪 4.4 op 伊斯 纳克特 酒神颂 tyrtarion hymnus ad bacchum the man from the cretaceous',
     },
-    window.windmillsGallery.video, window.summerFilm, window.woodsFilm, window.goodbyeFilm,
+    window.windmillsGallery.video, window.summerFilm, window.woodsFilm, window.goodbyeFilm, window.vol06EdFilm,
   ];
 
   const music = [
@@ -344,6 +344,17 @@ function collectBookData() {
       src: 'assets/bgm/goodbye.mp3',
       bio: 'Apparat feat. Soap&Skin 演唱。第六卷《猫与死灵之书》6.2 开场动画选用的完整配乐。',
       search: '第六卷 猫与死灵之书 6.2 op 开场曲 goodbye apparat soap skin 配乐',
+    },
+    {
+      id: 'promise-vol6',
+      name: 'Promise',
+      sub: '第六卷 · 6.26 背景音乐',
+      tag: '背景音乐 · 山岡晃',
+      volTag: '第六卷',
+      poster: 'assets/bgm/covers/cover-promise.webp?v=2',
+      src: 'assets/bgm/promise.mp3',
+      bio: '山岡晃作曲（《寂静岭2》）。第六卷《猫与死灵之书》6.26 片尾动画《直到群星归位》选用的完整配乐。',
+      search: '第六卷 猫与死灵之书 6.26 南行 ed 片尾曲 直到群星归位 promise 山冈晃 山岡晃 akira yamaoka 配乐',
     },
   ];
 

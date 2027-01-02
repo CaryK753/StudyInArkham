@@ -447,7 +447,7 @@ class VNEngine {
     document.querySelectorAll('.book-card[data-upcoming]').forEach((card) => {
       card.addEventListener('click', () => {
         if (!shelfToast) return;
-        shelfToast.textContent = `${card.dataset.upcoming} · 章节整理中`;
+        shelfToast.textContent = `${card.dataset.upcoming} · ${card.classList.contains('book-card--draped') ? '开发中，敬请期待' : '章节整理中'}`;
         shelfToast.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { shelfToast.hidden = true; }, 2200);
