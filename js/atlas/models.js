@@ -131,7 +131,7 @@ export const PAWN_DESIGNS = {
   大伯:       { body: 0x3e6282, accent: 0xc4b496, hair: 0x2e2d2c, skin: 0xd8b898, scale: 1.08, width: 1.10 },
   沈山:       { body: 0x7a7165, accent: 0xe6dfd2, hair: 0x242220, skin: 0xefe5da, scale: 1.04, width: 0.90, trait: 'apron' },
   齐颜:       { body: 0x537278, accent: 0xebe2d0, hair: 0x2e2420, skin: 0xefdccc, scale: 1.00, width: 0.92, trait: 'scarf' },
-  钟辰:       { body: 0x262c38, accent: 0x8692ad, hair: 0x191d24, skin: 0xe6d4c2, scale: 1.12, width: 0.98, trait: 'spectacles' },
+  钟辰:       { body: 0x393638, accent: 0x803845, hair: 0x281e1c, skin: 0xe6d4c2, scale: 1.12, width: 0.98, trait: 'spectacles' },
   KP:         { body: 0x1c1e26, accent: 0xd4aa54, hair: 0x14161c, skin: 0x242830, scale: 1.12, width: 1.02, trait: 'plague_mask' },
 
   // 第六卷 · 芝加哥 / 密大听证 / 北荒
@@ -146,8 +146,8 @@ export const PAWN_DESIGNS = {
  * 构建单个静态角色棋子（可被后续各卷直接按角色名复用）
  * @param {number} sizeMult 室外沙盘使用 ~0.68 保持与建筑比例协调，室内特写使用 ~1.0 贴合家具比例
  */
-export function buildCharacterPawn(root, name, x, z, sizeMult = 1) {
-  const spec = PAWN_DESIGNS[name] || { body: 0x6d756f, accent: brass, hair: ink, skin: chalk, scale: 1.02, width: 1.0 };
+export function buildCharacterPawn(root, name, x, z, sizeMult = 1, pose) {
+  const spec = name==='钟辰' && pose==='casual' ? {...PAWN_DESIGNS[name],body:0xc2b39c,accent:0x455448} : PAWN_DESIGNS[name] || { body: 0x6d756f, accent: brass, hair: ink, skin: chalk, scale: 1.02, width: 1.0 };
   const g = cluster(root, x, z, 0, spec.scale * sizeMult);
   const w = spec.width;
 

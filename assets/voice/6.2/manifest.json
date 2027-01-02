@@ -355,16 +355,6 @@
       "spokenText": "Mr. Shao.",
       "reusedFrom": "shared/dyer_mr_shao"
     },
-    "2088": {
-      "file": "assets/voice/shared/shao_zh_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "zh",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.88,
-      "subtitle": "“嗯？”",
-      "spokenText": "嗯……",
-      "reusedFrom": "shared/shao_zh_en"
-    },
     "2163": {
       "file": "2163_dyer_en.mp3",
       "speaker": "dyer",
@@ -500,21 +490,6 @@
       "subtitle": "“呃，教授，我…”",
       "spokenText": "Uh, Professor, I..."
     },
-    "3125": {
-      "file": "3125_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.9,
-      "actualDuration": 3.32,
-      "refStem": "shao_en_warm",
-      "direction": "急切凑近",
-      "subtitle": "“教授教授，咱们接下来怎么做？”",
-      "spokenText": "Professor, Professor! What do we do next?"
-    },
     "3148": {
       "file": "3148_carter_en.mp3",
       "speaker": "carter",
@@ -529,21 +504,6 @@
       "direction": "端庄礼貌",
       "subtitle": "“这么说，乌撒的猫先生，您是因为土星猫和月兽的陷害，所以才流落到了清醒世界？”",
       "spokenText": "So then, good sir of Ulthar—you ended up stranded in the Waking World because of a trap laid by the cats of Saturn and the moon-beasts?"
-    },
-    "3414": {
-      "file": "3414_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 4.41,
-      "refStem": "shao_en_warm",
-      "direction": "得意逗猫",
-      "subtitle": "“怎么，我现在也是猫哦。”",
-      "spokenText": "What? I'm a cat too right now, you know."
     },
     "3492": {
       "file": "3492_carter_en.mp3",
@@ -560,21 +520,6 @@
       "subtitle": "“咳咳，邵杨，不要欺负乌撒的猫。”",
       "spokenText": "Mr. Shao, please stop teasing the cat of Ulthar."
     },
-    "3530": {
-      "file": "3530_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 1.48,
-      "refStem": "shao_en_calm",
-      "direction": "乖巧认错",
-      "subtitle": "“好的，教授。”",
-      "spokenText": "Yes, Professor."
-    },
     "3553": {
       "file": "3553_carter_en.mp3",
       "speaker": "carter",
@@ -589,31 +534,6 @@
       "direction": "温婉致歉",
       "subtitle": "“我代他向您表示歉意，乌撒的猫先生，关于邵杨身上的变化，您有什么头绪吗？”",
       "spokenText": "My apologies on his behalf, good cat of Ulthar. Do you have any idea what caused Mr. Shao's transformation?"
-    },
-    "3650": {
-      "file": "assets/voice/shared/shao_en_mm.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "speed": 0.9,
-      "subtitle": "“嗯？”",
-      "spokenText": "Mm.",
-      "reusedFrom": "shared/shao_en_mm"
-    },
-    "3661": {
-      "file": "3661_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.95,
-      "actualDuration": 3.39,
-      "refStem": "shao_en_warm",
-      "direction": "挑眉吐槽",
-      "subtitle": "“也就是说你不知道怎么回事？小猫咪？”",
-      "spokenText": "So you have no clue what happened either, little kitty?"
     },
     "3694": {
       "file": "3694_carter_en.mp3",
@@ -630,21 +550,6 @@
       "subtitle": "“邵杨…”",
       "spokenText": "Mr. Shao..."
     },
-    "3702": {
-      "file": "3702_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 4.16,
-      "refStem": "shao_en_warm",
-      "direction": "憋笑讨饶",
-      "subtitle": "“对不起教授，我就想让爪子透透气。”",
-      "spokenText": "Sorry, Professor—just wanted to stretch my paws a bit."
-    },
     "3819": {
       "file": "3819_carter_en.mp3",
       "speaker": "carter",
@@ -659,21 +564,6 @@
       "direction": "郑重告知",
       "subtitle": "“邵杨，你恐怕要和猫先生一起去一趟幻梦境的乌撒，诅咒才能解除。”",
       "spokenText": "I'm afraid you'll have to accompany him to Ulthar in the Dreamlands to lift this curse, Yang."
-    },
-    "3866": {
-      "file": "3866_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 2.27,
-      "refStem": "shao_en_calm",
-      "direction": "好奇确认",
-      "subtitle": "“幻梦境，在哪里？”",
-      "spokenText": "The Dreamlands? Where's that?"
     },
     "3891": {
       "file": "3891_carter_en.mp3",
@@ -704,21 +594,6 @@
       "direction": "启发提问",
       "subtitle": "“邵杨同学，你认为幻梦境是什么？”",
       "spokenText": "Mr. Shao, what do you think the Dreamlands are?"
-    },
-    "4086": {
-      "file": "4086_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 3.55,
-      "refStem": "shao_en_calm",
-      "direction": "认真作答",
-      "subtitle": "“梦的空间，潜意识的集合体？”",
-      "spokenText": "A realm of dreams? Some collective subconscious?"
     },
     "4111": {
       "file": "4111_carter_en.mp3",
@@ -990,51 +865,6 @@
       "subtitle": "“邵杨，我希望你能记住，尘世之中，有等你回来的人。”",
       "spokenText": "Remember this, Yang: in the waking world, there are people waiting for you to come home."
     },
-    "6117": {
-      "file": "6117_shao_yang_zh.mp3",
-      "speaker": "shao_yang",
-      "lang": "zh",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.86,
-      "actualDuration": 1.4,
-      "refStem": "shao_zh_light",
-      "direction": "偷笑威胁猫",
-      "subtitle": "“安静点，猫。”",
-      "spokenText": "安静点，猫。"
-    },
-    "6155": {
-      "file": "6155_shao_yang_zh.mp3",
-      "speaker": "shao_yang",
-      "lang": "zh",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.86,
-      "actualDuration": 3.88,
-      "refStem": "shao_zh_light",
-      "direction": "坏笑逗猫",
-      "subtitle": "“教授们在忙，你叫破喉咙也没人来救你的。”",
-      "spokenText": "教授们在忙，你叫破喉咙也没人来救你的。"
-    },
-    "6305": {
-      "file": "6305_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 1.96,
-      "refStem": "shao_en_calm",
-      "direction": "举手提问",
-      "subtitle": "“教授，卡特教授？”",
-      "spokenText": "Professor—Professor Carter?"
-    },
     "6317": {
       "file": "6317_carter_en.mp3",
       "speaker": "carter",
@@ -1049,21 +879,6 @@
       "direction": "温和回应",
       "subtitle": "“怎么了邵杨？”",
       "spokenText": "Yes, Yang?"
-    },
-    "6327": {
-      "file": "6327_shao_yang_en.mp3",
-      "speaker": "shao_yang",
-      "lang": "en",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 1.0,
-      "actualDuration": 5.91,
-      "refStem": "shao_en_warm",
-      "direction": "一本正经玩梗",
-      "subtitle": "“我需要带个陀螺什么的吗？以免分不清梦和现实？”",
-      "spokenText": "Should I bring a spinning top or something? So I can tell dreams from reality?"
     },
     "6353": {
       "file": "6353_carter_en.mp3",
@@ -1214,21 +1029,6 @@
       "direction": "肃穆开始",
       "subtitle": "“满月已经升起，邵杨，可以开始了。”",
       "spokenText": "The full moon has risen. You may begin, Mr. Shao."
-    },
-    "6783": {
-      "file": "6783_shao_yang_zh.mp3",
-      "speaker": "shao_yang",
-      "lang": "zh",
-      "voiceId": "NQeNmZaYigdXrzsGNA9w",
-      "engine": "omnivoice-gguf",
-      "model": "Serveurperso/OmniVoice-GGUF:Q8_0",
-      "steps": 48,
-      "pace": 0.88,
-      "actualDuration": 1.08,
-      "refStem": "shao_zh_light",
-      "direction": "哄猫喝药",
-      "subtitle": "“喝药了，猫。”",
-      "spokenText": "喝药了，猫。"
     },
     "7073": {
       "file": "7073_shao_yang_zh.mp3",

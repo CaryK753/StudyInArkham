@@ -207,6 +207,13 @@ window.VOICE_CAST = {
     const sp = node.speaker;
     const ch = String(node.chapterId || '');
     const loc = String(node.location || '');
+    // 第六卷狸花猫形态的邵杨不使用人声配音，改用柔和狸花猫叫 SFX（区别于乌撒黑猫的 cat.wav）
+    if (sp === 'shao_yang') {
+      const off = Number(node.offset);
+      if ((ch === '6.1' && off >= 4953) || (ch === '6.2' && off < 6921) || (ch === '6.9' && off >= 8712 && off < 10056)) {
+        return 'cat_tabby';
+      }
+    }
     // 伊斯意识寄宿于人类躯壳时使用人声配音；白垩纪/锥体躯壳使用伊斯咔哒音效
     if (sp === 'yith_1925' || sp === 'yith_1096' || sp === 'yith_1219') {
       const inCretaceous = /白垩纪|纳克特|古老者|冈瓦纳|澳洲/.test(loc);

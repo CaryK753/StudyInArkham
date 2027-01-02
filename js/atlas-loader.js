@@ -4,7 +4,7 @@
   let task;
   window.loadAtlasModule=()=>{
     if(window.VolumeAtlas)return Promise.resolve();
-    if(!task)task=import(new URL('js/atlas/atlas.js?v=v4ed02',document.baseURI).href).catch(error=>{task=null;throw error});
+    if(!task)task=import(new URL('js/atlas/atlas.js?v=chen6',document.baseURI).href).catch(error=>{task=null;throw error});
     return task;
   };
   window.prepareAtlas=async(engine,retry)=>{

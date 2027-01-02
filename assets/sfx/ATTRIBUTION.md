@@ -45,6 +45,7 @@
 | --- | --- | --- | --- |
 | `thunder.wav` | 地动轰鸣、雷声 | [csengeri #115521](https://freesound.org/s/115521/) | [1-115521-A-19.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-115521-A-19.wav) |
 | `cat.wav` | 幻梦境与猫的场景 | [sazman #34094](https://freesound.org/s/34094/) | [1-34094-A-5.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-34094-A-5.wav) |
+| `cat_tabby.wav` | 第六卷狸花猫形态邵杨 | [tuberatanka #110010](https://freesound.org/s/110010/) · CC0 | [2-110010-A-5.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/2-110010-A-5.wav) |
 | `applause.wav` | 撒托斗兽场观众 | [sorohanro #104089](https://freesound.org/s/104089/) | [1-104089-A-22.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-104089-A-22.wav) |
 | `tick.wav` | 展厅座钟、时间流逝 | [dobroide #21934](https://freesound.org/s/21934/) | [1-21934-A-38.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-21934-A-38.wav) |
 | `alarm.wav` | 天选者系统提示 | [hookhead #13613](https://freesound.org/s/13613/) | [1-13613-A-37.wav](https://github.com/karolpiczak/ESC-50/blob/master/audio/1-13613-A-37.wav) |

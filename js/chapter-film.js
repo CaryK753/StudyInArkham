@@ -3,6 +3,8 @@ window.ChapterFilm = (() => {
   let video, overlay, timer, watchdog, openingDone;
   let credit, creditedChapter, creditTimer;
   const opening = node => node?.chapterId === '1.2' && node.bgm === 'carolDistant';
+  const summerPage = n => n?.chapterId === '5.1' && n.text?.trimEnd().endsWith('苍山啊…苍山…');
+  const goodbyePage = n => n?.id === '6.2:6908';
   const roadPage = node => node?.chapterId === '3.2' && node.text?.includes('背上背包，离开了寝室。');
   const vol2OpPrep = node => node?.chapterId === '2.2' && node.bgm === 'crowsPrelude';
   const vol2OpBoundary = (page, end) =>
@@ -74,15 +76,15 @@ window.ChapterFilm = (() => {
     if (overlay?.dataset.roadHold || overlay?.dataset.titleHold) return;
     const intro = opening(node);
     const v2op = vol2OpPrep(node);
-    const road = roadPage(node);
+    const road = roadPage(node), summer = summerPage(node), goodbye = goodbyePage(node);
     const dies = node?.chapterId === '2.12' && node.bgm === 'diesPrelude';
     if (creditedChapter !== node?.chapterId) creditedChapter = null;
-    if (!intro && !v2op && !road && !dies) {
+    if (!intro && !v2op && !road && !summer && !goodbye && !dies) {
       if (video) reset(true);
       return;
     }
     if (video && video.dataset.chapter !== node.chapterId) reset();
-    if (!road && creditedChapter !== node.chapterId) {
+    if (!road && !summer && !goodbye && creditedChapter !== node.chapterId) {
       creditedChapter = node.chapterId;
       const kind = intro ? 'vol1' : v2op ? 'vol2op' : 'dies';
       const parent = (intro || v2op) ? document.getElementById('vn-root') : document.getElementById('cinema-text-layer');
@@ -93,7 +95,7 @@ window.ChapterFilm = (() => {
     video.playsInline = true;
     video.preload = 'auto';
     video.dataset.chapter = node.chapterId;
-    video.src = road ? 'assets/video/vol03-road.mp4?v=5' : intro
+    video.src = goodbye ? window.goodbyeFilm.src : summer ? window.summerFilm.src : road ? 'assets/video/vol03-road.mp4?v=5' : intro
       ? 'assets/video/welcome-ink-v4.mp4?v=20261230starring'
       : v2op
         ? 'assets/video/vol02-investigator-op-v1.mp4?v=20261230starring'
@@ -120,16 +122,19 @@ window.ChapterFilm = (() => {
     const intro = opening(page) && page.cutaway === 'planeBreakup' && end?.cutaway === 'arrival';
     const v2op = vol2OpBoundary(page, end);
     const road = roadPage(page) && end?.chapterId === '3.2' && end.text?.trimStart().startsWith('俄克拉荷马州，宾格镇');
+    const summer = summerPage(page) && end?.chapterId === '5.1' && end.text?.trimStart().startsWith('到站的时候');
+    const goodbye = goodbyePage(page) && end?.id === '6.2:6921';
     const dies = page?.chapterId === '2.12' && Boolean(end?.chapterEnd);
-    const ending = page?.chapterId === '4.bonus' && Boolean(end?.volumeEnd);
-    if (!ending && !hymn && !intro && !v2op && !road && !dies) return false;
+    const woods = page?.chapterId === '5.break' && end?.id === 'vol5:end-card';
+    const ending = woods || (page?.chapterId === '4.bonus' && Boolean(end?.volumeEnd));
+    if (!ending && !hymn && !intro && !v2op && !road && !summer && !goodbye && !dies) return false;
     if (ending) {
       reset();
       engine.audio.playBGM(null);
       engine.audio.stopAmbientFallback();
       video = document.createElement('video');
       video.playsInline = true;
-      video.src = 'assets/video/vol04-windmills.mp4?v=8';
+      video.src = woods ? window.woodsFilm.src : 'assets/video/vol04-windmills.mp4?v=8';
     } else if (continuousClip) video = continuousClip;
     else if (!hymn) prepare(page);
     if (!video) return false;
@@ -138,10 +143,10 @@ window.ChapterFilm = (() => {
     engine.voice.stop();
     engine.audio.stopSFX();
     const layer = overlay = document.createElement('section');
-    layer.className = 'chapter-film';
+    layer.className = summer || goodbye || woods ? 'chapter-film summer-film' : 'chapter-film';
     if (intro) layer.classList.add('welcome-film');
     if (v2op) layer.classList.add('vol2op-film');
-    layer.setAttribute('aria-label', ending ? '少一格的圆 · 第四卷片尾动画' : hymn ? '他来自白垩纪 · 第四卷开场动画' : road ? '寒假生活 · 第三卷开场动画' : intro ? '欢迎来到密大 · 第一卷' : v2op ? '调查员初体验 · 第二卷开场动画' : '天圣几何 · 片尾动画');
+    layer.setAttribute('aria-label', goodbye ? '猫与死灵之书 · 第六卷开场动画' : woods ? '林中小屋 · 第五卷片尾动画' : summer ? '清凉一夏 · 第五卷开场动画' : ending ? '少一格的圆 · 第四卷片尾动画' : hymn ? '他来自白垩纪 · 第四卷开场动画' : road ? '寒假生活 · 第三卷开场动画' : intro ? '欢迎来到密大 · 第一卷' : v2op ? '调查员初体验 · 第二卷开场动画' : '天圣几何 · 片尾动画');
     layer.innerHTML = `<button class="film-play" hidden>播放动画</button>
       <button class="film-skip">跳过</button>`;
     layer.prepend(clip);
@@ -219,7 +224,7 @@ window.ChapterFilm = (() => {
       clip.onwaiting = stall;
       clip.onplaying = () => {
         clearTimeout(watchdog);
-        if ((intro || v2op || road) && !layer.classList.contains('running')) {
+        if ((intro || v2op || road || summer || goodbye) && !layer.classList.contains('running')) {
           engine.audio.playBGM(null);
           engine.audio.stopAmbientFallback();
         }
@@ -242,7 +247,7 @@ window.ChapterFilm = (() => {
       });
     }
     layer.querySelector('.film-skip').onclick = finish;
-    if (ending || hymn || intro || v2op || road) {
+    if (ending || hymn || intro || v2op || road || goodbye) {
       credit?.remove();
       begin();
       return true;

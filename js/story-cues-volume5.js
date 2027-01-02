@@ -7,11 +7,11 @@ window.STORY_CHAPTERS_VOL5 = [
     cues: [
       ['出院后，我终于回到了寝室', { bg: 'dorm', bgm: 'warm_dorm', location: '男生宿舍' }],
       ['最常去的就是图书馆前的草地', { bg: 'campus_summer', bgm: 'mystery_campus', location: '图书馆草坪' }],
-      ['“谢谢你，伊斯。”', { cinema: { style: 'whisper', kicker: 'ARKHAM · SUMMER' }, bgm: 'gymnopedie_no1' }],
+      ['“谢谢你，伊斯。”', { cinema: { style: 'summer-whisper', kicker: 'ARKHAM · SUMMER' }, bgm: 'gymnopedie_no1' }],
       ['一下飞机，李组就给了我一个熊抱', { cinema: null, bg: 'jianghai_summer', bgm: 'shanghai_afternoon', sfx: 'plane', location: '江海市', transition: true }],
       ['一直回到家中的时候', { bg: 'home', bgm: 'warm_dorm', location: '邵杨家中' }],
       ['一个小时后，我背着个包来到了人头攒动的江海火车站', { bg: 'jianghai_station', bgm: 'ny_transit', sfx: 'train', location: '江海火车站', transition: true }],
-      ['到站的时候，太阳还没落山', { bg: 'cangshan_trail', cutaway: 'cangshanMist', bgm: 'eastern_thought', sfx: 'birds', location: '苍山', transition: true }],
+      ['到站的时候，太阳还没落山', { bg: 'cangshan_trail', cutaway: null, bgm: 'eastern_thought', sfx: 'birds', location: '苍山', transition: true }],
       ['大伯领我进了屋里', { bg: 'cangshan_farmhouse', cutaway: null, bgm: 'warm_dorm', location: '苍山农院' }],
       ['嘭的一声，门突然被用力推开', { bgm: 'tense_horror', sfx: 'door', effect: 'shock' }],
       ['只听哐啷一声，那碗面被他扫到了地上', { sfx: 'porcelain_shatter', effect: 'shock' }],

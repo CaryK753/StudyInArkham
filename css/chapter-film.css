@@ -100,3 +100,4 @@
   .film-credit.carol-credit {left:4vw;font-size:clamp(14px,4.4vw,20px)}
   .carol-credit i {display:block}
 }
+.chapter-film.summer-film .film-skip { opacity: .75; }

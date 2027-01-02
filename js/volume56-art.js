@@ -105,8 +105,8 @@
 const vol56PriorForm=window.expandedArtForm;
 window.expandedArtForm=(id,key,n)=>{
   if(id==='shao_yang') {
-    if(key==='6.1' && n>=4953 || key==='6.2' && n<6908 || key==='6.9' && n>=8712 && n<10056) return 'tabby';
-    if(['6.3','6.6','6.7'].includes(key) || key==='6.2' && n>=6908 || key==='6.8' && n<855) return 'memory_shirt';
+    if(key==='6.1' && n>=4953 || key==='6.2' && n<6921 || key==='6.9' && n>=8712 && n<10056) return 'tabby';
+    if(['6.3','6.6','6.7'].includes(key) || key==='6.2' && n>=6921 || key==='6.8' && n<855) return 'memory_shirt';
     if(key==='6.8') return n>=2601 && n<10488 ? 'memory_shirt' : 'dream_robe';
     if(key==='6.9') {
       if(n<428) return 'dream_flight';
@@ -335,11 +335,11 @@ window.expandedArtBlocking=pages=>{
         p.actors=[{id:'li_hua',form:'worn',x:0,active:p.speaker==='li_hua',emotion:p.speaker==='li_hua'?p.emotion:'neutral'}];
         p.shot=null;
       } else if(n<8815) {
-        const zForm=(n>=8652 && n<8695)?'reverence':'default';
+        if(p.speaker==='zhong_chen') p.speakerForm='casual';
         const spkL=p.speaker==='li_hua', spkZ=p.speaker==='zhong_chen';
         p.actors=[
           {id:'li_hua',form:'worn',x:-0.45,active:spkL,emotion:spkL?p.emotion:'neutral'},
-          {id:'zhong_chen',form:zForm,x:0.45,active:spkZ,emotion:spkZ?p.emotion:'neutral'},
+          {id:'zhong_chen',form:'casual',x:0.45,active:spkZ,emotion:spkZ?p.emotion:'neutral'},
         ];
         p.shot=null;
       } else {

@@ -265,6 +265,7 @@ const recordedCues = {
   dog: { src: 'assets/sfx/dog.wav', volume: 0.20 },
   thunder: { src: 'assets/sfx/thunder.wav', volume: 0.28 },
   cat: { src: 'assets/sfx/cat.wav', volume: 0.20 },
+  cat_tabby: { src: 'assets/sfx/cat_tabby.wav', volume: 0.24 },
   applause: { src: 'assets/sfx/applause.wav', volume: 0.20 },
   tick: { src: 'assets/sfx/tick.wav', volume: 0.18 },
   alarm: { src: 'assets/sfx/alarm.wav', volume: 0.20 },

@@ -1015,7 +1015,7 @@ export const sixthVolume = {
         { key: 'chicagoRestaurant', label: '芝加哥餐厅', lighting: 'dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -1.2, 2.2], ['奥萝拉', 1.8, 2.0]] },
         { key: 'chicagoAlley', label: '餐厅后巷', lighting: 'rainy_night', season: 'autumn', weather: 'rain', cast: [[scholar, -0.6, 1.8]] },
         { key: 'office', label: '地质学系办公室', lighting: 'indoor_dim', weather: 'none', cast: [[mentor, -1.3, 0.4], ['混沌元素调查员', -0.1, 0.4], [friend, 1.0, 0.4], [grace, 2.0, 0.3]] },
-        { key: 'jianghaiUni', label: '北荒宿舍楼下', lighting: 'night', season: 'autumn', weather: 'fog', cast: [['李华', -2.0, 4.6], ['宿管大爷', -0.6, 4.6], ['钟辰', 0.8, 4.6], ['顾玄寒', 2.2, 4.6]] },
+        { key: 'jianghaiUni', label: '北荒宿舍楼下', lighting: 'night', season: 'autumn', weather: 'fog', cast: [['李华', -2.0, 4.6], ['宿管大爷', -0.6, 4.6], ['钟辰', 0.8, 4.6, 'casual'], ['顾玄寒', 2.2, 4.6]] },
       ],
     },
     {

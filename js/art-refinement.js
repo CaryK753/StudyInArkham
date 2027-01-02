@@ -20,15 +20,15 @@
   CHARACTERS.dan.forms.default.label='人形 · 克制';
   CHARACTERS.dan.voice.hint='桀骜嘴贫、语速灵活；独白时收敛而疲惫的青年男声';
   CHARACTERS.zhong_chen={
-    id:'zhong_chen',name:'钟辰',title:'SPECIES 董事长',color:'#7d8295',
-    sprite:'assets/sprites/zhong-chen.webp',scale:1.04,build:1,offsetY:.03,
-    face:{eyes:.15,mouth:.215},avatar:{x:.5,span:.34},
+    id:'zhong_chen',name:'钟辰',title:'SPECIES 董事长',color:'#875962',
+    sprite:'assets/sprites/zhong-chen-formal.webp',scale:1.04,build:1,offsetY:.03,
+    face:{eyes:.144,mouth:.223},avatar:{x:.464,span:.31},
     live2d:{breathSpeed:1.15,breathAmp:.0015,trackStrength:5},
-    voice:{providerVoiceId:''},tag:'第五卷 · 西装来客',artVolume:'第五卷',
-    bio:'原著写明年轻俊朗、温文尔雅、笔挺西装；具体五官为改编设计。正文仍在筹备。',
-    forms:{default:{label:'温文尔雅'},reverence:{label:'自称眷属 · 跪拜',
-      sprite:'assets/sprites/zhong-chen-kneel.webp',scale:.84,offsetY:.10,
-      face:{eyes:.18,mouth:.245},avatar:{x:.5,span:.34}},
+    voice:{providerVoiceId:''},tag:'第五卷 · SPECIES',artVolume:'第五卷',
+    bio:'SPECIES 集团的年轻董事长，待人温文尔雅。正式场合穿炭灰色西装，戴金丝圆眼镜。',
+    forms:{default:{label:'正式西装'},casual:{label:'北荒 · 秋日便装',artVolume:'第六卷',sprite:'assets/sprites/zhong-chen-casual.webp'},reverence:{label:'自称眷属 · 跪拜',
+      sprite:'assets/sprites/zhong-chen-devotion.webp',scale:.84,offsetY:.10,
+      face:{eyes:.143,mouth:.207},avatar:{x:.414,span:.30}},
       mystery_veil:{label:'神秘男子',hiddenInArchive:true,upperShadow:[
         [0.00,'rgba(10, 12, 17, 0.95)'],
         [0.15,'rgba(10, 12, 17, 0.93)'],
@@ -38,7 +38,7 @@
         [0.58,'rgba(11, 13, 19, 0)'],
       ]}},
   };
-  DIALOGUE_PORTRAITS.zhong_chen={name:'钟辰',color:'#7d8295',src:CHARACTERS.zhong_chen.sprite};
+  DIALOGUE_PORTRAITS.zhong_chen={name:'钟辰',color:'#875962',src:CHARACTERS.zhong_chen.sprite};
   for(const [id,file,label] of [
     ['entanglementWafer','entanglement-wafer','密大制 · 含糖缠结储存条（外形为改编设计）'],
     ['modified1911','modified-1911','伊斯1925 · 改装 M1911'],

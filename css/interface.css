@@ -480,6 +480,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   opacity: 1;
 }
 
+/* 5.1 抬头致谢时立即收起对话框，整句同时淡入。 */
+#cinema-text-layer[data-style="summer-whisper"]:not([hidden]) ~ #dialogue-shell {
+  display: none;
+}
+
+#cinema-text-layer[data-style="summer-whisper"] .cinema-body {
+  font-family: 'Songti SC', 'Noto Serif SC', serif;
+  font-size: clamp(24px, min(7vw, 8vh), 54px);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+#cinema-text-layer[data-style="summer-whisper"] .cinema-chunk {
+  animation-delay: 0s !important;
+}
+
 /* 1) dossier：档案 / 委托单 / 邮件打字机风 */
 #cinema-text-layer[data-style="dossier"] .cinema-scrim {
   background: radial-gradient(ellipse at center, rgba(16, 13, 10, 0.68) 0%, rgba(10, 9, 8, 0.44) 68%, rgba(6, 5, 4, 0.76) 100%);

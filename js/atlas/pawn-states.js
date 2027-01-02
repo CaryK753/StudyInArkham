@@ -1,6 +1,6 @@
 import {addSimonCompanion} from './simon-companion.js?v=20270103pawn1';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=20270103pawn1';
+import {block,cluster,drum,orb,brass,ink,chalk,buildCharacterPawn} from './models.js?v=chen6';
 
 function animal(root,x,z,scale,canine) {
   const g=cluster(root,x,z,0,scale);
@@ -208,7 +208,11 @@ export function storyPawn(root,name,x,z,scale,pose) {
   if (pose==='serpentMan') return serpentMan(root,x,z,scale);
   if (pose==='cat') return catPawn(root,x,z,scale,false);
   if (pose==='blackCat') return catPawn(root,x,z,scale,true);
-  const g=buildCharacterPawn(root,name,x,z,scale);
+  const g=buildCharacterPawn(root,name,x,z,scale,pose);
+  if(name==='钟辰' && pose!=='casual'){
+    block(g,0,.68,.24,.054,.34,.026,0x803845);
+    block(g,.12,.75,.223,.09,.032,.03,0xefe7cc).rotation.z=.15;
+  }
   addSimonCompanion(g,pose,name);
   if (pose==='bound') {
     for(const y of [.44,.56,.68]) drum(g,0,y,0,.31,.31,.066,0xc09859,16);
