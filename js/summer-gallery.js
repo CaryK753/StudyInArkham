@@ -9,7 +9,7 @@ window.summerFilm = {
 window.woodsFilm = {
   id: 'vol05-woods', name: '林中小屋', sub: '第五卷 · 休幕 片尾动画',
   tag: '过场动画 · ENDING FILM', volTag: '第五卷',
-  poster: 'assets/video/vol05-woods-poster.webp', src: 'assets/video/vol05-woods-v4.mp4',
+  poster: 'assets/video/vol05-woods-poster.webp?v=title1', src: 'assets/video/vol05-woods-v4.mp4',
   bio: '邵杨替身后的人挡住了树枝。等他回过头，林间的小路上只剩下他一个人。\n\n配乐：House In The Woods（Low Roar）',
   search: '第五卷 清凉一夏 休幕 第二幕前夜 片尾 林中小屋 邵杨 沈山 ed house in the woods low roar',
 };

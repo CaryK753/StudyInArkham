@@ -1,7 +1,7 @@
 (() => {
   const song = 'The Windmills Of Your Mind';
   const shared = {
-    poster: 'assets/video/vol04-windmills-poster.jpg',
+    poster: 'assets/video/vol04-windmills-poster.jpg?v=title1',
     volTag: '第四卷',
     search: '第四卷 他来自白垩纪 番外 少一格的圆 片尾 ED 简森 苹果 风车 Mel Tormé Mel Torme the windmills of your mind',
   };

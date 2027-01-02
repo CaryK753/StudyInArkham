@@ -2,7 +2,7 @@
 window.goodbyeFilm = {
   id: 'vol06-goodbye', name: '猫与死灵之书', sub: '第六卷 · 6.2 开场动画',
   tag: '过场动画 · OPENING FILM', volTag: '第六卷',
-  poster: 'assets/video/vol06-goodbye-v4.jpg', src: 'assets/video/vol06-goodbye-transition.mp4',
+  poster: 'assets/video/vol06-goodbye-poster.webp', src: 'assets/video/vol06-goodbye-transition.mp4',
   bio: '邵杨睡了过去。镜子另一侧，西蒙也抬起了手。\n\n配乐：Goodbye（Apparat feat. Soap&Skin）',
   search: '第六卷 猫与死灵之书 6.2 西蒙 邵杨 op 开场动画 goodbye apparat soap skin',
 };
