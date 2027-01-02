@@ -150,23 +150,6 @@
         p.shot = null;
         continue;
       }
-
-      // 6.17：伦道夫·卡特正式登场至冲下喷泉前，同台展示卡特与邵杨（需要时含乌撒黑猫）
-      if (p.chapterId === '6.17' && !p.cutaway && !p.prop && !p.cinema) {
-        const n = p.offset;
-        if (n >= 2920 && n < 8017) {
-          const withCat = p.speaker === 'ulthar_cat' || /黑猫|小家伙|乌撒/.test(p.text || '');
-          const ids = withCat ? ['shao_yang', 'ulthar_cat', 'randolph_carter'] : ['shao_yang', 'randolph_carter'];
-          p.actors = ids.map((id, i) => ({
-            id,
-            x: ids.length === 2 ? (i === 0 ? -0.52 : 0.52) : (i - 1) * 0.68,
-            form: id === 'shao_yang' ? 'dream_conscious' : 'default',
-            emotion: p.speaker === id ? (p.emotion || 'neutral') : 'neutral',
-            active: !p.speaker || p.speaker === id,
-          }));
-          p.shot = null;
-        }
-      }
     }
     return pages;
   };

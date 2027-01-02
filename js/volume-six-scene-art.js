@@ -23,7 +23,7 @@
   storyProps.secretSealWax={src:'assets/props/prop-secret-seal-wax.webp',label:'紫青封蜡残屑',fanfic:true};
   const six=id=>STORY_CHAPTERS_VOL6.find(c=>c.id===id);
   six('6.20').stage.bg='pine_motel_rain';six('6.21').stage.bg='pine_corridor_intact';
-  six('6.22').stage.bg='secret_council_room';six('6.23').stage.bg='plane';
+  six('6.22').stage.bg='arkham_gate';six('6.23').stage.bg='plane';
   for(const [key,anchors] of Object.entries({
     '6.20':['咔哒。浴室门开了。','他左手撑伞，右手掌心托着一枚银质怀表。','（真追过来了。'],
     '6.21':['他低头看了一眼左手掌心那枚银质怀表','砰的一声闷响。','淡蓝色的火苗呼地蹿了起来','砰。砰。'],
@@ -60,10 +60,26 @@
     if(['reed','wainscott','morris','chaos_investigator'].includes(p.speaker)) {
       p.speakerLabel=CHARACTERS[p.speaker].name;p.avatarSpeaker=p.speaker;p.avatarForm=window.expandedArtForm(p.speaker,key,n)||'default';
     }
-    if(p.speaker==='beth') p.speakerLabel='贝丝';
+    if(p.speaker==='beth') p.speakerLabel=(key==='6.20' && n<2100)?'值班女声':'贝丝';
     if(p.speaker==='cressida') p.speakerLabel='克雷西达';
-    if(key==='6.22' && p.speaker==='chaos_deputy') p.speakerLabel='年轻调查员';
+    if(key==='6.20' && p.speaker==='pickman_dispatch') p.speakerLabel='芝加哥分部值班员';
+    if(key==='6.20' && p.speaker==='staff') p.speakerLabel='值班员';
     if(key==='6.21' && p.speaker==='staff' && n>=5921 && n<6250) p.speakerLabel='贝克';
+    if(key==='6.22' && p.speaker==='chaos_deputy') p.speakerLabel='年轻调查员';
+    if(key==='6.22' && p.speaker==='chaosium_agent') p.speakerLabel='混沌元素前辈';
+    if(key==='6.22' && p.speaker==='remote') p.speakerLabel='奥萝拉之父';
+    if(key==='6.22' && p.speaker==='staff') p.speakerLabel='司机';
+    if(key==='6.23' && p.speaker==='chaosium_agent') p.speakerLabel='罗先生';
+    if(key==='6.23' && p.speaker==='staff') p.speakerLabel=n<3000?'听证席成员':'旁听警官';
+    if(key==='6.24' && p.speaker==='ellie' && n<7062) p.speakerLabel='艾莉（简讯）';
+    if(key==='6.24' && p.speaker==='staff') p.speakerLabel='维修工人';
+    if(key==='6.25' && p.speaker==='clerk') p.speakerLabel=n<6000?'招待所老板':'巡林员';
+    if(key==='6.25' && p.speaker==='aunt') p.speakerLabel='做饭阿姨';
+    if(key==='6.25' && p.speaker==='girl' && n>=3700 && n<4128) p.speakerLabel='手机里的女声';
+    if(key==='6.25' && p.speaker==='staff') p.speakerLabel='失踪女生父亲';
+    if(key==='6.26' && p.speaker==='dyer' && n===2196) p.speakerLabel='录音带（戴尔）';
+    if(key==='6.26' && p.speaker==='staff') p.speakerLabel='平头调查员';
+    if(key==='6.26' && p.speaker==='gu_xuanhan') p.speakerLabel='顾玄寒（简讯）';
   };
   const blocking=window.expandedArtBlocking;
   window.expandedArtBlocking=pages=>{
@@ -72,28 +88,11 @@
       const key=p.chapterId,n=p.offset;
       if(['station_clipping','last_window'].includes(p.bg)){p.actors=[];p.shot=null;continue;}
       if(!['6.17','6.18','6.19','6.20','6.21','6.22','6.23'].includes(key)) continue;
-      if(p.cutaway || p.prop || p.cinema || p.remote || p.stageOnly) {p.actors=[];p.shot=null;continue;}
-      if(key==='6.21' && p.speaker==='morris') p.actors=n<2827?[{id:'morris'}]:[{id:'shao_yang'},{id:'morris'}];
-      if(key==='6.22') {
-        const other={reed:n>=7373?'wainscott':'dyer',chaos_investigator:'grace',wainscott:'reed',dyer:'reed',grace:'chaos_investigator',charlie:'reed',carter:'dyer',armitage:'reed',stewart:'wainscott'}[p.speaker];
-        if(other) p.actors=[{id:other},{id:p.speaker}];
-        if(n<7373) p.actors=p.actors.filter(a=>a.id!=='wainscott');
-      }
-      if(key==='6.23' && ['morris','reed','wainscott'].includes(p.speaker)) p.actors=[{id:p.speaker==='morris'?'shao_yang':p.speaker==='reed'?'wainscott':'reed'},{id:p.speaker}].filter((a,i,arr)=>arr.findIndex(b=>a.id===b.id)===i);
-      if(key==='6.23' && n>=5871) p.actors=p.actors.filter(a=>a.id!=='morris');
-      if(key==='6.21' && n>=6566) p.actors=p.actors.filter(a=>a.id!=='morris');
-      // 电话只给头像，现场发言才加入站位。沿用原说话人 ID 供语音匹配。
+      if(p.cutaway || p.prop || p.cinema || p.stageOnly) {p.actors=[];p.shot=null;continue;}
       const speaker=p.avatarSpeaker||p.speaker;
-      if(key==='6.18' && n>=1845 && n<=3935){
-        p.actors=[{id:'shao_yang'},{id:'whistle'}];
-      } else if((speaker==='whistle' && key==='6.17') ||
-         (speaker==='beth' && key!=='6.20') || speaker==='cressida'){
-        p.actors=[...p.actors.filter(a=>a.id!==speaker).slice(-1),{id:speaker}];
-      }
       p.actors.forEach((a,i)=>{
-        if(['6.22','6.23'].includes(key) && a.id==='chaosium_agent') a.id='reed';
         a.form=window.expandedArtForm(a.id,key,n)||a.form||'default';
-        a.x=(i+.5)*2/p.actors.length-1;a.active=!p.speaker||a.id===(p.avatarSpeaker||p.speaker);a.emotion=a.active?(p.emotion||'neutral'):'neutral';
+        a.x=(i+.5)*2/p.actors.length-1;a.active=!p.speaker||(!p.remote && a.id===speaker);a.emotion=a.active?(p.emotion||'neutral'):'neutral';
       });
       p.shot=null;
       if(p.speaker) p.speakerForm=window.expandedArtForm(p.speaker,key,n)||p.speakerForm;

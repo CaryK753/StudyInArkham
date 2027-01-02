@@ -36,10 +36,6 @@
   CHARACTERS.shao_yang.forms.motel_white=form('shao-motel-white','旅馆 · 白衬衫与腹部包扎',.145,.205,{scale:1,build:1,offsetY:.03});
   CHARACTERS.shao_yang.forms.dream_conscious=form('shao-dream-consciousness','梦中意识 · 无实物旧印与武器',.145,.205,{scale:1,build:1,offsetY:.03});
   CHARACTERS.shao_yang.forms.hearing_hoodie=form('shao-hearing-hoodie','听证会 · 灰色卫衣与包扎',.145,.205,{scale:1,build:1,offsetY:.03});
-  for(const key of ['6.22','6.23']) {
-    const table=window.volumeSpeakers[key];
-    for(const [at,id] of table) if(id==='chaosium_agent') table.set(at,'reed');
-  }
   const previous=window.expandedArtForm;
   window.expandedArtForm=(id,key,n)=>{
     if(id==='wainscott' && key==='6.23') return 'hearing';

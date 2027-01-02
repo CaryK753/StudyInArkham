@@ -259,8 +259,8 @@ class VNEngine {
       },
     }) : null;
 
-    this.voice.onSpeakingChange = (speaking, level) => {
-      this.live2d.setSpeaking(this.currentNode?.stageBody || this.currentSpeaker, speaking, level);
+    this.voice.onSpeakingChange = (speaking, level, actorId) => {
+      this.live2d.setSpeaking(actorId || this.currentNode?.stageBody || this.currentSpeaker, speaking, level);
     };
 
     this.bindUI();
@@ -857,6 +857,7 @@ class VNEngine {
       target--;
     }
     if (target >= 0 && this.script[target]?.chapterId === this.currentNode?.chapterId) {
+      this.voice.stop();
       return this.renderNode(target, true);
     }
   }
@@ -1198,10 +1199,13 @@ class VNEngine {
       window.VNRouter?.sync(`play/${volId}/${node.chapterId}`, true);
     }
     const flashbackChanged = Boolean(previous?.flashback) !== Boolean(node.flashback);
+    const sceneCut = chapterChanged || flashbackChanged || previous?.bg !== node.bg || Boolean(node.transition);
     const cameraChanged = previous?.bg !== node.bg || previous?.cutaway !== node.cutaway ||
       previous?.stageOnly !== node.stageOnly || flashbackChanged;
     if (!restoring && !fromFilm && (chapterChanged || cameraChanged || node.transition)) {
-      this.voice.stop();
+      if (sceneCut || !this.voice.shouldContinueVoice?.()) {
+        this.voice.stop();
+      }
       this.audio.stopSFX();
       const displayId = node.chapterId?.endsWith('.interlude') ? '幕间' : node.chapterId;
       const tone = flashbackChanged ? 'flashback' : node.effect ? 'arcane' : node.cutaway ? 'illustration' : '';
@@ -1330,6 +1334,9 @@ class VNEngine {
       : (isRemoteSpeaker ? node.actors.filter(actor => actor.id !== stageSpeakerId) : node.actors);
     const hiddenStage = !visibleActors.length || this.cinemaActive;
     this.live2d.setSceneActors(visibleActors, isRemoteSpeaker ? null : (node.stageBody || stageSpeakerId));
+    if (this.voice.isSpeaking && this.voice.speakingActorId) {
+      this.live2d.setSpeaking(this.voice.speakingActorId, true, this.voice.speakingLevel || 0.5);
+    }
     const speaker = window.CHARACTERS[node.speaker] || window.DIALOGUE_PORTRAITS[node.speaker];
     const label = node.speakerLabel || speaker?.name;
     this.$speakerTag.classList.toggle('narrator', !speaker);
@@ -1979,6 +1986,8 @@ class VNEngine {
     const cfg = this.voice.config;
     document.getElementById('voice-mode').value = cfg.mode;
     document.getElementById('voice-lang-policy').value = cfg.languagePolicy || 'native';
+    const contToggle = document.getElementById('voice-continue-narration');
+    if (contToggle) contToggle.checked = cfg.continueOnNarration !== false;
     document.getElementById('voice-emotion-aware').checked = cfg.emotionAware !== false;
     document.getElementById('voice-fallback-webspeech').checked = !!cfg.fallbackWebSpeech;
 
@@ -2144,6 +2153,7 @@ class VNEngine {
     this.voice.saveConfig({
       mode: document.getElementById('voice-mode').value,
       languagePolicy: document.getElementById('voice-lang-policy').value || 'native',
+      continueOnNarration: document.getElementById('voice-continue-narration')?.checked !== false,
       emotionAware: document.getElementById('voice-emotion-aware').checked,
       fallbackWebSpeech: document.getElementById('voice-fallback-webspeech').checked,
       elevenApiKey: document.getElementById('eleven-api-key').value.trim(),

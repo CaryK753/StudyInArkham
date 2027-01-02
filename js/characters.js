@@ -138,8 +138,8 @@ window.CHARACTERS = {
     sprite: 'assets/sprites/charlie-profile.webp',
     face: { eyes: 0.160, mouth: 0.225 },
     avatar: { x: 0.495 },
-    scale: 1.05,
-    build: 1.08,
+    scale: 1.00,
+    build: 1.00,
     offsetY: 0.03,
     live2d: {
       breathSpeed: 1.34,

@@ -620,6 +620,14 @@
 
             <div class="vn-panel">
               <div class="vn-panel-title">演绎选项</div>
+              <label class="vn-switch-row" for="voice-continue-narration">
+                <div class="vn-switch-text">
+                  <span class="vn-switch-name">切到旁白时保留语音</span>
+                  <span class="vn-switch-desc">快进阅读或切到无配音句时不立刻打断，直到下一句配音出现或切换场景再截断</span>
+                </div>
+                <input type="checkbox" id="voice-continue-narration" checked />
+                <span class="vn-switch" aria-hidden="true"></span>
+              </label>
               <label class="vn-switch-row" for="voice-emotion-aware">
                 <div class="vn-switch-text">
                   <span class="vn-switch-name">情绪自适应参数</span>
@@ -851,11 +859,11 @@
     </div>
   </div>
 
-  <script src="js/characters.js?v=20270101names1" defer></script>
+  <script src="js/characters.js?v=20270102v9" defer></script>
   <script src="js/data/volume-two-art.js?v=20270101names1" defer></script>
   <script src="js/audio.js?v=20270102cat1" defer></script>
   <script src="js/data/voice-cast.js?v=20270102v6" defer></script>
-  <script src="js/voice.js?v=20270102v6" defer></script>
+  <script src="js/voice.js?v=20270102v7" defer></script>
   <script src="js/live2d-pose.js?v=20261231v6e" defer></script>
   <script src="js/live2d.js?v=20261230veil1" defer></script>
   <script src="js/dialogue-avatar.js?v=20270101names1" defer></script>
@@ -876,7 +884,7 @@
   <script src="js/volume5-speakers.js?v=20270101names1" defer></script>
   <script src="js/goodbye-film.js?v=climax7" defer></script>
   <script src="js/story-cues-volume6.js?v=20270102v6" defer></script>
-  <script src="js/volume6-speakers.js?v=20270102v6" defer></script>
+  <script src="js/volume6-speakers.js?v=20270102v8" defer></script>
   <script src="js/register-volumes.js?v=20261228covers2" defer></script>
   <script src="js/story-dialogue.js?v=20261228e" defer></script>
   <script src="js/story-direction.js?v=20261229fb1" defer></script>
@@ -901,20 +909,20 @@
   <script src="js/scene-acoustics.js?v=20261231hunger2" defer></script>
   <script src="js/early-inserts.js?v=20261230audit1" defer></script>
   <script src="js/ch43-art.js?v=20270102b" defer></script>
-  <script src="js/simon-allen-art.js?v=20270102v6" defer></script>
+  <script src="js/simon-allen-art.js?v=20270102v8" defer></script>
   <script src="js/volume-six-canon-art.js?v=20261230art4" defer></script>
   <script src="js/volume-six-support-art.js?v=20261230form1" defer></script>
-  <script src="js/volume-six-cont-polish.js?v=20270102v6" defer></script>
-  <script src="js/volume-six-fanfic-cgs.js?v=20270102v6art" defer></script>
-  <script src="js/volume-six-cast-art.js?v=20270102v6art" defer></script>
-  <script src="js/volume-six-scene-art.js?v=20270102v6art" defer></script>
+  <script src="js/volume-six-cont-polish.js?v=20270102v8" defer></script>
+  <script src="js/volume-six-fanfic-cgs.js?v=20270102v8" defer></script>
+  <script src="js/volume-six-cast-art.js?v=20270102v8" defer></script>
+  <script src="js/volume-six-scene-art.js?v=20270102v8" defer></script>
   <script src="js/six-volume-review-art.js?v=20261228a" defer></script>
   <script src="js/six-volume-review-scenes.js?v=20261228a" defer></script>
   <script src="js/office-train-art.js?v=20261228a" defer></script>
   <script src="js/continuation-art-catalog.js?v=20270102v6" defer></script>
-  <script src="js/continuation-cast-art.js?v=20270102v6" defer></script>
-  <script src="js/continuation-scene-cues.js?v=20270102v6" defer></script>
-  <script src="js/continuation-scene-art.js?v=20270102v6" defer></script>
+  <script src="js/continuation-cast-art.js?v=20270102v9" defer></script>
+  <script src="js/continuation-scene-cues.js?v=20270102v9" defer></script>
+  <script src="js/continuation-scene-art.js?v=20270102v8" defer></script>
   <script src="js/dan-winter-art.js?v=20270102v6art" defer></script>
   <script src="js/alt-character-art.js?v=20261230art4" defer></script>
   <script src="js/volume-opening.js?v=man1" defer></script>
@@ -925,10 +933,10 @@
   <script src="js/cretaceous-art.js?v=2" defer></script>
   <script src="js/windmills-gallery.js?v=title1" defer></script>
   <script src="js/summer-gallery.js?v=door7b" defer></script>
-  <script src="js/archive.js?v=music3" defer></script>
+  <script src="js/archive.js?v=20270102v9" defer></script>
   <script src="js/deployment.js?v=20261228analytics1" defer></script>
   <script src="js/router.js?v=20270103title1" defer></script>
-  <script src="js/data/english-meta.js?v=20270102ch51" defer></script>
+  <script src="js/data/english-meta.js?v=20270102v9" defer></script>
   <script src="js/book-motion-capture.js?v=20261230perf" defer></script>
   <script src="js/book-motion.js?v=20261230zfix1" defer></script>
   <script src="js/chapter-loader.js?v=20270102v6" defer></script>
@@ -936,7 +944,7 @@
   <script src="js/loading-voice.js?v=voiceprogress1" defer></script>
   <script src="js/chapter-film.js?v=512ed2" defer></script>
   <script src="js/settings-ui.js?v=20261229set1" defer></script>
-  <script src="js/engine.js?v=20270102v6art" defer></script>
+  <script src="js/engine.js?v=20270102v7" defer></script>
   <script src="js/onboarding.js?v=20261228ready1" defer></script>
 </body>
 </html>

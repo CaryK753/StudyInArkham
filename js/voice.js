@@ -22,6 +22,7 @@ class VoiceManager {
     this.synthPulseTimer = null;
     this.speakingLevel = 0;
     this.isSpeaking = false;
+    this.speakingActorId = null;
     this.audioCtx = null;
     this.analyser = null;
     this.analyserData = null;
@@ -49,6 +50,7 @@ class VoiceManager {
       mode: 'bound', // 'off' | 'bound' | 'elevenlabs' | 'custom' | 'web-speech'
       languagePolicy: 'native', // 'native' | 'auto' | 'zh' | 'en'
       volume: 0.9,
+      continueOnNarration: true,
       fallbackWebSpeech: false,
       emotionAware: true,
 
@@ -660,6 +662,10 @@ class VoiceManager {
     };
   }
 
+  shouldContinueVoice() {
+    return this.config.continueOnNarration !== false;
+  }
+
   stop() {
     this._playSeq++;
     if (this._gapTimer) {
@@ -689,30 +695,43 @@ class VoiceManager {
     }
     this.isSpeaking = false;
     this.speakingLevel = 0;
-    if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+    this.speakingActorId = null;
+    if (this.onSpeakingChange) this.onSpeakingChange(false, 0, null);
   }
 
   /**
-   * 演绎阶段播放对话：严格仅播放已绑定的「对话」预生成语音，绝不边读边请求外部 API
+   * 演绎阶段播放对话：严格仅播放已绑定的「对话」预生成语音，绝不边读边请求外部 API；
+   * 开启「切到旁白时保留语音」后，切到旁白或无配音节点时不截断上一句，直到下一句实际语音出现或切换场景再截断。
    */
   async speakNode(node) {
-    this.stop();
-    if (this.config.mode === 'off' || !node || node.dialogue !== true || !node.speaker) return;
+    const keepPrev = this.shouldContinueVoice();
+    if (this.config.mode === 'off') {
+      this.stop();
+      return;
+    }
+    if (!keepPrev) this.stop();
+    if (!node || node.dialogue !== true || !node.speaker) return;
 
     // 1. 非类人角色（伊斯锥体、飞天水螅、古老者、蛇人、旧日支配者等）直接播放专属交流音效
     const creatureSfx = window.VOICE_CAST?.resolveNonHumanSfx?.(node);
     if (creatureSfx) {
+      if (keepPrev) this.stop();
       return window.vnEngine?.audio?.playSFX?.(creatureSfx, { layer: true });
     }
 
     // 1b. 第六卷续写西蒙·道尔传音（括号内心声）：按约定以轻柔异质音效代替人声配音
     if (node.speaker === 'simon_doyle' && node.thought === true) {
+      if (keepPrev) this.stop();
       return window.vnEngine?.audio?.playSFX?.('colour_shimmer', { layer: true });
     }
 
     const clean = this.cleanText(node.text);
     if (!clean) return;
+    const actorId = node.stageBody || node.speaker;
+
     if (this.config.mode === 'web-speech') {
+      if (keepPrev) this.stop();
+      this.speakingActorId = actorId;
       return this.speakWebSpeech(clean, node.speaker, this.resolveLanguage(node));
     }
 
@@ -721,28 +740,41 @@ class VoiceManager {
     if (!bound) bound = await window.loadBoundVoice(this, node);
     if (window.vnEngine?.currentNode?.id !== node.id) return;
     if (bound?.urls?.length > 1) {
+      if (keepPrev) this.stop();
+      this.speakingActorId = actorId;
       return this.playAudioSequence(bound.urls, bound.fallbackUrls, bound.pauseMs, bound.gaps);
     }
     if (bound?.url) {
+      if (keepPrev) this.stop();
+      this.speakingActorId = actorId;
       return this.playAudioUrl(bound.url, bound.fallbackUrl);
     }
 
     // 仅播放静态绑定包时不再回退外部 API
     if (this.config.mode === 'bound') {
-      if (this.config.fallbackWebSpeech) return this.speakWebSpeech(clean, node.speaker, this.resolveLanguage(node));
+      if (this.config.fallbackWebSpeech) {
+        if (keepPrev) this.stop();
+        this.speakingActorId = actorId;
+        return this.speakWebSpeech(clean, node.speaker, this.resolveLanguage(node));
+      }
       return;
     }
 
     // 尝试兜底读取一次 IndexedDB（例如用户刚在当前章完成预生成）
     const rec = await this.getClipRecord(this.buildClipKey(node));
+    if (window.vnEngine?.currentNode?.id !== node.id) return;
     if (rec?.blob) {
       const url = URL.createObjectURL(rec.blob);
       this.chapterClipUrls.set(slot, { url, key: rec.key, source: 'idb' });
+      if (keepPrev) this.stop();
+      this.speakingActorId = actorId;
       return this.playAudioUrl(url);
     }
 
     // 未预生成则保持安静（或仅在用户显式勾选后回退浏览器语音），绝不实时调用 API
     if (this.config.fallbackWebSpeech) {
+      if (keepPrev) this.stop();
+      this.speakingActorId = actorId;
       return this.speakWebSpeech(clean, node.speaker);
     }
   }
@@ -802,7 +834,8 @@ class VoiceManager {
         }
         this.isSpeaking = false;
         this.speakingLevel = 0;
-        if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+        this.speakingActorId = null;
+        if (this.onSpeakingChange) this.onSpeakingChange(false, 0, null);
         resolve();
       };
       utter.onstart = () => {
@@ -810,7 +843,7 @@ class VoiceManager {
         this.isSpeaking = true;
         this.synthPulseTimer = setInterval(() => {
           this.speakingLevel = 0.25 + Math.random() * 0.65;
-          if (this.onSpeakingChange) this.onSpeakingChange(true, this.speakingLevel);
+          if (this.onSpeakingChange) this.onSpeakingChange(true, this.speakingLevel, this.speakingActorId);
         }, 70);
       };
       this.finishPlayback = done;
@@ -844,7 +877,8 @@ class VoiceManager {
     if (this._playSeq === seq) {
       this.isSpeaking = false;
       this.speakingLevel = 0;
-      if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+      this.speakingActorId = null;
+      if (this.onSpeakingChange) this.onSpeakingChange(false, 0, null);
     }
   }
 
@@ -875,7 +909,8 @@ class VoiceManager {
           if (!keepSpeaking) {
             this.isSpeaking = false;
             this.speakingLevel = 0;
-            if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+            this.speakingActorId = null;
+            if (this.onSpeakingChange) this.onSpeakingChange(false, 0, null);
           }
           resolve();
         };
@@ -902,7 +937,8 @@ class VoiceManager {
             }
             this.currentBufferSource = source;
             this.isSpeaking = true;
-            if (this.onSpeakingChange) this.onSpeakingChange(true, 0.5);
+            this.speakingLevel = 0.5;
+            if (this.onSpeakingChange) this.onSpeakingChange(true, 0.5, this.speakingActorId);
             source.onended = done;
             source.start(0);
           } catch {
@@ -976,7 +1012,8 @@ class VoiceManager {
         if (!keepSpeaking) {
           this.isSpeaking = false;
           this.speakingLevel = 0;
-          if (this.onSpeakingChange) this.onSpeakingChange(false, 0);
+          this.speakingActorId = null;
+          if (this.onSpeakingChange) this.onSpeakingChange(false, 0, null);
         }
         resolve();
       };
@@ -996,7 +1033,8 @@ class VoiceManager {
       audio.onplay = () => {
         if (this.finishPlayback !== done) return;
         this.isSpeaking = true;
-        if (this.onSpeakingChange) this.onSpeakingChange(true, 0.5);
+        this.speakingLevel = 0.5;
+        if (this.onSpeakingChange) this.onSpeakingChange(true, 0.5, this.speakingActorId);
       };
 
       this.finishPlayback = done;

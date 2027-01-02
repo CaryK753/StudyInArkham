@@ -24,8 +24,8 @@
     "label": "你好，西蒙",
     "start": "（你好，西蒙。）",
     "end": "手心一热，邵杨眼前忽然多了个小小的屏幕。",
-    "fromOffset": 7291,
-    "toOffset": 7456
+    "fromOffset": 7353,
+    "toOffset": 7518
   },
   {
     "chapter": "6.19",

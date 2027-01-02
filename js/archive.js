@@ -574,9 +574,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
     filterBar.innerHTML = '';
     const chips = state.mode === 'chars'
       ? ['全部', '多形态', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷']
-      : (state.mode === 'videos' || state.mode === 'music')
-        ? ['全部', '第一卷', '第二卷']
-        : ['全部', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷'];
+      : ['全部', '第一卷', '第二卷', '第三卷', '第四卷', '第五卷', '第六卷'];
     for (const label of chips) {
       const b = document.createElement('button');
       b.type = 'button';

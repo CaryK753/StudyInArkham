@@ -99,6 +99,9 @@
     randolph_carter: 'Randolph Carter',
 
     // 第六卷配角、普通人物与异类署名
+    whistle: 'Whistle',
+    beth: 'Beth',
+    cressida: 'Cressida',
     chaos_deputy: 'Chaosium Deputy',
     pickman_butler: 'Pickman Butler',
     pickman_dispatch: 'Pickman Zero Line',
@@ -282,6 +285,31 @@
     '“饥饿的意识”': 'The Hunger',
     '星之种': 'The Star Seed',
     '“星之种”': 'The Star Seed',
+    // 第六卷续写新角色与情境署名补充
+    '哨子': 'Whistle',
+    '贝丝': 'Beth',
+    '值班女声': 'Duty Agent',
+    '克雷西达': 'Cressida',
+    '芝加哥分部值班员': 'Chicago Duty Desk',
+    '值班员': 'Duty Clerk',
+    '贝克': 'Baker',
+    '年轻调查员': 'Junior Investigator',
+    '混沌元素前辈': 'Senior Chaosium Agent',
+    '奥萝拉之父': "Aurora's Father",
+    '司机': 'Chauffeur',
+    '罗先生': 'Mr. Luo',
+    '听证席成员': 'Hearing Panelist',
+    '旁听警官': 'Police Observer',
+    '艾莉（简讯）': 'Ellie Desrochers (Text)',
+    '维修工人': 'Maintenance Worker',
+    '做饭阿姨': 'Cook Auntie',
+    '招待所老板': 'Guesthouse Owner',
+    '巡林员': 'Forest Ranger',
+    '手机里的女声': 'Voice on the Phone',
+    '失踪女生父亲': "Missing Girl's Father",
+    '录音带（戴尔）': 'Dyer (Tape)',
+    '平头调查员': 'Crew-Cut Investigator',
+    '顾玄寒（简讯）': 'Xuanhan Gu (Text)',
   };
 
   window.getSpeakerEnglishName = (speakerId, displayLabel) => {

@@ -20,21 +20,26 @@
   shao.recovery_rest=form('shao-recovery-rest','恢复期 · 条纹病号服与枕被',.19,.28,{scale:.82,build:1,offsetY:.03});
   shao.recovery_walk=form('shao-recovery-walk','恢复期 · 外套与输液架',.09,.127,{scale:1.5,build:1,offsetY:.40,avatar:{x:.56,span:.23}});
   CHARACTERS.grace.forms={...CHARACTERS.grace.forms,polar:form('grace-polar','极地科考装备清单',.20,.265)};
-  CHARACTERS.charlie.forms={...CHARACTERS.charlie.forms,polar:form('charlie-polar','极地科考背包',.145,.20)};
+  CHARACTERS.charlie.forms={...CHARACTERS.charlie.forms,polar:form('charlie-polar','极地科考背包',.145,.20,{scale:.98,build:1})};
   CHARACTERS.dyer.forms={...CHARACTERS.dyer.forms,polar:form('dyer-polar','极地科考航图',.105,.15,{scale:1.45,offsetY:.40,avatar:{x:.5,span:.24}})};
   CHARACTERS.li_hua.forms.safehouse=form('li-hua-safehouse','安全屋 · 格纹衬衫',.20,.26);
   CHARACTERS.randolph_carter.forms={...CHARACTERS.randolph_carter.forms,
     fanfic_coat:form('randolph-carter-dark-coat','夕阳之城 · 黑大衣与乌木手杖',.10,.165)};
   window.continuationForms=p=>{
     const id=p.chapterId,n=p.offset;
-    if(id==='6.17') return {randolph_carter:'fanfic_coat',shao_yang:'dream_conscious'};
-    if(id==='6.19') return {shao_yang:n<4206?'dream_conscious':'motel_white'};
+    if(id==='6.17') return {randolph_carter:'fanfic_coat',shao_yang:'dream_conscious',simon_doyle:'human_sign'};
+    if(id==='6.18') return {shao_yang:'dream_conscious',simon_doyle:'human_sign'};
+    if(id==='6.19') return {shao_yang:n<4206?'dream_conscious':'motel_white',simon_doyle:n<4206?'human_sign':'default'};
     if(id==='6.20') return {shao_yang:'motel_white'};
-    if(id==='6.21' && n>=5921) return {shao_yang:'motel_after'};
+    if(id==='6.21') return {shao_yang:n>=5921?'motel_after':'motel_white',morris:n>=2941?'bare':'default'};
     if(id==='6.23') return {shao_yang:'hearing_hoodie',wainscott:'hearing',morris:'detained'};
-    if(id==='6.24') return {shao_yang:p.contScene==='cont_recovery_room'?'recovery_rest':'recovery_walk'};
-    if(id==='6.25') return {li_hua:'safehouse'};
-    if(id==='6.26' && n>=5505) return {shao_yang:'polar',grace:'polar',charlie:'polar',dyer:'polar'};
+    if(id==='6.24') return {shao_yang:n<629?'hearing_hoodie':(p.contScene==='cont_recovery_room'?'recovery_rest':'recovery_walk')};
+    if(id==='6.25') return {li_hua:n<369?'field_injury':'safehouse',shao_yang:'summer',yan_liang:'summer',zhong_chen:'casual'};
+    if(id==='6.26') {
+      const f=n>=5505?{shao_yang:'polar',grace:'polar',charlie:'polar',dyer:'polar'}:{};
+      if(n>=12831 && n<12987) f.simon_doyle='human_sign';
+      return f;
+    }
     return {};
   };
 })();
