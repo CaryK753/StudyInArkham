@@ -2,7 +2,7 @@
 // 注意：保留所有 Codex 美术补丁依赖的章 ID 与 cues 数组（art-expansion / art-refinement / knyan-epilogue-art / battle-object-art 会在此基础上追加）。
 window.STORY_CHAPTERS_VOL5 = [
   {
-    id: '5.1', name: '归乡与求救', title: '5.1 · 归乡与求救',
+    id: '5.1', name: '归乡', title: '5.1 · 归乡',
     stage: { bg: 'hospital', bgm: 'hospital_quiet', location: '圣玛丽医院' },
     cues: [
       ['出院后，我终于回到了寝室', { bg: 'dorm', bgm: 'warm_dorm', location: '男生宿舍' }],

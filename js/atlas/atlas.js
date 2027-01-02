@@ -7,7 +7,7 @@ import { roomSlot } from './open-rooms.js?v=20270103pawn1';
  * VolumeAtlas — 共享 96×72 阿卡姆/密大 3D 沙盘、昼夜光照、多卷切换与考据图纸视图
  */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=chen6';
+import { VOLUMES_ATLAS, REGIONS, STOP_ANCHORS, LIGHTING_MOODS } from './places.js?v=ch51';
 import { buildRegionMap, buildInteriorMap } from './scenery.js?v=20270103pawn1';
 import { buildCharacterPawn, setFoliageSeason, setFoliageAnomaly } from './models.js?v=chen6';
 

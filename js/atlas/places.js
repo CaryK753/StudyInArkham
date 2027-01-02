@@ -800,7 +800,7 @@ const fifthVolume = {
   prefix: '5',
   chapters: [
     {
-      id: '5.1', title: '归乡与求救', date: '2026.06–07',
+      id: '5.1', title: '归乡', date: '2026.06–07',
       summary: '出院归乡的盛夏本该闲适。直到夜色里的苍山村口，堂弟拨来了一通语气发颤的电话。',
       stops: [
         { key: 'fair', label: '江海街道', lighting: 'summer_sun', season: 'summer', weather: 'none', cast: [[scholar, -0.4, 2.0]] },

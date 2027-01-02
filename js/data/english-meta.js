@@ -400,7 +400,7 @@
     '4.bonus': 'Bonus · Tape from 1925',
 
     // 第五卷
-    '5.1': 'Homecoming & a Plea',
+    '5.1': 'Homecoming',
     '5.2': 'Youth of Cangshan',
     '5.3': 'Scaled Shadow in the Tomb',
     '5.4': 'Journey to Cangshan',
