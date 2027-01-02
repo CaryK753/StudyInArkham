@@ -15,6 +15,7 @@
     music: {
       ...shared, id: 'windmills-of-your-mind', name: song,
       sub: '第四卷 · 片尾曲', tag: '片尾曲 · Mel Tormé',
+      poster: 'assets/bgm/covers/cover-windmills-of-your-mind.webp',
       src: 'assets/bgm/windmills-of-your-mind.mp3',
       bio: 'Mel Tormé 演唱。第四卷《他来自白垩纪》片尾动画《少一格的圆》选用的完整录音。',
     },

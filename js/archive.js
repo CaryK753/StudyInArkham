@@ -287,7 +287,7 @@ function collectBookData() {
       sub: '第二卷 · 2.2 背景音乐',
       tag: '背景音乐 · Carlos Viola',
       volTag: '第二卷',
-      poster: 'assets/video/vol02-investigator-op-poster.webp',
+      poster: 'assets/bgm/covers/cover-crows-over-the-city.webp',
       src: 'assets/bgm/crows-over-the-city.mp3',
       bio: '第二卷《2.2 辛普森公寓》前奏与过场动画《调查员初体验》使用的背景音乐，由 Carlos Viola 创作。低沉弦乐随阿卡姆夜色层层推升，引出群鸦掠过满月全城的终章高潮。\n\n作曲：Carlos Viola\n对应章节：2.2 辛普森公寓',
       search: 'crows over the city carlos viola the last door 2.2 第二卷 背景音乐 配乐 调查员初体验 辛普森公寓',
@@ -307,7 +307,7 @@ function collectBookData() {
     {
       id: 'hymnus-ad-bacchum', name: 'Hymnus Ad Bacchum', sub: '第四卷 · 4.4 背景音乐',
       tag: '背景音乐 · Tyrtarion', volTag: '第四卷',
-      poster: 'assets/video/vol04-hymn-poster.webp?v=5', src: 'assets/bgm/hymnus-ad-bacchum.mp3',
+      poster: 'assets/bgm/covers/cover-hymnus-ad-bacchum.webp', src: 'assets/bgm/hymnus-ad-bacchum.mp3',
       bio: '《酒神颂》 · Tyrtarion\n第四卷《他来自白垩纪》开场动画选用本曲后段，此处收录完整录音。',
       search: '第四卷 他来自白垩纪 4.4 酒神颂 tyrtarion horatius hymnus ad bacchum',
     },
@@ -318,7 +318,7 @@ function collectBookData() {
       sub: '第五卷 · 5.1 开场曲',
       tag: '开场曲 · Low Roar',
       volTag: '第五卷',
-      poster: 'assets/video/vol05-return-poster.webp',
+      poster: 'assets/bgm/covers/cover-low-roar.webp',
       src: 'assets/bgm/some-day-come-back-to-me.mp3',
       bio: 'Low Roar 演唱。第五卷《清凉一夏》5.1 开场动画选用的完整配乐。',
       search: '第五卷 清凉一夏 5.1 op 开场曲 low roar some day come back to me 配乐',
@@ -329,7 +329,7 @@ function collectBookData() {
       sub: '第五卷 · 片尾曲',
       tag: '片尾曲 · Low Roar',
       volTag: '第五卷',
-      poster: 'assets/video/vol05-woods-poster.webp?v=title1',
+      poster: 'assets/bgm/covers/cover-low-roar.webp',
       src: 'assets/bgm/house-in-the-woods.mp3',
       bio: 'Low Roar 演唱。第五卷《清凉一夏》片尾动画《林中小屋》选用的完整配乐。',
       search: '第五卷 清凉一夏 5.12 休幕 ed 片尾曲 林中小屋 low roar house in the woods 配乐',
@@ -340,7 +340,7 @@ function collectBookData() {
       sub: '第六卷 · 6.2 开场曲',
       tag: '开场曲 · Apparat feat. Soap&Skin',
       volTag: '第六卷',
-      poster: 'assets/video/vol06-goodbye-poster.webp',
+      poster: 'assets/bgm/covers/cover-goodbye.webp',
       src: 'assets/bgm/goodbye.mp3',
       bio: 'Apparat feat. Soap&Skin 演唱。第六卷《猫与死灵之书》6.2 开场动画选用的完整配乐。',
       search: '第六卷 猫与死灵之书 6.2 op 开场曲 goodbye apparat soap skin 配乐',
@@ -797,7 +797,7 @@ function gallery(kind = 'chars', fromRoute = false, focusId = null, focusForm = 
         renderReader(list, idx);
       };
       const thumb = document.createElement('div');
-      thumb.className = `tome-thumb ${state.mode === 'chars' ? 'is-char' : state.mode === 'props' ? 'is-prop' : ''}`;
+      thumb.className = `tome-thumb ${state.mode === 'chars' ? 'is-char' : state.mode === 'props' ? 'is-prop' : state.mode === 'music' ? 'is-music' : ''}`;
       const im = new Image();
       im.loading = 'lazy';
       im.src = item.poster || item.src;

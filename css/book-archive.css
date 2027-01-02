@@ -267,6 +267,9 @@ dialog#archive .tome-card:hover {
   padding: 10px;
   background: radial-gradient(circle at 50% 45%, #e8dcc4 0%, #c9b794 100%);
 }
+.tome-thumb.is-music {
+  aspect-ratio: 1 / 1;
+}
 .tome-thumb img {
   width: 100%;
   height: 100%;

@@ -44,7 +44,8 @@ window.bingerGallery = (() => {
     },
     music: {
       id: 'wicked-games', name: 'Wicked Games', sub: '第三卷 · 3.2 背景音乐',
-      tag: '背景音乐 · Ramin Djawadi', volTag: '第三卷', poster,
+      tag: '背景音乐 · Ramin Djawadi', volTag: '第三卷',
+      poster: 'assets/bgm/covers/cover-wicked-games.webp',
       src: 'assets/bgm/wicked-games.mp3',
       bio: '《西部世界》第三季原声，Ramin Djawadi 改编。第三卷开场动画《寒假生活》选用了这首曲子的片段，此处收录完整录音。\n\n对应章节：3.2 宾格镇与土丘',
       search: search + ' 背景音乐 配乐',
