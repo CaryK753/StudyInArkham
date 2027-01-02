@@ -315,8 +315,8 @@ function collectBookData() {
     {
       id: 'some-day-come-back-to-me',
       name: 'Some Day Come Back To Me',
-      sub: '第五卷 · 5.1 开场曲',
-      tag: '开场曲 · Low Roar',
+      sub: '第五卷 · 5.1 背景音乐',
+      tag: '背景音乐 · Low Roar',
       volTag: '第五卷',
       poster: 'assets/bgm/covers/cover-low-roar.webp',
       src: 'assets/bgm/some-day-come-back-to-me.mp3',
@@ -326,8 +326,8 @@ function collectBookData() {
     {
       id: 'house-in-the-woods',
       name: 'House In The Woods',
-      sub: '第五卷 · 片尾曲',
-      tag: '片尾曲 · Low Roar',
+      sub: '第五卷 · 5.12 背景音乐',
+      tag: '背景音乐 · Low Roar',
       volTag: '第五卷',
       poster: 'assets/bgm/covers/cover-low-roar.webp',
       src: 'assets/bgm/house-in-the-woods.mp3',
@@ -337,8 +337,8 @@ function collectBookData() {
     {
       id: 'goodbye-vol6',
       name: 'Goodbye',
-      sub: '第六卷 · 6.2 开场曲',
-      tag: '开场曲 · Apparat feat. Soap&Skin',
+      sub: '第六卷 · 6.2 背景音乐',
+      tag: '背景音乐 · Apparat feat. Soap&Skin',
       volTag: '第六卷',
       poster: 'assets/bgm/covers/cover-goodbye.webp',
       src: 'assets/bgm/goodbye.mp3',
