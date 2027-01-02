@@ -10,9 +10,9 @@
       forms:{default:{...base,label:'日常装束'}},artVolume:'第六卷',bio,tag:'配角',
       live2d:old.live2d||{breathSpeed:1.1,breathAmp:.0015,trackStrength:3},voice:old.voice||{providerVoiceId:''}};
   };
-  add('gu_xuanhan','顾玄寒','gu-xuanhan-profile',.96,.91,
+  add('gu_xuanhan','顾玄寒','gu-xuanhan-profile',.96,1.00,
     '安全屋见证者。延续已有头像的黑发、细框眼镜与大衣，具体五官为改编设计。');
-  add('ellie','艾莉·德斯罗切斯','ellie-profile',.94,.92,
+  add('ellie','艾莉·德斯罗切斯','ellie-profile',.94,1.00,
     '邵杨的同学，延续既有头像的金棕发辫、雀斑和朴素学生装束；在父亲家中发现暗盒。');
   const shao=CHARACTERS.shao_yang.forms;
   shao.polar=form('shao-polar','极地科考羽绒服',.145,.21,{scale:1,build:1});

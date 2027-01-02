@@ -22,7 +22,7 @@
   add('chaos_investigator','混沌元素女调查员','#80838c',1.01,.95,
     '里德身旁的女性调查员，金丝无框眼镜与尖锐的问询态度依文稿；发髻与具体五官为改编设计。',
     {default:form('chaos-female-investigator','问询笔录',.13,.20)});
-  add('wainscott','韦恩斯科特','#a99572',1.07,1.06,
+  add('wainscott','韦恩斯科特','#a99572',1.03,1.00,
     '年轻校长，三十出头、黑短发与胡茬，秘鲁归来穿泥污冲锋衣，次晨换深蓝毛衣。',{
       default:form('wainscott-expedition','秘鲁归来 · 青铜箱与冷三明治',.10,.17),
       hearing:form('wainscott-hearing','听证会 · 干净深蓝毛衣',.10,.17),
