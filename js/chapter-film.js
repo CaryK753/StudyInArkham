@@ -125,8 +125,7 @@ window.ChapterFilm = (() => {
     const summer = summerPage(page) && end?.chapterId === '5.1' && end.text?.trimStart().startsWith('到站的时候');
     const goodbye = goodbyePage(page) && end?.id === '6.2:6921';
     const dies = page?.chapterId === '2.12' && Boolean(end?.chapterEnd);
-    const woods = (page?.chapterId === '5.12' && Boolean(end?.chapterEnd))
-      || (page?.chapterId === '5.break' && end?.id === 'vol5:end-card');
+    const woods = page?.chapterId === '5.12' && Boolean(end?.chapterEnd);
     const ending = woods || (page?.chapterId === '4.bonus' && Boolean(end?.volumeEnd));
     if (!ending && !hymn && !intro && !v2op && !road && !summer && !goodbye && !dies) return false;
     if (ending) {
