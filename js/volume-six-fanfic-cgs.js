@@ -1,25 +1,31 @@
 // 仅供第六卷同人续写6.17–6.26，不更改原著20篇或正文。
 (() => {
   const shots=[
+    {chapter:'6.25',key:'fanficEvidencePair',src:'assets/cg/cg-6-fanfic-evidence-pair.webp',
+      label:'并排的物证照片',fromOffset:12974,toOffset:13102},
+    {chapter:'6.26',key:'fanficAirportPaper',src:'assets/cg/cg-6-fanfic-airport-paper.webp',
+      label:'候机室 · 两个洞',fromOffset:11537,toOffset:11583},
+    {chapter:'6.26',key:'fanficTwoNames',src:'assets/cg/cg-6-fanfic-two-names.webp',
+      label:'便签背面的两个名字',fromOffset:13845,toOffset:13864},
   {
     "chapter": "6.17",
     "key": "fanficBloodMirror",
     "src": "assets/cg/cg-6-fanfic-blood-mirror.webp",
     "label": "喷泉化镜",
     "start": "原本喷涌着金红色清泉的中央水池停住了。",
-    "end": "镜子里没有倒映出夕阳之城崩塌的尖塔",
-    "fromOffset": 9032,
-    "toOffset": 9126
+    "end": "怀里的小黑猫尖声叫了起来",
+    "fromOffset": 8585,
+    "toOffset": 8872
   },
   {
     "chapter": "6.18",
     "key": "fanficHelloSimon",
     "src": "assets/cg/cg-6-fanfic-hello-simon.webp",
     "label": "你好，西蒙",
-    "start": "“你好，西蒙。”",
-    "end": "很快有些不自然地别开视线",
-    "fromOffset": 4094,
-    "toOffset": 4177
+    "start": "（你好，西蒙。）",
+    "end": "手心一热，邵杨眼前忽然多了个小小的屏幕。",
+    "fromOffset": 7291,
+    "toOffset": 7456
   },
   {
     "chapter": "6.19",
@@ -28,45 +34,35 @@
     "label": "黑猫跨越虚空",
     "start": "周遭百米漆黑虚空如同被猫爪轻轻折起的天鹅绒",
     "end": "脚尖刚触到裂隙外沿闪烁的星尘",
-    "fromOffset": 3697,
-    "toOffset": 3794
+    "fromOffset": 3264,
+    "toOffset": 3361
   },
   {
     "chapter": "6.21",
     "key": "fanficSharedSight",
     "src": "assets/cg/cg-6-fanfic-shared-sight.webp",
     "label": "三秒的共视",
-    "start": "眼前的浓烟与黑暗褪了一层，清冷如同流动水银般的奇异感知",
-    "end": "在金发男人仓促扣动第二枪之前",
-    "fromOffset": 4596,
-    "toOffset": 4901
+    "start": "（好。借你三秒，数到三我就要回来。）",
+    "end": "他念的是极乐术。",
+    "fromOffset": 5148,
+    "toOffset": 5701
   },
   {
     "chapter": "6.24",
     "key": "fanficSoupNotes",
     "src": "assets/cg/cg-6-fanfic-soup-notes.webp",
     "label": "热汤与笔记",
-    "start": "查理熟练地支好病床前的折叠餐板",
-    "end": "格蕾把那摞沉重的笔记本咚一声放上床头柜",
+    "start": "查理小心翼翼地从帘子外面探进半个头来",
+    "end": "鸡汤里漂着一小片胡萝卜",
     "fromOffset": 1143,
-    "toOffset": 1254
-  },
-  {
-    "chapter": "6.26",
-    "key": "fanficAirportPromise",
-    "src": "assets/cg/cg-6-fanfic-airport-promise-v3.webp",
-    "label": "铁丝网前的约定",
-    "start": "他抬起右手，隔着冰凉生锈的铁丝网",
-    "end": "“少废话，赶紧滚去登机吧",
-    "fromOffset": 5031,
-    "toOffset": 5168
+    "toOffset": 1446
   }
 ];
   for(const shot of shots) {
     storyIllustrations[shot.key]={src:shot.src,label:shot.label,fanfic:true};
     const chapter=STORY_CHAPTERS_VOL6.find(c=>c.id===shot.chapter);
     if(!chapter?.fanfic) throw new Error('同人CG章节标记缺失：'+shot.chapter);
-    for(const anchor of [shot.start,shot.end]) {
+    for(const anchor of [shot.start,shot.end].filter(Boolean)) {
       if(!chapter.cues.some(([text])=>text===anchor)) chapter.cues.push([anchor,{}]);
     }
   }

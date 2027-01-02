@@ -26,6 +26,9 @@ window.VOICE_CAST = {
     // ── 阿卡姆 / 密大 / 欧美人物 ──
     randolph_carter:'onwK4e9ZLuTAKqWW03F9', // Daniel（温润考究英式绅士，夕阳之城的梦行者伦道夫·卡特）
     aurora:        'EXAVITQu4vr4xnSDxMaL', // Sarah（年轻优雅、略带敏感的奥萝拉·阿斯平沃尔）
+    beth:          'omnivoice_design_beth_en', // OmniVoice 独立设计音色（年轻干练女调查员，区分于现有女声）
+    cressida:      'omnivoice_design_cressida_en', // OmniVoice 独立设计音色（沉稳中年英式修复专家，区分于卡特与威尔）
+    chaos_deputy:  'omnivoice_design_chaos_deputy_en', // OmniVoice 独立设计音色（清亮年轻男调查员，区分于里德与邵杨）
     reed:          'pNInz6obpgDQGcFmaJgB', // Adam（四十余岁冷硬沉稳的混沌元素领队亚历山大·里德）
     morris:        'N2lVS1w4EtoT3dr4eOWO', // Callum（冷冽带神经质兴味的清道夫莫里斯）
     wainscott:     'IKne3meq5aSn9XLyUdCD', // Charlie（三十出头爽利强势年轻校长韦恩斯科特）
@@ -155,7 +158,7 @@ window.VOICE_CAST = {
     armitage: 'en', piloson: 'en', will: 'en', carter: 'en', ellie: 'en',
     cotton_mather: 'en', mather: 'en', freeborn: 'en', mazurewicz: 'en',
     kasha: 'en', oberon: 'en', simon_doyle: 'en',
-    randolph_carter: 'en', aurora: 'en', reed: 'en', morris: 'en',
+    randolph_carter: 'en', aurora: 'en', reed: 'en', morris: 'en', beth: 'en', cressida: 'en', chaos_deputy: 'en',
     wainscott: 'en', chaos_investigator: 'en', pickman_dispatch: 'en',
     chaosium_agent: 'en', juno: 'en', dorm_guard: 'zh',
     // 炎国与中文圈角色

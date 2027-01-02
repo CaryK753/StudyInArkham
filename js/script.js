@@ -285,7 +285,7 @@ window.loadOriginalStory = async () => {
     const list = vol.chaptersSource();
     if (!list.length) continue;
     const chapters = await Promise.all(list.map(async (chapter, idx) => {
-      const response = await fetch(`assets/story/${chapter.id}.txt?v=20261226c`, { cache: 'no-cache' });
+      const response = await fetch(`assets/story/${chapter.id}.txt?v=20270102v6`, { cache: 'no-cache' });
       if (!response.ok) throw new Error(`无法载入原著 ${chapter.id}`);
       const pages = assembleChapter(chapter, await response.text()).map((p) => ({
         ...p,

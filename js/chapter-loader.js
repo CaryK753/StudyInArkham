@@ -16,7 +16,7 @@
     const volume=window.getVolumeByChapterId(id),chapter=volume?.chaptersSource().find(c=>c.id===id);
     if(!chapter)return Promise.reject(new Error(`未找到章节 ${id}`));
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
-    const task=fetch(`assets/story/${id}.txt?v=20261226c`,{cache:'no-cache',signal:controller.signal})
+    const task=fetch(`assets/story/${id}.txt?v=20270102v6`,{cache:'no-cache',signal:controller.signal})
       .then(r=>{if(!r.ok)throw Error(`无法载入章节 ${id} (${r.status})`);return r.text()})
       .then(text=>assembleChapter(chapter,text).map(p=>({...p,volumeId:volume.id})))
       .catch(error=>{pending.delete(id);throw error}).finally(()=>clearTimeout(timer));

@@ -1141,10 +1141,10 @@ export const sixthVolume = {
     },
     {
       id: '6.26', title: '南行', date: '2026.10', fanfic: true,
-      summary: '机场铁丝网外一声短暂的告别，留声机在远方悄悄停转。机翼划破云层，驶向更冷的南方。',
+      summary: '候机室里一份挖了双孔的报纸递来短暂告别，留声机在远方悄悄停转。机翼划破云层，驶向更冷的南方。',
       stops: [
         { key: 'square', label: '密大广场', lighting: 'day', season: 'autumn', weather: 'leaves', cast: [[scholar, -1.6, 1.8], [mentor, -0.3, 1.9], [friend, 1.1, 1.8], [grace, 2.3, 1.7]] },
-        { key: 'arkhamAirfieldFence', label: '阿卡姆机场', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, 5.2, 0.25], [dan, 8.2, 0.25]] },
+        { key: 'arkhamAirfieldPlane', label: '阿卡姆机场 · 候机与停机坪', lighting: 'dusk', season: 'autumn', weather: 'none', cast: [[scholar, -1.2, 0.25], [dan, 2.8, 0.25]] },
         { key: 'arkhamAirfieldPlane', label: '极地运输机', lighting: 'winter_dusk', season: 'autumn', weather: 'drizzle', cast: [[scholar, -1.2, 0.25], [friend, 1.0, 0.25], [grace, 2.8, 0.25]] },
         { key: 'flight', label: '南极航线高空', lighting: 'starry_night', season: 'winter', weather: 'none', cast: [[scholar, 0, 0.1]] },
       ],

@@ -705,6 +705,11 @@ class VoiceManager {
       return window.vnEngine?.audio?.playSFX?.(creatureSfx, { layer: true });
     }
 
+    // 1b. 第六卷续写西蒙·道尔传音（括号内心声）：按约定以轻柔异质音效代替人声配音
+    if (node.speaker === 'simon_doyle' && node.thought === true) {
+      return window.vnEngine?.audio?.playSFX?.('colour_shimmer', { layer: true });
+    }
+
     const clean = this.cleanText(node.text);
     if (!clean) return;
     if (this.config.mode === 'web-speech') {

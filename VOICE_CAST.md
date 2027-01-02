@@ -216,13 +216,13 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
 
 ## 六、已精配完整章节进度（全六卷 100% 收官）
 
-- **全站进度（`assets/voice/dialogue-offsets.json` 口径）**：**9,572 / 9,572（100%）**，116 个有对白章节全部登记在 `window.VOICE_MANIFEST_CHAPTERS`。
+- **全站进度（`assets/voice/dialogue-offsets.json` 口径）**：**10,717 / 10,717（100%）**，116 个有对白章节全部登记在 `window.VOICE_MANIFEST_CHAPTERS`。
 - **第一卷（13/13 = 100%）**：`1.1`–`1.13`（`858 / 858`）
 - **第二卷（17/17 = 100%）**：`2.1`–`2.16` + `2.interlude`（`2,178 / 2,178`）
 - **第三卷（15/15 = 100%）**：`3.1`–`3.14` + `3.interlude40`（`1,160 / 1,160`；本机补齐 `3.2–3.13` 共 `890` 句，2027-01-01 按逐页口径补录 10 段长独白的 16 处续页、`3.2` 学期信 4 句与 `3.9`/`3.12`/`3.interlude40` 共 8 句系统播报；续页不再并入首句音轨）
 - **第四卷（31/31 = 100%）**：`4.1`–`4.28` + `4.interlude58`（`1,865 / 1,865`）
 - **第五卷（14/14 = 100%）**：`5.1`–`5.12` + `5.break` + `5.interlude86`（`1,173 / 1,173`）
-- **第六卷（30/30 = 100%）**：`6.1`–`6.26` + `6.15.alt`、`6.16.alt` + `6.interlude104`（`2,338 / 2,338`；2027-01-01 补齐 `6.1`–`6.26`、`6.interlude104` 等，并把 `6.17`、`6.18`、`6.19`、`6.20`、`6.22`、`6.24` 补登记入册）
+- **第六卷（30/30 = 100%）**：`6.1`–`6.26` + `6.15.alt`、`6.16.alt` + `6.interlude104`（`3,483 / 3,483`；2027-01-02 按第六版终稿全文重录 `6.17`–`6.26` 共 **`1,750 / 1,750`** 句：本机 OmniVoice-GGUF 合成 `1,748` 句、复用 `1` 句 `6.26@10890`、音效替身 `1` 句 `6.19@4225`，重情绪 `steps=56` 共 `65` 句，总音频时长 **`158.4 min` / `2.64 hr`**；另有西蒙传音 `thought=true` 共 **`125`** 句不合成人声，统一在 `js/voice.js` 叠加轻柔 `colour_shimmer` 音效）
 - 已补齐 `3.3`、`3.12`、`3.interlude40`、`5.break`、`5.interlude86`、`4.6`、`4.7`、`4.9`、`4.27`、`6.15`、`6.17`–`6.24`、`6.25`、`6.26`、`6.interlude104` 在 `window.VOICE_MANIFEST_CHAPTERS` 中的注册。
 
 第一卷 13 章已覆盖 858 个有文字的开口对白节点，另保留 1.13 原有 19 个内心独白录音。纯标点、非人音效及旁白不计入开口对白。本轮使用 Starter 套餐，按原文章节偏移绑定。
@@ -291,4 +291,5 @@ python3 tools/voice_freq_analysis.py --split-sentences --min-count 5 --max-len 8
   - 其他既有干声：`walters`、`joshua`、`ann`、`joe`、`hunger`（×2）、`shen_shan`（×2）、`qi_yan`（×2）、`zhong_chen`、`aunt`、`uncle`、`shao_father`、`mother`、`shao_tang`、`village_chief`、`gu_daxia`、`armitage`、`dexter`、`piloson`、`stewart`、`hills`、`douglas`、`will`、`annie`、`west`、`nelson_pickman`
   - 固定语音设计参考（`DESIGN_REFS`，无既有录音角色）：`editor`（女）、`nurse`、`jean`、`gien_agen`、`benniu`、`yan_liang`（×3）、`lin_xian`、`kp`、`reporter`、`gu_xuanhan`
   - 2027-01-01 第三卷补录用参考干声：`dexter_en`（`1.1@1775` 既有干声）、`system` 系统播报借用 `reporter_zh`（`4.5@4377` 新闻播报）；`douglas_en`（`2.8@905`，`benniu` 沿用）、`ann_en`（`2.16@10996`）、`jean_en`（`3.5@4581`）、`li_hua_zh`（`3.14@993`）、`yan_liang_tired`（`3.13@4967`）、`yan_liang_mad`（`3.13@5596`）
+  - 2027-01-02 第六卷 V6（`6.17`–`6.26`）新增独立 `VoiceDesign` 参考干声（不克隆既有角色）：`beth_en`（年轻干练美式低音女声）、`cressida_en`（沉稳中年英式低音女声）、`chaos_deputy_en`（清亮年轻美式高音男声）；通用角色独立设计参考：`staff_en`（司机）、`remote_en`（奥萝拉之父电话）、`attendee_en`（听证会英式提问者）、`officer_en`（旁听警官）、`dg_investigator_en`（绿色三角洲平头调查员）、`clerk_zh`（山镇旅馆店主）、`girl_zh`（失踪女生）、`doctor_zh`（医院医生）
 - **授权提示**：`VoiceStudio` 应用本体为 `AGPL-3.0`，默认 `k2-fsa/OmniVoice` 权重为非商用许可（`CC-BY-NC`；`Serveurperso/OmniVoice-GGUF` 说明页标注 `Apache-2.0`，公开发布/商用前请以对应模型卡为准）；若未来需公开发布且涉及 ElevenLabs 服务条款顾虑，可将参考干声替换为自录或开源许可音频重跑。

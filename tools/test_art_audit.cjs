@@ -34,7 +34,7 @@ vm.runInContext(read('js/engine.js').split('\n/**')[0],s);
   const first=pages.find(p=>p.chapterId==='6.24'&&p.text&&p.sourceSpan!==false);
   assert.equal(first.offset,0);assert(first.text.startsWith('6.24 空病房\n\n'));
   const visible=vm.runInContext('dialogueText',s)(first);
-  assert(!visible.includes('6.24 空病房'));assert(visible.includes('大二第一学期'));
+  assert(!visible.includes('6.24 空病房'));assert(visible.includes('韦斯特医生'));
   let count=0;
   for(const v of s.NOVEL_VOLUMES.filter(v=>v.status==='playable'))for(const c of v.chaptersSource()){
     const ps=pages.filter(p=>p.chapterId===c.id&&p.text&&p.sourceSpan!==false);

@@ -27,6 +27,12 @@
       default:form('wainscott-expedition','秘鲁归来 · 青铜箱与冷三明治',.10,.17),
       hearing:form('wainscott-hearing','听证会 · 干净深蓝毛衣',.10,.17),
     });
+  add('whistle','哨子','#b6a48e',1.02,1,'三十岁的邵杨。台灯下的剪报与厚衬衫。',
+    {default:form('shao-whistle','剪报与旧梦',.143,.207,{avatar:{x:.448,span:.32}})});
+  add('beth','贝丝','#8d9bb0',1,.97,'雨夜赶到旅馆的调查人员。短发与雨衣配色为改编设计。',
+    {default:form('beth','雨衣与录音笔',.13,.19,{avatar:{x:.46,span:.32}})});
+  add('cressida','克雷西达','#98879f',.99,.97,'从剑桥赶来的古籍修复专家。发式、眼镜与服饰为改编设计。',
+    {default:form('cressida','修复师与旧书',.145,.192,{avatar:{x:.527,span:.32}})});
   CHARACTERS.shao_yang.forms.motel_white=form('shao-motel-white','旅馆 · 白衬衫与腹部包扎',.145,.205,{scale:1,build:1,offsetY:.03});
   CHARACTERS.shao_yang.forms.dream_conscious=form('shao-dream-consciousness','梦中意识 · 无实物旧印与武器',.145,.205,{scale:1,build:1,offsetY:.03});
   CHARACTERS.shao_yang.forms.hearing_hoodie=form('shao-hearing-hoodie','听证会 · 灰色卫衣与包扎',.145,.205,{scale:1,build:1,offsetY:.03});
@@ -39,12 +45,12 @@
     if(id==='wainscott' && key==='6.23') return 'hearing';
     if(id==='morris') {
       if(key==='6.23') return 'detained';
-      if(key==='6.21' && n>=3124) return 'bare';
+      if(key==='6.21' && n>=2941) return 'bare';
     }
     if(id==='shao_yang') {
       if(key==='6.23') return 'hearing_hoodie';
-      if(['6.17','6.18'].includes(key) || key==='6.19' && n<4320) return 'dream_conscious';
-      if(['6.20','6.21'].includes(key) || key==='6.19' && n>=4320) return 'motel_white';
+      if(['6.17','6.18'].includes(key) || key==='6.19' && n<4206) return 'dream_conscious';
+      if(['6.20','6.21'].includes(key) || key==='6.19' && n>=4206) return 'motel_white';
     }
     return previous?.(id,key,n);
   };

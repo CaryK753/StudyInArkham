@@ -1,0 +1,112 @@
+[
+  {
+    "asset": "assets/portraits/chaos-deputy.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-be2fdf7e-60c4-4e83-a3bb-d2793fc023ce.png",
+    "size": [
+      384,
+      384
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/sprites/beth.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-4713a96b-db30-4755-9baa-3a13878aacc1.png",
+    "size": [
+      934,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/sprites/cressida.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-7e8642ac-688f-454c-8178-cdc8be3d67e7.png",
+    "size": [
+      934,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/sprites/shao-whistle.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-41aa87da-609a-433a-b819-c1ef0d25e7ad.png",
+    "size": [
+      934,
+      1400
+    ],
+    "mode": "RGBA",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/bg/bg-last-window.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-aca61190-e697-4696-ab0b-f23a9cdebca4.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/bg/bg-fourth-landing.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-4b6cbd28-ef64-4001-98eb-a169137fa36a.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/cg/cg-6-fanfic-two-names.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-152e5a5c-08f7-4897-9b42-7b166dedb0c2.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/cg/cg-6-fanfic-airport-paper.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-7fb4d435-9e93-4d6c-8230-12c541bf7f04.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/bg/bg-station-clipping.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-e48be553-0e49-4224-8dea-74224b7ee8cb.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/cg/cg-6-fanfic-evidence-pair.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-8e42c41e-935f-4b7a-9647-4864384983b5.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  },
+  {
+    "asset": "assets/bg/bg-airport-lounge.webp",
+    "source": "/Users/cary/.codex/generated_images/01a2c418-1412-7ee2-97ec-45cf67a57059/exec-164eca60-31e6-49d7-b9ca-d3929898c36e.png",
+    "size": [
+      1440,
+      810
+    ],
+    "mode": "RGB",
+    "scope": "第六卷第六版续写"
+  }
+]

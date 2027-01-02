@@ -1324,7 +1324,7 @@ class VNEngine {
     const isRemoteSpeaker = Boolean(node.remote || node.phoneCall);
     const stageSpeakerId = (node.speaker === 'yith_shao' || node.speaker === 'star_seed') && node.actors.some(actor => actor.id === 'shao_yang')
       ? 'shao_yang'
-      : node.speaker;
+      : (node.stageBody && node.stageBody === node.avatarSpeaker ? node.stageBody : node.speaker);
     const visibleActors = this.cinemaActive
       ? []
       : (isRemoteSpeaker ? node.actors.filter(actor => actor.id !== stageSpeakerId) : node.actors);

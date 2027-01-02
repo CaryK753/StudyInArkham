@@ -28,11 +28,13 @@
   window.continuationForms=p=>{
     const id=p.chapterId,n=p.offset;
     if(id==='6.17') return {randolph_carter:'fanfic_coat',shao_yang:'dream_conscious'};
-    if(id==='6.21' && n>=7922) return {shao_yang:'motel_after'};
+    if(id==='6.19') return {shao_yang:n<4206?'dream_conscious':'motel_white'};
+    if(id==='6.20') return {shao_yang:'motel_white'};
+    if(id==='6.21' && n>=5921) return {shao_yang:'motel_after'};
     if(id==='6.23') return {shao_yang:'hearing_hoodie',wainscott:'hearing',morris:'detained'};
     if(id==='6.24') return {shao_yang:p.contScene==='cont_recovery_room'?'recovery_rest':'recovery_walk'};
     if(id==='6.25') return {li_hua:'safehouse'};
-    if(id==='6.26') return {shao_yang:'polar',grace:'polar',charlie:'polar',dyer:'polar'};
+    if(id==='6.26' && n>=5505) return {shao_yang:'polar',grace:'polar',charlie:'polar',dyer:'polar'};
     return {};
   };
 })();
